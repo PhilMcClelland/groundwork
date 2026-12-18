@@ -37,11 +37,13 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
 - **Phil:** "nothing ships to main for those products / gets deployed on their normal sites until I say so. I want to see this working before the real cutover, and even then, snowlands and bookshelf before portfolio"
 - **Covers:** every product (Snowlands, Bookshelf, portfolio, Crittable). Adoption work lives on branches and is shown working in the bench (and its worktrees) first. Merging to a product's main, and deploying to its normal site (including portfolio staging), each wait for Phil's word per product. Cutover order: Snowlands and Bookshelf, then the portfolio. Crittable's timing is his call too (D5).
 
+## 2026-12-18: implementation route, web components over controllers
+- **Phil:** "That sounds right. document and get an adversarial crit" (to native elements, plain controllers, anatomy CSS, and thin wrappers, vendored per product, with Crittable taking the core directly); then "webcomponents?", and "yup" to the answer: light-DOM `gw-` custom elements over controllers, shadow DOM only for leaf components, Crittable on controllers and CSS inside its own shadow root.
+- **Covers:** the route in `docs/plan.md` ("Why web components, and where they stop"). Crit details (vendoring layout, layer order, Escape handling) are the plan's, not his.
+
 ## Open (Phil's)
-- **Implementation route** for shared components across the four stacks (proposed, awaiting his OK).
 - **D5:** vendor Groundwork code into crittablejs (publishes it under MIT). Until then Crittable takes contracts and tests only.
 - **Gate B (reframed):** how Snowlands' Mantine dialogs, menus, and input dropdowns give way (family per surface, Mantine `Portal` `target`, or keep).
-- **Gate B:** Snowlands and Mantine.
 - **D3:** Crittable stays build-free.
 - **D4:** turn on the portfolio's drafted CI.
 - **Public or private:** whether `groundwork` ever goes public.

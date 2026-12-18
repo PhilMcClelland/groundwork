@@ -381,7 +381,7 @@ These are code-derived hypotheses. Each is judged in Compare before it ships.
 
 ## Open questions
 - [x] D0: shared components, with per-product subsets, themes, semantics, domain models, and canonical compositions (Phil, 2026-12-18).
-- [ ] Implementation route: native elements, controllers, anatomy CSS, light-DOM web components, vendored copies (this plan; Phil said "That sounds right" to the controllers-plus-elements outline and asked about web components).
+- [x] Implementation route: native elements, controllers, anatomy CSS, light-DOM `gw-` web components, vendored copies (Phil, 2026-12-18: "That sounds right", then "yup" on web components).
 - [ ] D5: vendor Groundwork code into crittablejs, which publishes it under MIT? Until then Crittable takes contracts and tests only.
 - [ ] Gate B: Snowlands' overlays move as a family per surface? (Recommended.)
 - [ ] D3: does Crittable stay build-free? (Recommend yes.)
