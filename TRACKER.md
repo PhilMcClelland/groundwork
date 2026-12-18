@@ -33,12 +33,13 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 ## Phase 0, product side (part B; branches/PRs, unmerged)
 - [x] Surfaces view from bench worktrees (portfolio :8871, Crittable :8874); edits written by planWriteBack; `scripts/bench-e2e.mjs` covers edit → overlay → served file → revert → byte-identical restore
 - [x] Snowlands in Surfaces: Vite + HMR on :8872 against the repo's own `ui-stub-backend.py` (:8875); `scripts/hmr-check.mjs` proves an edit to `theme.ts` reaches the live page without a reload
-- [ ] Bookshelf in Surfaces (needs a dev fixture: check what the server reads first)
+- [x] Bookshelf in Surfaces: Vite + HMR on :8873 against `fixtures/bookshelf-stub.mjs` (:8876; 36 public-domain books with series, statuses, missing covers, tags). The real server starts scrapers on listen, so it is never run. Could move into the Bookshelf repo as a PR, like Snowlands' own stub
+- [x] `scripts/hmr-check.mjs`: a role edit reaches Snowlands and Bookshelf live, without a reload, and revert restores it
 - [ ] Finding for the Snowlands review: a page-colour edit doesn't reach the price grid (rows paint their own opaque colours, `sl.table`)
 - [ ] Known gaps in portfolio Surfaces: `img/side/*` (not in git), Crittable vendor submodule, `/api/crit-token` (Worker only)
 - [ ] Write-back into product files on a branch (first run identical)
 - [ ] Probe-theme run per product → drift filed (PR per product)
-- [ ] Bookshelf dev fixture (check what the server reads first)
+- [x] Bookshelf dev fixture (stub in groundwork; see Surfaces)
 - [ ] Snowlands stub coverage: decks, league, community, dashboard
 - [ ] Portfolio LCP baseline (headless, mobile throttling, median of 5)
 - [ ] Agent tooling PRs: AGENTS.md routers + tests, CSS token lint, raw-control lint (guard code → flag)

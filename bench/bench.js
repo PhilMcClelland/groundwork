@@ -130,7 +130,7 @@ function viewSurfaces() {
     const state = v.sync?.error ? `<span class="fail">off: ${esc(v.sync.error)}</span>` : v.sync?.conflicts?.length ? `<span class="fail">${v.sync.conflicts.length} conflict(s): ${esc(v.sync.conflicts[0])}</span>` : `<span class="pass">${v.sync?.files?.length ? 'edits written to ' + v.sync.files.map(esc).join(', ') : 'no edits'}</span>`;
     return `<section class="surface"><h2>${NAMES[p]} ${state}</h2><div class="frames">${v.pages.map(([label, path]) => `<figure><figcaption>${esc(label)} <a href="http://127.0.0.1:${v.port}${path}" target="_blank" rel="noopener">open</a></figcaption><iframe loading="lazy" title="${esc(NAMES[p] + ' ' + label)}" src="http://127.0.0.1:${v.port}${path}?gw=${Date.now()}"></iframe></figure>`).join('')}</div></section>`;
   }).join('');
-  return `<h1>Surfaces</h1><p class="lede">Real pages, served from each product's bench worktree (branch <code>gw/bench-&lt;product&gt;</code>, never committed). Edits are written there by the same code a write-back uses, so what you see is what a write-back would ship. Snowlands and Bookshelf join when their dev fixtures exist.</p>${cards}`;
+  return `<h1>Surfaces</h1><p class="lede">Real pages, served from each product's bench worktree (branch <code>gw/bench-&lt;product&gt;</code>, never committed). Edits are written there by the same code a write-back uses, so what you see is what a write-back would ship. Snowlands and Bookshelf run on Vite with hot reload against stub data (never their real servers, which scrape stores); the portfolio and Crittable reload.</p>${cards}`;
 }
 
 const VIEWS = { roles: viewRoles, contrast: viewContrast, coverage: viewCoverage, tokens: viewTokens, surfaces: viewSurfaces };

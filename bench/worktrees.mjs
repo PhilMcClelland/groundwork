@@ -23,13 +23,32 @@ export const SERVE = {
     port: 8872, deps: { 'frontend-react/node_modules': 'frontend-react/node_modules' },
     procs: wt => [
       ['python3', ['-I', path.join(wt, 'scripts/ui-stub-backend.py'), '--port', '8875'], { cwd: wt }],
-      [path.join(wt, 'frontend-react/node_modules/.bin/vite'), ['--port', '8872', '--strictPort', '--host', '127.0.0.1'], { cwd: path.join(wt, 'frontend-react'), env: { ...process.env, SNOWLANDS_API_TARGET: 'http://127.0.0.1:8875' } }],
+      vite(wt, 'frontend-react', 8872, { SNOWLANDS_API_TARGET: 'http://127.0.0.1:8875' }, ROOTS_MAIN.snowlands),
     ],
     pages: [['Wishlist', '/'], ['Bargains', '/bargains'], ['Collection', '/collection'], ['Orders', '/orders']],
+  },
+  // Vite + HMR against groundwork's own stub (fixtures/bookshelf-stub.mjs), never the real server, which starts scrapers
+  bookshelf: {
+    port: 8873, deps: { 'bookshelf/frontend/node_modules': 'bookshelf/frontend/node_modules' },
+    procs: wt => [
+      [process.execPath, [path.join(path.dirname(path.dirname(new URL(import.meta.url).pathname)), 'fixtures/bookshelf-stub.mjs'), '--port', '8876'], {}],
+      vite(wt, 'bookshelf/frontend', 8873, { API_TARGET: 'http://127.0.0.1:8876' }, ROOTS_MAIN.bookshelf),
+    ],
+    pages: [['Library', '/'], ['Book', '/book/3'], ['Reading log', '/log'], ['Tags', '/tags']],
   },
 };
 
 export const benchRoot = p => path.join(HOME, p);
+
+// the product's own Vite config, through a wrapper that only allows serving the linked node_modules
+function vite(wt, app, port, env, main) {
+  const dir = path.join(wt, app);
+  const config = fs.readdirSync(dir).find(f => /^vite\.config\.(m?[jt]s)$/.test(f));
+  // a TypeScript config can't be imported by the wrapper; those products run their config as is
+  const wrap = /\.m?js$/.test(config) ? ['--config', path.join(path.dirname(new URL(import.meta.url).pathname), 'vite-wrap.config.mjs')] : [];
+  return [path.join(dir, 'node_modules/.bin/vite'), [...wrap, '--port', String(port), '--strictPort', '--host', '127.0.0.1'],
+    { cwd: dir, env: { ...process.env, ...env, GW_VITE_CONFIG: path.join(dir, config), GW_FS_ALLOW: path.join(main, app, 'node_modules') } }];
+}
 
 export function ensureWorktree(p) {
   const wt = benchRoot(p);
