@@ -1,0 +1,15 @@
+{
+  "$description": "snowlands: which sets apply in which mode. Later sets win.",
+  "sets": [
+    "tailwind",
+    "dark",
+    "mantine"
+  ],
+  "modes": {
+    "dark": [
+      "mantine",
+      "tailwind",
+      "dark"
+    ]
+  }
+}

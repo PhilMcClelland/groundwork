@@ -1,0 +1,19 @@
+{
+  "$description": "portfolio: which sets apply in which mode. Later sets win.",
+  "sets": [
+    "base",
+    "phone",
+    "night"
+  ],
+  "modes": {
+    "night": [
+      "base",
+      "night"
+    ],
+    "night-phone": [
+      "base",
+      "night",
+      "phone"
+    ]
+  }
+}

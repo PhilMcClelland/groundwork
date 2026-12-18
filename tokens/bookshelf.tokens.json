@@ -1,0 +1,1765 @@
+{
+  "$description": "bookshelf tokens, read from source by groundwork adapters. Never edit by hand.",
+  "$extensions": {
+    "dev.groundwork": {
+      "product": "bookshelf",
+      "generated": true
+    }
+  },
+  "light": {
+    "color-*": {
+      "$value": "initial",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "initial",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 14,
+          "start": 564,
+          "end": 571,
+          "scope": "@theme",
+          "kind": "reset",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "color-page": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9529,
+          0.9569,
+          0.9373
+        ],
+        "hex": "#f3f4ef"
+      },
+      "$description": "Surfaces, lowest to highest emphasis",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#f3f4ef",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 17,
+          "start": 635,
+          "end": 642,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ffffff",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 18,
+          "start": 663,
+          "end": 670,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-sunken": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9255,
+          0.9333,
+          0.9098
+        ],
+        "hex": "#eceee8"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#eceee8",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 19,
+          "start": 690,
+          "end": 697,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-well": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8745,
+          0.8863,
+          0.8549
+        ],
+        "hex": "#dfe2da"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#dfe2da",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 20,
+          "start": 715,
+          "end": 722,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-line-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9255,
+          0.9333,
+          0.9098
+        ],
+        "hex": "#eceee8"
+      },
+      "$description": "Rules and outlines",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#eceee8",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 23,
+          "start": 773,
+          "end": 780,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.851,
+          0.8667,
+          0.8275
+        ],
+        "hex": "#d9ddd3"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#d9ddd3",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 24,
+          "start": 798,
+          "end": 805,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-line-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7255,
+          0.749,
+          0.702
+        ],
+        "hex": "#b9bfb3"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#b9bfb3",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 25,
+          "start": 830,
+          "end": 837,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-line-control": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.502,
+          0.5412,
+          0.5098
+        ],
+        "hex": "#808a82"
+      },
+      "$description": "Outline for the controls you type or choose in (fields, selects, checkboxes, outline buttons). Grey, so it doesn't compete with the inked covers, but at least 3:1 against page, surface and sunken so the control is still findable. It drops below 3:1 on well, so don't put a control on well.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#808a82",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 30,
+          "start": 1176,
+          "end": 1183,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-on-solid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Fixed in both themes: on-solid text and icons on a solid fill (accent, danger, warn, the nav bar, dark reader chrome); a wash of it (on-solid/10) is the hover or track colour on those fills scrim the veil behind an overlay or over a cover (scrim/50) paper a printed page: the reader and sheet-music page, whatever the app theme",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ffffff",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 39,
+          "start": 1611,
+          "end": 1618,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-scrim": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#000000",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 40,
+          "start": 1637,
+          "end": 1644,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-paper": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ffffff",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 41,
+          "start": 1663,
+          "end": 1670,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-frame": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0784,
+          0.1255,
+          0.102
+        ],
+        "hex": "#14201a"
+      },
+      "$description": "Ink outline for covers, tiles and other raised objects; also the hard-shadow colour, and stamp ink. Controls use line-control instead.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#14201a",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 45,
+          "start": 1838,
+          "end": 1845,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-shadow": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0784,
+          0.1255,
+          0.102
+        ],
+        "hex": "#14201a"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#14201a",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 46,
+          "start": 1865,
+          "end": 1872,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-stamp": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6392,
+          0.1529,
+          0.1098
+        ],
+        "hex": "#a3271c"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#a3271c",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 47,
+          "start": 1891,
+          "end": 1898,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-faint": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5451,
+          0.5804,
+          0.549
+        ],
+        "hex": "#8b948c"
+      },
+      "$description": "Text, weakest to strongest",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#8b948c",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 50,
+          "start": 1953,
+          "end": 1960,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3647,
+          0.4078,
+          0.3804
+        ],
+        "hex": "#5d6861"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#5d6861",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 51,
+          "start": 1979,
+          "end": 1986,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-body": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2118,
+          0.2588,
+          0.2314
+        ],
+        "hex": "#36423b"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#36423b",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 52,
+          "start": 2004,
+          "end": 2011,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0784,
+          0.1255,
+          0.102
+        ],
+        "hex": "#14201a"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#14201a",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 53,
+          "start": 2028,
+          "end": 2035,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent-deep": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0235,
+          0.3059,
+          0.2314
+        ],
+        "hex": "#064e3b"
+      },
+      "$description": "Brand green. Solids carry white text; the -ink pair is for green text.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#064e3b",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 56,
+          "start": 2140,
+          "end": 2147,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0235,
+          0.3725,
+          0.2745
+        ],
+        "hex": "#065f46"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#065f46",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 57,
+          "start": 2167,
+          "end": 2174,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent-mid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0157,
+          0.4706,
+          0.3412
+        ],
+        "hex": "#047857"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#047857",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 58,
+          "start": 2198,
+          "end": 2205,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent-bright": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0196,
+          0.5882,
+          0.4118
+        ],
+        "hex": "#059669"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#059669",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 59,
+          "start": 2232,
+          "end": 2239,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent-light": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2039,
+          0.8275,
+          0.6
+        ],
+        "hex": "#34d399"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#34d399",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 60,
+          "start": 2265,
+          "end": 2272,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8196,
+          0.9804,
+          0.898
+        ],
+        "hex": "#d1fae5"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#d1fae5",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 61,
+          "start": 2297,
+          "end": 2304,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent-soft-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6549,
+          0.9529,
+          0.8157
+        ],
+        "hex": "#a7f3d0"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#a7f3d0",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 62,
+          "start": 2335,
+          "end": 2342,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent-line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4314,
+          0.9059,
+          0.7176
+        ],
+        "hex": "#6ee7b7"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#6ee7b7",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 63,
+          "start": 2367,
+          "end": 2374,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0157,
+          0.4706,
+          0.3412
+        ],
+        "hex": "#047857"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#047857",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 64,
+          "start": 2398,
+          "end": 2405,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent-ink-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0235,
+          0.3725,
+          0.2745
+        ],
+        "hex": "#065f46"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#065f46",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 65,
+          "start": 2436,
+          "end": 2443,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-info-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9255,
+          0.9961,
+          1
+        ],
+        "hex": "#ecfeff"
+      },
+      "$description": "Info: in progress, running jobs, notices",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ecfeff",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 68,
+          "start": 2516,
+          "end": 2523,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-info-soft-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8118,
+          0.9804,
+          0.9961
+        ],
+        "hex": "#cffafe"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#cffafe",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 69,
+          "start": 2553,
+          "end": 2560,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-info-line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6471,
+          0.9529,
+          0.9882
+        ],
+        "hex": "#a5f3fc"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#a5f3fc",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 70,
+          "start": 2583,
+          "end": 2590,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-info-bright": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0235,
+          0.7137,
+          0.8314
+        ],
+        "hex": "#06b6d4"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#06b6d4",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 71,
+          "start": 2615,
+          "end": 2622,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-info-solid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0314,
+          0.5686,
+          0.698
+        ],
+        "hex": "#0891b2"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#0891b2",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 72,
+          "start": 2646,
+          "end": 2653,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-info-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0549,
+          0.4549,
+          0.5647
+        ],
+        "hex": "#0e7490"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#0e7490",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 73,
+          "start": 2675,
+          "end": 2682,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-info-ink-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0824,
+          0.3686,
+          0.4588
+        ],
+        "hex": "#155e75"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#155e75",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 74,
+          "start": 2711,
+          "end": 2718,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-warn-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.9843,
+          0.9216
+        ],
+        "hex": "#fffbeb"
+      },
+      "$description": "Warn: to-read, stale, needs attention",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fffbeb",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 77,
+          "start": 2788,
+          "end": 2795,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-warn-soft-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9961,
+          0.9529,
+          0.7804
+        ],
+        "hex": "#fef3c7"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fef3c7",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 78,
+          "start": 2825,
+          "end": 2832,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-warn-line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9922,
+          0.902,
+          0.5412
+        ],
+        "hex": "#fde68a"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fde68a",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 79,
+          "start": 2855,
+          "end": 2862,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-warn-bright": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.749,
+          0.1412
+        ],
+        "hex": "#fbbf24"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fbbf24",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 80,
+          "start": 2887,
+          "end": 2894,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-warn-solid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9608,
+          0.6196,
+          0.0431
+        ],
+        "hex": "#f59e0b"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#f59e0b",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 81,
+          "start": 2918,
+          "end": 2925,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-warn-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7059,
+          0.3255,
+          0.0353
+        ],
+        "hex": "#b45309"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#b45309",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 82,
+          "start": 2947,
+          "end": 2954,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-warn-ink-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5725,
+          0.251,
+          0.0549
+        ],
+        "hex": "#92400e"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#92400e",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 83,
+          "start": 2983,
+          "end": 2990,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-danger-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9961,
+          0.949,
+          0.949
+        ],
+        "hex": "#fef2f2"
+      },
+      "$description": "Danger: destructive actions, errors, DNF",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fef2f2",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 86,
+          "start": 3065,
+          "end": 3072,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-danger-soft-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9961,
+          0.8863,
+          0.8863
+        ],
+        "hex": "#fee2e2"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fee2e2",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 87,
+          "start": 3104,
+          "end": 3111,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-danger-line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9961,
+          0.7922,
+          0.7922
+        ],
+        "hex": "#fecaca"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fecaca",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 88,
+          "start": 3136,
+          "end": 3143,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-danger-bright": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9373,
+          0.2667,
+          0.2667
+        ],
+        "hex": "#ef4444"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ef4444",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 89,
+          "start": 3170,
+          "end": 3177,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-danger-solid": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8627,
+          0.149,
+          0.149
+        ],
+        "hex": "#dc2626"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#dc2626",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 90,
+          "start": 3203,
+          "end": 3210,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-danger-solid-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7255,
+          0.1098,
+          0.1098
+        ],
+        "hex": "#b91c1c"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#b91c1c",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 91,
+          "start": 3242,
+          "end": 3249,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-danger-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8627,
+          0.149,
+          0.149
+        ],
+        "hex": "#dc2626"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#dc2626",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 92,
+          "start": 3273,
+          "end": 3280,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-danger-ink-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7255,
+          0.1098,
+          0.1098
+        ],
+        "hex": "#b91c1c"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#b91c1c",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 93,
+          "start": 3311,
+          "end": 3318,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "radius-*": {
+      "$value": "initial",
+      "$description": "Corners. This theme is square; markup still says which size it wants.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "initial",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 96,
+          "start": 3413,
+          "end": 3420,
+          "scope": "@theme",
+          "kind": "reset",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "radius-xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0px",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 97,
+          "start": 3437,
+          "end": 3440,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "radius-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0px",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 98,
+          "start": 3457,
+          "end": 3460,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "radius-md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0px",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 99,
+          "start": 3477,
+          "end": 3480,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "radius-lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0px",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 100,
+          "start": 3497,
+          "end": 3500,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "radius-xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0px",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 101,
+          "start": 3517,
+          "end": 3520,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "radius-2xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0px",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 102,
+          "start": 3538,
+          "end": 3541,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "radius-pill": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0px",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 103,
+          "start": 3560,
+          "end": 3563,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "radius-circle": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "9999px",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 104,
+          "start": 3584,
+          "end": 3590,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "font-sans": {
+      "$type": "fontFamily",
+      "$value": "\"Archivo Variable\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "$description": "Type: one grotesque for everything, a mono for stamps and code-like values",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "\"Archivo Variable\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 107,
+          "start": 3691,
+          "end": 3774,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "font-mono": {
+      "$type": "fontFamily",
+      "$value": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+      "$description": "ai-tell: ok the stamp face",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 108,
+          "start": 3791,
+          "end": 3854,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "text-2xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.625,
+        "unit": "rem"
+      },
+      "$description": "ai-tell: ok the stamp face",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0.625rem",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 109,
+          "start": 3903,
+          "end": 3911,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "shadow-*": {
+      "$value": "initial",
+      "$description": "Elevation for covers, tiles, primary buttons and floating layers (dialogs, menus) only: hard offset, no blur. A shadow says \"raised object\", so chips and fields never take one. Anything that moves on hover uses `lift` below instead of these.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "initial",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 115,
+          "start": 4193,
+          "end": 4200,
+          "scope": "@theme",
+          "kind": "reset",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "shadow-card": {
+      "$type": "shadow",
+      "$value": "4px 4px 0 var(--color-shadow)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "4px 4px 0 var(--color-shadow)",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 116,
+          "start": 4219,
+          "end": 4248,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "shadow-tile": {
+      "$type": "shadow",
+      "$value": "3px 3px 0 var(--color-shadow)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "3px 3px 0 var(--color-shadow)",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 117,
+          "start": 4267,
+          "end": 4296,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "shadow-button": {
+      "$type": "shadow",
+      "$value": "2px 2px 0 var(--color-shadow)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "2px 2px 0 var(--color-shadow)",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 118,
+          "start": 4317,
+          "end": 4346,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "ease-lift": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "$description": "Motion: one curve, two speeds. Hover is the slow one, press the fast one.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "cubic-bezier(0.2, 0, 0, 1)",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 121,
+          "start": 4446,
+          "end": 4472,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "duration-lift": {
+      "$type": "duration",
+      "$value": {
+        "value": 140,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "140ms",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 122,
+          "start": 4493,
+          "end": 4498,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "duration-press": {
+      "$type": "duration",
+      "$value": {
+        "value": 70,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "70ms",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 123,
+          "start": 4520,
+          "end": 4524,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "duration-sheet": {
+      "$type": "duration",
+      "$value": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "$description": "Layers that open over the page. A sheet rising from the edge travels further than a fade, so it gets a little longer.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "250ms",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 126,
+          "start": 4677,
+          "end": 4682,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "duration-layer": {
+      "$type": "duration",
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "200ms",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 127,
+          "start": 4704,
+          "end": 4709,
+          "scope": "@theme",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "shelf-cols": {
+      "$value": "repeat(auto-fill, minmax(min(10.5rem, calc(50% - 0.75rem)), 1fr))",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "repeat(auto-fill, minmax(min(10.5rem, calc(50% - 0.75rem)), 1fr))",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 136,
+          "start": 5084,
+          "end": 5149,
+          "scope": ":root",
+          "kind": "layout",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "cat-blue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1451,
+          0.3882,
+          0.9216
+        ],
+        "hex": "#2563eb"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#2563eb",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 141,
+          "start": 5261,
+          "end": 5268,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "cat-purple": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5765,
+          0.2,
+          0.9176
+        ],
+        "hex": "#9333ea"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#9333ea",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 142,
+          "start": 5286,
+          "end": 5293,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "cat-teal": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.051,
+          0.5804,
+          0.5333
+        ],
+        "hex": "#0d9488"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#0d9488",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 143,
+          "start": 5309,
+          "end": 5316,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "cat-orange": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9176,
+          0.3451,
+          0.0471
+        ],
+        "hex": "#ea580c"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ea580c",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 144,
+          "start": 5334,
+          "end": 5341,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "cat-pink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8588,
+          0.1529,
+          0.4667
+        ],
+        "hex": "#db2777"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#db2777",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 145,
+          "start": 5357,
+          "end": 5364,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3502 @@
+{
+  "$description": "crittable tokens, read from source by groundwork adapters. Never edit by hand.",
+  "$extensions": {
+    "dev.groundwork": {
+      "product": "crittable",
+      "generated": true
+    }
+  },
+  "light": {
+    "cm-base": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9647,
+          0.9647,
+          0.9765
+        ],
+        "hex": "#f6f6f9"
+      },
+      "$description": "Panel ground: the sidebar and the state sheet.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#f6f6f9",
+          "file": "crittable/pinwall.js",
+          "line": 500,
+          "start": 35841,
+          "end": 35848,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-raised": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Cards, menus and rows that sit above `cm-base`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ffffff",
+          "file": "crittable/pinwall.js",
+          "line": 500,
+          "start": 35860,
+          "end": 35867,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-hover": {
+      "$type": "color",
+      "$value": "rgba(24,22,48,.06)",
+      "$description": "Wash under a hovered row, icon button or menu item.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(24,22,48,.06)",
+          "file": "crittable/pinwall.js",
+          "line": 500,
+          "start": 35878,
+          "end": 35896,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-overlay": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Menus and the new-note bar.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ffffff",
+          "file": "crittable/pinwall.js",
+          "line": 500,
+          "start": 35909,
+          "end": 35916,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-input": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Fill of text fields.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ffffff",
+          "file": "crittable/pinwall.js",
+          "line": 500,
+          "start": 35927,
+          "end": 35934,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-strip": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9373,
+          0.9373,
+          0.9569
+        ],
+        "hex": "#efeff4"
+      },
+      "$description": "Tinted bands: the new-note strip and the delete confirmation.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#efeff4",
+          "file": "crittable/pinwall.js",
+          "line": 500,
+          "start": 35945,
+          "end": 35952,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-selected": {
+      "$type": "color",
+      "$value": "rgba(255,216,58,.42)",
+      "$description": "Wash on the selected row and on quoted words. Ink (`cm-text`) reads on it over `cm-raised`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255,216,58,.42)",
+          "file": "crittable/pinwall.js",
+          "line": 501,
+          "start": 35972,
+          "end": 35992,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-accent-wash": {
+      "$type": "color",
+      "$value": "rgba(255,216,58,.30)",
+      "$description": "Active menu choice and an open trigger. Ink reads on it over `cm-raised`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255,216,58,.30)",
+          "file": "crittable/pinwall.js",
+          "line": 501,
+          "start": 36011,
+          "end": 36031,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-halo": {
+      "$type": "color",
+      "$value": "rgba(255,216,58,.55)",
+      "$description": "3px halo outside a focused field; also the quoted-text highlight on the host page.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255,216,58,.55)",
+          "file": "crittable/pinwall.js",
+          "line": 501,
+          "start": 36041,
+          "end": 36061,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0902,
+          0.0863,
+          0.1216
+        ],
+        "hex": "#17161f"
+      },
+      "$description": "Headings, names and primary text on `cm-base`, `cm-raised`, `cm-strip`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#17161f",
+          "file": "crittable/pinwall.js",
+          "line": 502,
+          "start": 36077,
+          "end": 36084,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-text-author": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1647,
+          0.1608,
+          0.2078
+        ],
+        "hex": "#2a2935"
+      },
+      "$description": "Author names on `cm-raised` and `cm-base`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#2a2935",
+          "file": "crittable/pinwall.js",
+          "line": 502,
+          "start": 36103,
+          "end": 36110,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-text-body": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2275,
+          0.2353,
+          0.2902
+        ],
+        "hex": "#3a3c4a"
+      },
+      "$description": "Note and reply text on `cm-raised` and `cm-base`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#3a3c4a",
+          "file": "crittable/pinwall.js",
+          "line": 502,
+          "start": 36127,
+          "end": 36134,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-text-meta": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3608,
+          0.3765,
+          0.4471
+        ],
+        "hex": "#5c6072"
+      },
+      "$description": "Times, counts and secondary lines on `cm-raised` and `cm-base`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#5c6072",
+          "file": "crittable/pinwall.js",
+          "line": 502,
+          "start": 36151,
+          "end": 36158,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-text-hint": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4039,
+          0.4196,
+          0.4902
+        ],
+        "hex": "#676b7d"
+      },
+      "$description": "Placeholders and hints on `cm-input`, `cm-raised` and `cm-strip`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#676b7d",
+          "file": "crittable/pinwall.js",
+          "line": 502,
+          "start": 36175,
+          "end": 36182,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-border-hair": {
+      "$type": "color",
+      "$value": "rgba(24,22,48,.10)",
+      "$description": "Dividers inside a surface.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(24,22,48,.10)",
+          "file": "crittable/pinwall.js",
+          "line": 503,
+          "start": 36207,
+          "end": 36225,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-border": {
+      "$type": "color",
+      "$value": "rgba(24,22,48,.18)",
+      "$description": "Edges of fields, menus and banners.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(24,22,48,.18)",
+          "file": "crittable/pinwall.js",
+          "line": 503,
+          "start": 36237,
+          "end": 36255,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-border-emph": {
+      "$type": "color",
+      "$value": "rgba(24,22,48,.47)",
+      "$description": "The edge of a control that must be seen to be used: checkboxes, radios, the new-note bar. Clears 3:1 on `cm-raised` and `cm-base`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(24,22,48,.47)",
+          "file": "crittable/pinwall.js",
+          "line": 503,
+          "start": 36274,
+          "end": 36292,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-control-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0902,
+          0.0863,
+          0.1216
+        ],
+        "hex": "#17161f"
+      },
+      "$description": "The edge of anything you type in or press that is not yellow: fields, the Resolve button. Ink in light, so it matches the edge under a yellow button beside it; soft in dark, where a yellow button has no edge either.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#17161f",
+          "file": "crittable/pinwall.js",
+          "line": 503,
+          "start": 36312,
+          "end": 36319,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.8471,
+          0.2275
+        ],
+        "hex": "#ffd83a"
+      },
+      "$description": "The highlighter. A fill behind ink only: pins, the active launcher, Send, checked boxes. On a light surface never text and never a thin line.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ffd83a",
+          "file": "crittable/pinwall.js",
+          "line": 504,
+          "start": 36337,
+          "end": 36344,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-accent-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0902,
+          0.0863,
+          0.1216
+        ],
+        "hex": "#17161f"
+      },
+      "$description": "The accent as a foreground: links, the unread dot, checked marks. Ink in light, highlighter in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#17161f",
+          "file": "crittable/pinwall.js",
+          "line": 504,
+          "start": 36362,
+          "end": 36369,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-accent-deep": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.949,
+          0.7608,
+          0
+        ],
+        "hex": "#f2c200"
+      },
+      "$description": "Retired for controls (a second yellow beside the mark and pins); kept only for the cover art. Accent controls show hover and pressed with an ink ring.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#f2c200",
+          "file": "crittable/pinwall.js",
+          "line": 504,
+          "start": 36388,
+          "end": 36395,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-on-accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0902,
+          0.0863,
+          0.1216
+        ],
+        "hex": "#17161f"
+      },
+      "$description": "Glyphs and text on `cm-accent`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#17161f",
+          "file": "crittable/pinwall.js",
+          "line": 504,
+          "start": 36412,
+          "end": 36419,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-accent-edge": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0902,
+          0.0863,
+          0.1216
+        ],
+        "hex": "#17161f"
+      },
+      "$description": "1px edge under an accent fill, so yellow holds its shape on paper. Clear in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#17161f",
+          "file": "crittable/pinwall.js",
+          "line": 504,
+          "start": 36438,
+          "end": 36445,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-focus": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0902,
+          0.0863,
+          0.1216
+        ],
+        "hex": "#17161f"
+      },
+      "$description": "Focus ring and the border of a focused field, on every surface.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#17161f",
+          "file": "crittable/pinwall.js",
+          "line": 504,
+          "start": 36456,
+          "end": 36463,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-card-edge": {
+      "$type": "color",
+      "$value": "rgba(24,22,48,.60)",
+      "$description": "Hairline round every floating card.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(24,22,48,.60)",
+          "file": "crittable/pinwall.js",
+          "line": 504,
+          "start": 36480,
+          "end": 36498,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-ok": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1137,
+          0.5176,
+          0.2824
+        ],
+        "hex": "#1d8448"
+      },
+      "$description": "Success text and marks on `cm-raised`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#1d8448",
+          "file": "crittable/pinwall.js",
+          "line": 505,
+          "start": 36512,
+          "end": 36519,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-warn": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6588,
+          0.2824,
+          0.0471
+        ],
+        "hex": "#a8480c"
+      },
+      "$description": "Warnings on `cm-raised`. Orange, so it is never read as the accent.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#a8480c",
+          "file": "crittable/pinwall.js",
+          "line": 505,
+          "start": 36529,
+          "end": 36536,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-err": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.749,
+          0.1451,
+          0.2235
+        ],
+        "hex": "#bf2539"
+      },
+      "$description": "Error text on `cm-raised`; also an error fill under `cm-on-err`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#bf2539",
+          "file": "crittable/pinwall.js",
+          "line": 505,
+          "start": 36545,
+          "end": 36552,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-on-err": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Text on an `cm-err` fill.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ffffff",
+          "file": "crittable/pinwall.js",
+          "line": 505,
+          "start": 36566,
+          "end": 36573,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1647,
+          0.4078,
+          0.7843
+        ],
+        "hex": "#2a68c8"
+      },
+      "$description": "Informational marks on `cm-raised`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#2a68c8",
+          "file": "crittable/pinwall.js",
+          "line": 505,
+          "start": 36583,
+          "end": 36590,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-neutral": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3373,
+          0.4039,
+          0.502
+        ],
+        "hex": "#566780"
+      },
+      "$description": "Neutral status marks on `cm-raised`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#566780",
+          "file": "crittable/pinwall.js",
+          "line": 505,
+          "start": 36603,
+          "end": 36610,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-done": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1137,
+          0.5176,
+          0.2824
+        ],
+        "hex": "#1d8448"
+      },
+      "$description": "Fill of the Resolved control.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#1d8448",
+          "file": "crittable/pinwall.js",
+          "line": 505,
+          "start": 36620,
+          "end": 36627,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-on-done": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "The check on `cm-done`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ffffff",
+          "file": "crittable/pinwall.js",
+          "line": 505,
+          "start": 36642,
+          "end": 36649,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-send-off": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8745,
+          0.8745,
+          0.902
+        ],
+        "hex": "#dfdfe6"
+      },
+      "$description": "Fill of a disabled Send.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#dfdfe6",
+          "file": "crittable/pinwall.js",
+          "line": 506,
+          "start": 36671,
+          "end": 36678,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-send-off-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5451,
+          0.5569,
+          0.6157
+        ],
+        "hex": "#8b8e9d"
+      },
+      "$description": "Glyph on `cm-send-off`. Deliberately faint: disabled.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#8b8e9d",
+          "file": "crittable/pinwall.js",
+          "line": 506,
+          "start": 36698,
+          "end": 36705,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-dock-edge": {
+      "$type": "color",
+      "$value": "rgba(24,22,48,.10)",
+      "$description": "Edge of the launcher group in light. Clear in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(24,22,48,.10)",
+          "file": "crittable/pinwall.js",
+          "line": 506,
+          "start": 36722,
+          "end": 36740,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-shade": {
+      "$value": "24,22,48",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "24,22,48",
+          "file": "crittable/pinwall.js",
+          "line": 506,
+          "start": 36751,
+          "end": 36759,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-shade-a": {
+      "$type": "number",
+      "$value": 0.1,
+      "$extensions": {
+        "dev.groundwork": {
+          "css": ".10",
+          "file": "crittable/pinwall.js",
+          "line": 506,
+          "start": 36774,
+          "end": 36777,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-0": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6353,
+          0.7608,
+          0.7961
+        ],
+        "hex": "#a2c2cb"
+      },
+      "$description": "Face in a card or the panel, colour 1 of 6 (teal): the pale wash in light, a dusk of the colour in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#a2c2cb",
+          "file": "crittable/pinwall.js",
+          "line": 508,
+          "start": 36881,
+          "end": 36888,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-0-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0118,
+          0.2196,
+          0.2627
+        ],
+        "hex": "#033843"
+      },
+      "$description": "Initials on `cm-face-0`: the deep shade in light, the pale wash in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#033843",
+          "file": "crittable/pinwall.js",
+          "line": 508,
+          "start": 36906,
+          "end": 36913,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-1": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9098,
+          0.6745,
+          0.7725
+        ],
+        "hex": "#e8acc5"
+      },
+      "$description": "Face in a card or the panel, colour 2 of 6 (pink): the pale wash in light, a dusk of the colour in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#e8acc5",
+          "file": "crittable/pinwall.js",
+          "line": 508,
+          "start": 36927,
+          "end": 36934,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-1-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3725,
+          0.0824,
+          0.2392
+        ],
+        "hex": "#5f153d"
+      },
+      "$description": "Initials on `cm-face-1`: the deep shade in light, the pale wash in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#5f153d",
+          "file": "crittable/pinwall.js",
+          "line": 508,
+          "start": 36952,
+          "end": 36959,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6549,
+          0.7412,
+          0.9608
+        ],
+        "hex": "#a7bdf5"
+      },
+      "$description": "Face in a card or the panel, colour 3 of 6 (blue): the pale wash in light, a dusk of the colour in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#a7bdf5",
+          "file": "crittable/pinwall.js",
+          "line": 508,
+          "start": 36973,
+          "end": 36980,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-2-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.102,
+          0.1725,
+          0.4471
+        ],
+        "hex": "#1a2c72"
+      },
+      "$description": "Initials on `cm-face-2`: the deep shade in light, the pale wash in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#1a2c72",
+          "file": "crittable/pinwall.js",
+          "line": 508,
+          "start": 36998,
+          "end": 37005,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.651,
+          0.7765,
+          0.6824
+        ],
+        "hex": "#a6c6ae"
+      },
+      "$description": "Face in a card or the panel, colour 4 of 6 (green): the pale wash in light, a dusk of the colour in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#a6c6ae",
+          "file": "crittable/pinwall.js",
+          "line": 508,
+          "start": 37019,
+          "end": 37026,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-3-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.051,
+          0.2392,
+          0.1294
+        ],
+        "hex": "#0d3d21"
+      },
+      "$description": "Initials on `cm-face-3`: the deep shade in light, the pale wash in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#0d3d21",
+          "file": "crittable/pinwall.js",
+          "line": 508,
+          "start": 37044,
+          "end": 37051,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-4": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7765,
+          0.6824,
+          0.8667
+        ],
+        "hex": "#c6aedd"
+      },
+      "$description": "Face in a card or the panel, colour 5 of 6 (plum): the pale wash in light, a dusk of the colour in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#c6aedd",
+          "file": "crittable/pinwall.js",
+          "line": 508,
+          "start": 37065,
+          "end": 37072,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-4-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2392,
+          0.1098,
+          0.3373
+        ],
+        "hex": "#3d1c56"
+      },
+      "$description": "Initials on `cm-face-4`: the deep shade in light, the pale wash in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#3d1c56",
+          "file": "crittable/pinwall.js",
+          "line": 508,
+          "start": 37090,
+          "end": 37097,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-5": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9294,
+          0.6824,
+          0.6588
+        ],
+        "hex": "#edaea8"
+      },
+      "$description": "Face in a card or the panel, colour 6 of 6 (red): the pale wash in light, a dusk of the colour in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#edaea8",
+          "file": "crittable/pinwall.js",
+          "line": 508,
+          "start": 37111,
+          "end": 37118,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-5-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3922,
+          0.0902,
+          0.0902
+        ],
+        "hex": "#641717"
+      },
+      "$description": "Initials on `cm-face-5`: the deep shade in light, the pale wash in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#641717",
+          "file": "crittable/pinwall.js",
+          "line": 508,
+          "start": 37136,
+          "end": 37143,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    }
+  },
+  "dark": {
+    "cm-base": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0706,
+          0.0706,
+          0.0941
+        ],
+        "hex": "#121218"
+      },
+      "$description": "Panel ground: the sidebar and the state sheet.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#121218",
+          "file": "crittable/pinwall.js",
+          "line": 511,
+          "start": 37177,
+          "end": 37184,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-raised": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1098,
+          0.1098,
+          0.1451
+        ],
+        "hex": "#1c1c25"
+      },
+      "$description": "Cards, menus and rows that sit above `cm-base`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#1c1c25",
+          "file": "crittable/pinwall.js",
+          "line": 511,
+          "start": 37196,
+          "end": 37203,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1569,
+          0.1569,
+          0.1961
+        ],
+        "hex": "#282832"
+      },
+      "$description": "Wash under a hovered row, icon button or menu item.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#282832",
+          "file": "crittable/pinwall.js",
+          "line": 511,
+          "start": 37214,
+          "end": 37221,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-overlay": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0863,
+          0.0863,
+          0.1137
+        ],
+        "hex": "#16161d"
+      },
+      "$description": "Menus and the new-note bar.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#16161d",
+          "file": "crittable/pinwall.js",
+          "line": 511,
+          "start": 37234,
+          "end": 37241,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-input": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.051,
+          0.051,
+          0.0706
+        ],
+        "hex": "#0d0d12"
+      },
+      "$description": "Fill of text fields.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#0d0d12",
+          "file": "crittable/pinwall.js",
+          "line": 511,
+          "start": 37252,
+          "end": 37259,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-strip": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.102,
+          0.102,
+          0.1333
+        ],
+        "hex": "#1a1a22"
+      },
+      "$description": "Tinted bands: the new-note strip and the delete confirmation.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#1a1a22",
+          "file": "crittable/pinwall.js",
+          "line": 511,
+          "start": 37270,
+          "end": 37277,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-selected": {
+      "$type": "color",
+      "$value": "rgba(255,216,58,.16)",
+      "$description": "Wash on the selected row and on quoted words. Ink (`cm-text`) reads on it over `cm-raised`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255,216,58,.16)",
+          "file": "crittable/pinwall.js",
+          "line": 512,
+          "start": 37297,
+          "end": 37317,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-accent-wash": {
+      "$type": "color",
+      "$value": "rgba(255,216,58,.12)",
+      "$description": "Active menu choice and an open trigger. Ink reads on it over `cm-raised`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255,216,58,.12)",
+          "file": "crittable/pinwall.js",
+          "line": 512,
+          "start": 37336,
+          "end": 37356,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-halo": {
+      "$type": "color",
+      "$value": "rgba(255,216,58,.30)",
+      "$description": "3px halo outside a focused field; also the quoted-text highlight on the host page.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255,216,58,.30)",
+          "file": "crittable/pinwall.js",
+          "line": 512,
+          "start": 37366,
+          "end": 37386,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9529,
+          0.9529,
+          0.9725
+        ],
+        "hex": "#f3f3f8"
+      },
+      "$description": "Headings, names and primary text on `cm-base`, `cm-raised`, `cm-strip`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#f3f3f8",
+          "file": "crittable/pinwall.js",
+          "line": 513,
+          "start": 37402,
+          "end": 37409,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-text-author": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8706,
+          0.8706,
+          0.9098
+        ],
+        "hex": "#dedee8"
+      },
+      "$description": "Author names on `cm-raised` and `cm-base`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#dedee8",
+          "file": "crittable/pinwall.js",
+          "line": 513,
+          "start": 37428,
+          "end": 37435,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-text-body": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7765,
+          0.7843,
+          0.8353
+        ],
+        "hex": "#c6c8d5"
+      },
+      "$description": "Note and reply text on `cm-raised` and `cm-base`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#c6c8d5",
+          "file": "crittable/pinwall.js",
+          "line": 513,
+          "start": 37452,
+          "end": 37459,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-text-meta": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6039,
+          0.6196,
+          0.6902
+        ],
+        "hex": "#9a9eb0"
+      },
+      "$description": "Times, counts and secondary lines on `cm-raised` and `cm-base`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#9a9eb0",
+          "file": "crittable/pinwall.js",
+          "line": 513,
+          "start": 37476,
+          "end": 37483,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-text-hint": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5529,
+          0.5686,
+          0.6392
+        ],
+        "hex": "#8d91a3"
+      },
+      "$description": "Placeholders and hints on `cm-input`, `cm-raised` and `cm-strip`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#8d91a3",
+          "file": "crittable/pinwall.js",
+          "line": 513,
+          "start": 37500,
+          "end": 37507,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-border-hair": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,.07)",
+      "$description": "Dividers inside a surface.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255,255,255,.07)",
+          "file": "crittable/pinwall.js",
+          "line": 514,
+          "start": 37532,
+          "end": 37553,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-border": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,.13)",
+      "$description": "Edges of fields, menus and banners.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255,255,255,.13)",
+          "file": "crittable/pinwall.js",
+          "line": 514,
+          "start": 37565,
+          "end": 37586,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-border-emph": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,.34)",
+      "$description": "The edge of a control that must be seen to be used: checkboxes, radios, the new-note bar. Clears 3:1 on `cm-raised` and `cm-base`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255,255,255,.34)",
+          "file": "crittable/pinwall.js",
+          "line": 514,
+          "start": 37605,
+          "end": 37626,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-control-edge": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,.13)",
+      "$description": "The edge of anything you type in or press that is not yellow: fields, the Resolve button. Ink in light, so it matches the edge under a yellow button beside it; soft in dark, where a yellow button has no edge either.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255,255,255,.13)",
+          "file": "crittable/pinwall.js",
+          "line": 514,
+          "start": 37646,
+          "end": 37667,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.8471,
+          0.2275
+        ],
+        "hex": "#ffd83a"
+      },
+      "$description": "The highlighter. A fill behind ink only: pins, the active launcher, Send, checked boxes. On a light surface never text and never a thin line.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ffd83a",
+          "file": "crittable/pinwall.js",
+          "line": 515,
+          "start": 37685,
+          "end": 37692,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-accent-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.8471,
+          0.2275
+        ],
+        "hex": "#ffd83a"
+      },
+      "$description": "The accent as a foreground: links, the unread dot, checked marks. Ink in light, highlighter in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ffd83a",
+          "file": "crittable/pinwall.js",
+          "line": 515,
+          "start": 37710,
+          "end": 37717,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-accent-deep": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.8902,
+          0.4314
+        ],
+        "hex": "#ffe36e"
+      },
+      "$description": "Retired for controls (a second yellow beside the mark and pins); kept only for the cover art. Accent controls show hover and pressed with an ink ring.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ffe36e",
+          "file": "crittable/pinwall.js",
+          "line": 515,
+          "start": 37736,
+          "end": 37743,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-on-accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0824,
+          0.0824,
+          0.1059
+        ],
+        "hex": "#15151b"
+      },
+      "$description": "Glyphs and text on `cm-accent`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#15151b",
+          "file": "crittable/pinwall.js",
+          "line": 515,
+          "start": 37760,
+          "end": 37767,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-accent-edge": {
+      "$type": "color",
+      "$value": "transparent",
+      "$description": "1px edge under an accent fill, so yellow holds its shape on paper. Clear in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "transparent",
+          "file": "crittable/pinwall.js",
+          "line": 515,
+          "start": 37786,
+          "end": 37797,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-focus": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.8471,
+          0.2275
+        ],
+        "hex": "#ffd83a"
+      },
+      "$description": "Focus ring and the border of a focused field, on every surface.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ffd83a",
+          "file": "crittable/pinwall.js",
+          "line": 515,
+          "start": 37808,
+          "end": 37815,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-card-edge": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,.34)",
+      "$description": "Hairline round every floating card.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255,255,255,.34)",
+          "file": "crittable/pinwall.js",
+          "line": 515,
+          "start": 37832,
+          "end": 37853,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-ok": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2471,
+          0.8118,
+          0.498
+        ],
+        "hex": "#3fcf7f"
+      },
+      "$description": "Success text and marks on `cm-raised`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#3fcf7f",
+          "file": "crittable/pinwall.js",
+          "line": 516,
+          "start": 37867,
+          "end": 37874,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-warn": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.6157,
+          0.3412
+        ],
+        "hex": "#ff9d57"
+      },
+      "$description": "Warnings on `cm-raised`. Orange, so it is never read as the accent.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ff9d57",
+          "file": "crittable/pinwall.js",
+          "line": 516,
+          "start": 37884,
+          "end": 37891,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-err": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.4196,
+          0.4941
+        ],
+        "hex": "#ff6b7e"
+      },
+      "$description": "Error text on `cm-raised`; also an error fill under `cm-on-err`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ff6b7e",
+          "file": "crittable/pinwall.js",
+          "line": 516,
+          "start": 37900,
+          "end": 37907,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-on-err": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0824,
+          0.0824,
+          0.1059
+        ],
+        "hex": "#15151b"
+      },
+      "$description": "Text on an `cm-err` fill.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#15151b",
+          "file": "crittable/pinwall.js",
+          "line": 516,
+          "start": 37921,
+          "end": 37928,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3608,
+          0.6431,
+          1
+        ],
+        "hex": "#5ca4ff"
+      },
+      "$description": "Informational marks on `cm-raised`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#5ca4ff",
+          "file": "crittable/pinwall.js",
+          "line": 516,
+          "start": 37938,
+          "end": 37945,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-neutral": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5412,
+          0.6,
+          0.6902
+        ],
+        "hex": "#8a99b0"
+      },
+      "$description": "Neutral status marks on `cm-raised`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#8a99b0",
+          "file": "crittable/pinwall.js",
+          "line": 516,
+          "start": 37958,
+          "end": 37965,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-done": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8471,
+          0.8549,
+          0.8863
+        ],
+        "hex": "#d8dae2"
+      },
+      "$description": "Fill of the Resolved control.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#d8dae2",
+          "file": "crittable/pinwall.js",
+          "line": 516,
+          "start": 37975,
+          "end": 37982,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-on-done": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0824,
+          0.0824,
+          0.1059
+        ],
+        "hex": "#15151b"
+      },
+      "$description": "The check on `cm-done`.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#15151b",
+          "file": "crittable/pinwall.js",
+          "line": 516,
+          "start": 37997,
+          "end": 38004,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-send-off": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1686,
+          0.1686,
+          0.2078
+        ],
+        "hex": "#2b2b35"
+      },
+      "$description": "Fill of a disabled Send.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#2b2b35",
+          "file": "crittable/pinwall.js",
+          "line": 517,
+          "start": 38026,
+          "end": 38033,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-send-off-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4235,
+          0.4353,
+          0.4941
+        ],
+        "hex": "#6c6f7e"
+      },
+      "$description": "Glyph on `cm-send-off`. Deliberately faint: disabled.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#6c6f7e",
+          "file": "crittable/pinwall.js",
+          "line": 517,
+          "start": 38053,
+          "end": 38060,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-dock-edge": {
+      "$type": "color",
+      "$value": "transparent",
+      "$description": "Edge of the launcher group in light. Clear in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "transparent",
+          "file": "crittable/pinwall.js",
+          "line": 517,
+          "start": 38077,
+          "end": 38088,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-shade": {
+      "$value": "0,0,0",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0,0,0",
+          "file": "crittable/pinwall.js",
+          "line": 517,
+          "start": 38099,
+          "end": 38104,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-shade-a": {
+      "$type": "number",
+      "$value": 0.42,
+      "$extensions": {
+        "dev.groundwork": {
+          "css": ".42",
+          "file": "crittable/pinwall.js",
+          "line": 517,
+          "start": 38119,
+          "end": 38122,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-0": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1059,
+          0.2314,
+          0.2784
+        ],
+        "hex": "#1b3b47"
+      },
+      "$description": "Face in a card or the panel, colour 1 of 6 (teal): the pale wash in light, a dusk of the colour in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#1b3b47",
+          "file": "crittable/pinwall.js",
+          "line": 519,
+          "start": 38220,
+          "end": 38227,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-0-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8078,
+          0.8745,
+          0.8902
+        ],
+        "hex": "#cedfe3"
+      },
+      "$description": "Initials on `cm-face-0`: the deep shade in light, the pale wash in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#cedfe3",
+          "file": "crittable/pinwall.js",
+          "line": 519,
+          "start": 38245,
+          "end": 38252,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-1": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3529,
+          0.1451,
+          0.2588
+        ],
+        "hex": "#5a2542"
+      },
+      "$description": "Face in a card or the panel, colour 2 of 6 (pink): the pale wash in light, a dusk of the colour in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#5a2542",
+          "file": "crittable/pinwall.js",
+          "line": 519,
+          "start": 38266,
+          "end": 38273,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-1-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9569,
+          0.8275,
+          0.8784
+        ],
+        "hex": "#f4d3e0"
+      },
+      "$description": "Initials on `cm-face-1`: the deep shade in light, the pale wash in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#f4d3e0",
+          "file": "crittable/pinwall.js",
+          "line": 519,
+          "start": 38291,
+          "end": 38298,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1412,
+          0.2,
+          0.4157
+        ],
+        "hex": "#24336a"
+      },
+      "$description": "Face in a card or the panel, colour 3 of 6 (blue): the pale wash in light, a dusk of the colour in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#24336a",
+          "file": "crittable/pinwall.js",
+          "line": 519,
+          "start": 38312,
+          "end": 38319,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-2-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8157,
+          0.8627,
+          0.9843
+        ],
+        "hex": "#d0dcfb"
+      },
+      "$description": "Initials on `cm-face-2`: the deep shade in light, the pale wash in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#d0dcfb",
+          "file": "crittable/pinwall.js",
+          "line": 519,
+          "start": 38337,
+          "end": 38344,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1216,
+          0.2471,
+          0.1804
+        ],
+        "hex": "#1f3f2e"
+      },
+      "$description": "Face in a card or the panel, colour 4 of 6 (green): the pale wash in light, a dusk of the colour in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#1f3f2e",
+          "file": "crittable/pinwall.js",
+          "line": 519,
+          "start": 38358,
+          "end": 38365,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-3-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8157,
+          0.8824,
+          0.8314
+        ],
+        "hex": "#d0e1d4"
+      },
+      "$description": "Initials on `cm-face-3`: the deep shade in light, the pale wash in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#d0e1d4",
+          "file": "crittable/pinwall.js",
+          "line": 519,
+          "start": 38383,
+          "end": 38390,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-4": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2471,
+          0.1569,
+          0.3333
+        ],
+        "hex": "#3f2855"
+      },
+      "$description": "Face in a card or the panel, colour 5 of 6 (plum): the pale wash in light, a dusk of the colour in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#3f2855",
+          "file": "crittable/pinwall.js",
+          "line": 519,
+          "start": 38404,
+          "end": 38411,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-4-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8824,
+          0.8314,
+          0.9294
+        ],
+        "hex": "#e1d4ed"
+      },
+      "$description": "Initials on `cm-face-4`: the deep shade in light, the pale wash in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#e1d4ed",
+          "file": "crittable/pinwall.js",
+          "line": 519,
+          "start": 38429,
+          "end": 38436,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-5": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3686,
+          0.1529,
+          0.1569
+        ],
+        "hex": "#5e2728"
+      },
+      "$description": "Face in a card or the panel, colour 6 of 6 (red): the pale wash in light, a dusk of the colour in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#5e2728",
+          "file": "crittable/pinwall.js",
+          "line": 519,
+          "start": 38450,
+          "end": 38457,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-face-5-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9686,
+          0.8353,
+          0.8196
+        ],
+        "hex": "#f7d5d1"
+      },
+      "$description": "Initials on `cm-face-5`: the deep shade in light, the pale wash in dark.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#f7d5d1",
+          "file": "crittable/pinwall.js",
+          "line": 519,
+          "start": 38475,
+          "end": 38482,
+          "scope": "TOKENS",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    }
+  },
+  "base": {
+    "cm-av-0": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6353,
+          0.7608,
+          0.7961
+        ],
+        "hex": "#a2c2cb"
+      },
+      "$description": "Face in a pin, colour 1 of 6 (teal): a pale wash. Picked by a hash of the name shown. On the host page, so the same in both themes.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#a2c2cb",
+          "file": "crittable/pinwall.js",
+          "line": 525,
+          "start": 38756,
+          "end": 38763,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-av-0-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0118,
+          0.2196,
+          0.2627
+        ],
+        "hex": "#033843"
+      },
+      "$description": "Initials on `cm-av-0`: the deep shade of the same colour.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#033843",
+          "file": "crittable/pinwall.js",
+          "line": 525,
+          "start": 38779,
+          "end": 38786,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-av-1": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9098,
+          0.6745,
+          0.7725
+        ],
+        "hex": "#e8acc5"
+      },
+      "$description": "Face in a pin, colour 2 of 6 (pink): a pale wash. Picked by a hash of the name shown. On the host page, so the same in both themes.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#e8acc5",
+          "file": "crittable/pinwall.js",
+          "line": 525,
+          "start": 38798,
+          "end": 38805,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-av-1-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3725,
+          0.0824,
+          0.2392
+        ],
+        "hex": "#5f153d"
+      },
+      "$description": "Initials on `cm-av-1`: the deep shade of the same colour.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#5f153d",
+          "file": "crittable/pinwall.js",
+          "line": 525,
+          "start": 38821,
+          "end": 38828,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-av-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6549,
+          0.7412,
+          0.9608
+        ],
+        "hex": "#a7bdf5"
+      },
+      "$description": "Face in a pin, colour 3 of 6 (blue): a pale wash. Picked by a hash of the name shown. On the host page, so the same in both themes.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#a7bdf5",
+          "file": "crittable/pinwall.js",
+          "line": 525,
+          "start": 38840,
+          "end": 38847,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-av-2-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.102,
+          0.1725,
+          0.4471
+        ],
+        "hex": "#1a2c72"
+      },
+      "$description": "Initials on `cm-av-2`: the deep shade of the same colour.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#1a2c72",
+          "file": "crittable/pinwall.js",
+          "line": 525,
+          "start": 38863,
+          "end": 38870,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-av-3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.651,
+          0.7765,
+          0.6824
+        ],
+        "hex": "#a6c6ae"
+      },
+      "$description": "Face in a pin, colour 4 of 6 (green): a pale wash. Picked by a hash of the name shown. On the host page, so the same in both themes.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#a6c6ae",
+          "file": "crittable/pinwall.js",
+          "line": 525,
+          "start": 38882,
+          "end": 38889,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-av-3-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.051,
+          0.2392,
+          0.1294
+        ],
+        "hex": "#0d3d21"
+      },
+      "$description": "Initials on `cm-av-3`: the deep shade of the same colour.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#0d3d21",
+          "file": "crittable/pinwall.js",
+          "line": 525,
+          "start": 38905,
+          "end": 38912,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-av-4": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7765,
+          0.6824,
+          0.8667
+        ],
+        "hex": "#c6aedd"
+      },
+      "$description": "Face in a pin, colour 5 of 6 (plum): a pale wash. Picked by a hash of the name shown. On the host page, so the same in both themes.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#c6aedd",
+          "file": "crittable/pinwall.js",
+          "line": 525,
+          "start": 38924,
+          "end": 38931,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-av-4-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2392,
+          0.1098,
+          0.3373
+        ],
+        "hex": "#3d1c56"
+      },
+      "$description": "Initials on `cm-av-4`: the deep shade of the same colour.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#3d1c56",
+          "file": "crittable/pinwall.js",
+          "line": 525,
+          "start": 38947,
+          "end": 38954,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-av-5": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9294,
+          0.6824,
+          0.6588
+        ],
+        "hex": "#edaea8"
+      },
+      "$description": "Face in a pin, colour 6 of 6 (red): a pale wash. Picked by a hash of the name shown. On the host page, so the same in both themes.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#edaea8",
+          "file": "crittable/pinwall.js",
+          "line": 525,
+          "start": 38966,
+          "end": 38973,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-av-5-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3922,
+          0.0902,
+          0.0902
+        ],
+        "hex": "#641717"
+      },
+      "$description": "Initials on `cm-av-5`: the deep shade of the same colour.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#641717",
+          "file": "crittable/pinwall.js",
+          "line": 525,
+          "start": 38989,
+          "end": 38996,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-pin-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0824,
+          0.0902,
+          0.1098
+        ],
+        "hex": "#15171c"
+      },
+      "$description": "Fixed in both themes. Edge and glyph of pins, launcher fill, toast ground.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#15171c",
+          "file": "crittable/pinwall.js",
+          "line": 527,
+          "start": 39123,
+          "end": 39130,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-pin-paper": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Fixed in both themes. Launcher glyph, toast text, the ground of a draft or resolved pin.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ffffff",
+          "file": "crittable/pinwall.js",
+          "line": 527,
+          "start": 39147,
+          "end": 39154,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-pin-ring": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,.75)",
+      "$description": "Fixed. Thin light ring outside a pin or launcher so it separates from a dark host page.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255,255,255,.75)",
+          "file": "crittable/pinwall.js",
+          "line": 527,
+          "start": 39170,
+          "end": 39191,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-pin-wash": {
+      "$type": "color",
+      "$value": "rgba(255,216,58,.34)",
+      "$description": "Fixed. The highlighter laid over the element a note is, or would be, pinned to. A fill only, never a line.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255,216,58,.34)",
+          "file": "crittable/pinwall.js",
+          "line": 527,
+          "start": 39207,
+          "end": 39227,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-pin-drop": {
+      "$type": "shadow",
+      "$value": "0 2px 5px rgba(0,0,0,.28)",
+      "$description": "Fixed drop shadow under a pin and the launcher. Does not deepen in dark, because the host page did not change.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0 2px 5px rgba(0,0,0,.28)",
+          "file": "crittable/pinwall.js",
+          "line": 527,
+          "start": 39243,
+          "end": 39268,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-pin-lift": {
+      "$type": "shadow",
+      "$value": "0 8px 20px rgba(0,0,0,.32)",
+      "$description": "Fixed deeper shadow for an on-page part that is hovered, dragged or floating: the launcher, a lifted pin, the toast.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0 8px 20px rgba(0,0,0,.32)",
+          "file": "crittable/pinwall.js",
+          "line": 527,
+          "start": 39284,
+          "end": 39310,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-s1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Tight gaps: icon to label, lines inside a row.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "4px",
+          "file": "crittable/pinwall.js",
+          "line": 528,
+          "start": 39322,
+          "end": 39325,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-s2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Gaps between controls; row padding.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "8px",
+          "file": "crittable/pinwall.js",
+          "line": 528,
+          "start": 39333,
+          "end": 39336,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-s3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Card padding; gaps between blocks in a card.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "12px",
+          "file": "crittable/pinwall.js",
+          "line": 528,
+          "start": 39344,
+          "end": 39348,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-s4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Panel padding.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "16px",
+          "file": "crittable/pinwall.js",
+          "line": 528,
+          "start": 39356,
+          "end": 39360,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-s5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Space between groups in the panel.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "20px",
+          "file": "crittable/pinwall.js",
+          "line": 528,
+          "start": 39368,
+          "end": 39372,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-s6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Outer margins of the state sheet.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "24px",
+          "file": "crittable/pinwall.js",
+          "line": 528,
+          "start": 39380,
+          "end": 39384,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-r-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "Fields and icon buttons.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "6px",
+          "file": "crittable/pinwall.js",
+          "line": 529,
+          "start": 39400,
+          "end": 39403,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-r-md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Rows, menu items and buttons.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "8px",
+          "file": "crittable/pinwall.js",
+          "line": 529,
+          "start": 39415,
+          "end": 39418,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-r-lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Cards, menus and panels: three of the four corners.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "14px",
+          "file": "crittable/pinwall.js",
+          "line": 529,
+          "start": 39430,
+          "end": 39434,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-r-tip": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "The one sharp corner of a pin or card. It points at the anchor.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "3px",
+          "file": "crittable/pinwall.js",
+          "line": 529,
+          "start": 39447,
+          "end": 39450,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-r-full": {
+      "$type": "dimension",
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      },
+      "$description": "Avatars and the list button.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "999px",
+          "file": "crittable/pinwall.js",
+          "line": 529,
+          "start": 39464,
+          "end": 39469,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-font": {
+      "$type": "fontFamily",
+      "$value": "system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif",
+          "file": "crittable/pinwall.js",
+          "line": 530,
+          "start": 39483,
+          "end": 39535,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-fs-face": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "Initials inside a face. Never running text.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "10px",
+          "file": "crittable/pinwall.js",
+          "line": 530,
+          "start": 39550,
+          "end": 39554,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-fs-meta": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Times, counts, labels.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "12px",
+          "file": "crittable/pinwall.js",
+          "line": 530,
+          "start": 39569,
+          "end": 39573,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-fs-body": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Everything else.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "14px",
+          "file": "crittable/pinwall.js",
+          "line": 530,
+          "start": 39588,
+          "end": 39592,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-fs-head": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Card and panel titles: body size, strong weight.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "14px",
+          "file": "crittable/pinwall.js",
+          "line": 530,
+          "start": 39607,
+          "end": 39611,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-fs-type": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Text typed into a field on a touch device, and only there: below 16px a phone zooms the page when the field is touched.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "16px",
+          "file": "crittable/pinwall.js",
+          "line": 530,
+          "start": 39626,
+          "end": 39630,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-fw-regular": {
+      "$type": "number",
+      "$value": 400,
+      "$description": "Running text.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "400",
+          "file": "crittable/pinwall.js",
+          "line": 531,
+          "start": 39652,
+          "end": 39655,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-fw-strong": {
+      "$type": "number",
+      "$value": 600,
+      "$description": "Names, titles, button labels.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "600",
+          "file": "crittable/pinwall.js",
+          "line": 531,
+          "start": 39672,
+          "end": 39675,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-lh": {
+      "$type": "number",
+      "$value": 1.45,
+      "$description": "Line height everywhere.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "1.45",
+          "file": "crittable/pinwall.js",
+          "line": 531,
+          "start": 39683,
+          "end": 39687,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-elev-1": {
+      "$type": "shadow",
+      "$value": "0 1px 2px rgba(var(--cm-shade),calc(var(--cm-shade-a)*1)),0 1px 4px rgba(var(--cm-shade),calc(var(--cm-shade-a)*.8))",
+      "$description": "Rows and small raised parts.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0 1px 2px rgba(var(--cm-shade),calc(var(--cm-shade-a)*1)),0 1px 4px rgba(var(--cm-shade),calc(var(--cm-shade-a)*.8))",
+          "file": "crittable/pinwall.js",
+          "line": 532,
+          "start": 39705,
+          "end": 39821,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-elev-2": {
+      "$type": "shadow",
+      "$value": "0 4px 14px rgba(var(--cm-shade),calc(var(--cm-shade-a)*1.4)),0 1px 3px rgba(var(--cm-shade),var(--cm-shade-a))",
+      "$description": "Launcher, preview card, banner.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0 4px 14px rgba(var(--cm-shade),calc(var(--cm-shade-a)*1.4)),0 1px 3px rgba(var(--cm-shade),var(--cm-shade-a))",
+          "file": "crittable/pinwall.js",
+          "line": 533,
+          "start": 39839,
+          "end": 39949,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-elev-3": {
+      "$type": "shadow",
+      "$value": "0 12px 32px rgba(var(--cm-shade),calc(var(--cm-shade-a)*1.8)),0 2px 6px rgba(var(--cm-shade),var(--cm-shade-a))",
+      "$description": "Thread card, menus, composer, anything being dragged.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0 12px 32px rgba(var(--cm-shade),calc(var(--cm-shade-a)*1.8)),0 2px 6px rgba(var(--cm-shade),var(--cm-shade-a))",
+          "file": "crittable/pinwall.js",
+          "line": 534,
+          "start": 39967,
+          "end": 40078,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-elev-edge": {
+      "$type": "shadow",
+      "$value": "0 0 24px rgba(var(--cm-shade),calc(var(--cm-shade-a)*1.6))",
+      "$description": "The inner edge of the sidebar.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0 0 24px rgba(var(--cm-shade),calc(var(--cm-shade-a)*1.6))",
+          "file": "crittable/pinwall.js",
+          "line": 535,
+          "start": 40099,
+          "end": 40157,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    },
+    "cm-z-dock": {
+      "$type": "number",
+      "$value": 900,
+      "$description": "Launcher.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "900",
+          "file": "crittable/pinwall.js",
+          "line": 536,
+          "start": 40175,
+          "end": 40178,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-z-card": {
+      "$type": "number",
+      "$value": 1000,
+      "$description": "Cards and menus.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "1000",
+          "file": "crittable/pinwall.js",
+          "line": 536,
+          "start": 40192,
+          "end": 40196,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-z-panel": {
+      "$type": "number",
+      "$value": 1100,
+      "$description": "Sidebar.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "1100",
+          "file": "crittable/pinwall.js",
+          "line": 536,
+          "start": 40211,
+          "end": 40215,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-z-banner": {
+      "$type": "number",
+      "$value": 1200,
+      "$description": "Storage warning; above everything.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "1200",
+          "file": "crittable/pinwall.js",
+          "line": 536,
+          "start": 40231,
+          "end": 40235,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-fast": {
+      "$type": "duration",
+      "$value": {
+        "value": 0.15,
+        "unit": "s"
+      },
+      "$description": "Hover, press, fades.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": ".15s",
+          "file": "crittable/pinwall.js",
+          "line": 537,
+          "start": 40249,
+          "end": 40253,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-medium": {
+      "$type": "duration",
+      "$value": {
+        "value": 0.3,
+        "unit": "s"
+      },
+      "$description": "Cards, panel and menus opening.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": ".3s",
+          "file": "crittable/pinwall.js",
+          "line": 537,
+          "start": 40265,
+          "end": 40268,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-linger": {
+      "$type": "duration",
+      "$value": {
+        "value": 0.8,
+        "unit": "s"
+      },
+      "$description": "Only the warning fading out.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": ".8s",
+          "file": "crittable/pinwall.js",
+          "line": 537,
+          "start": 40280,
+          "end": 40283,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-instant": {
+      "$type": "duration",
+      "$value": {
+        "value": 0,
+        "unit": "s"
+      },
+      "$description": "Reduced motion, and anything that tracks the pointer.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0s",
+          "file": "crittable/pinwall.js",
+          "line": 537,
+          "start": 40296,
+          "end": 40298,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-ease": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        0.7,
+        0.3,
+        1
+      ],
+      "$description": "The one curve for working motion. No spring.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "cubic-bezier(.2,.7,.3,1)",
+          "file": "crittable/pinwall.js",
+          "line": 538,
+          "start": 40312,
+          "end": 40336,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-mark-blink": {
+      "$type": "duration",
+      "$value": {
+        "value": 0.36,
+        "unit": "s"
+      },
+      "$description": "The mark blinking, once, when the pointer reaches the launcher.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": ".36s",
+          "file": "crittable/pinwall.js",
+          "line": 540,
+          "start": 40476,
+          "end": 40480,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-mark-nod": {
+      "$type": "duration",
+      "$value": {
+        "value": 0.3,
+        "unit": "s"
+      },
+      "$description": "The mark in the panel bobbing and winking, once.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": ".3s",
+          "file": "crittable/pinwall.js",
+          "line": 540,
+          "start": 40496,
+          "end": 40499,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-mark-shut": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.4,
+        0,
+        0.9,
+        0.6
+      ],
+      "$description": "The curve an eye closes on: it drops fast.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "cubic-bezier(.4,0,.9,.6)",
+          "file": "crittable/pinwall.js",
+          "line": 540,
+          "start": 40516,
+          "end": 40540,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-mark-open": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.1,
+        0.8,
+        0.3,
+        1
+      ],
+      "$description": "The curve an eye opens on: hard, then settling.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "cubic-bezier(.1,.8,.3,1)",
+          "file": "crittable/pinwall.js",
+          "line": 540,
+          "start": 40557,
+          "end": 40581,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "cm-plant": {
+      "$type": "duration",
+      "$value": {
+        "value": 0.26,
+        "unit": "s"
+      },
+      "$description": "A draft pin dropping onto its spot: the one signature.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": ".26s",
+          "file": "crittable/pinwall.js",
+          "line": 540,
+          "start": 40592,
+          "end": 40596,
+          "scope": "SCALE",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    }
+  }
+}

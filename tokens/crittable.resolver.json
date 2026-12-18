@@ -1,0 +1,18 @@
+{
+  "$description": "crittable: which sets apply in which mode. Later sets win.",
+  "sets": [
+    "light",
+    "dark",
+    "base"
+  ],
+  "modes": {
+    "light": [
+      "base",
+      "light"
+    ],
+    "dark": [
+      "base",
+      "dark"
+    ]
+  }
+}

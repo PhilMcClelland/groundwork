@@ -1,0 +1,15 @@
+{
+  "$description": "bookshelf: which sets apply in which mode. Later sets win.",
+  "sets": [
+    "light"
+  ],
+  "modes": {
+    "light": [
+      "light"
+    ],
+    "dark": [
+      "light",
+      "dark"
+    ]
+  }
+}

@@ -1,0 +1,4665 @@
+{
+  "$description": "snowlands tokens, read from source by groundwork adapters. Never edit by hand.",
+  "$extensions": {
+    "dev.groundwork": {
+      "product": "snowlands",
+      "generated": true
+    }
+  },
+  "tailwind": {
+    "radius-sm": {
+      "$value": "calc(var(--radius) - 4px)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "calc(var(--radius) - 4px)",
+          "file": "frontend-react/src/index.css",
+          "line": 9,
+          "start": 404,
+          "end": 429,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "radius-md": {
+      "$value": "calc(var(--radius) - 2px)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "calc(var(--radius) - 2px)",
+          "file": "frontend-react/src/index.css",
+          "line": 10,
+          "start": 446,
+          "end": 471,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "radius-lg": {
+      "$value": "{radius}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--radius)",
+          "file": "frontend-react/src/index.css",
+          "line": 11,
+          "start": 488,
+          "end": 501,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "radius-xl": {
+      "$value": "calc(var(--radius) + 4px)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "calc(var(--radius) + 4px)",
+          "file": "frontend-react/src/index.css",
+          "line": 12,
+          "start": 518,
+          "end": 543,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "radius-2xl": {
+      "$value": "calc(var(--radius) + 8px)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "calc(var(--radius) + 8px)",
+          "file": "frontend-react/src/index.css",
+          "line": 13,
+          "start": 561,
+          "end": 586,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "radius-3xl": {
+      "$value": "calc(var(--radius) + 12px)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "calc(var(--radius) + 12px)",
+          "file": "frontend-react/src/index.css",
+          "line": 14,
+          "start": 604,
+          "end": 630,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "radius-4xl": {
+      "$value": "calc(var(--radius) + 16px)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "calc(var(--radius) + 16px)",
+          "file": "frontend-react/src/index.css",
+          "line": 15,
+          "start": 648,
+          "end": 674,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "color-background": {
+      "$value": "{background}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--background)",
+          "file": "frontend-react/src/index.css",
+          "line": 17,
+          "start": 699,
+          "end": 716,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-foreground": {
+      "$value": "{foreground}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--foreground)",
+          "file": "frontend-react/src/index.css",
+          "line": 18,
+          "start": 740,
+          "end": 757,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-card": {
+      "$value": "{card}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--card)",
+          "file": "frontend-react/src/index.css",
+          "line": 19,
+          "start": 775,
+          "end": 786,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-card-foreground": {
+      "$value": "{card-foreground}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--card-foreground)",
+          "file": "frontend-react/src/index.css",
+          "line": 20,
+          "start": 815,
+          "end": 837,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-popover": {
+      "$value": "{popover}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--popover)",
+          "file": "frontend-react/src/index.css",
+          "line": 21,
+          "start": 858,
+          "end": 872,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-popover-foreground": {
+      "$value": "{popover-foreground}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--popover-foreground)",
+          "file": "frontend-react/src/index.css",
+          "line": 22,
+          "start": 904,
+          "end": 929,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-primary": {
+      "$value": "{primary}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--primary)",
+          "file": "frontend-react/src/index.css",
+          "line": 23,
+          "start": 950,
+          "end": 964,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-primary-foreground": {
+      "$value": "{primary-foreground}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--primary-foreground)",
+          "file": "frontend-react/src/index.css",
+          "line": 24,
+          "start": 996,
+          "end": 1021,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-secondary": {
+      "$value": "{secondary}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--secondary)",
+          "file": "frontend-react/src/index.css",
+          "line": 25,
+          "start": 1044,
+          "end": 1060,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-secondary-foreground": {
+      "$value": "{secondary-foreground}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--secondary-foreground)",
+          "file": "frontend-react/src/index.css",
+          "line": 26,
+          "start": 1094,
+          "end": 1121,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-muted": {
+      "$value": "{muted}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--muted)",
+          "file": "frontend-react/src/index.css",
+          "line": 27,
+          "start": 1140,
+          "end": 1152,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-muted-foreground": {
+      "$value": "{muted-foreground}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--muted-foreground)",
+          "file": "frontend-react/src/index.css",
+          "line": 28,
+          "start": 1182,
+          "end": 1205,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent": {
+      "$value": "{accent}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--accent)",
+          "file": "frontend-react/src/index.css",
+          "line": 29,
+          "start": 1225,
+          "end": 1238,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent-foreground": {
+      "$value": "{accent-foreground}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--accent-foreground)",
+          "file": "frontend-react/src/index.css",
+          "line": 30,
+          "start": 1269,
+          "end": 1293,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-destructive": {
+      "$value": "{destructive}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--destructive)",
+          "file": "frontend-react/src/index.css",
+          "line": 31,
+          "start": 1318,
+          "end": 1336,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-border": {
+      "$value": "{border}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--border)",
+          "file": "frontend-react/src/index.css",
+          "line": 32,
+          "start": 1356,
+          "end": 1369,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-input": {
+      "$value": "{input}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--input)",
+          "file": "frontend-react/src/index.css",
+          "line": 33,
+          "start": 1388,
+          "end": 1400,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-ring": {
+      "$value": "{ring}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--ring)",
+          "file": "frontend-react/src/index.css",
+          "line": 34,
+          "start": 1418,
+          "end": 1429,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-positive": {
+      "$value": "{positive}",
+      "$description": "Colour roles → text-positive, bg-negative-bg, border-info-border, …",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--positive)",
+          "file": "frontend-react/src/index.css",
+          "line": 37,
+          "start": 1528,
+          "end": 1543,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-positive-bg": {
+      "$value": "{positive-bg}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--positive-bg)",
+          "file": "frontend-react/src/index.css",
+          "line": 38,
+          "start": 1568,
+          "end": 1586,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-positive-border": {
+      "$value": "{positive-border}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--positive-border)",
+          "file": "frontend-react/src/index.css",
+          "line": 39,
+          "start": 1615,
+          "end": 1637,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-negative": {
+      "$value": "{negative}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--negative)",
+          "file": "frontend-react/src/index.css",
+          "line": 40,
+          "start": 1659,
+          "end": 1674,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-negative-bg": {
+      "$value": "{negative-bg}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--negative-bg)",
+          "file": "frontend-react/src/index.css",
+          "line": 41,
+          "start": 1699,
+          "end": 1717,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-negative-border": {
+      "$value": "{negative-border}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--negative-border)",
+          "file": "frontend-react/src/index.css",
+          "line": 42,
+          "start": 1746,
+          "end": 1768,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-warning": {
+      "$value": "{warning}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--warning)",
+          "file": "frontend-react/src/index.css",
+          "line": 43,
+          "start": 1789,
+          "end": 1803,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-warning-bg": {
+      "$value": "{warning-bg}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--warning-bg)",
+          "file": "frontend-react/src/index.css",
+          "line": 44,
+          "start": 1827,
+          "end": 1844,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-warning-border": {
+      "$value": "{warning-border}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--warning-border)",
+          "file": "frontend-react/src/index.css",
+          "line": 45,
+          "start": 1872,
+          "end": 1893,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-info": {
+      "$value": "{info}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--info)",
+          "file": "frontend-react/src/index.css",
+          "line": 46,
+          "start": 1911,
+          "end": 1922,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-info-bg": {
+      "$value": "{info-bg}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--info-bg)",
+          "file": "frontend-react/src/index.css",
+          "line": 47,
+          "start": 1943,
+          "end": 1957,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-info-border": {
+      "$value": "{info-border}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--info-border)",
+          "file": "frontend-react/src/index.css",
+          "line": 48,
+          "start": 1982,
+          "end": 2000,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-ice": {
+      "$value": "{ice}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--ice)",
+          "file": "frontend-react/src/index.css",
+          "line": 49,
+          "start": 2017,
+          "end": 2027,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-ice-bg": {
+      "$value": "{ice-bg}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--ice-bg)",
+          "file": "frontend-react/src/index.css",
+          "line": 50,
+          "start": 2047,
+          "end": 2060,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    },
+    "color-ice-border": {
+      "$value": "{ice-border}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--ice-border)",
+          "file": "frontend-react/src/index.css",
+          "line": 51,
+          "start": 2084,
+          "end": 2101,
+          "scope": "@theme inline",
+          "kind": "alias",
+          "writer": "css"
+        }
+      }
+    }
+  },
+  "dark": {
+    "default-transition-duration": {
+      "$type": "duration",
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "$description": "Tailwind's transition-* utilities (transition-colors, transition-opacity) * run on the motion scale too, not Tailwind's defaults",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "150ms",
+          "file": "frontend-react/src/index.css",
+          "line": 63,
+          "start": 2740,
+          "end": 2745,
+          "scope": "@theme static",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "default-transition-timing-function": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "cubic-bezier(0.2, 0, 0, 1)",
+          "file": "frontend-react/src/index.css",
+          "line": 64,
+          "start": 2787,
+          "end": 2813,
+          "scope": "@theme static",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "text-micro": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "10px",
+          "file": "frontend-react/src/index.css",
+          "line": 65,
+          "start": 2831,
+          "end": 2835,
+          "scope": "@theme static",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "text-label": {
+      "$type": "dimension",
+      "$value": {
+        "value": 11,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "11px",
+          "file": "frontend-react/src/index.css",
+          "line": 66,
+          "start": 2853,
+          "end": 2857,
+          "scope": "@theme static",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "text-meta": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "12px",
+          "file": "frontend-react/src/index.css",
+          "line": 67,
+          "start": 2874,
+          "end": 2878,
+          "scope": "@theme static",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "text-body": {
+      "$type": "dimension",
+      "$value": {
+        "value": 13,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "13px",
+          "file": "frontend-react/src/index.css",
+          "line": 68,
+          "start": 2895,
+          "end": 2899,
+          "scope": "@theme static",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "text-title": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "14px",
+          "file": "frontend-react/src/index.css",
+          "line": 69,
+          "start": 2917,
+          "end": 2921,
+          "scope": "@theme static",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "text-lead": {
+      "$type": "dimension",
+      "$value": {
+        "value": 15,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "15px",
+          "file": "frontend-react/src/index.css",
+          "line": 70,
+          "start": 2938,
+          "end": 2942,
+          "scope": "@theme static",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.625,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0.625rem",
+          "file": "frontend-react/src/index.css",
+          "line": 85,
+          "start": 3565,
+          "end": 3573,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "background": {
+      "$value": "{mantine-color-dark-7}",
+      "$description": "source: styles/theme.ts",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--mantine-color-dark-7)",
+          "file": "frontend-react/src/index.css",
+          "line": 89,
+          "start": 3747,
+          "end": 3774,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "foreground": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9569,
+          0.9569,
+          0.9608
+        ],
+        "hex": "#f4f4f5"
+      },
+      "$description": "source: styles/theme.ts",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#F4F4F5",
+          "file": "frontend-react/src/index.css",
+          "line": 90,
+          "start": 3823,
+          "end": 3830,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "card": {
+      "$value": "{mantine-color-dark-6}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--mantine-color-dark-6)",
+          "file": "frontend-react/src/index.css",
+          "line": 91,
+          "start": 3842,
+          "end": 3869,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "card-foreground": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9569,
+          0.9569,
+          0.9608
+        ],
+        "hex": "#f4f4f5"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#F4F4F5",
+          "file": "frontend-react/src/index.css",
+          "line": 92,
+          "start": 3892,
+          "end": 3899,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "popover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1529,
+          0.1529,
+          0.1647
+        ],
+        "hex": "#27272a"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#27272A",
+          "file": "frontend-react/src/index.css",
+          "line": 93,
+          "start": 3914,
+          "end": 3921,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "popover-foreground": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9569,
+          0.9569,
+          0.9608
+        ],
+        "hex": "#f4f4f5"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#F4F4F5",
+          "file": "frontend-react/src/index.css",
+          "line": 94,
+          "start": 3947,
+          "end": 3954,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "primary": {
+      "$value": "{mantine-color-neutral-6}",
+      "$description": "zinc-600: white-on-zinc fills",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--mantine-color-neutral-6)",
+          "file": "frontend-react/src/index.css",
+          "line": 95,
+          "start": 3969,
+          "end": 3999,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "primary-hover": {
+      "$value": "{mantine-color-neutral-9}",
+      "$description": "zinc-600: white-on-zinc fills",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--mantine-color-neutral-9)",
+          "file": "frontend-react/src/index.css",
+          "line": 96,
+          "start": 4057,
+          "end": 4087,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "primary-foreground": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#FFFFFF",
+          "file": "frontend-react/src/index.css",
+          "line": 97,
+          "start": 4113,
+          "end": 4120,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1529,
+          0.1529,
+          0.1647
+        ],
+        "hex": "#27272a"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#27272A",
+          "file": "frontend-react/src/index.css",
+          "line": 98,
+          "start": 4137,
+          "end": 4144,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "secondary-foreground": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9569,
+          0.9569,
+          0.9608
+        ],
+        "hex": "#f4f4f5"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#F4F4F5",
+          "file": "frontend-react/src/index.css",
+          "line": 99,
+          "start": 4172,
+          "end": 4179,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1529,
+          0.1529,
+          0.1647
+        ],
+        "hex": "#27272a"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#27272A",
+          "file": "frontend-react/src/index.css",
+          "line": 100,
+          "start": 4192,
+          "end": 4199,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "muted-foreground": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7059,
+          0.7059,
+          0.7373
+        ],
+        "hex": "#b4b4bc"
+      },
+      "$description": "brightened zinc-400: readable muted text (WCAG AA)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#B4B4BC",
+          "file": "frontend-react/src/index.css",
+          "line": 101,
+          "start": 4223,
+          "end": 4230,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1529,
+          0.1529,
+          0.1647
+        ],
+        "hex": "#27272a"
+      },
+      "$description": "neutral hover fill — not a hue",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#27272A",
+          "file": "frontend-react/src/index.css",
+          "line": 102,
+          "start": 4305,
+          "end": 4312,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "accent-foreground": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9569,
+          0.9569,
+          0.9608
+        ],
+        "hex": "#f4f4f5"
+      },
+      "$description": "neutral hover fill — not a hue",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#F4F4F5",
+          "file": "frontend-react/src/index.css",
+          "line": 103,
+          "start": 4388,
+          "end": 4395,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "destructive": {
+      "$type": "color",
+      "$value": "oklch(0.55 0.2 25)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "oklch(0.55 0.2 25)",
+          "file": "frontend-react/src/index.css",
+          "line": 104,
+          "start": 4414,
+          "end": 4432,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.08)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255, 255, 255, 0.08)",
+          "file": "frontend-react/src/index.css",
+          "line": 105,
+          "start": 4446,
+          "end": 4471,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "input": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0667,
+          0.0667,
+          0.0784
+        ],
+        "hex": "#111114"
+      },
+      "$description": "darker than card — recessed feel",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#111114",
+          "file": "frontend-react/src/index.css",
+          "line": 106,
+          "start": 4484,
+          "end": 4491,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "ice": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5608,
+          0.8275,
+          0.9569
+        ],
+        "hex": "#8fd3f4"
+      },
+      "$description": "Ice: focus and selection. Far from red, so it can't be read as a price * rise or an error the way a rose focus ring could.",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#8FD3F4",
+          "file": "frontend-react/src/index.css",
+          "line": 110,
+          "start": 4691,
+          "end": 4698,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "ice-bg": {
+      "$type": "color",
+      "$value": "rgba(143, 211, 244, 0.13)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(143, 211, 244, 0.13)",
+          "file": "frontend-react/src/index.css",
+          "line": 111,
+          "start": 4712,
+          "end": 4737,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "ice-border": {
+      "$type": "color",
+      "$value": "rgba(143, 211, 244, 0.38)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(143, 211, 244, 0.38)",
+          "file": "frontend-react/src/index.css",
+          "line": 112,
+          "start": 4755,
+          "end": 4780,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "ring": {
+      "$value": "{ice}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--ice)",
+          "file": "frontend-react/src/index.css",
+          "line": 113,
+          "start": 4792,
+          "end": 4802,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "brand": {
+      "$value": "{mantine-color-pink-6}",
+      "$description": "Brand",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--mantine-color-pink-6)",
+          "file": "frontend-react/src/index.css",
+          "line": 116,
+          "start": 4830,
+          "end": 4857,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "brand-hover": {
+      "$value": "{mantine-color-pink-7}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--mantine-color-pink-7)",
+          "file": "frontend-react/src/index.css",
+          "line": 117,
+          "start": 4876,
+          "end": 4903,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "brand-text": {
+      "$value": "{mantine-color-pink-5}",
+      "$description": "wordmark, active nav text",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--mantine-color-pink-5)",
+          "file": "frontend-react/src/index.css",
+          "line": 118,
+          "start": 4921,
+          "end": 4948,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "brand-muted-bg": {
+      "$type": "color",
+      "$value": "rgba(244, 63, 94, 0.15)",
+      "$description": "active nav / sub-nav fill",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(244, 63, 94, 0.15)",
+          "file": "frontend-react/src/index.css",
+          "line": 119,
+          "start": 5003,
+          "end": 5026,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "price-best": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2039,
+          0.8275,
+          0.6
+        ],
+        "hex": "#34d399"
+      },
+      "$description": "Price tokens",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#34d399",
+          "file": "frontend-react/src/index.css",
+          "line": 122,
+          "start": 5099,
+          "end": 5106,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "price-best-dark": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0627,
+          0.7255,
+          0.5059
+        ],
+        "hex": "#10b981"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#10b981",
+          "file": "frontend-react/src/index.css",
+          "line": 123,
+          "start": 5129,
+          "end": 5136,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "price-best-cell-bg": {
+      "$type": "color",
+      "$value": "rgba(52, 211, 153, 0.15)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(52, 211, 153, 0.15)",
+          "file": "frontend-react/src/index.css",
+          "line": 124,
+          "start": 5162,
+          "end": 5186,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "price-neutral": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6118,
+          0.6392,
+          0.6863
+        ],
+        "hex": "#9ca3af"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#9ca3af",
+          "file": "frontend-react/src/index.css",
+          "line": 125,
+          "start": 5207,
+          "end": 5214,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "price-neutral-dark": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4196,
+          0.4471,
+          0.502
+        ],
+        "hex": "#6b7280"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#6b7280",
+          "file": "frontend-react/src/index.css",
+          "line": 126,
+          "start": 5240,
+          "end": 5247,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "price-neutral-light": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8196,
+          0.8353,
+          0.8588
+        ],
+        "hex": "#d1d5db"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#d1d5db",
+          "file": "frontend-react/src/index.css",
+          "line": 127,
+          "start": 5274,
+          "end": 5281,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "price-out-of-stock": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2941,
+          0.3333,
+          0.3882
+        ],
+        "hex": "#4b5563"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#4b5563",
+          "file": "frontend-react/src/index.css",
+          "line": 128,
+          "start": 5307,
+          "end": 5314,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "price-oos-text": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4902,
+          0.4902,
+          0.5294
+        ],
+        "hex": "#7d7d87"
+      },
+      "$description": "out-of-stock price + printing: dim, still readable",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#7d7d87",
+          "file": "frontend-react/src/index.css",
+          "line": 129,
+          "start": 5336,
+          "end": 5343,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "price-savings-light-bg": {
+      "$type": "color",
+      "$value": "rgba(52, 211, 153, 0.08)",
+      "$description": "out-of-stock price + printing: dim, still readable",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(52, 211, 153, 0.08)",
+          "file": "frontend-react/src/index.css",
+          "line": 130,
+          "start": 5436,
+          "end": 5460,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "price-savings-medium-bg": {
+      "$type": "color",
+      "$value": "rgba(52, 211, 153, 0.15)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(52, 211, 153, 0.15)",
+          "file": "frontend-react/src/index.css",
+          "line": 131,
+          "start": 5491,
+          "end": 5515,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "price-savings-strong-bg": {
+      "$type": "color",
+      "$value": "rgba(52, 211, 153, 0.25)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(52, 211, 153, 0.25)",
+          "file": "frontend-react/src/index.css",
+          "line": 132,
+          "start": 5546,
+          "end": 5570,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "price-change-neutral-bg": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.12)",
+      "$description": "a price went up: brighter than row hover, no hue",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255, 255, 255, 0.12)",
+          "file": "frontend-react/src/index.css",
+          "line": 133,
+          "start": 5601,
+          "end": 5626,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "table-row-default": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0941,
+          0.0941,
+          0.1059
+        ],
+        "hex": "#18181b"
+      },
+      "$description": "zinc-900: matches card level",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#18181B",
+          "file": "frontend-react/src/index.css",
+          "line": 136,
+          "start": 5786,
+          "end": 5793,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "table-row-default-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1529,
+          0.1529,
+          0.1647
+        ],
+        "hex": "#27272a"
+      },
+      "$description": "zinc-800",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#27272A",
+          "file": "frontend-react/src/index.css",
+          "line": 137,
+          "start": 5870,
+          "end": 5877,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "table-row-select-hover": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.03)",
+      "$description": "zinc-800",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255, 255, 255, 0.03)",
+          "file": "frontend-react/src/index.css",
+          "line": 138,
+          "start": 5927,
+          "end": 5952,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "table-row-selected": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ice) 11%, #18181B)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "color-mix(in oklab, var(--ice) 11%, #18181B)",
+          "file": "frontend-react/src/index.css",
+          "line": 139,
+          "start": 5978,
+          "end": 6022,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "table-row-selected-hover": {
+      "$type": "color",
+      "$value": "color-mix(in oklab, var(--ice) 16%, #18181B)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "color-mix(in oklab, var(--ice) 16%, #18181B)",
+          "file": "frontend-react/src/index.css",
+          "line": 140,
+          "start": 6054,
+          "end": 6098,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "table-row-header": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0941,
+          0.0941,
+          0.1059
+        ],
+        "hex": "#18181b"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#18181B",
+          "file": "frontend-react/src/index.css",
+          "line": 141,
+          "start": 6122,
+          "end": 6129,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "table-border": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.08)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255, 255, 255, 0.08)",
+          "file": "frontend-react/src/index.css",
+          "line": 142,
+          "start": 6149,
+          "end": 6174,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "table-border-strong": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.12)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(255, 255, 255, 0.12)",
+          "file": "frontend-react/src/index.css",
+          "line": 143,
+          "start": 6201,
+          "end": 6226,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "scroll-shadow-color": {
+      "$type": "color",
+      "$value": "rgba(24, 24, 27, 0.95)",
+      "$description": "Scroll/shadow tokens - match row background",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(24, 24, 27, 0.95)",
+          "file": "frontend-react/src/index.css",
+          "line": 146,
+          "start": 6306,
+          "end": 6328,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "shadow-color": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.5)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(0, 0, 0, 0.5)",
+          "file": "frontend-react/src/index.css",
+          "line": 147,
+          "start": 6348,
+          "end": 6366,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "sparkline-down": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9725,
+          0.4431,
+          0.4431
+        ],
+        "hex": "#f87171"
+      },
+      "$description": "Sparkline tokens",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#f87171",
+          "file": "frontend-react/src/index.css",
+          "line": 150,
+          "start": 6414,
+          "end": 6421,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "sparkline-up": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2039,
+          0.8275,
+          0.6
+        ],
+        "hex": "#34d399"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#34d399",
+          "file": "frontend-react/src/index.css",
+          "line": 151,
+          "start": 6441,
+          "end": 6448,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "sparkline-flat": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6118,
+          0.6392,
+          0.6863
+        ],
+        "hex": "#9ca3af"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#9ca3af",
+          "file": "frontend-react/src/index.css",
+          "line": 152,
+          "start": 6470,
+          "end": 6477,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "sparkline-text-shadow": {
+      "$type": "color",
+      "$value": "rgba(24, 24, 27, 0.9)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(24, 24, 27, 0.9)",
+          "file": "frontend-react/src/index.css",
+          "line": 153,
+          "start": 6506,
+          "end": 6527,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "rarity-common": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8314,
+          0.8314,
+          0.8471
+        ],
+        "hex": "#d4d4d8"
+      },
+      "$description": "Rarity tokens (set-symbol hues; common is light grey, black vanishes on zinc-900)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#d4d4d8",
+          "file": "frontend-react/src/index.css",
+          "line": 156,
+          "start": 6639,
+          "end": 6646,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "rarity-uncommon": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6471,
+          0.7686,
+          0.8627
+        ],
+        "hex": "#a5c4dc"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#a5c4dc",
+          "file": "frontend-react/src/index.css",
+          "line": 157,
+          "start": 6669,
+          "end": 6676,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "rarity-rare": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9098,
+          0.749,
+          0.3333
+        ],
+        "hex": "#e8bf55"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#e8bf55",
+          "file": "frontend-react/src/index.css",
+          "line": 158,
+          "start": 6695,
+          "end": 6702,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "rarity-mythic": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.4784,
+          0.2706
+        ],
+        "hex": "#fb7a45"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fb7a45",
+          "file": "frontend-react/src/index.css",
+          "line": 159,
+          "start": 6723,
+          "end": 6730,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "rarity-special": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7686,
+          0.6039,
+          0.8784
+        ],
+        "hex": "#c49ae0"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#c49ae0",
+          "file": "frontend-react/src/index.css",
+          "line": 160,
+          "start": 6752,
+          "end": 6759,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "weight-medium": {
+      "$type": "number",
+      "$value": 500,
+      "$description": "Two weights: medium for emphasis inside text, strong for labels/titles",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "500",
+          "file": "frontend-react/src/index.css",
+          "line": 163,
+          "start": 6860,
+          "end": 6863,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "weight-strong": {
+      "$type": "number",
+      "$value": 600,
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "600",
+          "file": "frontend-react/src/index.css",
+          "line": 164,
+          "start": 6884,
+          "end": 6887,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "width-display": {
+      "$value": "68%",
+      "$description": "Width axis (Archivo): condensed for titles and column heads",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "68%",
+          "file": "frontend-react/src/index.css",
+          "line": 167,
+          "start": 6977,
+          "end": 6980,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "width-condensed": {
+      "$value": "80%",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "80%",
+          "file": "frontend-react/src/index.css",
+          "line": 168,
+          "start": 7003,
+          "end": 7006,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "duration-press": {
+      "$type": "duration",
+      "$value": {
+        "value": 80,
+        "unit": "ms"
+      },
+      "$description": "Motion timing tokens",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "80ms",
+          "file": "frontend-react/src/index.css",
+          "line": 171,
+          "start": 7058,
+          "end": 7062,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "duration-micro": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "120ms",
+          "file": "frontend-react/src/index.css",
+          "line": 172,
+          "start": 7084,
+          "end": 7089,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "duration-small": {
+      "$type": "duration",
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "150ms",
+          "file": "frontend-react/src/index.css",
+          "line": 173,
+          "start": 7111,
+          "end": 7116,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "duration-medium": {
+      "$type": "duration",
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "200ms",
+          "file": "frontend-react/src/index.css",
+          "line": 174,
+          "start": 7139,
+          "end": 7144,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "duration-large": {
+      "$type": "duration",
+      "$value": {
+        "value": 250,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "250ms",
+          "file": "frontend-react/src/index.css",
+          "line": 175,
+          "start": 7166,
+          "end": 7171,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "duration-exit": {
+      "$type": "duration",
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "150ms",
+          "file": "frontend-react/src/index.css",
+          "line": 176,
+          "start": 7192,
+          "end": 7197,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "duration-afterglow": {
+      "$type": "duration",
+      "$value": {
+        "value": 1200,
+        "unit": "ms"
+      },
+      "$description": "How long a one-off highlight takes to fade after the event (price flash)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "1200ms",
+          "file": "frontend-react/src/index.css",
+          "line": 178,
+          "start": 7304,
+          "end": 7310,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "duration-flip": {
+      "$type": "duration",
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "$description": "The one deliberate exception to the 250ms ceiling: a double-faced card turning over",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "400ms",
+          "file": "frontend-react/src/index.css",
+          "line": 180,
+          "start": 7423,
+          "end": 7428,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "easing-micro": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "cubic-bezier(0.2, 0, 0, 1)",
+          "file": "frontend-react/src/index.css",
+          "line": 181,
+          "start": 7448,
+          "end": 7474,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "easing-large": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.16,
+        1,
+        0.3,
+        1
+      ],
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "cubic-bezier(0.16, 1, 0.3, 1)",
+          "file": "frontend-react/src/index.css",
+          "line": 182,
+          "start": 7494,
+          "end": 7523,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "easing-flip": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.4,
+        0,
+        0.2,
+        1
+      ],
+      "$description": "Symmetric in-and-out, for the card flip only",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "file": "frontend-react/src/index.css",
+          "line": 184,
+          "start": 7595,
+          "end": 7623,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "positive": {
+      "$value": "{price-best}",
+      "$description": "Colour roles: each has text, fill and border. Use these instead of * palette colours (blue-500, yellow-500, #e11d48) so states read the * same everywhere. Mantine props take the same names: color=\"positive\".",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--price-best)",
+          "file": "frontend-react/src/index.css",
+          "line": 189,
+          "start": 7862,
+          "end": 7879,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "positive-bg": {
+      "$value": "{price-savings-medium-bg}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--price-savings-medium-bg)",
+          "file": "frontend-react/src/index.css",
+          "line": 190,
+          "start": 7898,
+          "end": 7928,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "positive-border": {
+      "$type": "color",
+      "$value": "rgba(52, 211, 153, 0.35)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(52, 211, 153, 0.35)",
+          "file": "frontend-react/src/index.css",
+          "line": 191,
+          "start": 7951,
+          "end": 7975,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "negative": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9725,
+          0.4431,
+          0.4431
+        ],
+        "hex": "#f87171"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#f87171",
+          "file": "frontend-react/src/index.css",
+          "line": 192,
+          "start": 7991,
+          "end": 7998,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "negative-bg": {
+      "$value": "{destructive-bg}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--destructive-bg)",
+          "file": "frontend-react/src/index.css",
+          "line": 193,
+          "start": 8017,
+          "end": 8038,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "negative-border": {
+      "$type": "color",
+      "$value": "rgba(248, 113, 113, 0.35)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(248, 113, 113, 0.35)",
+          "file": "frontend-react/src/index.css",
+          "line": 194,
+          "start": 8061,
+          "end": 8086,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.749,
+          0.1412
+        ],
+        "hex": "#fbbf24"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fbbf24",
+          "file": "frontend-react/src/index.css",
+          "line": 195,
+          "start": 8101,
+          "end": 8108,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "warning-bg": {
+      "$value": "{warning-muted-bg}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--warning-muted-bg)",
+          "file": "frontend-react/src/index.css",
+          "line": 196,
+          "start": 8126,
+          "end": 8149,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "warning-border": {
+      "$type": "color",
+      "$value": "rgba(251, 191, 35, 0.35)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(251, 191, 35, 0.35)",
+          "file": "frontend-react/src/index.css",
+          "line": 197,
+          "start": 8171,
+          "end": 8195,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3765,
+          0.6471,
+          0.9804
+        ],
+        "hex": "#60a5fa"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#60a5fa",
+          "file": "frontend-react/src/index.css",
+          "line": 198,
+          "start": 8207,
+          "end": 8214,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "info-bg": {
+      "$type": "color",
+      "$value": "rgba(96, 165, 250, 0.15)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(96, 165, 250, 0.15)",
+          "file": "frontend-react/src/index.css",
+          "line": 199,
+          "start": 8229,
+          "end": 8253,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "info-border": {
+      "$type": "color",
+      "$value": "rgba(96, 165, 250, 0.35)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(96, 165, 250, 0.35)",
+          "file": "frontend-react/src/index.css",
+          "line": 200,
+          "start": 8272,
+          "end": 8296,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "warning-muted-bg": {
+      "$type": "color",
+      "$value": "rgba(251, 191, 35, 0.15)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(251, 191, 35, 0.15)",
+          "file": "frontend-react/src/index.css",
+          "line": 201,
+          "start": 8320,
+          "end": 8344,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "destructive-bg": {
+      "$type": "color",
+      "$value": "rgba(248, 113, 113, 0.15)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgba(248, 113, 113, 0.15)",
+          "file": "frontend-react/src/index.css",
+          "line": 202,
+          "start": 8366,
+          "end": 8391,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "swipe-star-rgb": {
+      "$value": "251, 191, 35",
+      "$description": "Swipe indicator tokens (RGB only - for dynamic alpha in JS)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "251, 191, 35",
+          "file": "frontend-react/src/index.css",
+          "line": 205,
+          "start": 8482,
+          "end": 8494,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "swipe-delete-rgb": {
+      "$value": "248, 113, 113",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "248, 113, 113",
+          "file": "frontend-react/src/index.css",
+          "line": 206,
+          "start": 8518,
+          "end": 8531,
+          "scope": ":root",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    }
+  },
+  "mantine": {
+    "mantine-dark-0": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9804,
+          0.9804,
+          0.9804
+        ],
+        "hex": "#fafafa"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#FAFAFA",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 16,
+          "start": 550,
+          "end": 557,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-dark-1": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8941,
+          0.8941,
+          0.9059
+        ],
+        "hex": "#e4e4e7"
+      },
+      "$description": "0: zinc-50 - brightest text",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#E4E4E7",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 17,
+          "start": 594,
+          "end": 601,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-dark-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8314,
+          0.8314,
+          0.8471
+        ],
+        "hex": "#d4d4d8"
+      },
+      "$description": "1: zinc-200",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#D4D4D8",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 18,
+          "start": 622,
+          "end": 629,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-dark-3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6902,
+          0.6902,
+          0.7216
+        ],
+        "hex": "#b0b0b8"
+      },
+      "$description": "2: zinc-300",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#B0B0B8",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 19,
+          "start": 650,
+          "end": 657,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-dark-4": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4431,
+          0.4431,
+          0.4784
+        ],
+        "hex": "#71717a"
+      },
+      "$description": "3: zinc-400 brightened - dimmed/muted text (WCAG AA on #09090B)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#71717A",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 20,
+          "start": 730,
+          "end": 737,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-dark-5": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3216,
+          0.3216,
+          0.3569
+        ],
+        "hex": "#52525b"
+      },
+      "$description": "4: zinc-500",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#52525B",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 21,
+          "start": 758,
+          "end": 765,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-dark-6": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0941,
+          0.0941,
+          0.1059
+        ],
+        "hex": "#18181b"
+      },
+      "$description": "5: zinc-600 - subtle borders",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#18181B",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 22,
+          "start": 803,
+          "end": 810,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-dark-7": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0353,
+          0.0353,
+          0.0431
+        ],
+        "hex": "#09090b"
+      },
+      "$description": "6: zinc-900 - component bg (Paper, Card, Input)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#09090B",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 23,
+          "start": 867,
+          "end": 874,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-dark-8": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0353,
+          0.0353,
+          0.0431
+        ],
+        "hex": "#09090b"
+      },
+      "$description": "7: zinc-950 - PAGE BG (darkest surface)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#09090B",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 24,
+          "start": 923,
+          "end": 930,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-dark-9": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0353,
+          0.0353,
+          0.0431
+        ],
+        "hex": "#09090b"
+      },
+      "$description": "8: (same as 7, not commonly used)",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#09090B",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 25,
+          "start": 973,
+          "end": 980,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-pink-0": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.9451,
+          0.949
+        ],
+        "hex": "#fff1f2"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fff1f2",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 34,
+          "start": 1254,
+          "end": 1261,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-pink-1": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.8941,
+          0.902
+        ],
+        "hex": "#ffe4e6"
+      },
+      "$description": "0: rose-50",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ffe4e6",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 35,
+          "start": 1281,
+          "end": 1288,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-pink-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9961,
+          0.8039,
+          0.8275
+        ],
+        "hex": "#fecdd3"
+      },
+      "$description": "1: rose-100",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fecdd3",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 36,
+          "start": 1309,
+          "end": 1316,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-pink-3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9922,
+          0.6431,
+          0.6863
+        ],
+        "hex": "#fda4af"
+      },
+      "$description": "2: rose-200",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fda4af",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 37,
+          "start": 1337,
+          "end": 1344,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-pink-4": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.4431,
+          0.5216
+        ],
+        "hex": "#fb7185"
+      },
+      "$description": "3: rose-300",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fb7185",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 38,
+          "start": 1365,
+          "end": 1372,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-pink-5": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9569,
+          0.2471,
+          0.3686
+        ],
+        "hex": "#f43f5e"
+      },
+      "$description": "4: rose-400",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#f43f5e",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 39,
+          "start": 1393,
+          "end": 1400,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-pink-6": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8824,
+          0.1137,
+          0.2824
+        ],
+        "hex": "#e11d48"
+      },
+      "$description": "5: rose-500",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#e11d48",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 40,
+          "start": 1421,
+          "end": 1428,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-pink-7": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7451,
+          0.0706,
+          0.2353
+        ],
+        "hex": "#be123c"
+      },
+      "$description": "6: rose-600 ← primary accent for filled components",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#be123c",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 41,
+          "start": 1488,
+          "end": 1495,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-pink-8": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6235,
+          0.0706,
+          0.2235
+        ],
+        "hex": "#9f1239"
+      },
+      "$description": "7: rose-700",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#9f1239",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 42,
+          "start": 1516,
+          "end": 1523,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-pink-9": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5333,
+          0.0745,
+          0.2157
+        ],
+        "hex": "#881337"
+      },
+      "$description": "8: rose-800",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#881337",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 43,
+          "start": 1544,
+          "end": 1551,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-neutral-0": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9804,
+          0.9804,
+          0.9804
+        ],
+        "hex": "#fafafa"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fafafa",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 52,
+          "start": 1862,
+          "end": 1869,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-neutral-1": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8941,
+          0.8941,
+          0.9059
+        ],
+        "hex": "#e4e4e7"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#e4e4e7",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 52,
+          "start": 1873,
+          "end": 1880,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-neutral-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8314,
+          0.8314,
+          0.8471
+        ],
+        "hex": "#d4d4d8"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#d4d4d8",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 52,
+          "start": 1884,
+          "end": 1891,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-neutral-3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7686,
+          0.7686,
+          0.7961
+        ],
+        "hex": "#c4c4cb"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#c4c4cb",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 52,
+          "start": 1895,
+          "end": 1902,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-neutral-4": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6314,
+          0.6314,
+          0.6667
+        ],
+        "hex": "#a1a1aa"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#a1a1aa",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 52,
+          "start": 1906,
+          "end": 1913,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-neutral-5": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4431,
+          0.4431,
+          0.4784
+        ],
+        "hex": "#71717a"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#71717a",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 53,
+          "start": 1919,
+          "end": 1926,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-neutral-6": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3216,
+          0.3216,
+          0.3569
+        ],
+        "hex": "#52525b"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#52525b",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 53,
+          "start": 1930,
+          "end": 1937,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-neutral-7": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3569,
+          0.3569,
+          0.3922
+        ],
+        "hex": "#5b5b64"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#5b5b64",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 53,
+          "start": 1941,
+          "end": 1948,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-neutral-8": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3216,
+          0.3216,
+          0.3569
+        ],
+        "hex": "#52525b"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#52525b",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 53,
+          "start": 1952,
+          "end": 1959,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-neutral-9": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3882,
+          0.3882,
+          0.4275
+        ],
+        "hex": "#63636d"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#63636d",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 53,
+          "start": 1963,
+          "end": 1970,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-positive-0": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9255,
+          0.9922,
+          0.9608
+        ],
+        "hex": "#ecfdf5"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ecfdf5",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 67,
+          "start": 2562,
+          "end": 2569,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-positive-1": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8196,
+          0.9804,
+          0.898
+        ],
+        "hex": "#d1fae5"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#d1fae5",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 67,
+          "start": 2573,
+          "end": 2580,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-positive-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6549,
+          0.9529,
+          0.8157
+        ],
+        "hex": "#a7f3d0"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#a7f3d0",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 67,
+          "start": 2584,
+          "end": 2591,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-positive-3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4314,
+          0.9059,
+          0.7176
+        ],
+        "hex": "#6ee7b7"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#6ee7b7",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 67,
+          "start": 2595,
+          "end": 2602,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-positive-4": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2039,
+          0.8275,
+          0.6
+        ],
+        "hex": "#34d399"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#34d399",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 67,
+          "start": 2606,
+          "end": 2613,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-positive-5": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0627,
+          0.7255,
+          0.5059
+        ],
+        "hex": "#10b981"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#10b981",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 68,
+          "start": 2619,
+          "end": 2626,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-positive-6": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0471,
+          0.6706,
+          0.4588
+        ],
+        "hex": "#0cab75"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#0cab75",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 68,
+          "start": 2630,
+          "end": 2637,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-positive-7": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0353,
+          0.6275,
+          0.4353
+        ],
+        "hex": "#09a06f"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#09a06f",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 68,
+          "start": 2641,
+          "end": 2648,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-positive-8": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0196,
+          0.5882,
+          0.4118
+        ],
+        "hex": "#059669"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#059669",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 68,
+          "start": 2652,
+          "end": 2659,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-positive-9": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0157,
+          0.4706,
+          0.3412
+        ],
+        "hex": "#047857"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#047857",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 68,
+          "start": 2663,
+          "end": 2670,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-negative-0": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9961,
+          0.949,
+          0.949
+        ],
+        "hex": "#fef2f2"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fef2f2",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 71,
+          "start": 2718,
+          "end": 2725,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-negative-1": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9961,
+          0.8863,
+          0.8863
+        ],
+        "hex": "#fee2e2"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fee2e2",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 71,
+          "start": 2729,
+          "end": 2736,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-negative-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9961,
+          0.7922,
+          0.7922
+        ],
+        "hex": "#fecaca"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fecaca",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 71,
+          "start": 2740,
+          "end": 2747,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-negative-3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9882,
+          0.6471,
+          0.6471
+        ],
+        "hex": "#fca5a5"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fca5a5",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 71,
+          "start": 2751,
+          "end": 2758,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-negative-4": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9725,
+          0.4431,
+          0.4431
+        ],
+        "hex": "#f87171"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#f87171",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 71,
+          "start": 2762,
+          "end": 2769,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-negative-5": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9373,
+          0.2667,
+          0.2667
+        ],
+        "hex": "#ef4444"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ef4444",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 72,
+          "start": 2775,
+          "end": 2782,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-negative-6": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9098,
+          0.2275,
+          0.2275
+        ],
+        "hex": "#e83a3a"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#e83a3a",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 72,
+          "start": 2786,
+          "end": 2793,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-negative-7": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8863,
+          0.1882,
+          0.1882
+        ],
+        "hex": "#e23030"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#e23030",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 72,
+          "start": 2797,
+          "end": 2804,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-negative-8": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8627,
+          0.149,
+          0.149
+        ],
+        "hex": "#dc2626"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#dc2626",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 72,
+          "start": 2808,
+          "end": 2815,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-negative-9": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7255,
+          0.1098,
+          0.1098
+        ],
+        "hex": "#b91c1c"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#b91c1c",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 72,
+          "start": 2819,
+          "end": 2826,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-warning-0": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.9843,
+          0.9216
+        ],
+        "hex": "#fffbeb"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fffbeb",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 75,
+          "start": 2873,
+          "end": 2880,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-warning-1": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9961,
+          0.9529,
+          0.7804
+        ],
+        "hex": "#fef3c7"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fef3c7",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 75,
+          "start": 2884,
+          "end": 2891,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-warning-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9922,
+          0.902,
+          0.5412
+        ],
+        "hex": "#fde68a"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fde68a",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 75,
+          "start": 2895,
+          "end": 2902,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-warning-3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9882,
+          0.8275,
+          0.302
+        ],
+        "hex": "#fcd34d"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fcd34d",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 75,
+          "start": 2906,
+          "end": 2913,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-warning-4": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.749,
+          0.1412
+        ],
+        "hex": "#fbbf24"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fbbf24",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 75,
+          "start": 2917,
+          "end": 2924,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-warning-5": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9608,
+          0.6196,
+          0.0431
+        ],
+        "hex": "#f59e0b"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#f59e0b",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 76,
+          "start": 2930,
+          "end": 2937,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-warning-6": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9255,
+          0.5725,
+          0.0314
+        ],
+        "hex": "#ec9208"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#ec9208",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 76,
+          "start": 2941,
+          "end": 2948,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-warning-7": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8863,
+          0.5216,
+          0.0275
+        ],
+        "hex": "#e28507"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#e28507",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 76,
+          "start": 2952,
+          "end": 2959,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-warning-8": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.851,
+          0.4667,
+          0.0235
+        ],
+        "hex": "#d97706"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#d97706",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 76,
+          "start": 2963,
+          "end": 2970,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-warning-9": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7059,
+          0.3255,
+          0.0353
+        ],
+        "hex": "#b45309"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#b45309",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 76,
+          "start": 2974,
+          "end": 2981,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-info-0": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9373,
+          0.9647,
+          1
+        ],
+        "hex": "#eff6ff"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#eff6ff",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 79,
+          "start": 3025,
+          "end": 3032,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-info-1": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8588,
+          0.9176,
+          0.9961
+        ],
+        "hex": "#dbeafe"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#dbeafe",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 79,
+          "start": 3036,
+          "end": 3043,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-info-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.749,
+          0.8588,
+          0.9961
+        ],
+        "hex": "#bfdbfe"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#bfdbfe",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 79,
+          "start": 3047,
+          "end": 3054,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-info-3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5765,
+          0.7725,
+          0.9922
+        ],
+        "hex": "#93c5fd"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#93c5fd",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 79,
+          "start": 3058,
+          "end": 3065,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-info-4": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3765,
+          0.6471,
+          0.9804
+        ],
+        "hex": "#60a5fa"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#60a5fa",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 79,
+          "start": 3069,
+          "end": 3076,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-info-5": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2314,
+          0.5098,
+          0.9647
+        ],
+        "hex": "#3b82f6"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#3b82f6",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 80,
+          "start": 3082,
+          "end": 3089,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-info-6": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2039,
+          0.4706,
+          0.949
+        ],
+        "hex": "#3478f2"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#3478f2",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 80,
+          "start": 3093,
+          "end": 3100,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-info-7": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1725,
+          0.4314,
+          0.9333
+        ],
+        "hex": "#2c6eee"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#2c6eee",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 80,
+          "start": 3104,
+          "end": 3111,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-info-8": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1451,
+          0.3882,
+          0.9216
+        ],
+        "hex": "#2563eb"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#2563eb",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 80,
+          "start": 3115,
+          "end": 3122,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-info-9": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1137,
+          0.3059,
+          0.8471
+        ],
+        "hex": "#1d4ed8"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#1d4ed8",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 80,
+          "start": 3126,
+          "end": 3133,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-ice-0": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9451,
+          0.9804,
+          0.9961
+        ],
+        "hex": "#f1fafe"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#f1fafe",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 84,
+          "start": 3250,
+          "end": 3257,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-ice-1": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8706,
+          0.9529,
+          0.9922
+        ],
+        "hex": "#def3fd"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#def3fd",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 84,
+          "start": 3261,
+          "end": 3268,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-ice-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7686,
+          0.9137,
+          0.9843
+        ],
+        "hex": "#c4e9fb"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#c4e9fb",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 84,
+          "start": 3272,
+          "end": 3279,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-ice-3": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6627,
+          0.8745,
+          0.9725
+        ],
+        "hex": "#a9dff8"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#a9dff8",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 84,
+          "start": 3283,
+          "end": 3290,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-ice-4": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5608,
+          0.8275,
+          0.9569
+        ],
+        "hex": "#8fd3f4"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#8fd3f4",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 84,
+          "start": 3294,
+          "end": 3301,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-ice-5": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3882,
+          0.749,
+          0.9098
+        ],
+        "hex": "#63bfe8"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#63bfe8",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 85,
+          "start": 3307,
+          "end": 3314,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-ice-6": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2941,
+          0.702,
+          0.8745
+        ],
+        "hex": "#4bb3df"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#4bb3df",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 85,
+          "start": 3318,
+          "end": 3325,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-ice-7": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2275,
+          0.651,
+          0.8392
+        ],
+        "hex": "#3aa6d6"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#3aa6d6",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 85,
+          "start": 3329,
+          "end": 3336,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-ice-8": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1804,
+          0.5922,
+          0.7804
+        ],
+        "hex": "#2e97c7"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#2e97c7",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 85,
+          "start": 3340,
+          "end": 3347,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-ice-9": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1451,
+          0.5255,
+          0.702
+        ],
+        "hex": "#2586b3"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#2586b3",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 85,
+          "start": 3351,
+          "end": 3358,
+          "scope": "theme.ts",
+          "kind": "role-scale",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-radius-xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "4px",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 107,
+          "start": 3786,
+          "end": 3789,
+          "scope": "theme.ts",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-radius-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "6px",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 107,
+          "start": 3797,
+          "end": 3800,
+          "scope": "theme.ts",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-radius-md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "10px",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 107,
+          "start": 3808,
+          "end": 3812,
+          "scope": "theme.ts",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-fontSizes-xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0.75rem",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 110,
+          "start": 3899,
+          "end": 3906,
+          "scope": "theme.ts",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-fontSizes-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.8125,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0.8125rem",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 111,
+          "start": 3918,
+          "end": 3927,
+          "scope": "theme.ts",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-fontSizes-md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.875,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "0.875rem",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 112,
+          "start": 3939,
+          "end": 3947,
+          "scope": "theme.ts",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-fontSizes-lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "1rem",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 113,
+          "start": 3959,
+          "end": 3963,
+          "scope": "theme.ts",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-fontSizes-xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.125,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "1.125rem",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 114,
+          "start": 3975,
+          "end": 3983,
+          "scope": "theme.ts",
+          "kind": "role",
+          "writer": "literal"
+        }
+      }
+    },
+    "mantine-fontFamily": {
+      "$type": "fontFamily",
+      "$value": "\"Archivo Variable\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "\"Archivo Variable\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+          "file": "frontend-react/src/styles/theme.ts",
+          "line": 117,
+          "start": 4089,
+          "end": 4174,
+          "scope": "theme.ts",
+          "kind": "role",
+          "writer": "literal",
+          "expression": true
+        }
+      }
+    }
+  }
+}
