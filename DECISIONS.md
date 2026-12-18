@@ -39,6 +39,8 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
 
 ## Open (Phil's)
 - **Implementation route** for shared components across the four stacks (proposed, awaiting his OK).
+- **D5:** vendor Groundwork code into crittablejs (publishes it under MIT). Until then Crittable takes contracts and tests only.
+- **Gate B (reframed):** how Snowlands' Mantine dialogs, menus, and input dropdowns give way (family per surface, Mantine `Portal` `target`, or keep).
 - **Gate B:** Snowlands and Mantine.
 - **D3:** Crittable stays build-free.
 - **D4:** turn on the portfolio's drafted CI.

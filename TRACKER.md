@@ -50,7 +50,7 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 
 ## Phase 0 exits (from the plan)
 - [ ] All four products render live in the bench and respond to overrides
-- [ ] Zero unmapped tokens; every namespaced token has a reason; shared/namespaced share reported
+- [ ] Every product token in the inventory, mapped or with a reason (shared share is no longer a target under D0)
 - [ ] One bench edit per product → diff passing that product's own checks
 - [ ] First write-back: identical computed values (byte-identical source for Snowlands, Crittable)
 - [ ] Probe-theme results filed
