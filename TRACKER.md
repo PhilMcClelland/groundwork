@@ -53,7 +53,8 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 - [ ] Bench: check a port is free before serving (8877 was another session's server)
 
 - [x] promote-guard hook (mac-setup 7d19bd0): agents can't dispatch the portfolio promotion or answer a pending deployment (D4)
-- [ ] Portfolio CI rework on branch `gw/ci` (agent running; D4)
+- [x] Portfolio CI rework on branch `gw/ci` (8278d46d, ef1799a8; pushed, no PR): ci/deploy-staging/promote/rollback workflows, `clips.mjs` + manifest (55 clips), `live-deploy.mjs`, `deploy.sh` token line, CLAUDE.md rules. Phil's setup steps in its `design/staging-and-ci.md`
+- [ ] At cutover of `gw/ci`: extend promote-guard to production rollback and `deploy.sh production` (today those rest on CLAUDE.md; blocking `deploy.sh production` before CI is live would break today's laptop deploys)
 
 ## Phase 0 exits (from the plan)
 - [ ] All four products render live in the bench and respond to bench edits
