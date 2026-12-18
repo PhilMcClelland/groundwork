@@ -39,26 +39,28 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 - [x] Bench hardening (advisor, 2026-12-18): own Vite cache (`.gw-bench/cache`, the main checkouts' `.vite` was shared), child logs in `.gw-bench/logs` with exits and a TCP port check shown in Surfaces, branches fast-forwarded to main on start, sync writes only changed text, `gw` reads committed `main` snapshots (prints SHAs; `--working` for working copies), checks refuse keys Phil is tuning, `scripts/crittable-check.mjs`
 - [ ] Finding for the Snowlands review: a page-colour edit doesn't reach the price grid (rows paint their own opaque colours, `sl.table`)
 - [ ] Known gaps in portfolio Surfaces: `img/side/*` (not in git), Crittable vendor submodule, `/api/crit-token` (Worker only)
-- [ ] Write-back into product files on a branch (first run identical)
+- [ ] Write-back in place, on a branch per product (first run identical); draft PR for CI, never merged without Phil's word
 - [ ] Probe-theme run per product → drift filed (PR per product)
 - [x] Bookshelf dev fixture (stub in groundwork; see Surfaces)
+- [ ] Move the Bookshelf fixture into the Bookshelf repo (branch), so Phase 1 conformance runs in its CI
 - [ ] Snowlands stub coverage: decks, league, community, dashboard
 - [ ] Portfolio LCP baseline (headless, mobile throttling, median of 5)
-- [ ] Agent tooling PRs: AGENTS.md routers + tests, CSS token lint, raw-control lint (guard code → flag)
+- [ ] Agent tooling branches: contributor routers (Snowlands `AGENTS.md`; `CLAUDE.md` for Bookshelf, portfolio, Crittable) + router tests, CSS token lint, raw-control lint, contrast test. Each test is new guard code → brought to Phil with its diff
 - [ ] Crittable local branch: DTCG export from `export_design_system.js`, `--check` extension
 - [ ] Bench: Compare, Drift views
 
 ## Phase 0 exits (from the plan)
-- [ ] All four products render live in the bench and respond to overrides
+- [ ] All four products render live in the bench and respond to bench edits
 - [ ] Every product token in the inventory, mapped or with a reason (shared share is no longer a target under D0)
 - [ ] One bench edit per product → diff passing that product's own checks
 - [ ] First write-back: identical computed values (byte-identical source for Snowlands, Crittable)
 - [ ] Probe-theme results filed
 - [ ] Bookshelf dev library + Snowlands stub coverage render in bench
-- [ ] AGENTS.md tests + CSS token lint + raw-control lint in each product's gate
+- [ ] Router tests + CSS token lint + raw-control lint in each product's gate (on branches; Phil's OK per guard)
 - [ ] Contrast test per product, with allowlisted accepted misses
 
 ## Log
+- 2026-12-18: plan v2 (D0: shared components, per-product subsets/themes/semantics; web components over controllers; D5 MIT; no merges/deploys until Phil says, Snowlands and Bookshelf before portfolio). Crit v2 CLEAN after 3 rounds. Checked: PRs can't deploy (Bookshelf deploy job `if: push`; Snowlands deploy runs on `workflow_run` of main pushes only).
 - 2026-12-18: repo created; Phase 0 started on Phil's "giv'r".
 - 2026-12-18: Surfaces built on worktrees, not a proxy (DECISIONS). The e2e check caught two bugs: a trimmed `git status` line broke revert, and the bench read the main checkout's uncommitted `--a-mut:.68` while previewing main's `.7`.
 - 2026-12-18: part A built. Found and fixed: the CSS scanner dropped quoted text from selectors, so Bookshelf's dark block was missing; now guarded by expected sets.
