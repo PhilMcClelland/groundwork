@@ -72,6 +72,10 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
 - **Phil:** "you can make a suggestion for each of the others, yeah", then "y" to: Snowlands table rows read `var(--card)` / `var(--accent)` (no visual change); Bookshelf light `faint` `#8b948c` → `#808a82` (icons clear 3:1); Crittable `text-hint` takes `text-meta`'s value in both themes.
 - **Where:** made as bench edits, then branches from the bench worktree's diff: Snowlands `gw/wb-table-rows` (draft PR #1206), Bookshelf `gw/wb-faint` (draft PR #100), Crittable `gw/wb-text-hint` (local only; public repo). Portfolio's is `gw/retire-dim`. None merges until Phil says.
 
+## 2026-12-18: production moves on Phil's yes, not by his hand
+- **Phil:** "I don't mind doing as we've been, with my consent allowing promote rather than me running the command"
+- **So:** an agent may dispatch the portfolio promote, or a production rollback, once Phil has said yes to that commit in the conversation, quoting him in the command (`# phil-ok: "<his words>"`). The global promote-guard (mac-setup abb48fb) refuses it without that, and always refuses answering a pending deployment. No required reviewer on the `production` Environment. Applied on `gw/ci`.
+
 ## Open (Phil's)
 - **D3:** Crittable stays build-free.
 - **D4:** turn on the portfolio's drafted CI.
