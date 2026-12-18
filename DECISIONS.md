@@ -52,9 +52,11 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
 - **D4:** yes, turn on the portfolio's drafted CI, after checking whether the drafts (`design/ci-drafts/`, written 2026-11-26) need rework. The rework comes to him as a diff before anything is switched on; staging deploys from it still follow the cutover rule.
 - **Public:** `groundwork` goes public once it's mostly stable for a first cut. Until then it stays private.
 - **--dim:** fix the portfolio's `--dim` (3.3:1 on paper against 4.5). The value is still his OK under the portfolio's token rule; the proposal (`--a-dim` .5 → .62, one alpha on every ground) is a bench edit for him to look at.
-- **Still open:** D3 (he asked for more), and the `--dim` value.
+- **Still open:** D3 (he asked for more).
+- **--dim value (same day):** "yep, that dim fix works": `--a-dim` .5 → .62. Lands on a portfolio branch; deploys follow the cutover rule. He also asked why there's both a muted and a dim (proposal: retire `--dim`, below in Open).
 
 ## Open (Phil's)
+- **Portfolio --dim vs --mut:** retire `--dim` (its text uses go to `--mut`), or keep both? Proposed 2026-12-18.
 - **D3:** Crittable stays build-free.
 - **D4:** turn on the portfolio's drafted CI.
 - **Public or private:** whether `groundwork` ever goes public.

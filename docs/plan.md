@@ -398,7 +398,8 @@ These are code-derived hypotheses. Each is judged in Compare before it ships.
 - [x] D4: yes, after a check of whether the 2026-11-26 drafts need rework, brought to Phil as a diff (Phil, 2026-12-18). Until it's on, the portfolio's checks run in `build.mjs`.
 - [x] `groundwork` goes public once it's mostly stable for a first cut (Phil, 2026-12-18).
 - [ ] Bench: local only, or also a published read-only snapshot?
-- [ ] Portfolio `--dim` on paper is 3.3:1 against 4.5: fix approved (Phil, 2026-12-18); value proposed as `--a-dim` .62, awaiting his OK.
+- [x] Portfolio `--dim` on paper: `--a-dim` .62 (Phil, 2026-12-18: "yep, that dim fix works").
+- [ ] Portfolio: retire `--dim` into `--mut`? (Phil asked why both exist.)
 
 ## Sources
 - Code surveys and Fern summary: [data/surveys.md](surveys.md)
