@@ -393,12 +393,12 @@ These are code-derived hypotheses. Each is judged in Compare before it ships.
 - [x] D0: shared components, with per-product subsets, themes, semantics, domain models, and canonical compositions (Phil, 2026-12-18).
 - [x] Implementation route: native elements, controllers, anatomy CSS, light-DOM `gw-` web components, vendored copies (Phil, 2026-12-18: "That sounds right", then "yup" on web components).
 - [x] D5: Groundwork code may be vendored into crittablejs under MIT (Phil, 2026-12-18: "MIT's good."). Pushes to the public repo still wait for his OK.
-- [ ] Gate B: how Snowlands' Mantine dialogs, menus, and input dropdowns give way: family per surface (recommended), Mantine's `Portal` `target` (measured in Phase 1), or keep them.
+- [x] Gate B: family per surface (Phil, 2026-12-18: "gate B your recco").
 - [ ] D3: does Crittable stay build-free? (Recommend yes.)
-- [ ] D4: turn on the portfolio's drafted CI? It also turns on staging deploys. Until then, its checks run in `build.mjs`.
-- [ ] Should `groundwork` ever be public? (Recommend private until something earns a release; D5 is the first case.)
+- [x] D4: yes, after a check of whether the 2026-11-26 drafts need rework, brought to Phil as a diff (Phil, 2026-12-18). Until it's on, the portfolio's checks run in `build.mjs`.
+- [x] `groundwork` goes public once it's mostly stable for a first cut (Phil, 2026-12-18).
 - [ ] Bench: local only, or also a published read-only snapshot?
-- [ ] Portfolio `--dim` on paper is 3.3:1 against 4.5 (found in Phase 0).
+- [ ] Portfolio `--dim` on paper is 3.3:1 against 4.5: fix approved (Phil, 2026-12-18); value proposed as `--a-dim` .62, awaiting his OK.
 
 ## Sources
 - Code surveys and Fern summary: [data/surveys.md](surveys.md)

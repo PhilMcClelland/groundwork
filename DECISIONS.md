@@ -46,8 +46,15 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
 - **Covers:** the controllers and CSS Crittable adopts may live in the public crittablejs repo under its MIT licence.
 - **Does not cover:** pushing to crittablejs or tagging a release; each push to the public repo still waits for his OK, and cutover timing stays his.
 
+## 2026-12-18: Gate B, D4, public, and --dim
+- **Phil:** "gate B your recco, d3 say more, d4 consider if needs rework but yes, groundwork public eventually once it's mostly stable for a first cut, dim yep we should fix"
+- **Gate B:** Snowlands' Mantine dialogs, menus, and input dropdowns move as a family per surface, surface by surface (the recommendation).
+- **D4:** yes, turn on the portfolio's drafted CI, after checking whether the drafts (`design/ci-drafts/`, written 2026-11-26) need rework. The rework comes to him as a diff before anything is switched on; staging deploys from it still follow the cutover rule.
+- **Public:** `groundwork` goes public once it's mostly stable for a first cut. Until then it stays private.
+- **--dim:** fix the portfolio's `--dim` (3.3:1 on paper against 4.5). The value is still his OK under the portfolio's token rule; the proposal (`--a-dim` .5 → .62, one alpha on every ground) is a bench edit for him to look at.
+- **Still open:** D3 (he asked for more), and the `--dim` value.
+
 ## Open (Phil's)
-- **Gate B (reframed):** how Snowlands' Mantine dialogs, menus, and input dropdowns give way (family per surface, Mantine `Portal` `target`, or keep).
 - **D3:** Crittable stays build-free.
 - **D4:** turn on the portfolio's drafted CI.
 - **Public or private:** whether `groundwork` ever goes public.
