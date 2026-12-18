@@ -31,7 +31,9 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 - [ ] For Phil at end of Phase 0: `--dim` captions on paper are 3.3:1 (needs 4.5)
 
 ## Phase 0, product side (part B; branches/PRs, unmerged)
-- [ ] Bench proxy + Surfaces view (same-origin `/p/<product>/`)
+- [x] Surfaces view from bench worktrees (portfolio :8871, Crittable :8874); edits written by planWriteBack; `scripts/bench-e2e.mjs` covers edit → overlay → served file → revert → byte-identical restore
+- [ ] Snowlands and Bookshelf in Surfaces (need Vite worktree + fixtures)
+- [ ] Known gaps in portfolio Surfaces: `img/side/*` (not in git), Crittable vendor submodule, `/api/crit-token` (Worker only)
 - [ ] Write-back into product files on a branch (first run identical)
 - [ ] Probe-theme run per product → drift filed (PR per product)
 - [ ] Bookshelf dev fixture (check what the server reads first)
@@ -53,4 +55,5 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 
 ## Log
 - 2026-12-18: repo created; Phase 0 started on Phil's "giv'r".
+- 2026-12-18: Surfaces built on worktrees, not a proxy (DECISIONS). The e2e check caught two bugs: a trimmed `git status` line broke revert, and the bench read the main checkout's uncommitted `--a-mut:.68` while previewing main's `.7`.
 - 2026-12-18: part A built. Found and fixed: the CSS scanner dropped quoted text from selectors, so Bookshelf's dark block was missing; now guarded by expected sets.

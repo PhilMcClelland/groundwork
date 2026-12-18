@@ -6,18 +6,23 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PRODUCTS } from '../adapters/products.mjs';
+import { PRODUCTS, ADAPTERS, ROOTS } from '../adapters/products.mjs';
+import { toDtcg } from '../lib/emit.mjs';
 import { MODES } from '../lib/emit.mjs';
 import { classify, coverage, roles } from '../lib/map.mjs';
 import { contrastAll, roleValues } from '../lib/contrast.mjs';
 import { modesOf } from '../lib/color.mjs';
 import { withEdits, setEdit, loadEdits, saveEdits } from '../lib/edits.mjs';
 import { chainOf } from '../lib/chain.mjs';
+import { SERVE, ensureWorktree, sync, serve, stopAll, restore } from './worktrees.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PORT = +(process.argv[process.argv.indexOf('--port') + 1] || 0) || 8870;
 const tokFile = p => path.join(ROOT, 'tokens', `${p}.tokens.json`);
-const base = p => JSON.parse(fs.readFileSync(tokFile(p), 'utf8'));
+// A product with a bench worktree is read from it (the branch being previewed), never from the main checkout, whose
+// working copy other agents change without committing. The rest read the snapshot `gw read` wrote.
+const BASE = {};
+const base = p => BASE[p] ? structuredClone(BASE[p]) : JSON.parse(fs.readFileSync(tokFile(p), 'utf8'));
 const load = p => withEdits(p, base(p));
 const pairs = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'contract/pairs.json'), 'utf8')).pairs;
 
@@ -36,7 +41,7 @@ function state() {
       contrast: contrastAll(p, doc),
     };
   }
-  return { roles: roles(), pairs: pairs(), products };
+  return { roles: roles(), pairs: pairs(), products, surfaces: Object.fromEntries(Object.entries(SERVE).map(([p, v]) => [p, { port: v.port, pages: v.pages, sync: lastSync[p] }])) };
 }
 
 // role → the token key that supplies it in a mode (the latest set in the mode's order wins)
@@ -74,9 +79,19 @@ http.createServer(async (req, res) => {
     const POST = { '/__gw/edit': edit, '/__gw/revert': revert };
     if (req.method === 'POST' && POST[url.pathname]) {
       let body = ''; for await (const c of req) body += c;
-      POST[url.pathname](JSON.parse(body || '{}'));
+      const data = JSON.parse(body || '{}');
+      POST[url.pathname](data);
+      if (SERVE[data.product]) lastSync[data.product] = sync(data.product);
       return send(res, 200, state());
     }
     send(res, 404, { error: 'not found' });
   } catch (e) { send(res, 500, { error: String(e.message || e) }); }
 }).listen(PORT, '127.0.0.1', () => console.log(`bench: http://127.0.0.1:${PORT}/`));
+
+// bench worktrees for the products that serve statically; Snowlands and Bookshelf join once their fixtures exist
+const lastSync = {};
+if (!process.argv.includes('--no-surfaces')) for (const p of Object.keys(SERVE)) {
+  try { ROOTS[p] = ensureWorktree(p); restore(p); BASE[p] = toDtcg(p, ADAPTERS[p]()); lastSync[p] = sync(p); serve(p); console.log(`${p}: http://127.0.0.1:${SERVE[p].port}/ ${JSON.stringify(lastSync[p])}`); }
+  catch (e) { lastSync[p] = { error: String(e.message || e).split('\n')[0] }; console.log(`${p}: surfaces off: ${lastSync[p].error}`); }
+}
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { stopAll(); process.exit(0); });
