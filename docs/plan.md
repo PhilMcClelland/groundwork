@@ -246,14 +246,15 @@ Each phase has an exit criterion. Gates and decisions are Phil's.
 ### Phase 1: the core and the first components
 1. **Contracts and tests first.** Write the contracts and conformance tests for the three Phase 1 components (interactive element and hover target, overlay family, feedback). Run them against all four products as they are, before anything is built. That measured matrix is the baseline, and it replaces the survey matrix.
 2. **Build the core.** Controllers, anatomy CSS with token APIs, light-DOM elements, `define({ prefix })`, generated typings for React and Svelte, `gw vendor`, and `contract/adoption.json`. Components are tested in Groundwork against fixture pages (a plain page, a page inside a shadow root, a React 19 page, a Svelte 5 page, and a strict-CSP page) before any product adopts them.
-3. **Adopt, one product at a time, in its own PRs:**
-   - **Bookshelf first.** Svelte takes custom elements with no wrapper; it has the toast-from-dialog case the top-layer policy exists for; and its Bits UI dialog and popover are a contained swap. Its approved menus-on-a-shared-Popover (`surfaces.md:70`, PR #42) and toast-plus-inline-confirm pattern (`decisions.md`) carry over; each canonical that cites a replaced component is re-approved by Phil by name. Bookshelf deploys on merge to `main`, so each PR is built and checked locally first.
+3. **Adopt on branches, shown in the bench; cut over only on Phil's word.** Phil's rule (2026-12-18): nothing merges to a product's main or deploys to its normal site, portfolio staging included, until he says so, and he sees it working first. Each product's adoption is a branch whose worktree the bench serves, with its checks green. **Cutover** (merge and deploy) is a separate step per product, on his OK, in this order: Snowlands and Bookshelf, then the portfolio. Crittable's is under D5. Adoption order on branches:
+   - **Bookshelf first.** Svelte takes custom elements with no wrapper; it has the toast-from-dialog case the top-layer policy exists for; and its Bits UI dialog and popover are a contained swap. Its approved menus-on-a-shared-Popover (`surfaces.md:70`, PR #42) and toast-plus-inline-confirm pattern (`decisions.md`) carry over; each canonical that cites a replaced component is re-approved by Phil by name. Bookshelf deploys on merge to `main`, so its cutover PR is built and checked locally first.
    - **Snowlands second**, the React 19 proof. Interactive element and hover target first (its clickable divs, `CardNameLink`, its `title=` tooltips). Its overlays move only under Gate B.
-   - **Portfolio**: Dialog for the lightbox (which has no focus trap today) and Tooltip where hover lines need a touch path. Its allowlist and CSP hashes gain the vendored file. Staging first.
+   - **Portfolio**: Dialog for the lightbox (which has no focus trap today) and Tooltip where hover lines need a touch path. Its allowlist and CSP hashes gain the vendored file. It cuts over after Snowlands and Bookshelf, staging first.
    - **Crittable** waits for D5.
 4. Each product's `[component]` and `[visual]` rules for an adopted component move into Groundwork's docs for it (see For agents).
 - **Exit:**
-  - The suite runs green on each adopting product's touched surfaces, in its CI. For the portfolio, it runs from the bench on the desktop runner until D4 is decided.
+  - Each adopting product's branch runs in the bench with the suite green on its touched surfaces, in its CI (CI runs on branches; nothing merges).
+  - Cutover happens per product only on Phil's word, Snowlands and Bookshelf before the portfolio; it is not part of this exit. For the portfolio, it runs from the bench on the desktop runner until D4 is decided.
   - The baseline matrix, the after matrix, and `adoption.json` are kept in the bench.
   - Generated metadata exists for each Phase 1 component; `gw docs <component>` serves it, and a CI test fails when a component's source changes without its metadata being regenerated.
   - `gw vendor --check` runs in each adopting product's gate.
@@ -322,7 +323,7 @@ These are code-derived hypotheses. Each is judged in Compare before it ships.
 5. **Unchanged.** Snowlands stays dark-only (#1101) and Bookshelf keeps zero radius. They're theme values, which this system lets differ.
 
 ## Boundaries
-- **Product repos get branches and PRs only**, never a commit on a main checkout. Phase 0's bench works in its own worktrees.
+- **Product repos get branches and PRs only**, never a commit on a main checkout. Nothing merges to a product's main or deploys to its normal site (portfolio staging included) until Phil says so; cutover order is Snowlands and Bookshelf, then the portfolio. Phase 0's bench works in its own worktrees.
 - **persistablejs is out of scope** (cleanroom rule).
 - **Public repos** (crittablejs, skills-public): nothing is pushed without Phil's OK.
 - **Deploy gates set migration order:**

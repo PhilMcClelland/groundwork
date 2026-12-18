@@ -33,6 +33,10 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
   - Each product keeps its own product layer: product model, semantic tokens, object components (`<OfferPrice>`, `<Cover>`), and canonical compositions, approved per product.
   - Per product-design-context's layer tags: `[component]` and `[visual]` rules move up into Groundwork, where the components are shared; `[product]` rules stay in each product's design context.
 
+## 2026-12-18: nothing reaches product mains or sites until Phil says so; Snowlands and Bookshelf cut over before the portfolio
+- **Phil:** "nothing ships to main for those products / gets deployed on their normal sites until I say so. I want to see this working before the real cutover, and even then, snowlands and bookshelf before portfolio"
+- **Covers:** every product (Snowlands, Bookshelf, portfolio, Crittable). Adoption work lives on branches and is shown working in the bench (and its worktrees) first. Merging to a product's main, and deploying to its normal site (including portfolio staging), each wait for Phil's word per product. Cutover order: Snowlands and Bookshelf, then the portfolio. Crittable's timing is his call too (D5).
+
 ## Open (Phil's)
 - **Implementation route** for shared components across the four stacks (proposed, awaiting his OK).
 - **Gate B:** Snowlands and Mantine.
