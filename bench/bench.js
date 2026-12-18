@@ -13,7 +13,7 @@ async function api(path, body) {
 }
 const status = t => { $('#status').textContent = t; };
 
-async function refresh() { S = await api('/api/state'); render(); }
+async function refresh() { S = await api('/__gw/state'); render(); }
 
 function columns() { return PRODUCTS.flatMap(p => S.products[p].modes.map(m => ({ p, m }))); }
 
@@ -44,7 +44,7 @@ function viewRoles() {
         const row = key && P.rows.find(r => r.key === key);
         const resolved = P.roleValues[m][role];
         if (!row) { rows += '<td><span class="cell none">—</span></td>'; continue; }
-        rows += `<td><div class="cell${row.edited ? ' edited' : ''}" tabindex="0" role="button" data-p="${p}" data-key="${esc(key)}" data-type="${def.type}" title="${esc(p + ' · ' + key + (row.css !== resolved ? '\n' + row.css : '') + '\n' + row.description)}">${preview(def.type, resolved ?? row.css)}</div></td>`;
+        rows += `<td><div class="cell${row.edited ? ' edited' : ''}" tabindex="0" role="button" data-p="${p}" data-m="${esc(m)}" data-key="${esc(key)}" data-type="${def.type}" title="${esc(p + ' · ' + key + (row.css !== resolved ? '\n' + row.css : '') + '\n' + row.description)}">${preview(def.type, resolved ?? row.css)}</div></td>`;
       }
       rows += '</tr>';
     }
@@ -53,18 +53,24 @@ function viewRoles() {
   <div class="scroll"><table><thead><tr><th>Role</th><th>Why</th>${cols.map(c => `<th>${NAMES[c.p]} · ${esc(c.m)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
-function openEditor(cell) {
-  const p = cell.dataset.p, key = cell.dataset.key, type = cell.dataset.type;
-  const row = S.products[p].rows.find(r => r.key === key);
-  const isHex = /^#[0-9a-f]{6}$/i.test(row.css);
-  cell.outerHTML = `<form class="editor" data-p="${p}" data-key="${esc(key)}">
-    ${type === 'color' && isHex ? `<input type="color" value="${esc(row.css)}" aria-label="Pick colour">` : ''}
-    <input name="css" value="${esc(row.css)}" aria-label="${esc(key)}" autocomplete="off" spellcheck="false">
-    <button>Set</button><button type="button" data-cancel>Cancel</button></form>`;
-  const form = $(`form.editor[data-key="${CSS.escape(key)}"][data-p="${p}"]`);
-  const text = form.querySelector('[name=css]');
-  text.focus(); text.select();
-  form.querySelector('input[type=color]')?.addEventListener('input', e => { text.value = e.target.value; });
+// Edit at the source: follow var() to the token that really holds the value; an expression offers its inputs.
+async function openEditor(cell) {
+  const p = cell.dataset.p, key = cell.dataset.key, type = cell.dataset.type, mode = cell.dataset.m;
+  const ch = await api(`/__gw/chain?product=${p}&mode=${encodeURIComponent(mode)}&key=${encodeURIComponent(key)}`);
+  const rows = S.products[p].rows, rowOf = k => rows.find(r => r.key === k);
+  const targets = ch.inputs.length ? ch.inputs : [ch.target];
+  const field = k => { const r = rowOf(k); const hex = type === 'color' && /^#[0-9a-f]{6}$/i.test(r.css);
+    return `<form class="editor" data-p="${p}" data-key="${esc(k)}"><label class="val" style="max-width:none">${esc(k)}</label>
+      ${hex ? `<input type="color" value="${esc(r.css)}" aria-label="Pick colour for ${esc(k)}">` : ''}
+      <input name="css" value="${esc(r.css)}" aria-label="${esc(k)}" autocomplete="off" spellcheck="false">
+      <button>Set</button>${r.edited ? `<button type="button" data-revert="${esc(k)}">Revert</button>` : ''}</form>`; };
+  const path = ch.chain.length > 1 ? `<div class="why">${ch.chain.map(esc).join(' → ')}</div>` : '';
+  const expr = ch.inputs.length ? `<div class="why">${esc(rowOf(ch.target).css)}: edit its inputs</div>` : '';
+  const used = ch.usedBy.length ? `<div class="why">Also used by ${ch.usedBy.length}: ${ch.usedBy.slice(0, 6).map(esc).join(', ')}${ch.usedBy.length > 6 ? '…' : ''}</div>` : '';
+  cell.outerHTML = `<div class="editing">${path}${expr}${targets.map(field).join('')}${used}<button type="button" data-cancel>Done</button></div>`;
+  const first = document.querySelector('.editing [name=css]');
+  first?.focus(); first?.select();
+  for (const c of document.querySelectorAll('.editing input[type=color]')) c.addEventListener('input', e => { e.target.form.css.value = e.target.value; });
 }
 
 // ---- Contrast
@@ -124,24 +130,26 @@ function render() {
   for (const a of document.querySelectorAll('.tabs a')) { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
   $('#view').innerHTML = VIEWS[v]();
   const edited = PRODUCTS.reduce((n, p) => n + S.products[p].rows.filter(r => r.edited).length, 0);
-  status(edited ? `${edited} edited token${edited > 1 ? 's' : ''} (not written to any product)` : 'No edits');
+  const stale = PRODUCTS.reduce((n, p) => n + S.products[p].rows.filter(r => r.stale).length, 0);
+  status((edited ? `${edited} edited token${edited > 1 ? 's' : ''} (not written to any product)` : 'No edits') + (stale ? ` · ${stale} stale: the product changed since` : ''));
 }
 
 document.addEventListener('click', async e => {
   const cell = e.target.closest('.cell[data-key]');
   if (cell) return openEditor(cell);
   if (e.target.matches('[data-cancel]')) return render();
+  if (e.target.dataset.revert) { S = await api('/__gw/revert', { product: e.target.closest('form').dataset.p, key: e.target.dataset.revert }); return render(); }
 });
 document.addEventListener('keydown', e => {
   const cell = e.target.closest?.('.cell[data-key]');
   if (cell && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openEditor(cell); }
-  if (e.key === 'Escape' && e.target.closest('form.editor')) render();
+  if (e.key === 'Escape' && e.target.closest('.editing')) render();
 });
 document.addEventListener('submit', async e => {
   const form = e.target.closest('form.editor');
   if (!form) return;
   e.preventDefault();
-  try { S = await api('/api/edit', { product: form.dataset.p, key: form.dataset.key, css: form.css.value.trim() }); render(); }
+  try { S = await api('/__gw/edit', { product: form.dataset.p, key: form.dataset.key, css: form.css.value.trim() }); render(); }
   catch (err) { status('Not saved: ' + err.message); }
 });
 document.addEventListener('input', e => {

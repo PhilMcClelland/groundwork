@@ -26,3 +26,9 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
 - **D3:** Crittable stays build-free.
 - **D4:** turn on the portfolio's drafted CI.
 - **Public or private:** whether `groundwork` ever goes public.
+
+## 2026-12-18: bench edits are an overlay, applied by name
+Edits live in `tokens/<product>.edits.json` as `{from, to}` keyed by set.name, never in the generated DTCG. Write-back re-reads the target checkout and refuses where the source no longer says `from`. Why: offsets recorded from a moving main checkout would splice into the wrong text, and a re-read would wipe tuning (advisor, 2026-12-18).
+
+## 2026-12-18: a role is edited where its value is set
+The editor follows var() to the token that holds the value, and an expression's inputs are its controls. Why: replacing `var(--mantine-color-dark-7)` with a hex splits Snowlands' page from Mantine's body; the portfolio's greys are the ink at stepped alphas (`--a-*`), so a grey is tuned at its alpha.

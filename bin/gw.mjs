@@ -12,12 +12,15 @@ import { fileURLToPath } from 'node:url';
 import { ADAPTERS, PRODUCTS } from '../adapters/products.mjs';
 import { toDtcg, tokensOf, resolverFor } from '../lib/emit.mjs';
 import { roundtrip } from '../lib/roundtrip.mjs';
-import { coverage } from '../lib/map.mjs';
+import { coverage, binders } from '../lib/map.mjs';
+import { unread } from '../lib/unread.mjs';
+import { withEdits } from '../lib/edits.mjs';
+import { varsFor, resolve } from '../lib/color.mjs';
 import { contrastReport } from '../lib/contrast.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const tokFile = p => path.join(ROOT, 'tokens', `${p}.tokens.json`);
-export const loadDoc = p => JSON.parse(fs.readFileSync(tokFile(p), 'utf8'));
+export const loadDoc = p => withEdits(p, JSON.parse(fs.readFileSync(tokFile(p), 'utf8')));
 const [cmd = 'help', arg, q] = process.argv.slice(2);
 // every set each adapter must find: a renamed or missed block fails `gw read` instead of silently shrinking the product
 const EXPECT = { bookshelf: ['light', 'dark'], snowlands: ['tailwind', 'dark', 'mantine'], portfolio: ['base', 'phone', 'night', 'paper'], crittable: ['light', 'dark', 'base'] };
@@ -40,16 +43,23 @@ const commands = {
   },
   roundtrip() {
     for (const p of which) {
-      const r = roundtrip(p, loadDoc(p));
+      const r = roundtrip(p);
       console.log(`${p}: ${r.ok ? 'ok' : 'FAIL'}  identical=${r.identical} sentinels=${r.placed}/${r.total} typed-faithful=${r.typedOk}/${r.typed}`);
       for (const f of r.problems.slice(0, 15)) console.log('   ' + f);
       if (!r.ok) failed = true;
     }
   },
   map() {
+    const B = binders(PRODUCTS, loadDoc);
+    const multi = Object.values(B).filter(s => s.size >= 2).length, single = Object.entries(B).filter(([, s]) => s.size === 1);
+    console.log(`roles: ${Object.keys(B).length}  bound by 2+ products: ${multi}  by one (awaiting a second binder): ${single.length}  by none: ${Object.values(B).filter(s => !s.size).length}`);
     for (const p of which) {
       const c = coverage(p, loadDoc(p));
-      console.log(`${p}: tokens=${c.total} shared=${c.shared} namespaced=${c.namespaced} excluded=${c.excluded} unmapped=${c.unmapped.length} namespaced-without-reason=${c.noReason.length}  shared-share=${c.share}`);
+      const counted = c.rows.filter(r => r.kind !== 'excluded');
+      const cross = counted.filter(r => r.kind === 'shared' && B[r.role].size >= 2).length;
+      const noScale = counted.filter(r => r.x.kind !== 'role-scale');
+      const pc = (a, b) => b ? Math.round(100 * a / b) + '%' : 'n/a';
+      console.log(`${p}: tokens=${c.total} shared=${c.shared} namespaced=${c.namespaced} excluded=${c.excluded} unmapped=${c.unmapped.length} no-reason=${c.noReason.length}  shared=${c.share}  cross-product=${pc(cross, counted.length)}${noScale.length !== counted.length ? `  (Mantine shades collapsed: shared ${pc(noScale.filter(r => r.kind === 'shared').length, noScale.length)})` : ''}`);
       for (const u of c.unmapped.slice(0, 40)) console.log('   unmapped  ' + u);
       for (const u of c.noReason.slice(0, 20)) console.log('   no reason ' + u);
       if (c.unmapped.length || c.noReason.length) failed = true;
@@ -61,7 +71,30 @@ const commands = {
       if (!r) { console.log(`${p}: no pairs declared yet`); continue; }
       console.log(`${p}: ${r.pass}/${r.total} pairs pass  (${r.allowed} allowlisted misses)`);
       for (const f of r.failures) console.log('   FAIL ' + f);
+      for (const d of r.decisions) console.log('   DECIDE ' + d);
       if (r.failures.length) failed = true;
+    }
+  },
+  unread() {
+    for (const p of which) {
+      const groups = unread(p);
+      const missing = groups.filter(g => !g.reason);
+      console.log(`${p}: ${groups.reduce((n, g) => n + g.count, 0)} declarations not read, in ${groups.length} scopes, ${missing.length} without a reason`);
+      const local = groups.filter(g => !g.significant && !g.open && g.reason?.startsWith('component-local'));
+      console.log(`   component-local: ${local.reduce((n, g) => n + g.count, 0)} in ${local.length} scopes`);
+      for (const g of groups.filter(g => !local.includes(g))) console.log(`   ${g.open ? 'OPEN' : g.reason ? 'ok  ' : 'NO REASON'} ${g.scope} (${g.count}: ${g.sample.join(' ')})${g.reason ? ' : ' + g.reason : ''}`);
+      if (missing.length) failed = true;
+    }
+  },
+  invariants() {
+    const inv = JSON.parse(fs.readFileSync(path.join(ROOT, 'contract/invariants.json'), 'utf8'));
+    for (const p of which) for (const [a, b, why] of inv[p] || []) {
+      const doc = loadDoc(p), all = Object.fromEntries(Object.entries(doc).filter(([k]) => !k.startsWith('$')).flatMap(([set, g]) => Object.entries(g).map(([n, t]) => [`${set}.${n}`, t])));
+      const vars = varsFor(p, doc, Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'tokens', p + '.resolver.json'))).modes)[0]);
+      const va = resolve(all[a].$extensions['dev.groundwork'].css, vars).toLowerCase(), vb = resolve(all[b].$extensions['dev.groundwork'].css, vars).toLowerCase();
+      const ok = va === vb;
+      console.log(`${p}: ${ok ? 'ok  ' : 'FAIL'} ${a} = ${va}  ${b} = ${vb}  (${why})`);
+      if (!ok) failed = true;
     }
   },
   tokens() {
@@ -72,7 +105,7 @@ const commands = {
     }
   },
   check() {
-    for (const c of ['roundtrip', 'map', 'contrast']) { console.log(`— ${c}`); commands[c](); }
+    for (const c of ['roundtrip', 'map', 'contrast', 'unread', 'invariants']) { console.log(`— ${c}`); commands[c](); }
   },
   help() { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 9).join('\n')); },
 };

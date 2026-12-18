@@ -1,23 +1,24 @@
 #!/usr/bin/env node
 // The bench: a local sandbox for tuning the system against all four products. 127.0.0.1 only; nothing deploys.
 //   node bench/server.mjs [--port 8870]
-// Edits change tokens/<product>.tokens.json (the DTCG source); `gw` writes them back to a product on a branch.
+// Edits go to tokens/<product>.edits.json (an overlay; the generated DTCG never changes); `gw` writes them back on a branch.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ADAPTERS, PRODUCTS } from '../adapters/products.mjs';
-import { toDtcg, tokensOf, MODES } from '../lib/emit.mjs';
+import { PRODUCTS } from '../adapters/products.mjs';
+import { MODES } from '../lib/emit.mjs';
 import { classify, coverage, roles } from '../lib/map.mjs';
 import { contrastAll, roleValues } from '../lib/contrast.mjs';
 import { modesOf } from '../lib/color.mjs';
-import { typeOf, EXT } from '../lib/dtcg.mjs';
+import { withEdits, setEdit, loadEdits, saveEdits } from '../lib/edits.mjs';
+import { chainOf } from '../lib/chain.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PORT = +(process.argv[process.argv.indexOf('--port') + 1] || 0) || 8870;
 const tokFile = p => path.join(ROOT, 'tokens', `${p}.tokens.json`);
-const load = p => JSON.parse(fs.readFileSync(tokFile(p), 'utf8'));
-const save = (p, doc) => fs.writeFileSync(tokFile(p), JSON.stringify(doc, null, 2) + '\n');
+const base = p => JSON.parse(fs.readFileSync(tokFile(p), 'utf8'));
+const load = p => withEdits(p, base(p));
 const pairs = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'contract/pairs.json'), 'utf8')).pairs;
 
 function state() {
@@ -29,7 +30,7 @@ function state() {
     products[p] = {
       modes,
       coverage: { total: cov.total, shared: cov.shared, namespaced: cov.namespaced, excluded: cov.excluded, unmapped: cov.unmapped, share: cov.share },
-      rows: cov.rows.map(r => ({ key: r.key, set: r.set, name: r.name, kind: r.kind, role: r.role, onlyMode: r.onlyMode, ns: r.ns, reason: r.reason, css: r.x.css, description: r.token.$description || '', file: r.x.file, line: r.x.line, edited: !!r.x.edited })),
+      rows: cov.rows.map(r => ({ key: r.key, set: r.set, name: r.name, kind: r.kind, role: r.role, onlyMode: r.onlyMode, ns: r.ns, reason: r.reason, css: r.x.css, from: r.x.from, stale: !!r.x.stale, description: r.token.$description || '', file: r.x.file, line: r.x.line, edited: !!r.x.edited })),
       roleValues: Object.fromEntries(modes.map(m => [m, roleValues(p, doc, m)])),
       roleSources: Object.fromEntries(modes.map(m => [m, sourcesFor(cov.rows, MODES[p][m], m)])),
       contrast: contrastAll(p, doc),
@@ -45,24 +46,15 @@ function sourcesFor(rows, sets, mode) {
   return out;
 }
 
+// The bench edits where a value is really set: the end of the var() chain. An expression's inputs are its controls.
 function edit({ product, key, css }) {
-  const doc = load(product);
-  const t = tokensOf(doc).find(x => `${x.set}.${x.name}` === key || `${x.set}.${x.key}` === key);
+  const row = base(product);
+  const t = Object.entries(row).filter(([k]) => !k.startsWith('$')).flatMap(([set, g]) => Object.entries(g).map(([n, tok]) => [`${set}.${n}`, tok])).find(([k]) => k === key);
   if (!t) throw new Error('no token ' + key);
-  const x = t.token.$extensions[EXT];
-  if (x.original === undefined) x.original = x.css;
-  x.css = css; x.edited = css !== x.original;
-  if (!x.edited) delete x.original;
-  const ty = typeOf(css);
-  if (ty.$type) t.token.$type = ty.$type; else delete t.token.$type;
-  t.token.$value = ty.$value;
-  save(product, doc);
+  setEdit(product, key, css, t[1].$extensions['dev.groundwork'].css);
 }
-
-function reset({ product }) {
-  const doc = toDtcg(product, ADAPTERS[product]());
-  save(product, doc);
-}
+function chain({ product, mode, key }) { return chainOf(product, load(product), mode, key); }
+function revert({ product, key }) { const e = loadEdits(product); delete e[key]; saveEdits(product, e); }
 
 const send = (res, code, body, type = 'application/json') => { res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' }); res.end(typeof body === 'string' ? body : JSON.stringify(body)); };
 const STATIC = { '/': 'index.html', '/bench.js': 'bench.js', '/bench.css': 'bench.css' };
@@ -76,11 +68,13 @@ http.createServer(async (req, res) => {
       return send(res, 200, fs.readFileSync(path.join(ROOT, 'bench', f), 'utf8'), TYPES[f.split('.').pop()]);
     }
     if (url.pathname === '/favicon.ico') { res.writeHead(204); return res.end(); }
-    if (url.pathname === '/api/state') return send(res, 200, state());
-    if (req.method === 'POST' && (url.pathname === '/api/edit' || url.pathname === '/api/reset')) {
+    // the bench's own API sits under /__gw/ so it can never collide with a proxied product's /api/
+    if (url.pathname === '/__gw/state') return send(res, 200, state());
+    if (url.pathname === '/__gw/chain') return send(res, 200, chain(Object.fromEntries(url.searchParams)));
+    const POST = { '/__gw/edit': edit, '/__gw/revert': revert };
+    if (req.method === 'POST' && POST[url.pathname]) {
       let body = ''; for await (const c of req) body += c;
-      const data = JSON.parse(body || '{}');
-      (url.pathname === '/api/edit' ? edit : reset)(data);
+      POST[url.pathname](JSON.parse(body || '{}'));
       return send(res, 200, state());
     }
     send(res, 404, { error: 'not found' });

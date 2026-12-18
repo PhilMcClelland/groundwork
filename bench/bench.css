@@ -57,3 +57,8 @@ tr.group td{border-bottom:0;padding-top:22px;font-weight:650;font-size:13px}
 .filter input,.filter select{padding:5px 8px;border:1px solid var(--line-strong);border-radius:6px;background:var(--raised)}
 .empty{color:var(--mut);padding:40px 0}
 @media (prefers-reduced-motion:no-preference){.cell{transition:border-color .12s var(--ease)}}
+.editing{display:grid;gap:6px;padding:8px;border:1px solid var(--act);border-radius:8px;background:var(--raised);min-width:300px}
+.editing .editor{display:grid;grid-template-columns:1fr auto auto;gap:4px 6px}
+.editing .editor label{grid-column:1/-1;color:var(--mut)}
+.editing .editor input[name=css]{width:auto}
+.editing .why{max-width:none}

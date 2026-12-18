@@ -1,0 +1,10 @@
+{
+  "$description": "Values a product keeps equal in two places. An edit that splits them fails `gw check` instead of drifting. Each pair says where the product states the rule.",
+  "snowlands": [
+    ["mantine.mantine-positive-4", "dark.positive", "theme.ts: index 4 matches the CSS token of the same name"],
+    ["mantine.mantine-negative-4", "dark.negative", "theme.ts: index 4 matches the CSS token of the same name"],
+    ["mantine.mantine-warning-4", "dark.warning", "theme.ts: index 4 matches the CSS token of the same name"],
+    ["mantine.mantine-info-4", "dark.info", "theme.ts: index 4 matches the CSS token of the same name"],
+    ["mantine.mantine-ice-4", "dark.ice", "theme.ts: --ice in index.css is index 4"]
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "$description": "Product-level contrast questions the role pairs can't ask: text that sits on a product's own ground, or a role the shared pairs leave out. Each is reported with its ratio as a decision for the design owner, never as a pass, until a decision is recorded here.",
+  "portfolio": [
+    { "fg": "dim", "bg": "night", "mode": "night", "min": 4.5, "why": "--dim (.50 of the ink) sets 12.5px captions; ink.faint is outside the shared pairs", "source": "docs/surveys.md:116" },
+    { "fg": "dim", "bg": "street", "mode": "night", "min": 4.5, "why": "--dim captions over the landing's street sky", "source": "docs/surveys.md:116" },
+    { "fg": "dim", "bg": "g-ap", "mode": "night", "min": 4.5, "why": "--dim captions on the App Platform ground", "source": "docs/surveys.md:116" },
+    { "fg": "mut", "bg": "street", "mode": "night", "min": 4.5, "why": "muted body text over the street sky", "source": "docs/surveys.md:116" },
+    { "fg": "dim", "bg": "paper", "mode": "paper", "min": 4.5, "why": "--dim captions on a case page", "source": "docs/surveys.md:116" }
+  ]
+}

@@ -22,7 +22,13 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 - [x] Role contract draft 1 (`contract/roles.json`) + maps: 0 unmapped, every namespace has a reason. Shared share: Bookshelf 96%, Crittable 72%, portfolio 34%, Snowlands 30%
 - [x] `gw` CLI: read, roundtrip, map, contrast (role pairs, allowlist with sources), tokens, check
 - [x] Bench slice 1 (`node bench/server.mjs`, :8870): Roles (editable), Contrast, Coverage, Tokens
-- [ ] Advisor check before product branches
+- [x] Advisor check before product branches (2026-12-18). Its five points, done:
+  - [x] Write-back by overlay (`tokens/<p>.edits.json`, `{from,to}` by set.name): re-reads the target checkout, refuses a stale `from`; the round trip now runs through that same path
+  - [x] Editor edits where a value is set: follows var() chains (Snowlands page → Mantine dark-7), offers an expression's inputs (portfolio --mut → --night-i, --a-mut), shows what else uses it
+  - [x] `gw invariants`: Snowlands shade 4 = its CSS token (5 pairs)
+  - [x] `gw unread`: every unread custom property is component-local or has a reason; 3 open gaps (portfolio lightbox and on-light line alphas, pitch/base.css copy)
+  - [x] Honest numbers: binders per role (66 roles bound by 2+ products, 59 by one), cross-product share, Snowlands with Mantine shades collapsed (52%); colour-identical modes no longer double-count; portfolio product pairs (`contract/contrast-product.json`)
+- [ ] For Phil at end of Phase 0: `--dim` captions on paper are 3.3:1 (needs 4.5)
 
 ## Phase 0, product side (part B; branches/PRs, unmerged)
 - [ ] Bench proxy + Surfaces view (same-origin `/p/<product>/`)
