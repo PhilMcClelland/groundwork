@@ -68,6 +68,10 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
 - **4, Access on staging:** skipped for now; obscurity is enough. Read as covering the noindex backup too, since it was part of 4.
 - **Built on a branch** in portfolio-art-log; nothing merges or is switched on until he says. The setup only he can do (clips bucket and tokens, GitHub secrets and variables, runner registration) is listed for him.
 
+## 2026-12-18: first real write-backs, one per product
+- **Phil:** "you can make a suggestion for each of the others, yeah", then "y" to: Snowlands table rows read `var(--card)` / `var(--accent)` (no visual change); Bookshelf light `faint` `#8b948c` → `#808a82` (icons clear 3:1); Crittable `text-hint` takes `text-meta`'s value in both themes.
+- **Where:** made as bench edits, then branches from the bench worktree's diff: Snowlands `gw/wb-table-rows` (draft PR #1206), Bookshelf `gw/wb-faint` (draft PR #100), Crittable `gw/wb-text-hint` (local only; public repo). Portfolio's is `gw/retire-dim`. None merges until Phil says.
+
 ## Open (Phil's)
 - **D3:** Crittable stays build-free.
 - **D4:** turn on the portfolio's drafted CI.

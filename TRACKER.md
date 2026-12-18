@@ -39,7 +39,7 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 - [x] Bench hardening (advisor, 2026-12-18): own Vite cache (`.gw-bench/cache`, the main checkouts' `.vite` was shared), child logs in `.gw-bench/logs` with exits and a TCP port check shown in Surfaces, branches fast-forwarded to main on start, sync writes only changed text, `gw` reads committed `main` snapshots (prints SHAs; `--working` for working copies), checks refuse keys Phil is tuning, `scripts/crittable-check.mjs`
 - [ ] Finding for the Snowlands review: a page-colour edit doesn't reach the price grid (rows paint their own opaque colours, `sl.table`)
 - [ ] Known gaps in portfolio Surfaces: `img/side/*` (not in git), Crittable vendor submodule, `/api/crit-token` (Worker only)
-- [ ] Write-back in place, on a branch per product (first run identical); draft PR for CI, never merged without Phil's word
+- [x] Write-back on a branch per product: Snowlands draft PR #1206 (table rows → card/hover tokens, computed values identical), Bookshelf draft PR #100 (light faint 3:1), Crittable local `gw/wb-text-hint` (smoke + export `--check` ok), portfolio `gw/retire-dim`. Branches are made from the bench worktree's diff, so they carry exactly what planWriteBack wrote
 - [ ] Probe-theme run per product → drift filed (PR per product)
 - [x] Bookshelf dev fixture (stub in groundwork; see Surfaces)
 - [ ] Move the Bookshelf fixture into the Bookshelf repo (branch), so Phase 1 conformance runs in its CI
