@@ -66,7 +66,8 @@ async function openEditor(cell) {
       <button>Set</button>${r.edited ? `<button type="button" data-revert="${esc(k)}">Revert</button>` : ''}</form>`; };
   const path = ch.chain.length > 1 ? `<div class="why">${ch.chain.map(esc).join(' → ')}</div>` : '';
   const expr = ch.inputs.length ? `<div class="why">${esc(rowOf(ch.target).css)}: edit its inputs</div>` : '';
-  const used = ch.usedBy.length ? `<div class="why">Also used by ${ch.usedBy.length}: ${ch.usedBy.slice(0, 6).map(esc).join(', ')}${ch.usedBy.length > 6 ? '…' : ''}</div>` : '';
+  const used = (ch.usedBy.length ? `<div class="why">Tokens built from it: ${ch.usedBy.slice(0, 6).map(esc).join(', ')}${ch.usedBy.length > 6 ? '…' : ''}</div>` : '')
+    + (ch.sites ? `<div class="why">Used ${ch.sites.uses}× in ${ch.sites.files} source file${ch.sites.files === 1 ? '' : 's'}${ch.sites.top.length ? ': ' + ch.sites.top.map(t => esc(t.file.split('/').pop()) + ' ' + t.n).join(', ') : ''}${ch.sites.mantineInternal ? ', plus Mantine\'s own components (not countable)' : ''}</div>` : '');
   cell.outerHTML = `<div class="editing">${path}${expr}${targets.map(field).join('')}${used}<button type="button" data-cancel>Done</button></div>`;
   const first = document.querySelector('.editing [name=css]');
   first?.focus(); first?.select();
@@ -78,11 +79,11 @@ function viewContrast() {
   let html = `<h1>Contrast</h1><p class="lede">Role pairs from <code>contract/pairs.json</code>, checked in every product and mode where both roles are bound. Translucent values are composited over their ground. Accepted misses are allowlisted with their source and shown here, not hidden.</p>`;
   for (const p of PRODUCTS) {
     const rs = S.products[p].contrast;
-    const fails = rs.filter(r => !r.pass && !r.allowed).length;
-    html += `<h2>${NAMES[p]} <span class="pill">${rs.filter(r => r.pass).length}/${rs.length} pass${fails ? `, ${fails} failing` : ''}</span></h2><div class="scroll"><table><thead><tr><th>Mode</th><th>Text</th><th>On</th><th>Sample</th><th>Ratio</th><th>Needs</th><th>Result</th></tr></thead><tbody>`;
+    const fails = rs.filter(r => !r.pass && !r.allowed && !r.decision).length, calls = rs.filter(r => r.decision).length;
+    html += `<h2>${NAMES[p]} <span class="pill">${rs.filter(r => r.pass).length}/${rs.length} pass${fails ? `, ${fails} failing` : ''}${calls ? `, ${calls} for Phil` : ''}</span></h2><div class="scroll"><table><thead><tr><th>Mode</th><th>Text</th><th>On</th><th>Sample</th><th>Ratio</th><th>Needs</th><th>Result</th></tr></thead><tbody>`;
     for (const r of rs) {
       if (r.unreadable) { html += `<tr><td>${esc(r.mode)}</td><td>${esc(r.fgR)}</td><td>${esc(r.bgR)}</td><td colspan="4" class="allowed">can't read: ${esc(r.fgCss)} on ${esc(r.bgCss)}</td></tr>`; continue; }
-      const res = r.pass ? '<span class="pass">Pass</span>' : r.allowed ? `<span class="allowed" title="${esc(r.allowed)}">Accepted miss</span>` : '<span class="fail">Fails</span>';
+      const res = r.decision ? `<span class="allowed" title="${esc(r.note + ' (' + r.source + ')')}">Phil's call</span>` : r.pass ? '<span class="pass">Pass</span>' : r.allowed ? `<span class="allowed" title="${esc(r.allowed)}">Accepted miss</span>` : '<span class="fail">Fails</span>';
       html += `<tr><td>${esc(r.mode)}</td><td>${esc(r.fgR)}</td><td>${esc(r.bgR)}</td><td><span class="sample" style="color:${r.fg};background:${r.bg}">Aa</span></td><td>${r.ratio}</td><td>${r.min}</td><td>${res}</td></tr>`;
     }
     html += '</tbody></table></div>';

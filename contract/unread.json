@@ -1,19 +1,62 @@
 {
   "$description": "Declarations the adapters do not read, by scope regex, with the reason. A reason starting 'open:' is a known gap: reported by `gw unread`, listed in TRACKER, not a failure. Component-local variables (names no adapter reads, outside :root/html) need no entry.",
   "portfolio": {
-    "watch": ["portfolio-v3-local/pitch/base.css"],
+    "watch": [
+      "portfolio-v3-local/pitch/base.css"
+    ],
     "reasons": [
-      ["site\\.css :: \\.landing$", "rebinds --line to the ink at .09 on the landing: a per-surface line alpha, kept local (the pf.shade family)"],
-      ["site\\.css :: \\.case$|data-name=scroll\\] \\.name$|data-rail=gutter\\] \\.name$|\\.fx \\.name$", "scroll state (--q, --top): set per scene by scenes.js, excluded like the :root runtime set"],
-      ["site\\.css :: @media \\(max-width:899px\\) > :root$", "phone-only scale and seam geometry (--k, --voice, --seam-*): layout, the phone set's siblings"],
-      ["site\\.css :: @media \\(min-width:900px\\) > :root$", "desktop rail geometry (--rx, --col-x, --art-*): layout"],
-      ["lift@(996|1320)|\\[data-scene=app-platform\\],\\[data-scene=dev-dashboard\\]$|\\[data-scene=flow\\],\\[data-scene=side-projects\\]$", "per-scene lift offset: layout"],
-      ["data-rail=gutter\\] :is\\(\\.chapter,\\.end\\)$|data-comp\\] :is\\(\\.chapter,\\.end\\)$|data-rail=gutter\\] \\.lay-name$", "gutter-rail geometry for the cards layout: layout"],
-      ["data-rail=gutter\\]( :is|:not)", "rebinds the inks to the night or paper ground by var() for the gutter blurb; no values of its own, so edits reach it through the ground tokens"],
-      ["site\\.css :: :root$", "--lck: the padlock sprite as a data URI, an asset not a value"],
-      ["site\\.css :: \\.lightbox$", "open: rebinds the inks to night by var(), but with its own --line alpha (.14) and scrim ground #0a0a0c, which the bench can't reach yet"],
-      ["\\.rail\\.on-light$", "open: rebinds the inks to paper by var(), but with its own --line alpha (.16; paper's is .11)"],
-      ["pitch/base\\.css :: :root$", "open: a copy of the paper ground's role bindings for the pitch pages (--line at .14), not read; App Platform pitches won't follow bench edits to the line alpha until it is"]
+      [
+        "figure\\.win\\.win-light$",
+        "the light window frame drawn around a screenshot: it depicts another app's chrome, content not system"
+      ],
+      [
+        "html\\[data-cards\\](\\[data-ground=dark\\]|\\[data-rail=gutter\\])?$",
+        "open: token candidates. The cards layout's grounds are literals (#d8d5ce, #000, #141416) beside the read grounds"
+      ],
+      [
+        "site\\.css :: \\.landing$",
+        "rebinds --line to the ink at .09 on the landing: a per-surface line alpha, kept local (the pf.shade family)"
+      ],
+      [
+        "site\\.css :: \\.case$|data-name=scroll\\] \\.name$|data-rail=gutter\\] \\.name$|\\.fx \\.name$",
+        "scroll state (--q, --top): set per scene by scenes.js, excluded like the :root runtime set"
+      ],
+      [
+        "site\\.css :: @media \\(max-width:899px\\) > :root$",
+        "phone-only scale and seam geometry (--k, --voice, --seam-*): layout, the phone set's siblings"
+      ],
+      [
+        "site\\.css :: @media \\(min-width:900px\\) > :root$",
+        "desktop rail geometry (--rx, --col-x, --art-*): layout"
+      ],
+      [
+        "lift@(996|1320)|\\[data-scene=app-platform\\],\\[data-scene=dev-dashboard\\]$|\\[data-scene=flow\\],\\[data-scene=side-projects\\]$",
+        "per-scene lift offset: layout"
+      ],
+      [
+        "data-rail=gutter\\] :is\\(\\.chapter,\\.end\\)$|data-comp\\] :is\\(\\.chapter,\\.end\\)$|data-rail=gutter\\] \\.lay-name$",
+        "gutter-rail geometry for the cards layout: layout"
+      ],
+      [
+        "data-rail=gutter\\]( :is|:not)",
+        "rebinds the inks to the night or paper ground by var() for the gutter blurb; no values of its own, so edits reach it through the ground tokens"
+      ],
+      [
+        "site\\.css :: :root$",
+        "--lck: the padlock sprite as a data URI, an asset not a value"
+      ],
+      [
+        "site\\.css :: \\.lightbox$",
+        "open: rebinds the inks to night by var(), but with its own --line alpha (.14) and scrim ground #0a0a0c, which the bench can't reach yet"
+      ],
+      [
+        "\\.rail\\.on-light$",
+        "open: rebinds the inks to paper by var(), but with its own --line alpha (.16; paper's is .11)"
+      ],
+      [
+        "pitch/base\\.css :: :root$",
+        "open: a copy of the paper ground's role bindings for the pitch pages (--line at .14), not read; App Platform pitches won't follow bench edits to the line alpha until it is"
+      ]
     ]
   }
 }
