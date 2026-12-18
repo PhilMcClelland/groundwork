@@ -60,8 +60,15 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
 - **Covers:** every `var(--dim)` becomes `var(--mut)`; `--a-dim` and the `--dim` definitions go; `system.md` and `surfaces.md` say why. Supersedes the .62 value. The style-lint message change rides along in the same branch.
 - **Does not cover:** merging or deploying; branch `gw/retire-dim` (portfolio-art-log, 7e89856a) waits for his word, staging first.
 
+## 2026-12-18: D4, portfolio CI and deploys
+- **Phil:** "D4: deployments - suggest. I want promotion to be very intentional, and staging to be easy; tests: always desktop; access?; recco me", then, to the recommendation: "1 yes, 2 yes, 3 yes, 4 ah, skip for now. obscurity is enough for the moment"
+- **1, tests:** always on the desktop runner, on every PR and every push to `main`.
+- **2, staging:** CI on the desktop deploys every green push to `main` to staging through `deploy.sh`, plus a manual "preview this branch" dispatch. PRs never deploy.
+- **3, production:** only `promote.yml`, only the commit staging shows, gates re-run, through `deploy.sh`, behind a GitHub Environment with Phil as required reviewer (fallback if his plan lacks it: a laptop command only he runs). Agents never start or approve a promotion: a `CLAUDE.md` rule plus a hook that blocks it from agent sessions (guard code, approved here).
+- **4, Access on staging:** skipped for now; obscurity is enough. Read as covering the noindex backup too, since it was part of 4.
+- **Built on a branch** in portfolio-art-log; nothing merges or is switched on until he says. The setup only he can do (clips bucket and tokens, GitHub secrets and variables, runner registration) is listed for him.
+
 ## Open (Phil's)
-- **D4 rework** (`docs/d4-portfolio-ci.md`): switch on tests only first; staging (branch previews by hand, or `main` by CI), runner (desktop or hosted), Cloudflare Access on staging, production from CI or laptop; two guard-code changes. Found: staging is public and indexable today (checked 2026-12-18: `/` 302 to `/portfolio/`, `/portfolio/` 200, robots `Allow: /`, no `X-Robots-Tag`).
 - **D3:** Crittable stays build-free.
 - **D4:** turn on the portfolio's drafted CI.
 - **Public or private:** whether `groundwork` ever goes public.
