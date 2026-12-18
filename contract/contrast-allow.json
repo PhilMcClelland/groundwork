@@ -1,0 +1,7 @@
+{
+  "$description": "Accepted contrast misses, each with the decision that accepted it. The contrast test allows these by name and reports them; it never changes a value.",
+  "crittable": [
+    { "fg": "line.control", "bg": "surface.page", "mode": "dark", "source": "crittablejs spec/DECISIONS.md:270-275 (2026-11-24, kept): a field's edge is decoration around a control found by its label and placeholder" },
+    { "fg": "line.control", "bg": "surface.raised", "mode": "dark", "source": "crittablejs spec/DECISIONS.md:270-275 (2026-11-24, kept)" }
+  ]
+}

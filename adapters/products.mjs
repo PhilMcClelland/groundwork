@@ -87,7 +87,10 @@ export const ADAPTERS = {
       same(d.scope, [':root']) && d.end < firstRootEnd
         ? { set: 'night', kind: RUNTIME.has(d.name) ? 'runtime' : LAYOUT.has(d.name) ? 'layout' : 'role' }
         : null);
-    return tok.concat(siteEntries);
+    // the paper ground: case pages redeclare the ground's inks on <html> (site.css, PAPER)
+    const paper = cssEntries('portfolio', 'portfolio-v3-local/site.css', d =>
+      same(d.scope, ['html:has(> body.case)']) ? { set: 'paper', kind: 'role' } : null);
+    return tok.concat(siteEntries, paper);
   },
 
   crittable() {

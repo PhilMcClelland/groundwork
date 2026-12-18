@@ -2278,5 +2278,137 @@
         }
       }
     }
+  },
+  "paper": {
+    "bg": {
+      "$value": "{paper}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--paper)",
+          "file": "portfolio-v3-local/site.css",
+          "line": 395,
+          "start": 37254,
+          "end": 37266,
+          "scope": "html:has(> body.case)",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "ink": {
+      "$value": "{paper-ink}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--paper-ink)",
+          "file": "portfolio-v3-local/site.css",
+          "line": 395,
+          "start": 37273,
+          "end": 37289,
+          "scope": "html:has(> body.case)",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "i": {
+      "$value": "{paper-i}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--paper-i)",
+          "file": "portfolio-v3-local/site.css",
+          "line": 395,
+          "start": 37294,
+          "end": 37308,
+          "scope": "html:has(> body.case)",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "mut": {
+      "$type": "color",
+      "$value": "rgb(var(--i) / var(--a-mut))",
+      "$description": "the light grounds share one set of shades (the landing's light scenes; SCENES). Paper's were .6 and .45: muted text, the most-read on the site, was 4.49:1 and is 5.86:1",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgb(var(--i) / var(--a-mut))",
+          "file": "portfolio-v3-local/site.css",
+          "line": 396,
+          "start": 37318,
+          "end": 37346,
+          "scope": "html:has(> body.case)",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "dim": {
+      "$type": "color",
+      "$value": "rgb(var(--i) / var(--a-dim))",
+      "$description": "the light grounds share one set of shades (the landing's light scenes; SCENES). Paper's were .6 and .45: muted text, the most-read on the site, was 4.49:1 and is 5.86:1",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgb(var(--i) / var(--a-dim))",
+          "file": "portfolio-v3-local/site.css",
+          "line": 396,
+          "start": 37353,
+          "end": 37381,
+          "scope": "html:has(> body.case)",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "line": {
+      "$type": "color",
+      "$value": "rgb(var(--i) / .11)",
+      "$description": "the light grounds share one set of shades (the landing's light scenes; SCENES). Paper's were .6 and .45: muted text, the most-read on the site, was 4.49:1 and is 5.86:1",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "rgb(var(--i) / .11)",
+          "file": "portfolio-v3-local/site.css",
+          "line": 396,
+          "start": 37389,
+          "end": 37408,
+          "scope": "html:has(> body.case)",
+          "kind": "role",
+          "writer": "css",
+          "expression": true
+        }
+      }
+    },
+    "live": {
+      "$value": "{wine-paper}",
+      "$description": "the light grounds share one set of shades (the landing's light scenes; SCENES). Paper's were .6 and .45: muted text, the most-read on the site, was 4.49:1 and is 5.86:1",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--wine-paper)",
+          "file": "portfolio-v3-local/site.css",
+          "line": 398,
+          "start": 37617,
+          "end": 37634,
+          "scope": "html:has(> body.case)",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "live-hover": {
+      "$value": "{wine-paper-hover}",
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "var(--wine-paper-hover)",
+          "file": "portfolio-v3-local/site.css",
+          "line": 398,
+          "start": 37648,
+          "end": 37671,
+          "scope": "html:has(> body.case)",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    }
   }
 }

@@ -1,0 +1,19 @@
+{
+  "$description": "Contrast pairs, stated once at role level and checked in every product and mode where both roles are bound. A translucent value is composited over its ground (and that ground over surface.page). Accepted misses are allowlisted per product in contrast-allow.json, with their source. WCAG 2.2: 4.5 for text, 3 for non-text UI (1.4.11).",
+  "pairs": [
+    ["ink.strong", "surface.page", 4.5], ["ink.strong", "surface.raised", 4.5], ["ink.strong", "surface.sunken", 4.5], ["ink.strong", "surface.overlay", 4.5],
+    ["ink.strong", "surface.selected", 4.5, "selected rows still read"],
+    ["ink.body", "surface.page", 4.5], ["ink.body", "surface.raised", 4.5],
+    ["ink.muted", "surface.page", 4.5], ["ink.muted", "surface.raised", 4.5],
+    ["line.control", "surface.page", 3], ["line.control", "surface.raised", 3],
+    ["focus.ring", "surface.page", 3], ["focus.ring", "surface.raised", 3],
+    ["action.on-primary", "action.primary", 4.5],
+    ["accent.on-solid", "accent.solid", 4.5],
+    ["accent.ink", "surface.page", 4.5], ["accent.ink", "surface.raised", 4.5],
+    ["status.positive.ink", "surface.raised", 4.5], ["status.negative.ink", "surface.raised", 4.5],
+    ["status.warning.ink", "surface.raised", 4.5], ["status.info.ink", "surface.raised", 4.5],
+    ["status.negative.on-solid", "status.negative.solid", 4.5],
+    ["category.1-ink", "category.1", 4.5], ["category.2-ink", "category.2", 4.5], ["category.3-ink", "category.3", 4.5],
+    ["category.4-ink", "category.4", 4.5], ["category.5-ink", "category.5", 4.5], ["category.6-ink", "category.6", 4.5]
+  ]
+}

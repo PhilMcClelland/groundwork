@@ -3,12 +3,18 @@
   "sets": [
     "base",
     "phone",
-    "night"
+    "night",
+    "paper"
   ],
   "modes": {
     "night": [
       "base",
       "night"
+    ],
+    "paper": [
+      "base",
+      "night",
+      "paper"
     ],
     "night-phone": [
       "base",
