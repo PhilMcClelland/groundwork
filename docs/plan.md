@@ -1,39 +1,66 @@
 ---
 title: One component layer, four products: a cross-product design system (pitch and plan)
-status: estimate-v1
+status: estimate-v2
 started: 2026-12-18
 updated: 2026-12-18
-tags: [design-systems, agents, portfolio, snowlands, bookshelf, crittable, product-design-context, sandbox]
+tags: [design-systems, agents, portfolio, snowlands, bookshelf, crittable, product-design-context, sandbox, web-components]
 ---
 
 # One component layer, four products
 
-Working name: **Groundwork**. Follows [Design systems for agents](../2026-12-07-design-systems-for-agents/README.md). Evidence: [data/surveys.md](surveys.md) (five code surveys plus Fern's agent page). Crit rounds: [crit/](crit/).
+Working name: **Groundwork**. Follows [Design systems for agents](../2026-12-07-design-systems-for-agents/README.md). Evidence: [surveys.md](surveys.md) (five code surveys plus Fern's agent page). Crit rounds: [crit/](crit/). Version 1 of this plan (contracts first, shared code earned at Gate A) went through six crit rounds and is in git history; D0 replaced its central rule, so this is version 2.
 
 ## Question
 What is the path to a modern, high-polish design system whose component layer is a superset that serves the portfolio, Snowlands, Bookshelf, and Crittable (Crittable.js and crittable-shopify), while every other layer (tokens, expression, framework binding, browser floor, product model) can be swapped per product? It should come with a persistent sandbox for tuning, not a one-shot handoff. Reworking product UI is in scope when it makes the experience better.
 
 ## Current answer (the pitch)
 
-**Make the component layer a contract, not a codebase. Share code only where the contract proves the same thing failing twice.**
+**One shared component layer, built once. Each product adopts the subset it needs and brings its own theme, semantics, domain model, and canonical compositions.**
 
-Four products, four stacks: React 19 with Mantine, Svelte 5 with Bits UI, static pages behind a build allowlist and CSP hashes, and a zero-dependency, strict-CSP, shadow-DOM embed on other people's pages. Each already has a mature, product-specific system: role-named tokens, design-context docs (in `docs/design-context/`, `design/`, or `spec/`), approved canonicals, and checks. A shared JavaScript component library would have to cross every framework boundary and Crittable's page footprint. And on the evidence so far, most of the experience bugs the surveys found sit in one product each, inside components those products already own.
+Phil set this on 2026-12-18 (D0, `DECISIONS.md`): the products should stay different themes and different semantics, "but sharing the same underlying components, which we'll define", and "the different products can share different subsets of a component layer, but provide their own semantics / domain models / canonical compositions". Looking alike is a non-goal.
 
-So the component layer that serves all four is **a superset of component contracts**. Each contract names a component's anatomy (parts and slots), states, roles (what it's for and where it attaches), a token interface, and a behaviour and accessibility contract. Three things ship from it:
+That is product-design-context's stack with one layer moved upstream:
 
-1. **Shared CSS**: anatomy styles written only against role tokens, in a named cascade layer. Each product declares where that layer sits; Snowlands already places Mantine between Tailwind's layers, at `index.css:3`. Anatomy attributes use their own namespace (`data-gw-part`, `data-gw-state`), because Bits UI and others already emit `data-state`. Newer features (`@scope`, anchor positioning, relative colours, `light-dark()`) sit behind `@supports`, so the same file is valid on Crittable's 2023 floor. Crittable has no build step, so it takes shared CSS by hand-copying the rules it adopts into its `SKIN` string. The adopted rules are kept as a file inside the public crittablejs repo, the same way its DTCG token file is. Its CI checks the `SKIN` copy against that file. The bench, not Crittable's CI, flags when that file falls behind `groundwork`.
-2. **A conformance suite**: framework-neutral Playwright and axe tests (keyboard, focus return, touch path for hover, top-layer order, reduced motion, contrast of the token pairs actually used), run against each product's own implementation in each product's real pages.
-3. **Generated agent metadata**: roles, `use_instead`, and one-line whys, so agents pick the right component for the job (the evals pilot's clearest finding is that design systems don't carry component roles).
+| Who owns it | What | product-design-context tag |
+|---|---|---|
+| **Groundwork** | the component superset: behaviour, anatomy, states, accessibility, each component's token API, its conformance tests, and its generated agent metadata | `[component]`, `[visual]` |
+| **Each product** | which components it adopts; its semantic tokens and the theme that binds component tokens to them; its expression; its product model and object components (`<OfferPrice>`, `<Cover>`, `Pin`); its canonical compositions, approved by Phil per product | `[product]` |
 
-**Shared implementation is earned, not assumed.** A component gets one shared implementation, native-first, using popover, `<dialog>`, invoker commands, and anchor positioning, only when the conformance suite shows the same contract failing in two or more products and the shared fix costs less than the local ones. Gate A sets those numbers before Phase 1. If nothing earns it, the system is still whole: contracts, CSS, tokens, conformance, and the bench.
+Four products, four stacks: React 19 with Mantine, Svelte 5 with Bits UI, static pages behind a build allowlist and CSP hashes, and a zero-dependency, strict-CSP, shadow-DOM embed on other people's pages. So the shared layer is built on the web platform, not on a framework:
 
-**Everything else swaps per product:** token values (role names are shared), expression (shape, elevation, motion personality, density, signature pieces), framework binding, browser floor, and the product layer, which stays product-design-context's.
+1. **Native elements first.** `<dialog>`, `popover`, invoker commands, anchor positioning, `<button>`, form controls. The browser already does focus, the top layer, light dismiss, and form participation; shared code adds only what it lacks.
+2. **Behaviour controllers.** Plain ES modules that attach to elements someone else rendered: roving focus, typeahead, dismissal rules, the top-layer policy, positioning fallback. No framework, no build, no globals. They work in any root, including a shadow root.
+3. **Anatomy CSS.** Written only against each component's own token API (`--gw-menu-bg`, `--gw-dialog-radius`), in `@layer gw.components`. Newer CSS sits behind `@supports`.
+4. **Web components** as the way products use it: thin, light-DOM custom elements (`<gw-menu>`, `<gw-dialog>`) that upgrade markup the product wrote and run a controller on it. React 19 and Svelte 5 take custom elements natively; the portfolio's static pages use them as plain HTML.
+5. **Conformance tests and generated agent metadata** per component, run in each product's real pages.
 
-**The bench is where it lives.** It's a persistent local sandbox that renders the four products' real surfaces side by side. Phil can turn token and expression knobs across all of them at once, run the conformance suite, compare variants blind, and write edits back to each product's source as a diff that passes that product's own tests. It isn't a docs site. Because tuning never ends, the bench, not a document, is the deliverable.
+Crittable is the exception to (4): it may not register custom element names on a host page, and scoped registries aren't on its 2023 floor. It uses the controllers and CSS directly inside its own shadow root.
 
-**This reframing is Phil's call (D0).** "Component layer" here means contracts, shared CSS, and conformance tests, with each product keeping its own component code. Here's what that gives up: there is no single shared component library, and no shared native implementation, until Gate A earns one. The bleeding edge then lives in the CSS, which uses cascade layers, `light-dark()`, relative colours, container queries, and anchor positioning behind `@supports`, and in the bench and the agent harness. The alternative is to commit to shared native components now, accepting the cross-framework and page-footprint costs the crit rounds found. Recommendation: the contract framing.
+**Themes and semantics are the swap.** A component reads only its own tokens. Each product's theme binds them from its own semantic tokens, under its own names: Bookshelf's `--gw-menu-bg` comes from its paper surface, Snowlands' from a Mantine dark shade. Nothing forces a shared role vocabulary.
 
-Why this beats "share tokens and tooling only": it *is* that alternative, plus the two things the alternative leaves out. One is a shared definition of what each component must do, checked by machine in every product. The other is a rule for when duplicated behaviour becomes shared code. Phase 0 delivers the alternative whole. Phases 1 and 2 add the contract layer and let data decide on shared code.
+**The bench is where it lives.** A persistent local sandbox renders the four products' real surfaces side by side from their own git worktrees. Phil tunes token and expression values per product, runs conformance, compares variants blind, and writes edits back to each product's source as a diff that passes that product's own tests. Because tuning never ends, the bench, not a document, is the deliverable. Phase 0 built it.
+
+## Why web components, and where they stop
+
+Asked by Phil, 2026-12-18 ("webcomponents?"). Yes, as the product-facing form, over controllers that do the work. The reasons, and the limits:
+
+- **One implementation reaches three stacks without wrappers.** React 19 passes properties to custom elements and listens to their events; Svelte 5 does too; the portfolio writes them as HTML. A framework-specific library would need a binding per stack.
+- **Light DOM, not shadow DOM, for anything that wraps product content.** Menus, dialogs, fields, and tables hold the product's own markup. In light DOM:
+  - ARIA ID references (`aria-labelledby`, `aria-controls`, `for`) work. Across a shadow boundary they don't: Reference Target, the fix, had a Chromium intent to ship in June 2026 and isn't on every product's floor (unverified past that).
+  - The product's CSS, and its semantic classes, still reach its own content.
+  - Form controls stay in the product's `<form>`.
+  - Static and server-rendered HTML shows before the script runs, so the portfolio's LCP doesn't wait on an upgrade.
+- **Shadow DOM only for leaf components that own all of their content** (the toast region's chrome, the media player's controls). Theming still works there, because custom properties inherit through the boundary: the token API is the theme API in both cases.
+- **The light-DOM rule that makes it safe with frameworks:** an element never creates, moves, removes, or reorders children React or Svelte own. It sets only the attributes it owns (`data-gw-state`, and the ARIA attributes its contract lists). A conformance test re-renders the host around it.
+- **No side-effect registration.** A product calls `define({ prefix })` once, so a second copy or a host page's own elements can't collide.
+- **Where they don't fit:**
+  - Crittable, as above: controllers and CSS only.
+  - Virtualised tables. A virtualiser owns its rows, which breaks the light-DOM rule. Ledger ships as CSS plus a controller for header pairing and column measuring; the product's virtualiser (TanStack in Snowlands) keeps the rows.
+  - Anything where a native element already does the whole job. A plain `<button>` styled by anatomy CSS needs no custom element.
+
+**Distribution: vendored, versioned copies.** `gw vendor <product>` writes a tagged release into the product (`vendor/groundwork/`, with its version), and `gw vendor --check` in the product's gate fails if the copy was edited or doesn't match its tag. Why not a package: `groundwork` is private, and Bookshelf builds inside Docker on the NAS from an rsync of its repo, so a git dependency would need credentials in that build. A vendored copy also means the portfolio's allowlist and CSP hashes see a fixed file, and Crittable can check its copy the way it already checks its token export. Vendoring into crittablejs publishes that code under Crittable's MIT licence: Phil's call (D5).
+
+**Each component declares its browser floor.** A product adopts a component only if the component works on the product's floor, and a test enforces it. Popover reached Firefox in 125 (April 2024), so on Crittable's 2023 floor the overlay controllers need their non-popover path or Crittable doesn't adopt them.
 
 ## What the surveys found
 
@@ -51,7 +78,7 @@ Code-derived only; nobody ran a build or looked at a screen. Detail and file:lin
 | Destructive action confirms inline | | | | (crittable-shopify admin, Polaris: outside) | 0 in-system |
 | Contrast of used pairs | `--dim` unchecked on two grounds | tag hexes unchecked | | accepted misses (DECISIONS:270) | 2-3 (token layer) |
 
-Read honestly: the cross-product failures are about **contracts and tokens** (interactive elements, touch paths, motion, contrast), which shared CSS, tokens, and a conformance suite fix. None of them yet proves a shared JavaScript component is needed. That's why shared implementation is gated.
+Read under D0: this matrix no longer decides *whether* to share; it orders the work. Interactive element, hover target, and overlays fail in more than one product, so they come first, and one shared fix lands in each adopting product. Motion and contrast are token-layer failures, which each product's theme and the bound-pair contrast tests cover.
 
 **Bugs to fix regardless** (single-product; each through its product's normal flow, none waits on this plan):
 - Bookshelf: cover-picker selection never shows (`BookEditForm.svelte:184`); Continue reading loads full covers into thumbs (`CurrentlyReading.svelte:87,128`); MiniPlayer cover is unversioned.
@@ -61,17 +88,17 @@ Read honestly: the cross-product failures are about **contracts and tokens** (in
 
 ## The layers
 
-Bottom to top. **Fixed** means one shared definition; **swaps** means each product brings its own.
+Bottom to top. **Shared** means one definition in Groundwork; **per product** means each product brings its own.
 
-| Layer | Fixed or swaps | What it holds |
+| Layer | Shared or per product | What it holds |
 |---|---|---|
-| L0 Browser floor | swaps | which features may be assumed. Snowlands: current evergreen. Bookshelf: evergreen, plus the e-ink reader if that rework goes ahead (no animation, no translucency). Portfolio: Baseline widely available, with newly available features as enhancements. Crittable: its stated floor, "a browser from 2023 or later" (`docs/page-footprint.md:3`) |
-| L1 Behaviour contract | fixed | what a component must do, written as conformance tests: keyboard model, focus return, light dismiss, touch path, **top-layer policy**, reduced motion |
-| L2 Component contracts | fixed (superset) | anatomy, states, roles, token interface, a11y contract, generated metadata; shared CSS per contract |
-| L3 Tokens | names fixed, values swap | DTCG 2025.10 source, resolver for mode, density, and contrast; product-only roles in declared namespaces |
-| L4 Expression | swaps | elevation style, shape language, motion personality, density, focus-ring shape, type pairing |
-| L5 Product | per product | product types, object components (`OfferPrice`, `Cover`, `Pin`), canonicals, design-context docs |
-| Implementation and binding | per product by default | Mantine, Bits UI, hand-written vanilla, and Crittable's own builders, each conforming to L1 and L2. Shared native implementation only when earned (Gate A) |
+| L0 Browser floor | per product | which features may be assumed. Snowlands: current evergreen. Bookshelf: evergreen, plus the e-ink reader if that rework goes ahead (no animation, no translucency). Portfolio: Baseline widely available, with newly available features as enhancements. Crittable: its stated floor, "a browser from 2023 or later" (`docs/page-footprint.md:3`) |
+| L1 Behaviour contract | shared | what a component must do, written as conformance tests: keyboard model, focus return, light dismiss, touch path, **top-layer policy**, reduced motion |
+| L2 Components | shared (superset); adopted per product | controllers, anatomy CSS, light-DOM elements, each component's token API, its floor, generated metadata |
+| L3 Tokens | per product | each product's semantic tokens, its theme (the binding from its semantic tokens to the component tokens it adopts), and its modes. DTCG 2025.10 source with a resolver |
+| L4 Expression | per product | elevation style, shape language, motion personality, density, focus-ring shape, type pairing |
+| L5 Product | per product | product model, object components built from shared ones, canonical compositions, design-context docs |
+| Framework binding | per product | React 19, Svelte 5, static HTML, Crittable's builders. Only typings are generated per binding (JSX intrinsic elements for React, Svelte element types) |
 
 **Outside the system:** crittable-shopify's admin is Polaris and stays Polaris. It shares the product model and the words (note, Resolve, Reopen), not components or tokens.
 
@@ -99,59 +126,45 @@ The policy has to be explicit because a native modal `<dialog>` makes everything
 
 The conformance tests are those six outcomes. The menu test matters for Gate B, because Mantine portals to `<body>`.
 
-### L2: the contract superset, triaged
+### L2: the component superset
 
-Inventory comes from the surveys, not a generic atom list. Triage uses product-design-context's terms: accelerators get contracts; differentiators stay product-side; diluters get cut.
+The superset is what any product needs that isn't about a product object. Order comes from the survey matrix above: what fails in more than one product goes first, because one fix lands in each.
 
-**Accelerators (contracts, in priority order):**
-1. **Interactive element and hover target.** Every clickable thing is a real control. Every hover reveal has a touch path and a keyboard path. Highest cross-product count (2 each).
-2. **Overlay family.** Popover, Menu, Tooltip, Dialog, Sheet, under the top-layer policy.
-3. **Feedback.** Toast (with an optional action such as Undo), and InlineConfirm. The inline confirm is already approved in Bookshelf and Crittable; Undo exists in Snowlands and Crittable. The contract codifies these, and a product opts into Undo.
-4. **Relationship layout.** Ledger (aligned columns with header pairing; virtualisation and row height as props; phone expansion), ExpandRow, IndexRow, and spacing by meaning. Snowlands has four table systems; Bookshelf's admin pages use ad-hoc boxed rows.
-5. **Media.** Image with fallback, Lightbox, MediaPlayer (poster swap, in-view play, reduced motion).
-6. **Input and chrome.** Field, Select, Facet panel, Button roles, Icon registry, EmptyState, Skeleton, Focus ring (its shape comes from L4).
+**Phase 1 components:**
+1. **Interactive element and hover target.** Button and link anatomy on native elements (CSS only, no custom element). Tooltip and Toggletip, where every hover reveal has a touch path and a keyboard path. Replaces Snowlands' `title=` tooltips and its clickable divs, and Bookshelf's.
+2. **Overlay family.** Popover, Menu, Dialog, Sheet, under the top-layer policy.
+3. **Feedback.** Toast region (an action such as Undo is opt-in per product) and InlineConfirm. Bookshelf and Crittable already have the inline confirm approved; Undo exists in Snowlands and Crittable.
 
-**Differentiators (stay in L5):**
-- Snowlands: store price cell, mana symbols (as labelled SVG, replacing emoji), sparkline.
-- Bookshelf: Cover, stamp, cover flight, reader.
+**Later components:**
+4. **Relationship layout** (Phase 2). Ledger (aligned columns with header pairing, measured columns, phone expansion; virtualisation stays the product's), ExpandRow, IndexRow, and spacing by meaning. Per product-design-context's conviction 2, these are the easy path, so a list doesn't default to cards. There is no Card component; a product that needs a box around one actionable thing writes that composition as a canonical.
+5. **Media** (Phase 2). Image with fallback, Lightbox, MediaPlayer (poster swap, in-view play, reduced motion).
+6. **Input and chrome** (as products need them). Field, Select, Facet panel, Icon registry, EmptyState, Skeleton, Focus ring (its shape comes from L4).
+
+**What stays in each product (its differentiators and object components):**
+- Snowlands: store price cell, mana symbols (as labelled SVG, replacing emoji), sparkline, `OfferPrice`.
+- Bookshelf: Cover (built on Image with fallback), stamp, cover flight, reader.
 - Crittable: pin, bubble, mark critter, faces.
 - Portfolio: sign scene, sprite, margin notes, case lock, motifs.
 
-**Diluters (cut as each product is touched):**
-- Snowlands: the second type scale, the second skeleton, `UIElementsPage.tsx` (the bench replaces it), and the Paper sheen.
-- Portfolio: the `pitch/*` copies of site styles; dead `scenes.js`, `phil-walk.js`, and `.way`.
-- Bookshelf: three Plex Mono weights for one stamp.
+**Rules for the superset:**
+- **Nothing in it is named for a product object.** If a component has to know what an Offer or a Book is, it belongs to that product.
+- **Entry.** A component enters when a product needs it and Phil approves its contract by name. The proposal says which products are expected to adopt it, and why it isn't product-specific. A component one product needs today is fine, if it passes the product-object rule; it's usually built in that product first, as a canonical, then promoted. `gw gap` records the "nothing fits" events that suggest candidates.
+- **Adoption is per product, per component, and recorded** in `contract/adoption.json`: adopted (with the version), planned, or not adopted with a reason. The bench shows it. A product is never asked to adopt for uniformity's sake.
+- **Versioned.** Groundwork releases are semver tags. A product moves to a new version in its own PR, which runs conformance on its surfaces and `check_design_context.py --ack` for every canonical that cites a changed component.
+- **Removal.** A component no product adopts for two releases is deprecated, then removed.
 
-**Rules for any shared implementation** (if Gate A earns one):
-- Light-DOM custom elements never add, remove, or reorder children that React or Svelte own. A conformance test re-renders the host around them.
-- Nothing registers a global custom element name on a host page through Crittable. Crittable takes contracts, tokens, expression, and CSS only, and keeps its own builders and configurable `tagName`.
+### L3: tokens and themes
 
-### L3: the token contract
-
-- **Source and outputs.** The source is DTCG 2025.10 JSON, with the resolver module for mode, density, and contrast. Generated outputs: CSS custom properties, TS and Svelte types, a JSON index for agents, and a one-line why per token.
-- **Role names are the shared contract; values are per product.** The contract is tested against all four identities at once:
-  - Bookshelf: zero radius, hard offset shadows.
-  - Snowlands: dark-only zinc and ice.
-  - Crittable: on-page marks that never theme.
-  - Portfolio: night and paper grounds.
-
-  Product-only roles live in declared namespaces (`sl.*`, `bs.*`, `cm.*`, `pf.*`).
-- **Measure.** Every product token maps to a shared role or a declared namespace, with zero left unmapped. Unmappable ones are open questions, not forced fits.
-- **Role groups:**
-  - surface, ink, and line ladders
-  - status, plus each product's selection colour
-  - on-solid and scrim
-  - space by meaning (related, group, section)
-  - type by role
-  - radius by role (control, container, object)
-  - elevation by role
-  - motion by job (enter, exit, feedback, lift), as duration and easing pairs
-- **Fixed by declaration.** A token a product doesn't let anyone theme is declared fixed, not left out. That is how Crittable's "hosts can't theme" survives.
-- **Why it matters.** The evals pilot's accessibility finding was that contrast failures came from a system's theme defaults, which argues for exactly this layer.
+- **Component token APIs are the only shared names.** Each component's anatomy CSS reads only `--gw-<component>-<property>` (for example `--gw-menu-bg`, `--gw-menu-item-bg-hover`, `--gw-dialog-radius`, `--gw-toast-enter`). Each has a default in system colours and plain values, so an unthemed component is still readable, and the defaults never look like any one product.
+- **Each product's theme binds them**, in one generated file per product, from its own semantic tokens. The theme source is DTCG in the product (the same files Phase 0's write-back edits), and the bench edits both semantic values and bindings. Bookshelf binds menus to its paper surface and zero radius; Snowlands to Mantine's dark shades; Crittable fixes them, so hosts still can't theme it (fixed bindings are declared, not left out).
+- **A lint per product fails** when an adopted component has an unbound token whose default would show, and when the theme binds a component token to a raw value instead of one of the product's semantic tokens.
+- **Contrast is tested on bound pairs.** For every adopted component, each text-on-ground pair its contract lists is resolved through the product's binding and checked in each of the product's modes. Phase 0's contrast tooling already resolves products' tokens per mode; it gains the component pairs.
+- **The Phase 0 role map stays, as an inventory.** The ~125 roles describe what each product has and help draft bindings; they are not a vocabulary products must adopt. The "shared share" figures stop being a target.
+- **Why it matters.** The evals pilot found contrast failures came from a system's theme defaults. Here every pair a component draws is checked through the product's actual theme.
 
 ### L4: expression
 
-Expression is what makes two products on the same contracts feel like two products:
+Expression is what makes two products on the same components feel like two products:
 - **Elevation.** Hard offset, soft, or none.
 - **Shape.** Square; 6px controls and 10px containers; or one sharp corner pointing at the anchor.
 - **Motion personality.** Bookshelf's one curve, Crittable's "only the mark acts", the portfolio's strong ease-out on cursor entry.
@@ -161,41 +174,38 @@ It's implemented as token sets plus one small `@layer gw.expression` stylesheet 
 
 ## The bench (the sandbox)
 
-The bench is Phase 0's main deliverable, and it stays where the system gets tuned for as long as the system exists. Its centre of gravity is real product surfaces, not isolated specimens.
+The bench is Phase 0's main deliverable, and it stays where the system gets tuned for as long as the system exists. Its centre of gravity is real product surfaces, not isolated specimens. As built (Phase 0, `DECISIONS.md` "bench worktrees"):
 
-- **Where.** A new private repo, `groundwork`, holding the system source and the bench, served at 127.0.0.1. It has no deploy hooks.
-- **Surfaces.** Each product's real pages, live, side by side:
+- **Where.** The private `groundwork` repo, served at 127.0.0.1:8870. No deploy hooks.
+- **Surfaces.** Each product's real pages, live, from its own git worktree (`.gw-bench/<product>`, branch `gw/bench-<product>`, never committed), served by the product's own dev server:
   - Snowlands on its stub backend (never the real scrapers).
-  - Bookshelf with dev books.
-  - Crittable's `sample/states.html`, which shows every glossary state.
-  - The portfolio's local build.
+  - Bookshelf against a fixture library of public-domain books.
+  - Crittable's docs page.
+  - The portfolio's local pages.
 
-  A dev-only bench client in each product applies token and expression overrides over `postMessage`. Where the client lives:
-  - **Crittable:** only in `sample/`, never in `pinwall.js`, so it can't become a host theming path.
-  - **Portfolio:** outside the build allowlist and CSP hashes.
-  - **Snowlands and Bookshelf:** stripped from production builds, with a test proving it. Bookshelf deploys when a branch merges to `main`, so check locally before merging.
-- **Components.** Every contract × product × state × density. Each is rendered from the product's own real components, never hand-drawn specimens: Snowlands' hand-made specimen page drifted, and Crittable's builder-rendered one didn't.
-- **Tokens.** Values can be edited per product and mode. A live contrast matrix covers every token pair the components use. A probe-theme mode makes every role a loud, unique colour, so raw values that ignore the system stand out.
-- **Conformance.** Runs the L1 and L2 suite against each product's surfaces and shows the behaviour × product matrix live. This replaces the survey-derived matrix above with measured data.
+  A bench edit is written into the worktree by the same code a real write-back uses, so what Phil sees is what would ship. Vite products update live; static ones on reload.
+- **Components.** Every component × adopting product × state × density, rendered inside each product's real pages and theme, never as hand-drawn specimens: Snowlands' hand-made specimen page drifted, and Crittable's builder-rendered one didn't. Not-adopted cells show the reason from `adoption.json`.
+- **Tokens.** Values and bindings can be edited per product and mode. A live contrast matrix covers every bound pair. A probe-theme mode makes every token a loud, unique colour, so raw values that ignore the system stand out.
+- **Conformance.** Runs the L1 and L2 suite against each product's surfaces and shows the component × product matrix live, before and after adoption.
 - **Compare.** A blind A/B of two variants on the same surface, with Phil's choices recorded to a file. "Better" means Phil's blind picks plus deterministic checks, never a model judge: in the evals pilot the model judge disagreed with the designer, κ 0.08.
-- **Write-back.** An edit becomes a diff on a branch in the product's repo, in that product's own token file. Nothing auto-merges.
-- **Drift.** product-design-context's existing `check_design_context.py --ack` covers canonicals. For tokens and contracts, the same script gains fingerprints of each source, borrowed from Fern. One mechanism, not two. A change names the docs and canonicals it affects and needs an explicit `ack`. Formatting alone never counts.
-- **Notes.** Crittable is embedded in the bench, so tuning notes pin onto the surface they're about. The bench reverse-proxies each product's dev server under its own origin. Crittable reaches same-origin frames only, so the product frames have to be same-origin for notes to land in them.
-- **Agents.** Agents use the same sources through a small CLI (`gw tokens`, `gw docs <contract>`, `gw check`, `gw gap`), not the bench UI.
+- **Write-back.** An edit becomes a diff on a branch in the product's repo, in that product's own token or theme file. Nothing auto-merges.
+- **Drift.** product-design-context's `check_design_context.py --ack` covers canonicals. For tokens, bindings, and components, the same script gains fingerprints of each source, borrowed from Fern. One mechanism, not two. A change names the docs and canonicals it affects and needs an explicit `ack`. Formatting alone never counts.
+- **Agents.** Agents use the same sources through a small CLI (`gw tokens`, `gw docs <component>`, `gw check`, `gw gap`, `gw vendor`), not the bench UI.
 
 ## For agents
 
-- **Generated metadata, never hand-written.** Per contract: parts, states, roles, `use_instead`, the a11y contract, and whys, emitted as JSON plus short markdown. Fern's work and Sam Rose's harness work agree on this.
-- **Router file.** An `AGENTS.md` per product under 60 lines, CI-tested for length, the line "not done until checks pass", and that every path exists. Add hallucination redirects, for example "`Card` is not a component here. Use `IndexRow` or the product's object component".
+- **Generated metadata, never hand-written.** Per component: parts, states, roles, token API, floor, `use_instead`, the a11y contract, and whys, emitted as JSON plus short markdown. `gw docs <component>` serves it. Fern's work and Sam Rose's harness work agree on this.
+- **Rules go where they belong.** The `[component]` and `[visual]` rules in each product's design-context docs move into the component's Groundwork docs as that product adopts it, and the product's file links up to them. `[product]` rules stay in the product.
+- **Router file.** An `AGENTS.md` per product under 60 lines, CI-tested for length, the line "not done until checks pass", and that every path exists. It names the adopted components and the version, with hallucination redirects ("`Card` is not a component here. Use `gw-index-row` or the product's object component").
 - **Roles as API where the binding allows it.** Mode switches take the views they switch. Destructive actions take InlineConfirm. Dialog is for confirmations and rare blocking tasks.
 - **Keep the layers separable for measurement.** Groundwork is the evals' C1 layer (system plus guidance). Each product's design-context folder is C2. They stay in separate files, so product-design-context-evals can add Groundwork as an arm without confounding the two.
-- **Deterministic checks first.** Role-token lint, extended to CSS. Raw-control lint whose message names the replacement. The conformance suite, contrast checks, `ai_tells.py`, and drift. No LLM in the enforcement path.
+- **Deterministic checks first.** Token and binding lint, raw-control lint whose message names the replacement, `gw vendor --check`, the conformance suite, contrast checks, `ai_tells.py`, and drift. No LLM in the enforcement path.
 
 ## Plan
 
 Each phase has an exit criterion. Gates and decisions are Phil's.
 
-### Phase 0: contract, bench, and write-back (no product behaviour changes)
+### Phase 0: inventory, bench, and write-back (no product behaviour changes)
 1. Create `groundwork` (private). Write DTCG source per product, starting from **read adapters** that import each product's current tokens:
    - Bookshelf: `app.css`.
    - Snowlands: `theme.ts` + `index.css`.
@@ -203,7 +213,7 @@ Each phase has an exit criterion. Gates and decisions are Phil's.
    - Portfolio: `tokens.css` and the second role layer in `site.css:21-94`. That layer has about 37 roles, mostly `color-mix` derivations, copied in `pitch/base.css`.
 
    Map them onto shared role names.
-2. Draft the role contract. Record every role that won't map as an open question.
+2. Draft the role inventory: every product token mapped to a descriptive role, or given a reason. (Version 1 called this the role contract. Under D0 it is an inventory that helps draft each product's theme bindings, not a vocabulary products adopt.)
 3. Build the bench: Surfaces, Tokens (contrast and probe mode), Drift, Compare.
 4. **Write-back.** The generated values land where each product's guards already look, so no guard code changes. One PR per product goes through its normal flow.
    - **Snowlands:** a marked, generated block inside `index.css`, because `motion.test.ts` reads that file as text. Plus a marked block in `theme.ts`, which starts as today's hand-tuned tuples copied verbatim. A shade is regenerated only when Phil edits that role in the bench. The role value goes at index 8. Snowlands doesn't set `primaryShade` (`theme.ts:104` sets only `primaryColor`), so Mantine's default applies: 6 in light, 8 in dark. `App.tsx:279` forces the dark scheme, so 8 is the shade in use. The other shades come from OKLCH lightness steps, so Phil sees the regenerated tuple in Compare before it lands.
@@ -228,65 +238,64 @@ Each phase has an exit criterion. Gates and decisions are Phil's.
   - One bench edit per product produces a diff that passes that product's own tests (`motion.test.ts` and lint in Snowlands, `tokens.test.js` in Bookshelf, style lint and var-check in the portfolio, smoke test and `--check` in Crittable).
   - Probe-theme results are filed.
   - The first generated write-back produces identical computed values in each product's built CSS. For Snowlands and Crittable, whose values stay in the same file, it is byte-identical source. That proves the pipe with no visual change; in particular, Snowlands' hand-tuned Mantine shades are untouched.
-  - Every product-namespaced token carries a one-line reason it can't be a shared role, and the bench reports the shared-versus-namespaced share per product.
+  - Every product token is in the inventory, mapped or with a one-line reason.
   - The Bookshelf dev library and the extended Snowlands stub render in the bench.
   - The `AGENTS.md` tests, the CSS token lint, and the raw-control lint run in each product's check gate: CI for Snowlands, Bookshelf, and Crittable, and `build.mjs` for the portfolio.
   - A token-value change that lowers contrast below the threshold fails a contrast test in each product. Known, accepted misses are allowlisted by name with their source, so the test changes no values and overturns nothing: Crittable's muted and resolved rows (DECISIONS:270), and whatever the first run finds for the portfolio's `--dim`, which goes to Phil as a decision rather than an automatic fix. Bookshelf's `tokens.test.js` only scans `.svelte` and `.js` files, so the bench's contrast matrix is added as a test there.
 
-### Phase 1: contracts and conformance
-1. Write contracts and conformance tests for the top three accelerators: interactive element and hover target, overlay family under the top-layer policy, and feedback.
-2. Run them against all four products in the bench, before fixing anything. The measured matrix replaces the survey matrix.
-3. **Gate A** (below) runs on that measured matrix.
-4. Fix each failure the way Gate A decided:
-   - **Local:** inside the product's own implementation (Mantine, Bits UI, vanilla, Crittable's builders), with the shared CSS where it fits.
-   - **Shared:** one native implementation adopted by the failing products whose floor allows it.
+### Phase 1: the core and the first components
+1. **Contracts and tests first.** Write the contracts and conformance tests for the three Phase 1 components (interactive element and hover target, overlay family, feedback). Run them against all four products as they are, before anything is built. That measured matrix is the baseline, and it replaces the survey matrix.
+2. **Build the core.** Controllers, anatomy CSS with token APIs, light-DOM elements, `define({ prefix })`, generated typings for React and Svelte, `gw vendor`, and `contract/adoption.json`. Components are tested in Groundwork against fixture pages (a plain page, a page inside a shadow root, a React 19 page, a Svelte 5 page, and a strict-CSP page) before any product adopts them.
+3. **Adopt, one product at a time, in its own PRs:**
+   - **Bookshelf first.** Svelte takes custom elements with no wrapper; it has the toast-from-dialog case the top-layer policy exists for; and its Bits UI dialog and popover are a contained swap. Its approved menus-on-a-shared-Popover (`surfaces.md:70`, PR #42) and toast-plus-inline-confirm pattern (`decisions.md`) carry over; each canonical that cites a replaced component is re-approved by Phil by name. Bookshelf deploys on merge to `main`, so each PR is built and checked locally first.
+   - **Snowlands second**, the React 19 proof. Interactive element and hover target first (its clickable divs, `CardNameLink`, its `title=` tooltips). Its overlays move only under Gate B.
+   - **Portfolio**: Dialog for the lightbox (which has no focus trap today) and Tooltip where hover lines need a touch path. Its allowlist and CSP hashes gain the vendored file. Staging first.
+   - **Crittable** waits for D5.
+4. Each product's `[component]` and `[visual]` rules for an adopted component move into Groundwork's docs for it (see For agents).
 - **Exit:**
-  - The suite runs green for the touched surfaces in each product's CI. For the portfolio, it runs from the bench on the desktop runner until D4 is decided.
-  - The measured matrix and the Gate A record are kept in the bench.
-  - Generated metadata exists for each of the three contracts: parts, states, roles, `use_instead`, and whys. `gw docs <contract>` serves it, and a CI test fails when a contract's source changes without its metadata being regenerated.
-  - Visible changes: Phil makes at least 5 blind picks per surface in Compare, and the new version is picked or tied in at least half.
+  - The suite runs green on each adopting product's touched surfaces, in its CI. For the portfolio, it runs from the bench on the desktop runner until D4 is decided.
+  - The baseline matrix, the after matrix, and `adoption.json` are kept in the bench.
+  - Generated metadata exists for each Phase 1 component; `gw docs <component>` serves it, and a CI test fails when a component's source changes without its metadata being regenerated.
+  - `gw vendor --check` runs in each adopting product's gate.
+  - Visible changes: Phil makes at least 5 blind picks per surface in Compare, and the shared version is picked or tied in at least half. Where it loses, the product keeps its own for now, with the reason recorded in `adoption.json`, and the loss goes back to the component.
   - Invisible fixes (keyboard, touch path, focus): judged by the tests alone.
-- **Gate A (Phil; numbers proposed here, confirmed before Phase 1 starts).** For each contract, take *n*, the number of products failing it in the measured matrix.
-  - If *n* < 2, the fix is local. It is also local when fewer than two of the failing products could adopt a shared implementation. Crittable takes CSS only, and a product's browser floor may rule the implementation out.
-  - If *n* ≥ 2, run a **one-product trial** of each route in the same product: the local fix, and the shared native implementation.
-  - The shared trial is not only its build. It also counts adoption in **two products on different stacks**, so the second binding's cost is measured.
-  - The shared route wins when **shared build + (mean measured adoption × *n*) ≤ local trial × *n* ÷ 1.5**, and it works on every adopting product's floor without a polyfill. Adoption is measured in two products and extrapolated to all *n*, so the gate doesn't favour shared code as *n* grows.
-  - **Primary metric:** agent-hours from the session logs.
-  - **Tie-breaker:** changed lines plus tests added. It is used only when the hours fall within 20% of each other.
-  - **Maintenance clause:** a contract fixed locally that regresses in two or more products within six months comes back to Gate A.
+- **Adoption review (Phil), replacing v1's Gate A.** Shared is the default, so there is no cost formula deciding whether to share. Per product and component, Phil approves adoption on the blind picks and the tests. Agent-hours per adoption are still logged, from the session logs, so later estimates have data.
+- **Gate B (Phil): Snowlands' overlays and Mantine.** Mantine stays for what the superset doesn't cover (inputs, layout props, notifications until Toast is adopted). The question is when its overlays give way. They move **as a family per surface**, not one at a time: Mantine portals its popovers and menus to `<body>`, and a shared Dialog is a native modal in the top layer, so a Mantine menu opened inside a shared dialog would render under it and be inert. Options:
+  - Move each surface's overlays together, Dialog and everything that opens inside it, surface by surface. (Recommended.)
+  - Keep Mantine overlays and adopt only the non-overlay components.
 
 ### Phase 2: relationship layout and media
-1. **Ledger contract.** Write it from Snowlands' price grid: virtualisation, measured columns, header pairing, phone expansion. Migrate Snowlands' four table systems onto one implementation inside Snowlands (TanStack plus the contract), keeping the store price cell as a product cell. Bookshelf's admin pages move to IndexRow.
-2. **Image with fallback and MediaPlayer.** Bookshelf builds `Cover` on the contract, fixing its 12 raw images. The portfolio's three Rive loaders become one player.
+1. **Ledger.** Written from Snowlands' price grid: measured columns, header pairing (subgrid where the floor allows it), phone expansion. Virtualisation stays the product's. Snowlands' four table systems become one: TanStack for rows, Ledger for layout, with the store price cell as a product cell. Bookshelf's admin pages move to IndexRow.
+2. **Image with fallback and MediaPlayer.** Bookshelf's `Cover` is built on Image with fallback, fixing its 12 raw images. The portfolio's three Rive loaders become one player.
 - **Exit:**
   - One table system in Snowlands, one cover path in Bookshelf, one player in the portfolio.
   - Every canonical that cites a replaced component is re-approved by Phil by name.
-- **Gate B (Phil): Snowlands and Mantine.** Options:
-  - Keep Mantine for inputs, layout props, and notifications, under the contracts.
-  - Move to Tailwind plus contract CSS and a small headless layer over time. That removes the double type scale and the radius collision, but it is the largest migration here. Mantine's body-level portals are a known cost either way.
 
 ### Phase 3: Crittable
-1. Crittable adopts the shared role names and expression where they describe it. Its values and rules stay its own: one yellow, fixed on-page marks, and the move-into-dialog policy.
-2. The conformance suite runs against `sample/states.html`.
+1. **D5 first.** If Phil OKs vendoring into the public repo, Crittable takes the controllers and CSS for the components it adopts, inside its shadow root, through its own builders and configurable `tagName`. It registers no custom elements on host pages. If not, it takes the contracts and conformance tests only, and keeps its own implementations.
+2. Its theme binds the adopted components' tokens and declares them fixed, so hosts still can't theme it. Its values and rules stay its own: one yellow, fixed on-page marks, and the move-into-dialog policy.
+3. The conformance suite runs against `sample/states.html`.
 - **Exit:**
-  - `--check` passes, and so do the smoke test and the state sheet.
-  - Size and CSP posture are unchanged.
+  - `--check`, `gw vendor --check`, the smoke test, and the state sheet pass.
+  - Size and CSP posture are unchanged or Phil accepts the difference: the page footprint doc is updated in the same PR.
+  - Shared code entering Crittable passes the originality check (`spec/private/overlap.py`).
   - A release tag only on Phil's OK; tags never move.
-- **D3 (Phil):** does Crittable ever get a build step to compile tokens in? Its README says "There is no build step". Recommendation: no; keep the `--check`.
+- **D3 (Phil):** does Crittable ever get a build step? Recommendation: no. Vendored files are plain modules it loads like its own.
 
 ### Phase 4: portfolio
-1. Merge the `pitch/*` styles back onto one stylesheet family on the generated tokens.
-2. Add motion tokens. Rebuild the lightbox and players to their contracts: focus trap, a skip link, and no removed focus rings.
+1. Merge the `pitch/*` styles back onto one stylesheet family on its own tokens and theme.
+2. Add motion tokens. Rebuild the players on MediaPlayer, and finish the lightbox: focus trap, a skip link, and no removed focus rings.
 3. Ship to staging first, and to production only on Phil's OK. Update the allowlist and CSP hashes with the file list.
-4. Flag: `design/system.md` was approved as "a stable system" on 2026-12-17 (`design/decisions.md`). Phase 4 maps it onto Groundwork's roles without changing its values or roles unless Phil says so.
+4. Flag: `design/system.md` was approved as "a stable system" on 2026-12-17 (`design/decisions.md`). Its values and roles stay unless Phil says so; Phase 4 only binds component tokens to them.
 - **Exit:**
   - The style census shows token-only values, and no component selector is defined in two stylesheets.
   - The lightbox and players pass conformance.
   - LCP is no worse than the Phase 0 baseline.
 
 ### Ongoing (the bench's job)
-- Re-run conformance and drift on every product change.
-- Harvest approved screens as canonicals.
+- Re-run conformance and drift on every product change and every Groundwork release.
+- Harvest approved screens as canonicals, in the product that owns them.
+- Promote candidates from `gw gap` into the superset when Phil approves them.
 - Add Groundwork as an arm in product-design-context-evals.
 - Move each repeated agent miss down the stack.
 
@@ -300,21 +309,22 @@ These are code-derived hypotheses. Each is judged in Compare before it ships.
 
 ## Decisions this plan touches (flagged, not assumed)
 1. **Snowlands.** Brand rule 3 ("every list wears the grid's row") and the canonicals that cite table components. Ledger implements them, so each affected canonical is re-approved by name.
-2. **Bookshelf.** Menus on a shared Popover (`surfaces.md:70`, PR #42) and the toast plus inline confirm pattern (`decisions.md`). Phase 1 keeps both and codifies them, under the top-layer policy.
+2. **Bookshelf.** Menus on a shared Popover (`surfaces.md:70`, PR #42) and the toast plus inline confirm pattern (`decisions.md`). Phase 1 keeps both, now on Groundwork's Popover and Toast, under the top-layer policy, and re-approves the citing canonicals.
 3. **Portfolio.**
-   - "A new value is a new token, and needs Phil's OK" (`CLAUDE.md:11`): write-back changes are per-token approvals.
+   - "A new value is a new token, and needs Phil's OK" (`CLAUDE.md:11`): write-back changes and theme bindings to new values are per-token approvals.
    - "Ten templates, no eleventh" stays.
    - `design/system.md`'s stable system: see Phase 4.
 4. **Crittable.**
-   - "Hosts can't theme" stays (declared fixed tokens).
+   - "Hosts can't theme" stays (fixed bindings).
    - Raising the tool into the top layer was tried and rejected (DECISIONS); the policy follows it.
+   - No custom elements registered on host pages; its configurable `tagName` stays.
    - "No build step" stays unless D3 says otherwise.
-   - Shared CSS entering Crittable passes the originality check (`spec/private/overlap.py`).
 5. **Unchanged.** Snowlands stays dark-only (#1101) and Bookshelf keeps zero radius. They're theme values, which this system lets differ.
 
 ## Boundaries
-- **No product changes in this session.** Phase 0 starts on Phil's go.
+- **Product repos get branches and PRs only**, never a commit on a main checkout. Phase 0's bench works in its own worktrees.
 - **persistablejs is out of scope** (cleanroom rule).
+- **Public repos** (crittablejs, skills-public): nothing is pushed without Phil's OK.
 - **Deploy gates set migration order:**
   - Bookshelf deploys to the NAS on merge to `main`, so it gets a local build and checks before merging.
   - Snowlands deploys from main.
@@ -323,25 +333,29 @@ These are code-derived hypotheses. Each is judged in Compare before it ships.
   - The Shopify plan is never touched.
 
 ## Assumptions and caveats
-- **Code-derived only.** The surveys read code; nobody ran builds or looked at screens. Every experience claim, and the behaviour matrix, is code-derived until the bench measures it.
+- **The behaviour matrix is code-derived.** Phase 1 step 1 measures it before anything is built.
 - **Browser support** was checked by web search on 2026-12-18:
   - Invoker commands: Baseline newly available since Safari 26.2, December 2025.
   - Anchor positioning: Baseline newly available since Firefox 147, January 2026.
   - `@scope`: Baseline newly available since Firefox 146.
   - Customizable select: Chrome and Safari 27 only.
+  - Scoped custom element registries: Chrome and Edge 146 and Safari 26; Firefox unclear. Not relied on.
+  - Reference Target (cross-root ARIA): a Chromium intent to ship, June 2026; not relied on, which is one reason components that wrap product content use light DOM.
+  - Popover: Firefox from 125 (April 2024), so not on Crittable's 2023 floor. (From memory; to confirm when the overlay controllers are written.)
   - Firefox status for cross-document view transitions, scroll-driven animations, and `text-box` trim is unverified, so those are enhancements.
-
-  None of these is on Crittable's 2023 floor, which is why Crittable takes CSS and contracts, not shared behaviour code.
+- **React 19 and custom elements.** React 19 sets properties and listens to custom events on custom elements. Re-rendering around a light-DOM element is the risk the conformance re-render test covers.
 - **Evals evidence.** The pilot's evidence that product context improves *design* is weak (C2 won 3 of 9 blind pairs). The strong findings are that theme defaults drive contrast and that agents lack component roles. This plan leans on those.
 
 ## Open questions
-- [ ] D0: should the component layer be contracts plus shared CSS plus conformance tests, with shared code earned at Gate A? (Recommend yes.) Or should it be shared native components from the start?
-- [ ] Gate A numbers: shared build + (mean adoption × *n*) ≤ local trial × *n* ÷ 1.5. Agent-hours are the primary metric and lines the tie-breaker, with a six-month regression clause. Right numbers?
+- [x] D0: shared components, with per-product subsets, themes, semantics, domain models, and canonical compositions (Phil, 2026-12-18).
+- [ ] Implementation route: native elements, controllers, anatomy CSS, light-DOM web components, vendored copies (this plan; Phil said "That sounds right" to the controllers-plus-elements outline and asked about web components).
+- [ ] D5: vendor Groundwork code into crittablejs, which publishes it under MIT? Until then Crittable takes contracts and tests only.
+- [ ] Gate B: Snowlands' overlays move as a family per surface? (Recommended.)
+- [ ] D3: does Crittable stay build-free? (Recommend yes.)
 - [ ] D4: turn on the portfolio's drafted CI? It also turns on staging deploys. Until then, its checks run in `build.mjs`.
-- [ ] Gate B: does Snowlands keep Mantine under the contracts, or move off it?
-- [ ] D3: does Crittable stay build-free, with a token `--check`? (Recommend yes.)
-- [ ] Should `groundwork` ever be public? (Recommend private until something earns a release.)
+- [ ] Should `groundwork` ever be public? (Recommend private until something earns a release; D5 is the first case.)
 - [ ] Bench: local only, or also a published read-only snapshot?
+- [ ] Portfolio `--dim` on paper is 3.3:1 against 4.5 (found in Phase 0).
 
 ## Sources
 - Code surveys and Fern summary: [data/surveys.md](surveys.md)
@@ -351,6 +365,9 @@ These are code-derived hypotheses. Each is judged in Compare before it ships.
 - https://caniuse.com/wf-customizable-select and https://webkit.org/blog/18117/the-golden-rule-of-customizable-select/ (accessed 2026-12-18)
 - https://caniuse.com/mdn-css_at-rules_scope (accessed 2026-12-18)
 - https://www.w3.org/community/reports/design-tokens/CG-FINAL-resolver-20251028/ (DTCG 2025.10 resolver, accessed 2026-12-18)
+
+- https://developer.chrome.com/blog/scoped-registries (scoped custom element registries, accessed 2026-12-18)
+- https://groups.google.com/a/chromium.org/g/blink-dev/c/eBx3sXIfJnw (Reference Target intent to ship, accessed 2026-12-18)
 
 ## Log
 - 2026-12-18: surveyed five codebases and read Fern's page; wrote the first draft.
@@ -401,3 +418,4 @@ These are code-derived hypotheses. Each is judged in Compare before it ships.
   - The Phase 1 toast test fires while the dialog is opening.
   - Fixed the Mantine sentence.
 - Final state: CLEAN after 6 rounds (two critics; the second started fresh at round 4).
+- 2026-12-18: **version 2.** Phil answered D0 (shared components; per-product subsets, themes, semantics, domain models, and canonical compositions) and asked about web components. Rewrote the pitch, layers, L2, L3, bench (as built), agents, Phases 1 to 4, decisions, and open questions. Kept Phase 0, the survey matrix, the top-layer policy, and L4. Gate A is replaced by an adoption review. Crit rounds restart at v2-1.
