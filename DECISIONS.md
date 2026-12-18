@@ -19,9 +19,17 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
 - Was: reverse-proxy each product under one origin (`/p/<product>/`) and set overrides on the same-origin frame.
 - Why it was dropped: Snowlands hard-codes `API_BASE = '/api'` and Vite serves `/@vite/client` and `/src/` from absolute paths, so path-mounting breaks them; and any override stylesheet has to reproduce each token's scope (`html:has(> body.case)`, `.theme-dark`, `@media`, `[data-scene]`), which is the cascade bug class the bench exists to avoid.
 
+## 2026-12-18: D0, shared components; themes and semantics stay per product
+- **Phil:** "I don't particularly care about getting these feeling like they're on the same system. Rather, I want them to be different themes and semantics, but sharing the same underlying components, which we'll define"
+- **Covers:** D0. The products share one component implementation that we define; each product keeps its own theme (token values and expression) and its own semantics (its own role names and product model). Making the products look or feel alike is a non-goal.
+- **Changes in the plan:**
+  - "Shared implementation is earned, not assumed" (Gate A as a cost gate) no longer applies. Shared is the default; what remains to decide is which components, in what order, and how one implementation reaches four stacks.
+  - The shared interface between components and products is each component's token API, not ~125 shared role names. Each product binds the component tokens from its own semantic tokens. The role mapping built in Phase 0 stays as a map of what exists, not a naming target.
+  - Gate B (Snowlands and Mantine) becomes a question of how Mantine's components give way to the shared ones, not whether.
+- **Does not cover:** the implementation route across React, Svelte, vanilla, and Crittable's no-build shadow DOM; the component list; Gate B, D3, D4, or public/private.
+
 ## Open (Phil's)
-- **D0:** the contract framing, versus shared native components now.
-- **Gate A numbers.**
+- **Implementation route** for shared components across the four stacks (proposed, awaiting his OK).
 - **Gate B:** Snowlands and Mantine.
 - **D3:** Crittable stays build-free.
 - **D4:** turn on the portfolio's drafted CI.
