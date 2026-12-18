@@ -14,7 +14,7 @@ import { contrastAll, roleValues } from '../lib/contrast.mjs';
 import { modesOf } from '../lib/color.mjs';
 import { withEdits, setEdit, loadEdits, saveEdits } from '../lib/edits.mjs';
 import { chainOf } from '../lib/chain.mjs';
-import { SERVE, ensureWorktree, sync, serve, stopAll, restore, status, advance } from './worktrees.mjs';
+import { SERVE, ensureWorktree, sync, serve, stopAll, restore, status, advance, frameUrl } from './worktrees.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PORT = +(process.argv[process.argv.indexOf('--port') + 1] || 0) || 8870;
@@ -41,7 +41,7 @@ function state() {
       contrast: contrastAll(p, doc),
     };
   }
-  return { roles: roles(), pairs: pairs(), products, surfaces: Object.fromEntries(Object.entries(SERVE).map(([p, v]) => [p, { port: v.port, pages: v.pages, sync: lastSync[p] }])) };
+  return { roles: roles(), pairs: pairs(), products, surfaces: Object.fromEntries(Object.entries(SERVE).map(([p, v]) => [p, { port: v.port, pages: v.pages.map(x => [x[0], frameUrl(p, x)]), sync: lastSync[p] }])) };
 }
 
 // role → the token key that supplies it in a mode (the latest set in the mode's order wins)
