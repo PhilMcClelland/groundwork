@@ -28,6 +28,11 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
   - Gate B (Snowlands and Mantine) becomes a question of how Mantine's components give way to the shared ones, not whether.
 - **Does not cover:** the implementation route across React, Svelte, vanilla, and Crittable's no-build shadow DOM; the component list; Gate B, D3, D4, or public/private.
 
+- **Refined, same day:** "Referring to product-design-context's philosophy, I'm thinking the different products can share different subsets of a component layer, but provide their own semantics / domain models / canonical compositions"
+  - The component layer is a superset; each product adopts the subset it needs, and nothing is adopted for uniformity's sake.
+  - Each product keeps its own product layer: product model, semantic tokens, object components (`<OfferPrice>`, `<Cover>`), and canonical compositions, approved per product.
+  - Per product-design-context's layer tags: `[component]` and `[visual]` rules move up into Groundwork, where the components are shared; `[product]` rules stay in each product's design context.
+
 ## Open (Phil's)
 - **Implementation route** for shared components across the four stacks (proposed, awaiting his OK).
 - **Gate B:** Snowlands and Mantine.
