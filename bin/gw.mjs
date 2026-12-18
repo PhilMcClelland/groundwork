@@ -19,6 +19,8 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const tokFile = p => path.join(ROOT, 'tokens', `${p}.tokens.json`);
 export const loadDoc = p => JSON.parse(fs.readFileSync(tokFile(p), 'utf8'));
 const [cmd = 'help', arg, q] = process.argv.slice(2);
+// every set each adapter must find: a renamed or missed block fails `gw read` instead of silently shrinking the product
+const EXPECT = { bookshelf: ['light', 'dark'], snowlands: ['tailwind', 'dark', 'mantine'], portfolio: ['base', 'phone', 'night', 'paper'], crittable: ['light', 'dark', 'base'] };
 const which = arg && PRODUCTS.includes(arg) ? [arg] : PRODUCTS;
 let failed = false;
 
@@ -27,6 +29,8 @@ const commands = {
     for (const p of which) {
       const entries = ADAPTERS[p]();
       const doc = toDtcg(p, entries);
+      const missing = (EXPECT[p] || []).filter(set => !entries.some(e => e.set === set));
+      if (missing.length) { console.log(`${p}: FAIL missing sets ${missing.join(', ')} (a block the adapter should read was not found)`); failed = true; continue; }
       fs.writeFileSync(tokFile(p), JSON.stringify(doc, null, 2) + '\n');
       fs.writeFileSync(path.join(ROOT, 'tokens', `${p}.resolver.json`), JSON.stringify(resolverFor(p, doc), null, 2) + '\n');
       const kinds = {};

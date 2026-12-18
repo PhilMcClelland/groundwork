@@ -1761,5 +1761,967 @@
         }
       }
     }
+  },
+  "dark": {
+    "color-page": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.051,
+          0.0706,
+          0.0588
+        ],
+        "hex": "#0d120f"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#0d120f",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 152,
+          "start": 5448,
+          "end": 5455,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0863,
+          0.1098,
+          0.0941
+        ],
+        "hex": "#161c18"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#161c18",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 153,
+          "start": 5476,
+          "end": 5483,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-sunken": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1216,
+          0.149,
+          0.1333
+        ],
+        "hex": "#1f2622"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#1f2622",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 154,
+          "start": 5503,
+          "end": 5510,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-well": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1725,
+          0.2078,
+          0.1843
+        ],
+        "hex": "#2c352f"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#2c352f",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 155,
+          "start": 5528,
+          "end": 5535,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-line-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1216,
+          0.149,
+          0.1333
+        ],
+        "hex": "#1f2622"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#1f2622",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 157,
+          "start": 5559,
+          "end": 5566,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1725,
+          0.2078,
+          0.1843
+        ],
+        "hex": "#2c352f"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#2c352f",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 158,
+          "start": 5584,
+          "end": 5591,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-line-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2667,
+          0.3137,
+          0.2824
+        ],
+        "hex": "#445048"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#445048",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 159,
+          "start": 5616,
+          "end": 5623,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-line-control": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4157,
+          0.4706,
+          0.4314
+        ],
+        "hex": "#6a786e"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#6a786e",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 160,
+          "start": 5649,
+          "end": 5656,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-faint": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4353,
+          0.4784,
+          0.4471
+        ],
+        "hex": "#6f7a72"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#6f7a72",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 162,
+          "start": 5676,
+          "end": 5683,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5961,
+          0.6392,
+          0.6078
+        ],
+        "hex": "#98a39b"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#98a39b",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 163,
+          "start": 5702,
+          "end": 5709,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-body": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8039,
+          0.8353,
+          0.8078
+        ],
+        "hex": "#cdd5ce"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#cdd5ce",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 164,
+          "start": 5727,
+          "end": 5734,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9333,
+          0.949,
+          0.9333
+        ],
+        "hex": "#eef2ee"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#eef2ee",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 165,
+          "start": 5751,
+          "end": 5758,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-frame": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3608,
+          0.4157,
+          0.3765
+        ],
+        "hex": "#5c6a60"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#5c6a60",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 167,
+          "start": 5778,
+          "end": 5785,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-shadow": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#000000",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 168,
+          "start": 5805,
+          "end": 5812,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-stamp": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9412,
+          0.502,
+          0.4353
+        ],
+        "hex": "#f0806f"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#f0806f",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 169,
+          "start": 5831,
+          "end": 5838,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0588,
+          0.1843,
+          0.149
+        ],
+        "hex": "#0f2f26"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#0f2f26",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 171,
+          "start": 5864,
+          "end": 5871,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent-soft-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0745,
+          0.3059,
+          0.2275
+        ],
+        "hex": "#134e3a"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#134e3a",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 172,
+          "start": 5902,
+          "end": 5909,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent-line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0235,
+          0.3725,
+          0.2745
+        ],
+        "hex": "#065f46"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#065f46",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 173,
+          "start": 5934,
+          "end": 5941,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2039,
+          0.8275,
+          0.6
+        ],
+        "hex": "#34d399"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#34d399",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 174,
+          "start": 5965,
+          "end": 5972,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-accent-ink-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4314,
+          0.9059,
+          0.7176
+        ],
+        "hex": "#6ee7b7"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#6ee7b7",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 175,
+          "start": 6003,
+          "end": 6010,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-info-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0471,
+          0.1647,
+          0.2
+        ],
+        "hex": "#0c2a33"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#0c2a33",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 177,
+          "start": 6034,
+          "end": 6041,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-info-soft-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0706,
+          0.2196,
+          0.2627
+        ],
+        "hex": "#123843"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#123843",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 178,
+          "start": 6071,
+          "end": 6078,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-info-line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0824,
+          0.3686,
+          0.4588
+        ],
+        "hex": "#155e75"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#155e75",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 179,
+          "start": 6101,
+          "end": 6108,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-info-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4039,
+          0.9098,
+          0.9765
+        ],
+        "hex": "#67e8f9"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#67e8f9",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 180,
+          "start": 6130,
+          "end": 6137,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-info-ink-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6471,
+          0.9529,
+          0.9882
+        ],
+        "hex": "#a5f3fc"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#a5f3fc",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 181,
+          "start": 6166,
+          "end": 6173,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-warn-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1804,
+          0.1333,
+          0.0627
+        ],
+        "hex": "#2e2210"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#2e2210",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 183,
+          "start": 6197,
+          "end": 6204,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-warn-soft-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2392,
+          0.1725,
+          0.0706
+        ],
+        "hex": "#3d2c12"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#3d2c12",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 184,
+          "start": 6234,
+          "end": 6241,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-warn-line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4706,
+          0.3137,
+          0.0588
+        ],
+        "hex": "#78500f"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#78500f",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 185,
+          "start": 6264,
+          "end": 6271,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-warn-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.749,
+          0.1412
+        ],
+        "hex": "#fbbf24"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fbbf24",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 186,
+          "start": 6293,
+          "end": 6300,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-warn-ink-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9882,
+          0.8275,
+          0.302
+        ],
+        "hex": "#fcd34d"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fcd34d",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 187,
+          "start": 6329,
+          "end": 6336,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-danger-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1725,
+          0.0706,
+          0.0706
+        ],
+        "hex": "#2c1212"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#2c1212",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 189,
+          "start": 6362,
+          "end": 6369,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-danger-soft-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2314,
+          0.0863,
+          0.0863
+        ],
+        "hex": "#3b1616"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#3b1616",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 190,
+          "start": 6401,
+          "end": 6408,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-danger-line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.498,
+          0.1137,
+          0.1137
+        ],
+        "hex": "#7f1d1d"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#7f1d1d",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 191,
+          "start": 6433,
+          "end": 6440,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-danger-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9725,
+          0.4431,
+          0.4431
+        ],
+        "hex": "#f87171"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#f87171",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 192,
+          "start": 6464,
+          "end": 6471,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "color-danger-ink-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9882,
+          0.6471,
+          0.6471
+        ],
+        "hex": "#fca5a5"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fca5a5",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 193,
+          "start": 6502,
+          "end": 6509,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "cat-blue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3765,
+          0.6471,
+          0.9804
+        ],
+        "hex": "#60a5fa"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#60a5fa",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 195,
+          "start": 6526,
+          "end": 6533,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "cat-purple": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7529,
+          0.5176,
+          0.9882
+        ],
+        "hex": "#c084fc"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#c084fc",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 196,
+          "start": 6551,
+          "end": 6558,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "cat-teal": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1765,
+          0.8314,
+          0.749
+        ],
+        "hex": "#2dd4bf"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#2dd4bf",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 197,
+          "start": 6574,
+          "end": 6581,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "cat-orange": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9843,
+          0.5725,
+          0.2353
+        ],
+        "hex": "#fb923c"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#fb923c",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 198,
+          "start": 6599,
+          "end": 6606,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    },
+    "cat-pink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9569,
+          0.4471,
+          0.7137
+        ],
+        "hex": "#f472b6"
+      },
+      "$extensions": {
+        "dev.groundwork": {
+          "css": "#f472b6",
+          "file": "bookshelf/frontend/src/app.css",
+          "line": 199,
+          "start": 6622,
+          "end": 6629,
+          "scope": ":root[data-theme=\"dark\"], .theme-dark",
+          "kind": "role",
+          "writer": "css"
+        }
+      }
+    }
   }
 }

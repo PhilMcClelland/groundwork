@@ -13,15 +13,15 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 
 ## Phase 0, groundwork-only (part A)
 - [x] Repo, plan, decisions, tracker
-- [ ] Read adapters → `tokens/<product>.tokens.json` (expressions kept, comments → `$description`, source file:line)
-  - [ ] Bookshelf (`app.css`: @theme light, dark block, `.theme-dark` scope, `--cat-*`)
-  - [ ] Snowlands (`index.css` :root + @theme static; `theme.ts` tuples)
-  - [ ] Portfolio (`tokens.css`; `site.css` :root classified: roles / layout / runtime-excluded)
-  - [ ] Crittable (`design-system/project/tokens.json`)
-- [ ] Round-trip proof: regenerate each token region from DTCG, byte-identical except marker comments
-- [ ] Role contract `contract/roles.json` + `map.<product>.json`; report unmapped and namespaced share (every namespaced token needs a reason)
-- [ ] `gw` CLI: tokens, map, contrast, roundtrip, check
-- [ ] Bench slice 1: Tokens view, contrast matrix, unmapped/namespaced report
+- [x] Read adapters → `tokens/<product>.tokens.json` (expressions kept, comments → `$description`, source file:line). `gw read` fails if an expected set is missing
+  - [x] Bookshelf: 118 tokens (light + dark)
+  - [x] Snowlands: 226 tokens (incl. 80 Mantine shades, 40 Tailwind bindings)
+  - [x] Portfolio: 129 tokens (tokens.css, site.css first :root classified, paper ground from `html:has(> body.case)`)
+  - [x] Crittable: 156 tokens, read from the `TOKENS`/`SCALE` literal (offsets) with reasons from tokens.json
+- [x] Round-trip proof (`gw roundtrip`): identity, sentinel placement through the adapter, typed fidelity. All four pass
+- [x] Role contract draft 1 (`contract/roles.json`) + maps: 0 unmapped, every namespace has a reason. Shared share: Bookshelf 96%, Crittable 72%, portfolio 34%, Snowlands 30%
+- [x] `gw` CLI: read, roundtrip, map, contrast (role pairs, allowlist with sources), tokens, check
+- [x] Bench slice 1 (`node bench/server.mjs`, :8870): Roles (editable), Contrast, Coverage, Tokens
 - [ ] Advisor check before product branches
 
 ## Phase 0, product side (part B; branches/PRs, unmerged)
@@ -47,3 +47,4 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 
 ## Log
 - 2026-12-18: repo created; Phase 0 started on Phil's "giv'r".
+- 2026-12-18: part A built. Found and fixed: the CSS scanner dropped quoted text from selectors, so Bookshelf's dark block was missing; now guarded by expected sets.
