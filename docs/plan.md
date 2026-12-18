@@ -399,7 +399,7 @@ These are code-derived hypotheses. Each is judged in Compare before it ships.
 - [x] `groundwork` goes public once it's mostly stable for a first cut (Phil, 2026-12-18).
 - [ ] Bench: local only, or also a published read-only snapshot?
 - [x] Portfolio `--dim` on paper: `--a-dim` .62 (Phil, 2026-12-18: "yep, that dim fix works").
-- [ ] Portfolio: retire `--dim` into `--mut`? (Phil asked why both exist.)
+- [x] Portfolio: `--dim` retired into `--mut` (Phil, 2026-12-18: "yep to cleaning up"); branch `gw/retire-dim`, unmerged.
 
 ## Sources
 - Code surveys and Fern summary: [data/surveys.md](surveys.md)

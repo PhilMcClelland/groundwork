@@ -55,9 +55,13 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
 - **Still open:** D3 (he asked for more).
 - **--dim value (same day):** "yep, that dim fix works": `--a-dim` .5 → .62. Lands on a portfolio branch; deploys follow the cutover rule. He also asked why there's both a muted and a dim (proposal: retire `--dim`, below in Open).
 
+## 2026-12-18: portfolio --dim retired into --mut
+- **Phil:** "yep to cleaning up" (after comparing branch `gw/retire-dim`, served at 127.0.0.1:8879, with `--dim` at .62).
+- **Covers:** every `var(--dim)` becomes `var(--mut)`; `--a-dim` and the `--dim` definitions go; `system.md` and `surfaces.md` say why. Supersedes the .62 value. The style-lint message change rides along in the same branch.
+- **Does not cover:** merging or deploying; branch `gw/retire-dim` (portfolio-art-log, 7e89856a) waits for his word, staging first.
+
 ## Open (Phil's)
 - **D4 rework** (`docs/d4-portfolio-ci.md`): switch on tests only first; staging (branch previews by hand, or `main` by CI), runner (desktop or hosted), Cloudflare Access on staging, production from CI or laptop; two guard-code changes. Found: staging is public and indexable today (checked 2026-12-18: `/` 302 to `/portfolio/`, `/portfolio/` 200, robots `Allow: /`, no `X-Robots-Tag`).
-- **Portfolio --dim vs --mut:** retire `--dim` (its text uses go to `--mut`), or keep both? Proposed 2026-12-18.
 - **D3:** Crittable stays build-free.
 - **D4:** turn on the portfolio's drafted CI.
 - **Public or private:** whether `groundwork` ever goes public.
