@@ -73,7 +73,7 @@ Asked by Phil, 2026-12-18 ("webcomponents?"). Yes, as the product-facing form, o
 - the generated metadata and docs for the adopted components, which the product's router links to;
 - that product's conformance tests for the adopted components.
 
-Whether a manifest matches a real Groundwork tag is checked from the Groundwork side (`gw vendor --audit <product>`, run on the desktop), never from product CI. A vendored copy is a plain file the portfolio's allowlist can list (its CSP is `'self'` plus hashes for inline scripts, so an external file needs an allowlist entry, not a hash). Vendoring into crittablejs publishes that code under Crittable's MIT licence: Phil's call (D5).
+Whether a manifest matches a real Groundwork tag is checked from the Groundwork side (`gw vendor --audit <product>`, run on the desktop), never from product CI. A vendored copy is a plain file the portfolio's allowlist can list (its CSP is `'self'` plus hashes for inline scripts, so an external file needs an allowlist entry, not a hash). Vendoring into crittablejs publishes that code under Crittable's MIT licence, which Phil approved (D5).
 
 **Layer order, per product.** Each adoption states where `@layer gw` sits in that product's cascade, and conformance checks that anatomy renders correctly under the product's own global rules:
 - **Snowlands** declares `@layer theme, base, mantine, components, utilities;` (`src/index.css:3`). `gw` is added to that statement between `mantine` and `components`, so Tailwind utilities can still adjust gw anatomy and gw beats Mantine's defaults. A layer keeps the position where it is first seen, so `index.css` must be evaluated before any vendored file that declares `@layer gw`.
@@ -281,7 +281,7 @@ Each phase has an exit criterion. Gates and decisions are Phil's.
    - **Bookshelf first.** Svelte takes custom elements with no wrapper; it has the toast-from-dialog case the top-layer policy exists for; and its Bits UI overlays are a contained family. Under the migration rule, the book dialog moves in one branch with everything that opens inside it: its two Popovers (the download menu, `BookDetailModal.svelte:455`, and `BookAdminMenu`, `BookAdminMenu.svelte:175`), and Sheet. Its approved menus-on-a-shared-Popover (`surfaces.md:70`, PR #42) and toast-plus-inline-confirm pattern (`decisions.md`) carry over. Its decision text says "Native dialogs are banned by test" (`docs/design-context/decisions.md:101`), but the test bans only `alert(` and `confirm(` (`src/lib/tokens.test.js:23-25`); clarifying that wording is a decision edit, brought to Phil in the branch. Each canonical that cites a replaced component is re-approved by Phil by name. Bookshelf deploys on merge to `main`, so its cutover PR is built and checked locally first.
    - **Snowlands second**, the React 19 proof. Interactive element first (its clickable divs, `CardNameLink`). Hover targets next: its `title=` tooltips and its Mantine `Tooltip`s (69 uses) move together, so it doesn't swap one two-tooltip drift (`surfaces.md:188`) for another; every Mantine-modal surface they land on passes the Escape outcome first. Its dialogs, menus, and input dropdowns move only under Gate B.
    - **Portfolio**: Dialog for the lightbox (which has no focus trap today) and Tooltip where hover lines need a touch path. Its allowlist gains the vendored files, and its layer order is set (see Layer order). It cuts over after Snowlands and Bookshelf, staging first.
-   - **Crittable** waits for D5.
+   - **Crittable** in Phase 3 (D5 decided; pushes to its public repo wait for Phil's OK).
 4. Each product's rules about an adopted component itself move into Groundwork's docs for it; rules whose reason is the product's theme or compositions stay (see the ownership table).
 5. **Adoption proposal per product.** Before a branch starts, it names the surfaces it touches and what Compare will set side by side on each: the shared component on the product's theme, against the product's current component.
 - **Exit:**
@@ -308,7 +308,7 @@ Each phase has an exit criterion. Gates and decisions are Phil's.
   - Every canonical that cites a replaced component is re-approved by Phil by name.
 
 ### Phase 3: Crittable
-1. **D5 first.** If Phil OKs vendoring into the public repo, Crittable takes the controllers and CSS for the components it adopts, inside its shadow root, through its own builders and configurable `tagName`. It registers no custom elements on host pages. If not, it takes the contracts and conformance tests only, and keeps its own implementations.
+1. **D5 (decided: "MIT's good.").** Crittable takes the controllers and CSS for the components it adopts, inside its shadow root, through its own builders and configurable `tagName`. It registers no custom elements on host pages. Each push to the public repo still waits for Phil's OK.
 2. **How the code gets in.** Crittable's files are classic scripts its loader inserts in order, talking through globals (`crittable/crittable.js:23-31`; `docs/page-footprint.md`, "Globals"), and `pinwall.js` is one IIFE, so it can't `import`. The loader fetches only from its own folder, so any copy sits under `crittable/`. Options, each a change to `page-footprint.md`:
    - a checked paste of the adopted controllers into `pinwall.js` (no new request, no new global). Controllers are authored as import-free factory functions, each file self-contained, with the ES-module `export` added by `gw vendor` for the other products; so the paste is the source verbatim, and the checker compares them byte for byte. Recommended: the same pattern as Crittable's token `--check`.
    - a classic-script build of the controllers that sets one namespaced global, like `crittable/vendor/persistable.js` does today.
@@ -389,7 +389,7 @@ These are code-derived hypotheses. Each is judged in Compare before it ships.
 ## Open questions
 - [x] D0: shared components, with per-product subsets, themes, semantics, domain models, and canonical compositions (Phil, 2026-12-18).
 - [x] Implementation route: native elements, controllers, anatomy CSS, light-DOM `gw-` web components, vendored copies (Phil, 2026-12-18: "That sounds right", then "yup" on web components).
-- [ ] D5: vendor Groundwork code into crittablejs, which publishes it under MIT? Until then Crittable takes contracts and tests only.
+- [x] D5: Groundwork code may be vendored into crittablejs under MIT (Phil, 2026-12-18: "MIT's good."). Pushes to the public repo still wait for his OK.
 - [ ] Gate B: how Snowlands' Mantine dialogs, menus, and input dropdowns give way: family per surface (recommended), Mantine's `Portal` `target` (measured in Phase 1), or keep them.
 - [ ] D3: does Crittable stay build-free? (Recommend yes.)
 - [ ] D4: turn on the portfolio's drafted CI? It also turns on staging deploys. Until then, its checks run in `build.mjs`.

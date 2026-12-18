@@ -41,8 +41,12 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
 - **Phil:** "That sounds right. document and get an adversarial crit" (to native elements, plain controllers, anatomy CSS, and thin wrappers, vendored per product, with Crittable taking the core directly); then "webcomponents?", and "yup" to the answer: light-DOM `gw-` custom elements over controllers, shadow DOM only for leaf components, Crittable on controllers and CSS inside its own shadow root.
 - **Covers:** the route in `docs/plan.md` ("Why web components, and where they stop"). Crit details (vendoring layout, layer order, Escape handling) are the plan's, not his.
 
+## 2026-12-18: D5, Groundwork code may be vendored into crittablejs under MIT
+- **Phil:** "MIT's good."
+- **Covers:** the controllers and CSS Crittable adopts may live in the public crittablejs repo under its MIT licence.
+- **Does not cover:** pushing to crittablejs or tagging a release; each push to the public repo still waits for his OK, and cutover timing stays his.
+
 ## Open (Phil's)
-- **D5:** vendor Groundwork code into crittablejs (publishes it under MIT). Until then Crittable takes contracts and tests only.
 - **Gate B (reframed):** how Snowlands' Mantine dialogs, menus, and input dropdowns give way (family per surface, Mantine `Portal` `target`, or keep).
 - **D3:** Crittable stays build-free.
 - **D4:** turn on the portfolio's drafted CI.
