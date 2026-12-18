@@ -1,0 +1,16 @@
+# Groundwork
+
+A design system for four products (the portfolio, Snowlands, Bookshelf, Crittable). The component layer is a superset of **contracts**: anatomy, states, roles, a token interface, and behaviour. It ships as shared CSS, a conformance suite, and generated agent metadata. Shared code is earned at Gate A. Token values, expression, binding, and browser floor swap per product.
+
+- Plan: [docs/plan.md](docs/plan.md) (pitch, layers, phases, gates). Crit rounds are in [docs/crit/](docs/crit/), and the code surveys are in [docs/surveys.md](docs/surveys.md).
+- Where we are: [TRACKER.md](TRACKER.md). Read this first when resuming.
+- What Phil has decided: [DECISIONS.md](DECISIONS.md).
+
+## Layout
+- `adapters/`: read each product's token source and write `tokens/<product>.tokens.json` (DTCG 2025.10).
+- `tokens/`: the generated DTCG files, one per product. They are never edited by hand; edits go through the bench or `gw`.
+- `contract/`: shared role names (`roles.json`) and each product's mapping onto them (`map.<product>.json`).
+- `bin/gw.mjs`: the CLI (`gw tokens`, `gw map`, `gw contrast`, `gw roundtrip`, `gw check`).
+- `bench/`: the sandbox (local only, 127.0.0.1).
+
+No dependencies beyond Node 22. Nothing here deploys anything.
