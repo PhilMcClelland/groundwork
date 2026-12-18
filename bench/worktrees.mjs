@@ -10,12 +10,23 @@ import { ROOTS } from '../adapters/products.mjs';
 import { planWriteBack, loadEdits } from '../lib/edits.mjs';
 
 const HOME = path.join(os.homedir(), 'Documents/Code/.gw-bench');
+const ROOTS_MAIN = { ...ROOTS };   // the main checkouts, before the bench points ROOTS at its worktrees
 const git = (cwd, ...a) => execFileSync('git', ['-C', cwd, ...a], { encoding: 'utf8' }).trim();
 
 // how each product serves itself, and which pages the Surfaces view shows. Ports are scratch ports, never a product's own.
 export const SERVE = {
   portfolio: { port: 8871, dir: 'portfolio-v3-local', mounts: { '/play/': 'play' }, pages: [['Landing', '/index.html'], ['Writing', '/writing/']] },
   crittable: { port: 8874, dir: '.', pages: [['Docs page', '/index.html'], ['Sample', '/sample/']] },
+  // Vite with HMR against the repo's own UI stub backend (scripts/ui-stub-backend.py: made-up data, nothing saved, never
+  // the real backend, which scrapes stores). node_modules is linked from the main checkout.
+  snowlands: {
+    port: 8872, deps: { 'frontend-react/node_modules': 'frontend-react/node_modules' },
+    procs: wt => [
+      ['python3', ['-I', path.join(wt, 'scripts/ui-stub-backend.py'), '--port', '8875'], { cwd: wt }],
+      [path.join(wt, 'frontend-react/node_modules/.bin/vite'), ['--port', '8872', '--strictPort', '--host', '127.0.0.1'], { cwd: path.join(wt, 'frontend-react'), env: { ...process.env, SNOWLANDS_API_TARGET: 'http://127.0.0.1:8875' } }],
+    ],
+    pages: [['Wishlist', '/'], ['Bargains', '/bargains'], ['Collection', '/collection'], ['Orders', '/orders']],
+  },
 };
 
 export const benchRoot = p => path.join(HOME, p);
@@ -56,9 +67,17 @@ const servers = {};
 export function serve(p) {
   const s = SERVE[p];
   if (!s || servers[p]) return;
-  const dir = path.join(benchRoot(p), s.dir);
-  // no-cache so a reload after an edit always shows the new file
-  servers[p] = spawn('python3', ['-I', path.join(path.dirname(new URL(import.meta.url).pathname), 'nocache.py'), String(s.port), dir, ...Object.entries(s.mounts || {}).map(([pre, d]) => `${pre}=${path.join(benchRoot(p), d)}`)], { stdio: 'ignore' });
-  servers[p].on('exit', () => { delete servers[p]; });
+  const wt = benchRoot(p);
+  for (const [link, target] of Object.entries(s.deps || {})) {
+    const at = path.join(wt, link);
+    if (!fs.existsSync(at)) fs.symlinkSync(path.join(ROOTS_MAIN[p], target), at);
+  }
+  // static products: a no-cache server, so a reload after an edit always shows the new file
+  const procs = s.procs ? s.procs(wt) : [['python3', ['-I', path.join(path.dirname(new URL(import.meta.url).pathname), 'nocache.py'), String(s.port), path.join(wt, s.dir), ...Object.entries(s.mounts || {}).map(([pre, d]) => `${pre}=${path.join(wt, d)}`)], {}]];
+  servers[p] = procs.map(([cmd, args, opts]) => {
+    const c = spawn(cmd, args, { stdio: 'ignore', ...opts });
+    c.on('exit', code => { if (code) console.log(`${p}: ${path.basename(cmd)} exited ${code}`); });
+    return c;
+  });
 }
-export const stopAll = () => { for (const c of Object.values(servers)) c.kill(); };
+export const stopAll = () => { for (const list of Object.values(servers)) for (const c of list) c.kill(); };

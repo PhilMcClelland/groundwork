@@ -32,7 +32,9 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 
 ## Phase 0, product side (part B; branches/PRs, unmerged)
 - [x] Surfaces view from bench worktrees (portfolio :8871, Crittable :8874); edits written by planWriteBack; `scripts/bench-e2e.mjs` covers edit → overlay → served file → revert → byte-identical restore
-- [ ] Snowlands and Bookshelf in Surfaces (need Vite worktree + fixtures)
+- [x] Snowlands in Surfaces: Vite + HMR on :8872 against the repo's own `ui-stub-backend.py` (:8875); `scripts/hmr-check.mjs` proves an edit to `theme.ts` reaches the live page without a reload
+- [ ] Bookshelf in Surfaces (needs a dev fixture: check what the server reads first)
+- [ ] Finding for the Snowlands review: a page-colour edit doesn't reach the price grid (rows paint their own opaque colours, `sl.table`)
 - [ ] Known gaps in portfolio Surfaces: `img/side/*` (not in git), Crittable vendor submodule, `/api/crit-token` (Worker only)
 - [ ] Write-back into product files on a branch (first run identical)
 - [ ] Probe-theme run per product → drift filed (PR per product)
