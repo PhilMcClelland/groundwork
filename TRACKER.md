@@ -52,6 +52,9 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 - [ ] When `gw/retire-dim` merges: drop the portfolio `dim` pairs from `contract/contrast-product.json` and `dim` from the portfolio map
 - [ ] Bench: check a port is free before serving (8877 was another session's server)
 
+- [x] promote-guard hook (mac-setup 7d19bd0): agents can't dispatch the portfolio promotion or answer a pending deployment (D4)
+- [ ] Portfolio CI rework on branch `gw/ci` (agent running; D4)
+
 ## Phase 0 exits (from the plan)
 - [ ] All four products render live in the bench and respond to bench edits
 - [ ] Every product token in the inventory, mapped or with a reason (shared share is no longer a target under D0)
