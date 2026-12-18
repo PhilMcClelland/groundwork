@@ -14,7 +14,7 @@ import { contrastAll, roleValues } from '../lib/contrast.mjs';
 import { modesOf } from '../lib/color.mjs';
 import { withEdits, setEdit, loadEdits, saveEdits } from '../lib/edits.mjs';
 import { chainOf } from '../lib/chain.mjs';
-import { SERVE, ensureWorktree, sync, serve, stopAll, restore } from './worktrees.mjs';
+import { SERVE, ensureWorktree, sync, serve, stopAll, restore, status, advance } from './worktrees.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PORT = +(process.argv[process.argv.indexOf('--port') + 1] || 0) || 8870;
@@ -74,7 +74,7 @@ http.createServer(async (req, res) => {
     }
     if (url.pathname === '/favicon.ico') { res.writeHead(204); return res.end(); }
     // the bench's own API sits under /__gw/ so it can never collide with a proxied product's /api/
-    if (url.pathname === '/__gw/state') return send(res, 200, state());
+    if (url.pathname === '/__gw/state') return send(res, 200, await withHealth(state()));
     if (url.pathname === '/__gw/chain') return send(res, 200, chain(Object.fromEntries(url.searchParams)));
     const POST = { '/__gw/edit': edit, '/__gw/revert': revert };
     if (req.method === 'POST' && POST[url.pathname]) {
@@ -82,16 +82,20 @@ http.createServer(async (req, res) => {
       const data = JSON.parse(body || '{}');
       POST[url.pathname](data);
       if (SERVE[data.product]) lastSync[data.product] = sync(data.product);
-      return send(res, 200, state());
+      return send(res, 200, await withHealth(state()));
     }
     send(res, 404, { error: 'not found' });
   } catch (e) { send(res, 500, { error: String(e.message || e) }); }
 }).listen(PORT, '127.0.0.1', () => console.log(`bench: http://127.0.0.1:${PORT}/`));
 
 // bench worktrees for the products that serve statically; Snowlands and Bookshelf join once their fixtures exist
-const lastSync = {};
+const lastSync = {}, heads = {};
+async function withHealth(st) {
+  for (const p of Object.keys(st.surfaces)) Object.assign(st.surfaces[p], { health: await status(p), head: heads[p] });
+  return st;
+}
 if (!process.argv.includes('--no-surfaces')) for (const p of Object.keys(SERVE)) {
-  try { ROOTS[p] = ensureWorktree(p); restore(p); BASE[p] = toDtcg(p, ADAPTERS[p]()); lastSync[p] = sync(p); serve(p); console.log(`${p}: http://127.0.0.1:${SERVE[p].port}/ ${JSON.stringify(lastSync[p])}`); }
+  try { ROOTS[p] = ensureWorktree(p); restore(p); heads[p] = advance(p); BASE[p] = toDtcg(p, ADAPTERS[p]()); lastSync[p] = sync(p); serve(p); console.log(`${p}: http://127.0.0.1:${SERVE[p].port}/ at ${heads[p]} ${JSON.stringify(lastSync[p])}`); }
   catch (e) { lastSync[p] = { error: String(e.message || e).split('\n')[0] }; console.log(`${p}: surfaces off: ${lastSync[p].error}`); }
 }
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { stopAll(); process.exit(0); });

@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { ADAPTERS, PRODUCTS } from '../adapters/products.mjs';
 import { toDtcg, tokensOf, resolverFor } from '../lib/emit.mjs';
 import { roundtrip } from '../lib/roundtrip.mjs';
+import { snapshot } from '../lib/snapshot.mjs';
 import { coverage, binders } from '../lib/map.mjs';
 import { unread } from '../lib/unread.mjs';
 import { withEdits } from '../lib/edits.mjs';
@@ -25,6 +26,11 @@ const [cmd = 'help', arg, q] = process.argv.slice(2);
 // every set each adapter must find: a renamed or missed block fails `gw read` instead of silently shrinking the product
 const EXPECT = { bookshelf: ['light', 'dark'], snowlands: ['tailwind', 'dark', 'mantine'], portfolio: ['base', 'phone', 'night', 'paper'], crittable: ['light', 'dark', 'base'] };
 const which = arg && PRODUCTS.includes(arg) ? [arg] : PRODUCTS;
+// read committed main unless told otherwise (--working: the checkouts as they are; GW_ROOT_<P>: a given root)
+const WORKING = process.argv.includes('--working');
+const SHAS = {};
+if (!WORKING) for (const p of PRODUCTS) if (!process.env[`GW_ROOT_${p.toUpperCase()}`]) SHAS[p] = snapshot(p, process.env.GW_REF || 'main').sha;
+if (['read', 'check', 'roundtrip', 'map', 'contrast', 'unread', 'invariants'].includes(cmd)) console.log(`reading: ${WORKING ? 'working copies' : PRODUCTS.map(p => `${p}@${SHAS[p] || 'GW_ROOT'}`).join('  ')}`);
 let failed = false;
 
 const commands = {

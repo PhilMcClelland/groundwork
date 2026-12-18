@@ -35,6 +35,8 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 - [x] Snowlands in Surfaces: Vite + HMR on :8872 against the repo's own `ui-stub-backend.py` (:8875); `scripts/hmr-check.mjs` proves an edit to `theme.ts` reaches the live page without a reload
 - [x] Bookshelf in Surfaces: Vite + HMR on :8873 against `fixtures/bookshelf-stub.mjs` (:8876; 36 public-domain books with series, statuses, missing covers, tags). The real server starts scrapers on listen, so it is never run. Could move into the Bookshelf repo as a PR, like Snowlands' own stub
 - [x] `scripts/hmr-check.mjs`: a role edit reaches Snowlands and Bookshelf live, without a reload, and revert restores it
+- [ ] Surfaces shows default modes only. Dark Bookshelf (theme in localStorage) and dark Crittable (the docs page is fixed light) need a per-mode switch: tried `color-scheme` on the iframe, and Chrome doesn't pass it into the frame's `prefers-color-scheme`. Likely a second origin per mode
+- [x] Bench hardening (advisor, 2026-12-18): own Vite cache (`.gw-bench/cache`, the main checkouts' `.vite` was shared), child logs in `.gw-bench/logs` with exits and a TCP port check shown in Surfaces, branches fast-forwarded to main on start, sync writes only changed text, `gw` reads committed `main` snapshots (prints SHAs; `--working` for working copies), checks refuse keys Phil is tuning, `scripts/crittable-check.mjs`
 - [ ] Finding for the Snowlands review: a page-colour edit doesn't reach the price grid (rows paint their own opaque colours, `sl.table`)
 - [ ] Known gaps in portfolio Surfaces: `img/side/*` (not in git), Crittable vendor submodule, `/api/crit-token` (Worker only)
 - [ ] Write-back into product files on a branch (first run identical)

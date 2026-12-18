@@ -10,6 +10,12 @@ const CASES = {
   bookshelf: { url: 'http://127.0.0.1:8873/', key: 'light.color-page', css: '#e8eef4', probe: '.bg-page' },
 };
 const post = (path, body) => fetch('http://127.0.0.1:8870' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
+// never touch a key Phil is tuning: revert would delete his edit
+import fs from 'node:fs';
+for (const [product, c] of Object.entries(CASES)) {
+  const f = new URL(`../tokens/${product}.edits.json`, import.meta.url);
+  if (fs.existsSync(f) && JSON.parse(fs.readFileSync(f, 'utf8'))[c.key]) { console.log(`hmr-check: refusing, ${product} ${c.key} has a bench edit`); process.exit(2); }
+}
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-gpu'] });
 try {
   for (const product of process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(CASES)) {

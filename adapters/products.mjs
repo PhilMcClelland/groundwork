@@ -13,6 +13,13 @@ export const ROOTS = {
   portfolio: process.env.GW_ROOT_PORTFOLIO || path.join(CODE, 'portfolio-art-log'),
   crittable: process.env.GW_ROOT_CRITTABLE || path.join(CODE, 'crittablejs'),
 };
+// every file an adapter (or `gw unread`) reads, so a committed snapshot can be taken without a checkout
+export const FILES = {
+  bookshelf: ['bookshelf/frontend/src/app.css'],
+  snowlands: ['frontend-react/src/index.css', 'frontend-react/src/styles/theme.ts'],
+  portfolio: ['portfolio-v3-local/tokens.css', 'portfolio-v3-local/site.css', 'portfolio-v3-local/pitch/base.css'],
+  crittable: ['crittable/pinwall.js', 'design-system/project/tokens.json'],
+};
 export const read = (product, rel) => fs.readFileSync(path.join(ROOTS[product], rel), 'utf8');
 
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
