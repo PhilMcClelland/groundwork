@@ -76,10 +76,18 @@ for (const [key, file, about] of PAGES) {
     });
     if (s2.dlg || u2.dlg) { await page.keyboard.press('Escape'); await page.waitForTimeout(300); }
     // Tooltip on a link in running text, and on an icon button
-    for (const [sel, label] of [['#cite', 'gw-tooltip on a link'], ['#icon', 'gw-tooltip on an icon button']]) {
+    for (const [sel, label, nextId] of [['#cite', 'gw-tooltip on a link', 'icon'], ['#icon', 'gw-tooltip on an icon button', 'open']]) {
+      // Tab order with the tooltip shown: from the trigger to the next control, not into other top-layer content
+      // (fixtures/components/launcher.js puts a third-party launcher at the end of <body>)
+      await page.mouse.move(1, 1); await page.keyboard.press('Shift'); await page.locator(sel).focus(); await page.waitForTimeout(200);
+      const shown = await page.evaluate(() => !!window.__gw.all().find(e => e.matches('gw-tooltip:popover-open')));
+      await page.keyboard.press('Tab'); await page.waitForTimeout(200);
+      const next = await page.evaluate(() => { let a = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return a ? a.id || a.tagName.toLowerCase() : 'none'; });
+      await page.keyboard.press('Escape'); await page.locator(sel).evaluate(el => el.blur());
+      const order = { 'IE-1': [next === nextId && shown ? 'pass' : 'fail', `${label}: Tab from ${sel} with its tooltip ${shown ? 'shown' : 'not shown'} went to #${next} (next control: #${nextId})`] };
       const R = await testTooltip(page, { trigger: page.locator(sel), label, touchPage: tp, touchTrigger: tp.locator(sel) });
       Object.assign(R, await hoverModes(page, { show: async () => { await page.keyboard.press('Shift'); await page.locator(sel).focus(); }, hide: async () => { await page.keyboard.press('Escape'); await page.locator(sel).evaluate(el => el.blur()); await page.mouse.move(1, 1); await page.waitForTimeout(250); }, sel: 'gw-tooltip:popover-open', label }));
-      rec('hover', label, R);
+      rec('hover', label, R); rec('interactive', label, order);
       await tp.mouse.click(5, 5).catch(() => {}); await tp.waitForTimeout(300);
     }
     const csp = await page.evaluate(() => window.__csp);

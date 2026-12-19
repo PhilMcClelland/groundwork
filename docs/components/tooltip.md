@@ -6,16 +6,19 @@ Supplementary text for a trigger: on a resting pointer, on keyboard focus, and o
 
 ```html
 <a href="https://…" id="src">About two-thirds</a>
+…
+<!-- at the end of <body> -->
 <gw-tooltip for="src" popover="manual">Shopify earnings call transcript</gw-tooltip>
 ```
 
-`popover="manual"` in the markup keeps the text hidden before the script runs; the element adds it, `role="tooltip"`, and an id when they're missing, and adds its id to each trigger's `aria-describedby` beside the product's own ids (HT-5). A tooltip is for supplementary text: never put a control or the only copy of essential information in one (use a dialog or a toggletip, later).
+`popover="manual"` in the markup keeps the text hidden before the script runs; the element adds it, `role="tooltip"`, and an id when they're missing, and adds its id to each trigger's `aria-describedby` beside the product's own ids (HT-5). **Where to put it:** outside the running content (at the end of `<body>`, or in a container after the content), not right after its trigger. On the portfolio's Flow page (Chrome 159), an open tooltip sitting right after its link sent Tab to an unrelated button at the end of the page and back. A tooltip is for supplementary text: never put a control or the only copy of essential information in one (use a dialog or a toggletip, later).
 
 ## What it does
 - **Opens** after `delay` ms of pointer rest (default 300), at once on keyboard focus (`:focus-visible`, so a mouse click that focuses a link doesn't open it), and on a tap (a touch that comes up where it went down; a touch that turns into a scroll doesn't count) (HT-1, HT-2).
 - **Stays** while the pointer is on the trigger or the tooltip, or focus is on the trigger. It never times out (HT-6). Leaving the trigger starts a `grace` (default 150 ms) that entering the tooltip cancels, so the pointer can move onto it (HT-4). `holdUntil` lets a product keep it a little longer after the pointer leaves (the portfolio holds Phil's line for the time it takes him to say it).
 - **Escape** hides it without moving focus and without closing anything else: it is a layer in the core's stack, so inside a dialog the first Escape closes the tooltip and the second the dialog (HT-3, TL-7).
-- **Placed** in the top layer (`popover="manual"`), above its trigger, flipping below and sliding sideways to stay in the viewport (HT-9): by CSS anchor positioning with an implicit anchor (`showPopover({ source })`) where the browser has both, else by a few lines of script (`data-gw-anchor="js"`). `placement="manual"` leaves placement to the product.
+- **Placed** in the top layer (`popover="manual"`), above its trigger, flipping below and sliding sideways to stay in the viewport (HT-9), by a few lines of script that follow the trigger while the page scrolls (`data-gw-anchor="js"`). Not by CSS anchor positioning with an implicit anchor: `showPopover({ source })` also makes the trigger the popover's invoker, which changed the page's Tab order on the portfolio (Tab went from a citation to Crittable's launcher and back). `placement="manual"` leaves placement to the product.
+- **Behind a modal dialog** (a trigger outside an open `dialog:modal`), it doesn't open: it would sit under the dialog and take the next Escape.
 - **`presentation="product"`**: the element keeps the same open state (hover intent, focus, tap, Escape, persistence) but draws nothing; the product renders its own content from `gw-toggle`. For content that is a product object rather than a label: the portfolio's speech bubble is pixel text on a canvas above Phil's head, not next to the trigger.
 - **`shouldOpen(trigger, reason)`**: a product filter, asked before hover, focus, or tap opens it (the portfolio uses it to keep Phil quiet while the page scrolls under a still pointer).
 - **Events:** `gw-toggle` `{ open, reason, trigger }`, not bubbling. Reasons: `hover`, `focus`, `tap`, `leave`, `blur`, `escape`, `outside`, `product`.
@@ -38,4 +41,4 @@ Supplementary text for a trigger: on a resting pointer, on keyboard focus, and o
 A tap on a trigger that is also a link both shows the tooltip and follows the link. On a link that opens elsewhere, the person may never see the tooltip; that is acceptable only because a tooltip holds supplementary text. Whether a product wants the first tap to show and the second to go is the product's call, not a default here (it isn't an APG pattern).
 
 ## Floor
-`popover`: Baseline 2024 (newly available). CSS anchor positioning and `showPopover({ source })` are enhancements; the script fallback places it everywhere else. On a floor without `popover` (Crittable's 2023 floor) the component is not adopted (Phase 3 uses the controller inside Crittable's own shadow root).
+`popover`: Baseline 2024 (newly available). Placement is script, so it needs nothing newer. On a floor without `popover` (Crittable's 2023 floor) the component is not adopted (Phase 3 uses the controller inside Crittable's own shadow root).

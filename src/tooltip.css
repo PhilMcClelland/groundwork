@@ -19,15 +19,7 @@
     pointer-events: auto;
     transition: opacity var(--gw-tooltip-duration, 0s), overlay var(--gw-tooltip-duration, 0s) allow-discrete, display var(--gw-tooltip-duration, 0s) allow-discrete;
   }
-  /* placed by CSS anchor positioning (an implicit anchor from showPopover({ source })): above, flipping and
-     sliding to stay in the viewport */
-  gw-tooltip[data-gw-anchor=css] {
-    position-area: top;
-    margin: var(--gw-tooltip-offset, 6px) 0;
-    position-try-fallbacks: top span-right, top span-left, bottom, bottom span-right, bottom span-left;
-  }
-  gw-tooltip[data-gw-anchor=css][placement=bottom] { position-area: bottom; position-try-fallbacks: bottom span-right, bottom span-left, top, top span-right, top span-left; }
-  /* placed by script where anchor positioning is missing (src/tooltip.js, #measure) */
+  /* placed by script (src/tooltip.js, #measure): above its trigger, flipping below, kept in the viewport */
   gw-tooltip[data-gw-anchor=js] { left: var(--gw-tooltip-x, 0); top: var(--gw-tooltip-y, 0); }
   /* the product draws it (presentation="product"): the element only keeps the state */
   gw-tooltip[presentation=product] { display: none; }

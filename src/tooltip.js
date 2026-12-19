@@ -10,16 +10,18 @@
 // - The pointer can move onto it: leaving the trigger starts a short `grace`, which entering the tooltip cancels (HT-4).
 // - Escape hides it without moving focus and without closing anything else (HT-3, TL-7: the core's layer stack).
 // - The trigger's aria-describedby gets the tooltip's id (HT-5), next to any ids the product put there.
-// - Native popover="manual" in the top layer, so no z-index fight; placed by CSS anchor positioning where the browser
-//   has it (an implicit anchor from showPopover({ source })), else by a few lines of JS that keep it in the viewport.
+// - Native popover="manual" in the top layer, so no z-index fight; placed by a few lines of script that keep it in the
+//   viewport and follow the trigger while the page scrolls.
 //
 // presentation="product": the element runs the same open state (hover intent, focus, tap, Escape, persistence) but
 // draws nothing; the product renders its own content from gw-toggle. For content that is a product object (the
 // portfolio's speech bubble is a canvas above Phil's head, not next to the trigger).
 import { GwElement, openLayer, closeLayer, ensureId, idList } from './core.js';
 
-let sourceOption = null;   // does showPopover take { source } (an implicit anchor)? learned on first show
-const anchorCSS = () => typeof CSS !== 'undefined' && CSS.supports?.('position-area: top');
+// Placed by script, not by CSS anchor positioning with an implicit anchor: showPopover({ source }) also makes the
+// trigger the popover's invoker, which changes the page's Tab order (Chrome walks from the trigger into the popover
+// and on to other top-layer content; found on the portfolio, where Tab went citation -> Crittable's launcher -> next
+// citation). An explicit anchor-name would mean writing styles onto product-owned triggers.
 
 export class GwTooltip extends GwElement {
   static tag = 'gw-tooltip';
@@ -125,7 +127,9 @@ export class GwTooltip extends GwElement {
   }
 
   #focused(t) { return t.matches(':focus-visible'); }
-  #want(t, reason) { if (this.shouldOpen && !this.shouldOpen(t, reason)) return; this.show(t, reason); }
+  // a trigger behind an open modal dialog is inert: its tooltip would sit under the dialog and take the next Escape
+  #behindModal(t) { const m = document.querySelector('dialog:modal'); return !!m && !m.contains(t) && !(t.getRootNode() !== document && m.contains(t.getRootNode().host)); }
+  #want(t, reason) { if (this.#behindModal(t)) return; if (this.shouldOpen && !this.shouldOpen(t, reason)) return; this.show(t, reason); }
   #later(reason) {
     clearTimeout(this.#tClose);
     const wait = Math.max(this.#num('grace', 150), this.holdUntil - performance.now());
@@ -159,6 +163,7 @@ export class GwTooltip extends GwElement {
     this.#open = false; const t = this.#trigger;
     if (this.#layer) { closeLayer(this.#layer); this.#layer = null; }
     if (!this.#product && this.matches(':popover-open')) this.hidePopover();
+    removeEventListener('scroll', this.#follow, { capture: true }); removeEventListener('resize', this.#follow);
     this.setAttribute('data-gw-state', 'closed');
     this.holdUntil = 0;
     this.emit('gw-toggle', { open: false, reason, trigger: t });
@@ -168,16 +173,12 @@ export class GwTooltip extends GwElement {
   // otherwise measured here and clamped to the viewport (HT-9).
   #place(t) {
     const manual = this.getAttribute('placement') === 'manual';
-    if (this.matches(':popover-open')) this.hidePopover();
-    let anchored = false;
-    if (!manual && t && anchorCSS() && sourceOption !== false) {
-      let read = false;
-      try { this.showPopover({ get source() { read = true; return t; } }); } catch { this.showPopover(); }
-      sourceOption = read; anchored = read;
-    } else this.showPopover();
-    this.setAttribute('data-gw-anchor', manual ? 'manual' : anchored ? 'css' : 'js');
-    if (!manual && !anchored && t) this.#measure(t);
+    if (!this.matches(':popover-open')) this.showPopover();
+    this.setAttribute('data-gw-anchor', manual ? 'manual' : 'js');
+    if (!manual && t) { this.#measure(t); addEventListener('scroll', this.#follow, { capture: true, passive: true }); addEventListener('resize', this.#follow, { passive: true }); }
   }
+  #raf = 0;
+  #follow = () => { if (this.#raf) return; this.#raf = requestAnimationFrame(() => { this.#raf = 0; if (this.#open && this.#trigger && !this.#product && this.getAttribute('placement') !== 'manual') this.#measure(this.#trigger); }); };
   #measure(t) {
     const r = t.getBoundingClientRect(), off = parseFloat(getComputedStyle(this).getPropertyValue('--gw-tooltip-offset')) || 6;
     const w = this.offsetWidth, h = this.offsetHeight, vw = document.documentElement.clientWidth, vh = innerHeight;
