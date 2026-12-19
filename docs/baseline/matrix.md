@@ -4,6 +4,13 @@ Phase 1 step 1 (`docs/plan.md`). The contracts are in `contract/interactive.md`,
 
 ## Summary
 
+**Modes (added 2026-12-19, step 1b: reduced motion, forced colours, 320 px reflow, not colour alone).** Re-run on all four. Totals now: portfolio 40 pass / 20 fail / 33 n/a, Snowlands 75 / 46 / 20, Bookshelf 83 / 22 / 17, Crittable 67 / 12 / 15. Failing on the new ids:
+- Portfolio: one citation ("WIP evals") cut off at 320 px (IE-8); all four citation links told by colour alone (IE-9). Phil's lines are off under reduced motion, so HT-7 is n/a.
+- Snowlands: Mantine Modals still move on close under reduced motion (DLG-10: CardInfoPopup, KeyboardHelpModal, CommandPalette; Mantine's `reduceMotion` is off by default). The store-header Tooltip has no edge in forced colours (HT-8).
+- Bookshelf: the three Sheets slide under reduced motion (DLG-10, transform). The two Popovers report a large move under reduced motion (POP-8), which may be the first placement (floating position from 0,0) rather than motion: check by hand before fixing.
+- Crittable: the thread card and the pin preview have no edge in forced colours, since their shadows are dropped (DLG-11, HT-8).
+- FB-7 and FB-8 are measured on the portfolio's email status only; the other products declare them unmeasured.
+
 **Portfolio.** The lightbox has `aria-modal`, but it isn't modal in fact:
 - Tab leaves it, so DLG-2 and DLG-4 fail.
 - The page scrolls behind it (DLG-8).
@@ -113,7 +120,7 @@ Not measured yet:
 
 ## Matrix
 
-Generated 2026-12-19 19:24 UTC from runs at portfolio 19:19, snowlands 19:21, bookshelf 19:17, crittable 19:15. A cell is the worst result over every instance measured (any fail is a fail); the counts are fail/pass/n/a instances. Per-instance rows, with notes and source locations, are below and in `matrix.json`.
+Generated 2026-12-19 22:12 UTC from runs at portfolio 22:10, snowlands 22:06, bookshelf 22:02, crittable 21:59. A cell is the worst result over every instance measured (any fail is a fail); the counts are fail/pass/n/a instances. Per-instance rows, with notes and source locations, are below and in `matrix.json`.
 
 | Outcome | portfolio | snowlands | bookshelf | crittable |
 |---|---|---|---|---|
@@ -124,23 +131,32 @@ Generated 2026-12-19 19:24 UTC from runs at portfolio 19:19, snowlands 19:21, bo
 | IE-4 Focus is visible | pass 0/2/0 | pass 0/1/0 | pass 0/2/0 | pass 0/1/0 |
 | IE-5 Role matches behaviour | pass 0/2/0 | **fail** 4/1/0 | pass 0/2/0 | pass 0/1/0 |
 | IE-6 Target size | **fail** 2/0/0 | **fail** 1/0/0 | **fail** 2/0/0 | pass 0/1/0 |
+| IE-7 Focus visible in forced colours | pass 0/2/0 | pass 0/1/0 | pass 0/2/0 | pass 0/1/0 |
+| IE-8 Reflows at 320 CSS px | **fail** 1/1/0 | pass 0/1/0 | pass 0/2/0 | pass 0/1/0 |
+| IE-9 Not colour alone | **fail** 1/1/0 | n/a | n/a | n/a |
 | **Hover target** |  |  |  |  |
-| HT-1 Keyboard path | **fail** 1/0/1 | **fail** 1/1/0 | **fail** 1/1/0 | pass 0/1/0 |
-| HT-2 Touch path | **fail** 3/0/0 | **fail** 2/1/0 | **fail** 2/2/0 | pass 0/2/0 |
-| HT-3 Dismissible | **fail** 1/0/0 | pass 0/1/0 | n/a | pass 0/1/0 |
-| HT-4 Hoverable | pass 0/1/0 | **fail** 1/0/0 | n/a | pass 0/1/0 |
-| HT-5 Exposed to assistive tech | pass 0/1/0 | pass 0/1/0 | n/a | **fail** 1/0/0 |
-| HT-6 Persistent | **fail** 1/0/0 | pass 0/1/0 | n/a | pass 0/1/0 |
+| HT-1 Keyboard path | **fail** 2/0/1 | **fail** 1/1/0 | **fail** 1/1/0 | pass 0/1/0 |
+| HT-2 Touch path | **fail** 4/0/0 | **fail** 2/1/0 | **fail** 2/2/0 | pass 0/2/0 |
+| HT-3 Dismissible | **fail** 1/0/1 | pass 0/1/0 | n/a | pass 0/1/0 |
+| HT-4 Hoverable | pass 0/1/1 | **fail** 1/0/0 | n/a | pass 0/1/0 |
+| HT-5 Exposed to assistive tech | pass 0/2/0 | pass 0/1/0 | n/a | **fail** 1/0/0 |
+| HT-6 Persistent | **fail** 1/0/1 | pass 0/1/0 | n/a | pass 0/1/0 |
+| HT-7 Reduced motion | n/a | pass 0/1/0 | n/a | pass 0/1/0 |
+| HT-8 Visible in forced colours | pass 0/1/1 | **fail** 1/0/0 | n/a | **fail** 1/0/0 |
+| HT-9 Fits at 320 CSS px | n/a | n/a | n/a | n/a |
 | **Dialog and Sheet** |  |  |  |  |
-| DLG-1 Role and name | pass 0/1/0 | **fail** 2/1/0 | pass 0/4/0 | pass 0/3/0 |
-| DLG-2 Modal to everything | **fail** 1/0/0 | pass 0/3/0 | pass 0/4/0 | **fail** 1/0/2 |
-| DLG-3 Focus moves in | pass 0/1/0 | pass 0/3/0 | pass 0/4/0 | pass 0/3/0 |
-| DLG-4 Focus is held | **fail** 1/0/0 | pass 0/3/0 | pass 0/4/0 | pass 0/1/2 |
-| DLG-5 Escape closes | pass 0/1/0 | pass 0/3/0 | pass 0/4/0 | pass 0/3/0 |
-| DLG-6 Outside click closes | pass 0/1/0 | pass 0/3/0 | pass 0/4/0 | pass 0/3/0 |
-| DLG-7 Focus returns | pass 0/1/0 | pass 0/3/0 | **fail** 1/3/0 | **fail** 1/2/0 |
-| DLG-8 Scroll lock | **fail** 1/0/0 | n/a | pass 0/3/1 | n/a |
-| DLG-9 Close control | **fail** 1/0/0 | **fail** 3/0/0 | pass 0/4/0 | pass 0/3/0 |
+| DLG-1 Role and name | pass 0/2/0 | **fail** 2/1/0 | pass 0/4/0 | pass 0/3/0 |
+| DLG-2 Modal to everything | **fail** 2/0/0 | pass 0/3/0 | pass 0/4/0 | **fail** 1/0/2 |
+| DLG-3 Focus moves in | pass 0/2/0 | pass 0/3/0 | pass 0/4/0 | pass 0/3/0 |
+| DLG-4 Focus is held | **fail** 2/0/0 | pass 0/3/0 | pass 0/4/0 | pass 0/1/2 |
+| DLG-5 Escape closes | pass 0/2/0 | pass 0/3/0 | pass 0/4/0 | pass 0/3/0 |
+| DLG-6 Outside click closes | pass 0/2/0 | pass 0/3/0 | pass 0/4/0 | pass 0/3/0 |
+| DLG-7 Focus returns | pass 0/2/0 | pass 0/3/0 | **fail** 1/3/0 | **fail** 1/2/0 |
+| DLG-8 Scroll lock | **fail** 2/0/0 | n/a | pass 0/3/1 | n/a |
+| DLG-9 Close control | **fail** 2/0/0 | **fail** 3/0/0 | pass 0/4/0 | pass 0/3/0 |
+| DLG-10 Reduced motion | pass 0/2/0 | **fail** 3/0/0 | **fail** 3/1/0 | pass 0/3/0 |
+| DLG-11 Visible in forced colours | pass 0/2/0 | pass 0/3/0 | pass 0/4/0 | **fail** 2/1/0 |
+| DLG-12 Reflows at 320 CSS px | pass 0/2/0 | pass 0/1/2 | pass 0/4/0 | pass 0/2/1 |
 | **Popover and Menu** |  |  |  |  |
 | POP-1 Trigger states | n/a | pass 0/3/0 | pass 0/2/0 | pass 0/2/0 |
 | POP-2 Content role | n/a | pass 0/3/0 | **fail** 2/0/0 | pass 0/2/0 |
@@ -149,6 +165,8 @@ Generated 2026-12-19 19:24 UTC from runs at portfolio 19:19, snowlands 19:21, bo
 | POP-5 Escape closes and returns | n/a | **fail** 1/2/0 | pass 0/2/0 | pass 0/2/0 |
 | POP-6 Outside click closes | n/a | pass 0/3/0 | pass 0/2/0 | **fail** 1/1/0 |
 | POP-7 Activation closes | n/a | n/a | pass 0/1/1 | pass 0/1/1 |
+| POP-8 Reduced motion | n/a | pass 0/3/0 | **fail** 2/0/0 | pass 0/2/0 |
+| POP-9 Visible in forced colours | n/a | pass 0/3/0 | pass 0/2/0 | pass 0/2/0 |
 | **Top layer** |  |  |  |  |
 | TL-1 Toast over a dialog | n/a | **fail** 2/0/0 | pass 0/1/0 | pass 0/1/0 |
 | TL-2 Undo outlives its dialog | n/a | pass 0/1/0 | n/a | pass 0/1/0 |
@@ -164,6 +182,8 @@ Generated 2026-12-19 19:24 UTC from runs at portfolio 19:19, snowlands 19:21, bo
 | FB-4 Doesn't steal focus | pass 0/1/0 | pass 0/1/0 | pass 0/1/0 | pass 0/1/0 |
 | FB-5 Time to act | n/a | **fail** 1/0/0 | n/a | pass 0/1/0 |
 | FB-6 Dismissible | n/a | **fail** 1/0/0 | **fail** 1/0/0 | **fail** 1/0/0 |
+| FB-7 Reduced motion | pass 0/1/0 | n/a | n/a | n/a |
+| FB-8 Not colour alone | pass 0/1/0 | n/a | n/a | n/a |
 | **Inline confirm** |  |  |  |  |
 | IC-1 No browser dialogs | n/a | n/a | pass 0/1/0 | pass 0/1/0 |
 | IC-2 Asks in place | n/a | n/a | pass 0/2/0 | pass 0/1/0 |
@@ -171,16 +191,16 @@ Generated 2026-12-19 19:24 UTC from runs at portfolio 19:19, snowlands 19:21, bo
 | IC-4 Announced | n/a | n/a | **fail** 2/0/0 | pass 0/1/0 |
 | IC-5 Doesn't commit early | n/a | n/a | pass 0/2/0 | pass 0/1/0 |
 
-Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass, 14 n/a; bookshelf 17 fail, 68 pass, 10 n/a; crittable 9 fail, 54 pass, 10 n/a.
+Instance results: portfolio 20 fail, 40 pass, 33 n/a; snowlands 36 fail, 61 pass, 20 n/a; bookshelf 22 fail, 83 pass, 17 n/a; crittable 12 fail, 67 pass, 15 n/a.
 
 ## Gate B fixture (Snowlands page, injected)
 
 | Arm | Outcome | Result | Observed |
 |---|---|---|---|
 | arm "body" (default portal to <body>) | TL-4 | **fail** | selectPointer: 0/6 options topmost at their centre; dropdown outside the dialog; 13px from its input, dx 5; clicked "Any condition" → ""; dialog open \| menuPointer: 0/3 items topmost; menu outside the dialog, 8px from its trigger; clicked "Choose printing" → handler ran false; dialog open |
-| arm "body" (default portal to <body>) | TL-7 | **fail** | selectEscape: dropdown open true; one Escape → dropdown closed, dialog closed \| menuKeyboard: Enter opened true, focus in menu false, ArrowDown → button#mantine-m5met0kfb-target.mantine-focus-auto.mantine-active.m_77c9d27d "Card actions"; Escape → menu open, dialog closed, focus on body |
-| arm "body" (default portal to <body>) | POP-3 | **fail** | menuOpen: Enter opened true, focus in menu false, ArrowDown → button#mantine-m5met0kfb-target.mantine-focus-auto.mantine-active.m_77c9d27d "Card actions" |
-| arm "body" (default portal to <body>) | POP-5 | **fail** | menuKeyboard: Enter opened true, focus in menu false, ArrowDown → button#mantine-m5met0kfb-target.mantine-focus-auto.mantine-active.m_77c9d27d "Card actions"; Escape → menu open, dialog closed, focus on body |
+| arm "body" (default portal to <body>) | TL-7 | **fail** | selectEscape: dropdown open true; one Escape → dropdown closed, dialog closed \| menuKeyboard: Enter opened true, focus in menu false, ArrowDown → button#mantine-r7goydzm6-target.mantine-focus-auto.mantine-active.m_77c9d27d "Card actions"; Escape → menu open, dialog closed, focus on body |
+| arm "body" (default portal to <body>) | POP-3 | **fail** | menuOpen: Enter opened true, focus in menu false, ArrowDown → button#mantine-r7goydzm6-target.mantine-focus-auto.mantine-active.m_77c9d27d "Card actions" |
+| arm "body" (default portal to <body>) | POP-5 | **fail** | menuKeyboard: Enter opened true, focus in menu false, ArrowDown → button#mantine-r7goydzm6-target.mantine-focus-auto.mantine-active.m_77c9d27d "Card actions"; Escape → menu open, dialog closed, focus on body |
 | arm "body" (default portal to <body>) | POP-6 | pass | selectOutside: click elsewhere in the dialog → dropdown closed, dialog open |
 | arm "body" (default portal to <body>) | DLG-4 | pass | tab: Tab stayed inside the dialog \| selectKeyboard: ArrowDown, ArrowDown, Enter → "Lightly Played"; dialog open |
 | arm "target" (portalProps.target = dialog, UA dialog style) | TL-4 | **fail** | selectPointer: 5/6 options topmost at their centre; dropdown inside the dialog, clipped: the dialog (UA overflow:auto) scrolls to hold it; 13px from its input, dx 5; clicked "Any condition" → "Any condition"; dialog open \| menuPointer: 3/3 items topmost; menu inside the dialog, 8px from its trigger; clicked "Choose printing" → handler ran true; dialog open |
@@ -196,9 +216,9 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | arm "target+visible" (target = dialog, dialog overflow:visible) | POP-6 | pass | selectOutside: click elsewhere in the dialog → dropdown closed, dialog open |
 | arm "target+visible" (target = dialog, dialog overflow:visible) | DLG-4 | pass | tab: Tab stayed inside the dialog \| selectKeyboard: ArrowDown, ArrowDown, Enter → "Near Mint"; dialog open |
 | arm "target+visible+guard" (as before, plus an Escape guard on the dialog) | TL-4 | pass | selectPointer: 6/6 options topmost at their centre; dropdown inside the dialog; 13px from its input, dx 5; clicked "Any condition" → "Any condition"; dialog open \| menuPointer: 3/3 items topmost; menu inside the dialog, 8px from its trigger; clicked "Choose printing" → handler ran true; dialog open |
-| arm "target+visible+guard" (as before, plus an Escape guard on the dialog) | TL-7 | pass | selectEscape: dropdown open true; one Escape → dropdown closed, dialog open; second Escape → dialog closed \| menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] "Refresh prices"; Escape → menu closed, dialog open, focus on button#mantine-bx7nsqrxo-target.mantine-focus-auto.mantine-active.m_77c9d27d "Card actions" \| two guarded Escapes, no user activation between: open true → Escape → dropdown closed, dialog open; open true → Escape → dropdown closed, dialog open |
+| arm "target+visible+guard" (as before, plus an Escape guard on the dialog) | TL-7 | pass | selectEscape: dropdown open true; one Escape → dropdown closed, dialog open; second Escape → dialog closed \| menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] "Refresh prices"; Escape → menu closed, dialog open, focus on button#mantine-462eycjcr-target.mantine-focus-auto.mantine-active.m_77c9d27d "Card actions" \| two guarded Escapes, no user activation between: open true → Escape → dropdown closed, dialog open; open true → Escape → dropdown closed, dialog open |
 | arm "target+visible+guard" (as before, plus an Escape guard on the dialog) | POP-3 | pass | menuOpen: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] "Refresh prices" |
-| arm "target+visible+guard" (as before, plus an Escape guard on the dialog) | POP-5 | pass | menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] "Refresh prices"; Escape → menu closed, dialog open, focus on button#mantine-bx7nsqrxo-target.mantine-focus-auto.mantine-active.m_77c9d27d "Card actions" |
+| arm "target+visible+guard" (as before, plus an Escape guard on the dialog) | POP-5 | pass | menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] "Refresh prices"; Escape → menu closed, dialog open, focus on button#mantine-462eycjcr-target.mantine-focus-auto.mantine-active.m_77c9d27d "Card actions" |
 | arm "target+visible+guard" (as before, plus an Escape guard on the dialog) | POP-6 | pass | selectOutside: click elsewhere in the dialog → dropdown closed, dialog open |
 | arm "target+visible+guard" (as before, plus an Escape guard on the dialog) | DLG-4 | pass | tab: Tab stayed inside the dialog \| selectKeyboard: ArrowDown, ArrowDown, Enter → "Near Mint"; dialog open |
 
@@ -209,6 +229,9 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | interactive | Landing (/index.html) | IE-1 | pass | landing: 1 non-native clickables (1 a[role=button]), 0 not in Tab order; 2 aria-hidden pointer-only shortcut(s) exempt (div.sg-edge.sg-edge-l; div.sg-edge.sg-edge-r) | index.html; site.js; lightbox.js; sign/* |
 | interactive | Landing (/index.html) | IE-2 | pass | landing: 0/1 have no key handler | index.html; site.js; lightbox.js; sign/* |
 | interactive | Landing (/index.html) | IE-5 | pass | landing: 0/1 have no role | index.html; site.js; lightbox.js; sign/* |
+| interactive | Landing (/index.html) | IE-7 | pass | landing, forced colours: 0/20 Tab stops with no visible focus change | index.html; site.css:95 (focus ring) |
+| interactive | Landing (/index.html) | IE-8 | **fail** | landing at 320×256: page has no sideways scroll; 1/23 controls cut off at an edge (a.cite "WIP evals" @278..346) | index.html; site.css:95 (focus ring) |
+| interactive | Landing (/index.html) | IE-9 | **fail** | landing: 4 links in running text, 4 told by colour alone at rest (a.cite "product-design-context"; a.cite "WIP evals"; a.cite "Crittable.js") | index.html; site.css:95 (focus ring) |
 | interactive | Landing (/index.html) | IE-3 | pass | landing: 21 Tab stops, 0 unnamed | index.html; site.css:95 (focus ring) |
 | interactive | Landing (/index.html) | IE-4 | pass | landing: 0/21 stops with no visible focus change | index.html; site.css:95 (focus ring) |
 | interactive | Landing (/index.html) | IE-6 | **fail** | landing: 3 targets under 24×24 (size only; the spacing exception is not measured) (a.li "LinkedIn" 20×20; a.gh "GitHub" 20×20; a.mail-a[role=button] "Copy email addres 20×20) | index.html; site.css:95 (focus ring) |
@@ -216,6 +239,9 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | interactive | Case page (/flow.html) | IE-1 | pass | flow: no non-native element with a click handler | flow.html; lightbox.js:188-200 |
 | interactive | Case page (/flow.html) | IE-2 | pass | flow: no non-native element with a click handler | flow.html; lightbox.js:188-200 |
 | interactive | Case page (/flow.html) | IE-5 | pass | flow: no non-native element with a click handler | flow.html; lightbox.js:188-200 |
+| interactive | Case page (/flow.html) | IE-7 | pass | flow, forced colours: 0/20 Tab stops with no visible focus change | flow.html; site.css |
+| interactive | Case page (/flow.html) | IE-8 | pass | flow at 320×256: page has no sideways scroll; 0/31 controls cut off at an edge | flow.html; site.css |
+| interactive | Case page (/flow.html) | IE-9 | pass | flow: 4 links in running text, 0 told by colour alone at rest | flow.html; site.css |
 | interactive | Case page (/flow.html) | IE-3 | pass | flow: 37 Tab stops, 0 unnamed | flow.html; site.css |
 | interactive | Case page (/flow.html) | IE-4 | pass | flow: 0/37 stops with no visible focus change | flow.html; site.css |
 | interactive | Case page (/flow.html) | IE-6 | **fail** | flow: 1 targets under 24×24 (size only; the spacing exception is not measured) (a.cite "Saturn Press Wholesale, App St" 311×17) | flow.html; site.css |
@@ -229,6 +255,9 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | Lightbox (lightbox.js) | DLG-5 | pass | lightbox: closed after Escape | lightbox.js:17-71; site.css:848-860 |
 | overlay | Lightbox (lightbox.js) | DLG-7 | pass | lightbox: focus after Escape on figure.shot.win.win-light[role=button] "Open The workflow editor befor" (opened from figure.shot.win.win-light[role=button] "Open The workflow editor befor") | lightbox.js:17-71; site.css:848-860 |
 | overlay | Lightbox (lightbox.js) | DLG-6 | pass | lightbox: full-viewport layer; a click on its backdrop corner closed it | lightbox.js:17-71; site.css:848-860 |
+| overlay | Lightbox (lightbox.js) | DLG-10 | pass | lightbox, reduced motion: opening 61 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing never shown | lightbox.js:17-71; site.css:848-860 |
+| overlay | Lightbox (lightbox.js) | DLG-11 | pass | lightbox, forced colours: edge fills the viewport; close control none (DLG-9) | lightbox.js:17-71; site.css:848-860 |
+| overlay | Lightbox (lightbox.js) | DLG-12 | pass | lightbox at 320×256: box 0,0,320,256; 0 text elements out of reach; close control none | lightbox.js:17-71; site.css:848-860 |
 | interactive | Lightbox trigger (figure role=button) | IE-2 | pass | Enter opens true; Space opens true | lightbox.js:82,118 |
 | overlay | Toasts and menus | POP-1 | n/a | the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable |  |
 | overlay | Toasts and menus | POP-2 | n/a | the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable |  |
@@ -237,6 +266,8 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | Toasts and menus | POP-5 | n/a | the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable |  |
 | overlay | Toasts and menus | POP-6 | n/a | the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable |  |
 | overlay | Toasts and menus | POP-7 | n/a | the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable |  |
+| overlay | Toasts and menus | POP-8 | n/a | the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable |  |
+| overlay | Toasts and menus | POP-9 | n/a | the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable |  |
 | overlay | Toasts and menus | TL-1 | n/a | the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable |  |
 | overlay | Toasts and menus | TL-2 | n/a | the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable |  |
 | overlay | Toasts and menus | TL-3 | n/a | the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable |  |
@@ -244,16 +275,42 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | Toasts and menus | TL-5 | n/a | the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable |  |
 | overlay | Toasts and menus | TL-6 | n/a | the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable |  |
 | overlay | Toasts and menus | TL-7 | n/a | the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable |  |
+| overlay | Lightbox on the landing (side projects) | DLG-1 | pass | landing lightbox: role "dialog", name "product-design-context · AI design skill" | lightbox.js; site.css (LIGHTBOX) |
+| overlay | Lightbox on the landing (side projects) | DLG-2 | **fail** | landing lightbox: modal=true; 1/3 outside nodes inert/aria-hidden; behind-point hits: none outside; but the page behind is reachable by Tab (Tab reached body) | lightbox.js; site.css (LIGHTBOX) |
+| overlay | Lightbox on the landing (side projects) | DLG-3 | pass | landing lightbox: focus after open on div.lightbox[role=dialog] "product-design-context · AI de" | lightbox.js; site.css (LIGHTBOX) |
+| overlay | Lightbox on the landing (side projects) | DLG-4 | **fail** | landing lightbox: Tab reached body | lightbox.js; site.css (LIGHTBOX) |
+| overlay | Lightbox on the landing (side projects) | DLG-8 | **fail** | landing lightbox: page scrollY 1716 → 2316 on wheel behind the dialog (html/body overflow clip visible/clip visible) | lightbox.js; site.css (LIGHTBOX) |
+| overlay | Lightbox on the landing (side projects) | DLG-9 | **fail** | landing lightbox: no named close control found | lightbox.js; site.css (LIGHTBOX) |
+| overlay | Lightbox on the landing (side projects) | DLG-5 | pass | landing lightbox: closed after Escape | lightbox.js; site.css (LIGHTBOX) |
+| overlay | Lightbox on the landing (side projects) | DLG-7 | pass | landing lightbox: focus after Escape on figure.sg-pdc.zoomable[role=button] "Open product-design-context on" (opened from figure.sg-pdc.zoomable[role=button] "Open product-design-context on") | lightbox.js; site.css (LIGHTBOX) |
+| overlay | Lightbox on the landing (side projects) | DLG-6 | pass | landing lightbox: full-viewport layer; a click on its backdrop corner closed it | lightbox.js; site.css (LIGHTBOX) |
+| overlay | Lightbox on the landing (side projects) | DLG-10 | pass | landing lightbox, reduced motion: opening 60 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing shown in one frame | lightbox.js; site.css (LIGHTBOX) |
+| overlay | Lightbox on the landing (side projects) | DLG-11 | pass | landing lightbox, forced colours: edge fills the viewport; close control none (DLG-9) | lightbox.js; site.css (LIGHTBOX) |
+| overlay | Lightbox on the landing (side projects) | DLG-12 | pass | landing lightbox at 320×256: box 0,0,320,256; 0 text elements out of reach; close control none | lightbox.js; site.css (LIGHTBOX) |
 | hover | Phil's speech lines ([data-say]) | HT-1 | **fail** | [data-say=linkedin]: pointer rest said "Maybe I should put on a tie."; keyboard focus said nothing (no focus path) | phil-look.js:188-273; phil-lines.js |
-| hover | Phil's speech lines ([data-say]) | HT-2 | **fail** | touch tap: nothing (phil-look.js:263 skips touch) | phil-look.js:188-273; phil-lines.js |
+| hover | Phil's speech lines ([data-say]) | HT-2 | **fail** | touch tap on [data-say=me]: nothing (phil-look.js skips touch) | phil-look.js:188-273; phil-lines.js |
 | hover | Phil's speech lines ([data-say]) | HT-5 | pass | the line is mirrored into a polite live region; the canvas bubble is aria-hidden | phil-look.js:188-273; phil-lines.js |
 | hover | Phil's speech lines ([data-say]) | HT-3 | **fail** | Escape left the bubble up | phil-look.js:188-273; phil-lines.js |
 | hover | Phil's speech lines ([data-say]) | HT-4 | pass | pointer moved onto the bubble: stayed | phil-look.js:188-273; phil-lines.js |
 | hover | Phil's speech lines ([data-say]) | HT-6 | **fail** | bubble with the pointer resting on the link: gone after 3 s | phil-look.js:188-273; phil-lines.js |
+| hover | Phil's speech lines ([data-say]) | HT-7 | n/a | [data-say=linkedin], page loaded under reduced motion: no line shown; phil-look.js returns before drawing anything there (no lines, no eye tracking), so there is no motion to measure and no content either | phil-look.js:188-273; phil-lines.js |
+| hover | Phil's speech lines ([data-say]) | HT-8 | pass | [data-say=linkedin], forced colours: drawn pixels (not adjusted by forced colours) | phil-look.js:188-273; phil-lines.js |
+| hover | Phil's speech lines ([data-say]) | HT-9 | n/a | [data-say=linkedin]: nothing shown at 320 px | phil-look.js:188-273; phil-lines.js |
 | hover | Gutter section index (.gut-ix) | HT-1 | n/a | no section index on the landing as served (cards layout off) | sign/cards.js:133 |
-| feedback | Email copy status (role=status) | FB-1 | pass | "hello@philmcclelland.com copied" in span.mail-ok.is-on[role=status] "hello@philmcclelland.com copie" (present before) | index.html:167,277; site.js:199-215 |
-| feedback | Email copy status (role=status) | FB-2 | pass | visible on top true; in view true | index.html:167,277; site.js:199-215 |
-| feedback | Email copy status (role=status) | FB-4 | pass | focus a.mail-a[role=button] "Copy email address" → a.mail-a[role=button] "Copy email address" | index.html:167,277; site.js:199-215 |
+| hover | Citation hover text (a.cite) | HT-1 | **fail** | a.cite: keyboard focus shows nothing (native title="product-design-context on GitH": drawn by the browser on a mouse rest only, outside the page) | index.html:209,239-241 |
+| hover | Citation hover text (a.cite) | HT-2 | **fail** | a.cite: a tap on a touch phone shows nothing (native title="product-design-context on GitH": drawn by the browser on a mouse rest only, outside the page) | index.html:209,239-241 |
+| hover | Citation hover text (a.cite) | HT-3 | n/a | a.cite: no focus path to dismiss from (HT-1) | index.html:209,239-241 |
+| hover | Citation hover text (a.cite) | HT-4 | n/a | a.cite: nothing shown in the page on hover (native title="product-design-context on GitH": drawn by the browser on a mouse rest only, outside the page) | index.html:209,239-241 |
+| hover | Citation hover text (a.cite) | HT-5 | pass | a.cite: the title text is the accessible description | index.html:209,239-241 |
+| hover | Citation hover text (a.cite) | HT-6 | n/a | a.cite: nothing shown in the page on hover (native title="product-design-context on GitH": drawn by the browser on a mouse rest only, outside the page) | index.html:209,239-241 |
+| hover | Citation hover text (a.cite) | HT-7 | n/a | native title= text: drawn by the browser outside the page, never in it | index.html:209,239-241 |
+| hover | Citation hover text (a.cite) | HT-8 | n/a | native title= text: drawn by the browser outside the page, never in it | index.html:209,239-241 |
+| hover | Citation hover text (a.cite) | HT-9 | n/a | native title= text: drawn by the browser outside the page, never in it | index.html:209,239-241 |
+| feedback | Email copy status (role=status) | FB-1 | pass | "hello@philmcclelland.com copied" in span.mail-ok.is-on[role=status] "hello@philmcclelland.com copie" (present before) | index.html:167,277; site.js:199-215; site.css:361-364 |
+| feedback | Email copy status (role=status) | FB-2 | pass | visible on top true; in view true | index.html:167,277; site.js:199-215; site.css:361-364 |
+| feedback | Email copy status (role=status) | FB-4 | pass | focus a.mail-a[role=button] "Copy email address" → a.mail-a[role=button] "Copy email address" | index.html:167,277; site.js:199-215; site.css:361-364 |
+| feedback | Email copy status (role=status) | FB-7 | pass | reduced motion: 51 frames: box moved 0 px, resized 0 px; opacity 0.110973 → 1 | index.html:167,277; site.js:199-215; site.css:361-364 |
+| feedback | Email copy status (role=status) | FB-8 | pass | the result is in words ("hello@philmcclelland.com copied"; the failure reads "Couldn't copy"), not a colour | index.html:167,277; site.js:199-215; site.css:361-364 |
 | feedback | Toasts and inline confirms | FB-3 | n/a | no toasts with actions and no destructive actions on the portfolio |  |
 | feedback | Toasts and inline confirms | FB-5 | n/a | no toasts with actions and no destructive actions on the portfolio |  |
 | feedback | Toasts and inline confirms | FB-6 | n/a | no toasts with actions and no destructive actions on the portfolio |  |
@@ -272,9 +329,14 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | feedback | Inline confirm | IC-3 | n/a | Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm |  |
 | feedback | Inline confirm | IC-4 | n/a | Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm |  |
 | feedback | Inline confirm | IC-5 | n/a | Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm |  |
-| interactive | Wishlist page (/) | IE-1 | **fail** | wishlist: 76 non-native clickables (38 div, 19 tr, 19 span[role=button]), 57 not in Tab order (38 div, 19 tr): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between "Sol Ring" (react onClick); div#mantine-uo7hva9iy-target "Staples" (react onClick) | pages/ShoppingPage.tsx, components/shopping/* |
-| interactive | Wishlist page (/) | IE-2 | **fail** | wishlist: 57/76 have no key handler (38 div, 19 tr): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between "Sol Ring" (react onClick); div#mantine-uo7hva9iy-target "Staples" (react onClick) | pages/ShoppingPage.tsx, components/shopping/* |
-| interactive | Wishlist page (/) | IE-5 | **fail** | wishlist: 57/76 have no role (38 div, 19 tr): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between "Sol Ring" (react onClick); div#mantine-uo7hva9iy-target "Staples" (react onClick) | pages/ShoppingPage.tsx, components/shopping/* |
+| feedback | Toast motion and colour | FB-7 | n/a | not measured yet: FB-7 needs each toast fired again under reduced motion (a runner gap); FB-8 is checked by hand (the runner sees one state at a time) |  |
+| feedback | Toast motion and colour | FB-8 | n/a | not measured yet: FB-7 needs each toast fired again under reduced motion (a runner gap); FB-8 is checked by hand (the runner sees one state at a time) |  |
+| interactive | Wishlist page (/) | IE-1 | **fail** | wishlist: 76 non-native clickables (38 div, 19 tr, 19 span[role=button]), 57 not in Tab order (38 div, 19 tr): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between "Sol Ring" (react onClick); div#mantine-tretyoz1s-target "Staples" (react onClick) | pages/ShoppingPage.tsx, components/shopping/* |
+| interactive | Wishlist page (/) | IE-2 | **fail** | wishlist: 57/76 have no key handler (38 div, 19 tr): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between "Sol Ring" (react onClick); div#mantine-tretyoz1s-target "Staples" (react onClick) | pages/ShoppingPage.tsx, components/shopping/* |
+| interactive | Wishlist page (/) | IE-5 | **fail** | wishlist: 57/76 have no role (38 div, 19 tr): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between "Sol Ring" (react onClick); div#mantine-tretyoz1s-target "Staples" (react onClick) | pages/ShoppingPage.tsx, components/shopping/* |
+| interactive | Wishlist page (/) | IE-7 | pass | wishlist, forced colours: 0/20 Tab stops with no visible focus change | components/Layout.tsx, shopping/* |
+| interactive | Wishlist page (/) | IE-8 | pass | wishlist at 320×256: page has no sideways scroll; 0/13 controls cut off at an edge | components/Layout.tsx, shopping/* |
+| interactive | Wishlist page (/) | IE-9 | n/a | wishlist: no links in running text | components/Layout.tsx, shopping/* |
 | interactive | Wishlist page (/) | IE-3 | **fail** | wishlist: 45 Tab stops, 1 unnamed (a.mantine-focus-auto.m_849cf0da.m_b6d8b162) | components/Layout.tsx, shopping/* |
 | interactive | Wishlist page (/) | IE-4 | pass | wishlist: 0/45 stops with no visible focus change | components/Layout.tsx, shopping/* |
 | interactive | Wishlist page (/) | IE-6 | **fail** | wishlist: 23 targets under 24×24 (size only; the spacing exception is not measured) (button.icon-col-header 20×16; button.icon-col-header 20×16; button.icon-col-header 20×16) | components/Layout.tsx, shopping/* |
@@ -285,22 +347,28 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | Row actions menu (Mantine Menu) | POP-2 | pass | Card actions: content role "menu" name "Card actions", 5 menuitems, 5 buttons/links | shopping/cells/card-name-cell.tsx:236 |
 | overlay | Row actions menu (Mantine Menu) | POP-3 | pass | Card actions: opened by Enter/Space; focus on div | shopping/cells/card-name-cell.tsx:236 |
 | overlay | Row actions menu (Mantine Menu) | POP-4 | pass | Card actions: arrows/Home/End visited 3 distinct items; last focus button.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] "Refresh prices" | shopping/cells/card-name-cell.tsx:236 |
-| overlay | Row actions menu (Mantine Menu) | POP-5 | pass | Card actions: closed after Escape; focus on button#mantine-dj4h2nf23-target.mantine-focus-auto.mantine-active.row-action-idle "Card actions" | shopping/cells/card-name-cell.tsx:236 |
+| overlay | Row actions menu (Mantine Menu) | POP-5 | pass | Card actions: closed after Escape; focus on button#mantine-z5gn67sn7-target.mantine-focus-auto.mantine-active.row-action-idle "Card actions" | shopping/cells/card-name-cell.tsx:236 |
 | overlay | Row actions menu (Mantine Menu) | POP-6 | pass | Card actions: closed on an outside click | shopping/cells/card-name-cell.tsx:236 |
+| overlay | Row actions menu (Mantine Menu) | POP-8 | pass | Card actions, reduced motion: 41 frames: box moved 0 px, resized 0 px; opacity 1 → 1 | shopping/cells/card-name-cell.tsx:236 |
+| overlay | Row actions menu (Mantine Menu) | POP-9 | pass | Card actions, forced colours: edge border; focused item button.mantine-focus-auto.m_99ac2aa1.man marked | shopping/cells/card-name-cell.tsx:236 |
 | overlay | Row actions menu (Mantine Menu) | POP-7 | n/a | Card actions: no harmless item to activate with stub data | shopping/cells/card-name-cell.tsx:236 |
 | overlay | Account menu (Mantine Menu) | POP-1 | pass | Account menu: trigger <button> aria-expanded false → true, aria-haspopup menu, aria-controls resolves | components/UserMenu.tsx:38 |
 | overlay | Account menu (Mantine Menu) | POP-2 | pass | Account menu: content role "menu" name "Account menu", 4 menuitems, 4 buttons/links | components/UserMenu.tsx:38 |
 | overlay | Account menu (Mantine Menu) | POP-3 | pass | Account menu: opened by Enter/Space; focus on div | components/UserMenu.tsx:38 |
 | overlay | Account menu (Mantine Menu) | POP-4 | pass | Account menu: arrows/Home/End visited 3 distinct items; last focus a.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] "Settings" | components/UserMenu.tsx:38 |
-| overlay | Account menu (Mantine Menu) | POP-5 | pass | Account menu: closed after Escape; focus on button#mantine-nr8z9w75g-target.mantine-focus-auto.m_87cf2631.mantine-UnstyledButton-root "Account menu" | components/UserMenu.tsx:38 |
+| overlay | Account menu (Mantine Menu) | POP-5 | pass | Account menu: closed after Escape; focus on button#mantine-qsf1fbg5a-target.mantine-focus-auto.m_87cf2631.mantine-UnstyledButton-root "Account menu" | components/UserMenu.tsx:38 |
 | overlay | Account menu (Mantine Menu) | POP-6 | pass | Account menu: closed on an outside click | components/UserMenu.tsx:38 |
+| overlay | Account menu (Mantine Menu) | POP-8 | pass | Account menu, reduced motion: 40 frames: box moved 0 px, resized 0 px; opacity 1 → 1 | components/UserMenu.tsx:38 |
+| overlay | Account menu (Mantine Menu) | POP-9 | pass | Account menu, forced colours: edge border; focused item a.mantine-focus-auto.m_99ac2aa1.mantine- marked | components/UserMenu.tsx:38 |
 | overlay | Account menu (Mantine Menu) | POP-7 | n/a | Account menu: no harmless item to activate with stub data | components/UserMenu.tsx:38 |
 | overlay | Store filter (Mantine Popover) | POP-1 | pass | Store filter: trigger <button> aria-expanded false → true, aria-haspopup dialog, aria-controls resolves | shopping/filters/StoreFilterPopover.tsx:115 |
 | overlay | Store filter (Mantine Popover) | POP-2 | pass | Store filter: content role "dialog" name "All stores", 0 menuitems, 0 buttons/links | shopping/filters/StoreFilterPopover.tsx:115 |
-| overlay | Store filter (Mantine Popover) | POP-3 | **fail** | Store filter: opened by Enter/Space; focus on button#mantine-luu5r0o6x-target.mantine-focus-auto.mantine-active.m_77c9d27d "All stores" | shopping/filters/StoreFilterPopover.tsx:115 |
+| overlay | Store filter (Mantine Popover) | POP-3 | **fail** | Store filter: opened by Enter/Space; focus on button#mantine-ggr5itnyh-target.mantine-focus-auto.mantine-active.m_77c9d27d "All stores" | shopping/filters/StoreFilterPopover.tsx:115 |
 | overlay | Store filter (Mantine Popover) | POP-4 | n/a | Store filter: not a menu | shopping/filters/StoreFilterPopover.tsx:115 |
-| overlay | Store filter (Mantine Popover) | POP-5 | **fail** | Store filter: still open after Escape; focus on button#mantine-luu5r0o6x-target.mantine-focus-auto.mantine-active.m_77c9d27d "All stores" | shopping/filters/StoreFilterPopover.tsx:115 |
+| overlay | Store filter (Mantine Popover) | POP-5 | **fail** | Store filter: still open after Escape; focus on button#mantine-ggr5itnyh-target.mantine-focus-auto.mantine-active.m_77c9d27d "All stores" | shopping/filters/StoreFilterPopover.tsx:115 |
 | overlay | Store filter (Mantine Popover) | POP-6 | pass | Store filter: closed on an outside click | shopping/filters/StoreFilterPopover.tsx:115 |
+| overlay | Store filter (Mantine Popover) | POP-8 | pass | Store filter, reduced motion: 36 frames: box moved 0 px, resized 0 px; opacity 1 → 1 | shopping/filters/StoreFilterPopover.tsx:115 |
+| overlay | Store filter (Mantine Popover) | POP-9 | pass | Store filter, forced colours: edge border | shopping/filters/StoreFilterPopover.tsx:115 |
 | overlay | Store filter (Mantine Popover) | POP-7 | n/a | Store filter: no harmless item to activate with stub data | shopping/filters/StoreFilterPopover.tsx:115 |
 | hover | Store header Tooltip (Mantine) | HT-1 | **fail** | "Tabletop Giant" shows on hover; on keyboard focus: not shown (Mantine Tooltip events default focus:false) | shopping/headers/store-header.tsx:78 |
 | hover | Store header Tooltip (Mantine) | HT-2 | **fail** | on a touch tap (1280 px, coarse pointer): not shown | shopping/headers/store-header.tsx:78 |
@@ -308,6 +376,9 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | hover | Store header Tooltip (Mantine) | HT-4 | **fail** | pointer moved onto the tooltip: disappeared (plain label repeating a truncated name) | shopping/headers/store-header.tsx:78 |
 | hover | Store header Tooltip (Mantine) | HT-5 | pass | trigger aria-describedby while open → "Tabletop Giant" | shopping/headers/store-header.tsx:78 |
 | hover | Store header Tooltip (Mantine) | HT-6 | pass | still shown after 3 s of hover: true | shopping/headers/store-header.tsx:78 |
+| hover | Store header Tooltip (Mantine) | HT-7 | pass | store header Tooltip, reduced motion: 39 frames: box moved 0 px, resized 0 px; opacity 1 → 1 | shopping/headers/store-header.tsx:78 |
+| hover | Store header Tooltip (Mantine) | HT-8 | **fail** | store header Tooltip, forced colours: edge none; text rgb(0, 0, 0) on rgb(255, 255, 255) | shopping/headers/store-header.tsx:78 |
+| hover | Store header Tooltip (Mantine) | HT-9 | n/a | store header Tooltip: nothing shown at 320 px | shopping/headers/store-header.tsx:78 |
 | interactive | CardNameLink (span role=button, /bargains) | IE-1 | pass | "Fierce Guardianship": role=button, tabIndex 0 | common/CardNameLink.tsx:43-53; shopping/cells/card-info-sheet.tsx:21 |
 | interactive | CardNameLink (span role=button, /bargains) | IE-2 | **fail** | click opens CardInfoPopup: true; Enter: false; Space: false | common/CardNameLink.tsx:43-53; shopping/cells/card-info-sheet.tsx:21 |
 | interactive | CardNameLink (span role=button, /bargains) | IE-5 | pass | role button; it opens a dialog in place, so button is right | common/CardNameLink.tsx:43-53; shopping/cells/card-info-sheet.tsx:21 |
@@ -320,6 +391,9 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | CardInfoPopup (Mantine Modal) | DLG-5 | pass | CardInfoPopup: closed after Escape | common/CardInfoPopup.tsx:238 |
 | overlay | CardInfoPopup (Mantine Modal) | DLG-7 | pass | CardInfoPopup: focus after Escape on span.font-medium.text-sm.text-foreground[role=button] "Fierce Guardianship" (opened from span.font-medium.text-sm.text-foreground[role=button] "Fierce Guardianship") | common/CardInfoPopup.tsx:238 |
 | overlay | CardInfoPopup (Mantine Modal) | DLG-6 | pass | CardInfoPopup: closed on a click at 6,6 | common/CardInfoPopup.tsx:238 |
+| overlay | CardInfoPopup (Mantine Modal) | DLG-10 | **fail** | CardInfoPopup, reduced motion: opening 51 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing 10 frames: box moved 36 px, resized 72 px; opacity 1 → 0; animates transform | common/CardInfoPopup.tsx:238 |
+| overlay | CardInfoPopup (Mantine Modal) | DLG-11 | pass | CardInfoPopup, forced colours: edge border; close control none (DLG-9) | common/CardInfoPopup.tsx:238 |
+| overlay | CardInfoPopup (Mantine Modal) | DLG-12 | n/a | CardInfoPopup: did not open at 320×256 | common/CardInfoPopup.tsx:238 |
 | interactive | Bargains page (/bargains) | IE-1 | **fail** | bargains: 22 non-native clickables (11 tr, 11 span), 22 not in Tab order (11 tr, 11 span): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); span "Fierce Guardianship" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick) | pages/BargainHunterPage.tsx |
 | interactive | Bargains page (/bargains) | IE-2 | **fail** | bargains: 22/22 have no key handler (11 tr, 11 span): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); span "Fierce Guardianship" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick) | pages/BargainHunterPage.tsx |
 | interactive | Bargains page (/bargains) | IE-5 | **fail** | bargains: 22/22 have no role (11 tr, 11 span): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); span "Fierce Guardianship" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick) | pages/BargainHunterPage.tsx |
@@ -332,25 +406,27 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | KeyboardHelpModal (Mantine Modal) | DLG-5 | pass | Keyboard shortcuts: closed after Escape | components/ui/KeyboardHelpModal.tsx:66-130 |
 | overlay | KeyboardHelpModal (Mantine Modal) | DLG-7 | pass | Keyboard shortcuts: focus after Escape on body (opened from body); opened by a shortcut with focus on <body>, so this pass says little | components/ui/KeyboardHelpModal.tsx:66-130 |
 | overlay | KeyboardHelpModal (Mantine Modal) | DLG-6 | pass | Keyboard shortcuts: closed on a click at 6,6 | components/ui/KeyboardHelpModal.tsx:66-130 |
+| overlay | KeyboardHelpModal (Mantine Modal) | DLG-10 | **fail** | Keyboard shortcuts, reduced motion: opening 52 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing 10 frames: box moved 45 px, resized 72 px; opacity 1 → 0; animates transform | components/ui/KeyboardHelpModal.tsx:66-130 |
+| overlay | KeyboardHelpModal (Mantine Modal) | DLG-11 | pass | Keyboard shortcuts, forced colours: edge border; close control none (DLG-9) | components/ui/KeyboardHelpModal.tsx:66-130 |
+| overlay | KeyboardHelpModal (Mantine Modal) | DLG-12 | n/a | Keyboard shortcuts: did not open at 320×256 | components/ui/KeyboardHelpModal.tsx:66-130 |
 | interactive | CommandPalette result rows | IE-1 | **fail** | command palette: 19 non-native clickables (19 div), 19 not in Tab order (19 div): div "Atraxa Superfriendscommander" (react onClick); div "Urza cEDHcommander" (react onClick); div "Kogla and Yidaro: Two Dinosaur" (react onClick) | components/CommandPalette.tsx:332-357 |
 | interactive | CommandPalette result rows | IE-2 | **fail** | command palette: 19/19 have no key handler (19 div): div "Atraxa Superfriendscommander" (react onClick); div "Urza cEDHcommander" (react onClick); div "Kogla and Yidaro: Two Dinosaur" (react onClick) | components/CommandPalette.tsx:332-357 |
 | interactive | CommandPalette result rows | IE-5 | **fail** | command palette: 19/19 have no role (19 div): div "Atraxa Superfriendscommander" (react onClick); div "Urza cEDHcommander" (react onClick); div "Kogla and Yidaro: Two Dinosaur" (react onClick) | components/CommandPalette.tsx:332-357 |
 | overlay | CommandPalette (Mantine Modal) | DLG-1 | **fail** | Command palette: role "dialog", name ""; its input: aria-label null, role null, aria-activedescendant null | components/CommandPalette.tsx:191 |
 | overlay | CommandPalette (Mantine Modal) | DLG-2 | pass | Command palette: modal=true; 0/29 outside nodes inert/aria-hidden; behind-point hits: scrim div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root, scrim div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root, scrim div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root | components/CommandPalette.tsx:191 |
-| overlay | CommandPalette (Mantine Modal) | DLG-3 | pass | Command palette: focus after open on input#mantine-j9shgeaw4.m_8fb7ebe7.mantine-Input-input.mantine-TextInput-input | components/CommandPalette.tsx:191 |
+| overlay | CommandPalette (Mantine Modal) | DLG-3 | pass | Command palette: focus after open on input#mantine-zshefbu7q.m_8fb7ebe7.mantine-Input-input.mantine-TextInput-input | components/CommandPalette.tsx:191 |
 | overlay | CommandPalette (Mantine Modal) | DLG-4 | pass | Command palette: 25 Tab + 25 Shift+Tab stayed inside | components/CommandPalette.tsx:191 |
 | overlay | CommandPalette (Mantine Modal) | DLG-8 | n/a | Command palette: page doesn't scroll at this size | components/CommandPalette.tsx:191 |
 | overlay | CommandPalette (Mantine Modal) | DLG-9 | **fail** | Command palette: no named close control found | components/CommandPalette.tsx:191 |
 | overlay | CommandPalette (Mantine Modal) | DLG-5 | pass | Command palette: closed after Escape | components/CommandPalette.tsx:191 |
 | overlay | CommandPalette (Mantine Modal) | DLG-7 | pass | Command palette: focus after Escape on body (opened from body); opened by a shortcut with focus on <body>, so this pass says little | components/CommandPalette.tsx:191 |
 | overlay | CommandPalette (Mantine Modal) | DLG-6 | pass | Command palette: closed on a click at 6,6 | components/CommandPalette.tsx:191 |
+| overlay | CommandPalette (Mantine Modal) | DLG-10 | **fail** | Command palette, reduced motion: opening 56 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing 5 frames: box moved 35 px, resized 62 px; opacity 1 → 0; animates transform | components/CommandPalette.tsx:191 |
+| overlay | CommandPalette (Mantine Modal) | DLG-11 | pass | Command palette, forced colours: edge border; close control none (DLG-9) | components/CommandPalette.tsx:191 |
+| overlay | CommandPalette (Mantine Modal) | DLG-12 | pass | Command palette at 320×256: box 16,13,288,230; 0 text elements out of reach; close control none | components/CommandPalette.tsx:191 |
 | interactive | League page (/league) | IE-1 | **fail** | league: 43 non-native clickables (30 div, 5 div[role=button], 4 span, 4 img), 38 not in Tab order (30 div, 4 span, 4 img): div._playerAvatar_bqg2p_37._seatLoser_bqg2p_70 "R" (react onClick); div._playerAvatar_bqg2p_37._seatLoser_bqg2p_70 "M" (react onClick); div._playerAvatar_bqg2p_37._seatWinner_bqg2p_62 "B" (react onClick) | pages/LeaguePage.tsx:147 (StandingRow), :180 (Back) |
 | interactive | League page (/league) | IE-2 | **fail** | league: 9/43 have no key handler (5 div, 4 span): span (react onClick); span (react onClick); span (react onClick) | pages/LeaguePage.tsx:147 (StandingRow), :180 (Back) |
 | interactive | League page (/league) | IE-5 | **fail** | league: 38/43 have no role (30 div, 4 span, 4 img): div._playerAvatar_bqg2p_37._seatLoser_bqg2p_70 "R" (react onClick); div._playerAvatar_bqg2p_37._seatLoser_bqg2p_70 "M" (react onClick); div._playerAvatar_bqg2p_37._seatWinner_bqg2p_62 "B" (react onClick) | pages/LeaguePage.tsx:147 (StandingRow), :180 (Back) |
-| overlay | Toast over CardInfoPopup (zIndex 1000) | TL-1 | **fail** | toast on top false; topmost at its centre: div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root (fired via the app's @mantine/notifications instance) | common/CardInfoPopup.tsx:238 (zIndex 1000) vs Notifications z 400 |
-| overlay | Toast fired while the shortcuts modal opens | TL-5 | pass | on top true; a click on the toast kept the modal (no action on this toast) | KeyboardHelpModal.tsx; App.tsx:88 |
-| overlay | Select "Condition" in PreferencesModal | TL-4 | pass | 6 options, portalled outside the modal; last option topmost true; chose "Damaged (D)" → value "Damaged (D)"; modal stayed open | components/PreferencesModal.tsx:360 |
-| overlay | Select "Condition" in PreferencesModal | TL-7 | pass | dropdown open true; Escape 1: dropdown closed, modal open; Escape 2: modal closed | components/PreferencesModal.tsx:360 |
 | overlay | Undo toast from the shortcuts modal | TL-1 | **fail** | on top true (span "Removed Arcane SignetUndo"); Undo clicked true, row back true, modal stayed open; Undo reached by Tab false (Mantine traps Tab in the modal) | hooks/useWishlistApi.ts:138-238; common/UndoMessage.tsx; App.tsx:88 |
 | feedback | Mantine Notifications (Undo toast) | FB-1 | **fail** | text in div#remove-arcane signet.m_5ed0edd0.mantine-Notifications-notification.m_a513464[role=alert] "Removed Arcane SignetUndo" (role=alert born with the message; the container has no live region) | App.tsx:88; common/UndoMessage.tsx:9-15 |
 | feedback | Mantine Notifications (Undo toast) | FB-2 | pass | topmost at its centre true; in view true | App.tsx:88; common/UndoMessage.tsx:9-15 |
@@ -361,6 +437,10 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | feedback | Mantine Notifications (Undo toast) | FB-6 | **fail** | withCloseButton: false; no close control, and Escape doesn't reach it | hooks/useWishlistApi.ts:138-238 |
 | overlay | Toast region | TL-6 | n/a | Mantine's Notifications container never moves | App.tsx:88 |
 | overlay | Flights | TL-3 | n/a | Snowlands has no element flown across the page over a dialog |  |
+| overlay | Toast over CardInfoPopup (zIndex 1000) | TL-1 | **fail** | toast on top false; topmost at its centre: div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root (fired via the app's @mantine/notifications instance) | common/CardInfoPopup.tsx:238 (zIndex 1000) vs Notifications z 400 |
+| overlay | Toast fired while the shortcuts modal opens | TL-5 | pass | on top true; a click on the toast kept the modal (no action on this toast) | KeyboardHelpModal.tsx; App.tsx:88 |
+| overlay | Select "Condition" in PreferencesModal | TL-4 | pass | 6 options, portalled outside the modal; last option topmost true; chose "Damaged (D)" → value "Damaged (D)"; modal stayed open | components/PreferencesModal.tsx:360 |
+| overlay | Select "Condition" in PreferencesModal | TL-7 | pass | dropdown open true; Escape 1: dropdown closed, modal open; Escape 2: modal closed | components/PreferencesModal.tsx:360 |
 
 ## bookshelf: per instance
 
@@ -370,9 +450,17 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | hover | Hover reveals (CSS) | HT-4 | n/a | Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe |  |
 | hover | Hover reveals (CSS) | HT-5 | n/a | Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe |  |
 | hover | Hover reveals (CSS) | HT-6 | n/a | Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe |  |
+| hover | Hover reveals (CSS) | HT-7 | n/a | Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe |  |
+| hover | Hover reveals (CSS) | HT-8 | n/a | Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe |  |
+| hover | Hover reveals (CSS) | HT-9 | n/a | Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe |  |
+| feedback | Toast motion and colour | FB-7 | n/a | not measured yet: FB-7 needs each toast fired again under reduced motion (a runner gap); FB-8 is checked by hand (the runner sees one state at a time) |  |
+| feedback | Toast motion and colour | FB-8 | n/a | not measured yet: FB-7 needs each toast fired again under reduced motion (a runner gap); FB-8 is checked by hand (the runner sees one state at a time) |  |
 | interactive | Library page (/) | IE-1 | pass | library: no non-native element with a click handler | pages/Library.svelte, components/BookCard.svelte |
 | interactive | Library page (/) | IE-2 | pass | library: no non-native element with a click handler | pages/Library.svelte, components/BookCard.svelte |
 | interactive | Library page (/) | IE-5 | pass | library: no non-native element with a click handler | pages/Library.svelte, components/BookCard.svelte |
+| interactive | Library page (/) | IE-7 | pass | library, forced colours: 0/20 Tab stops with no visible focus change | pages/Library.svelte |
+| interactive | Library page (/) | IE-8 | pass | library at 320×256: page has no sideways scroll; 0/118 controls cut off at an edge | pages/Library.svelte |
+| interactive | Library page (/) | IE-9 | n/a | library: no links in running text | pages/Library.svelte |
 | interactive | Library page (/) | IE-3 | pass | library: 45 Tab stops, 0 unnamed | pages/Library.svelte |
 | interactive | Library page (/) | IE-4 | pass | library: 0/45 stops with no visible focus change | pages/Library.svelte |
 | interactive | Library page (/) | IE-6 | **fail** | library: 8 targets under 24×24 (size only; the spacing exception is not measured) (button.inline-flex.items-center.justify- 44×16; button.inline-flex.items-center.justify- 22×24; button.block.text-left.text-sm "Anna Kar 98×19) | pages/Library.svelte |
@@ -388,6 +476,12 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | Book dialog (BookDetailModal on ui/Dialog) | DLG-5 | pass | book dialog: closed after Escape | components/BookDetailModal.svelte:233; ui/Dialog.svelte:25-40 |
 | overlay | Book dialog (BookDetailModal on ui/Dialog) | DLG-7 | **fail** | book dialog: focus after Escape on body (opened from button.absolute.inset-0.w-full "Open The Count of Monte Cristo") | components/BookDetailModal.svelte:233; ui/Dialog.svelte:25-40 |
 | overlay | Book dialog (BookDetailModal on ui/Dialog) | DLG-6 | pass | book dialog: closed on a click at 6,6 | components/BookDetailModal.svelte:233; ui/Dialog.svelte:25-40 |
+| overlay | Book dialog (BookDetailModal on ui/Dialog) | DLG-10 | pass | book dialog, reduced motion: opening 60 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing never shown | components/BookDetailModal.svelte:233; ui/Dialog.svelte:25-40 |
+| overlay | Book dialog (BookDetailModal on ui/Dialog) | DLG-11 | pass | book dialog, forced colours: edge border; close control visible | components/BookDetailModal.svelte:233; ui/Dialog.svelte:25-40 |
+| overlay | Book dialog (BookDetailModal on ui/Dialog) | DLG-12 | pass | book dialog at 320×256: box 0,20,320,236; 0 text elements out of reach; close control in view | components/BookDetailModal.svelte:233; ui/Dialog.svelte:25-40 |
+| interactive | Book dialog controls | IE-7 | pass | book dialog, forced colours: 0/7 Tab stops with no visible focus change | components/BookDetailModal.svelte |
+| interactive | Book dialog controls | IE-8 | pass | book dialog at 320×256: page has no sideways scroll; 0/123 controls cut off at an edge | components/BookDetailModal.svelte |
+| interactive | Book dialog controls | IE-9 | n/a | book dialog: no links in running text | components/BookDetailModal.svelte |
 | interactive | Book dialog controls | IE-3 | pass | book dialog: 7 Tab stops, 0 unnamed | components/BookDetailModal.svelte |
 | interactive | Book dialog controls | IE-4 | pass | book dialog: 0/7 stops with no visible focus change | components/BookDetailModal.svelte |
 | interactive | Book dialog controls | IE-6 | **fail** | book dialog: 2 targets under 24×24 (size only; the spacing exception is not measured) (input.text-xs.border-0.border-b[role=com 64×21; button.text-sm.text-muted.mt-0.5 "Alexan 114×20) | components/BookDetailModal.svelte |
@@ -398,6 +492,8 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | BookAdminMenu (ui/Popover) | POP-4 | **fail** | More actions: arrows/Home/End visited 1 distinct items; last focus button.block.w-full.text-left "Edit" | components/BookAdminMenu.svelte:175-291; ui/Popover.svelte:29-42 |
 | overlay | BookAdminMenu (ui/Popover) | POP-5 | pass | More actions: closed after Escape; focus on button#bits-c8.inline-flex.items-center.justify-center "More actions" | components/BookAdminMenu.svelte:175-291; ui/Popover.svelte:29-42 |
 | overlay | BookAdminMenu (ui/Popover) | POP-6 | pass | More actions: closed on an outside click | components/BookAdminMenu.svelte:175-291; ui/Popover.svelte:29-42 |
+| overlay | BookAdminMenu (ui/Popover) | POP-8 | **fail** | More actions, reduced motion: 50 frames: box moved 495 px, resized 512 px; opacity 1 → 1 | components/BookAdminMenu.svelte:175-291; ui/Popover.svelte:29-42 |
+| overlay | BookAdminMenu (ui/Popover) | POP-9 | pass | More actions, forced colours: edge border; one item only | components/BookAdminMenu.svelte:175-291; ui/Popover.svelte:29-42 |
 | overlay | BookAdminMenu (ui/Popover) | POP-7 | pass | More actions: "Edit" closed the menu; focus moved to input#edit-title.border-[1.5px].border-line-control.rounded-lg (Edit opens the form, so focus there is right) | components/BookAdminMenu.svelte:175-291; ui/Popover.svelte:29-42 |
 | overlay | BookAdminMenu (ui/Popover) | TL-4 | pass | menu inside the book dialog: last item topmost at its centre true (button.block.w-full.text-left "Delete"); choosing "Populate metadata" kept the dialog | BookAdminMenu.svelte:175 |
 | overlay | BookAdminMenu (ui/Popover) | TL-7 | pass | Escape 1: menu closed, dialog open; Escape 2: dialog closed | BookAdminMenu.svelte:175 |
@@ -412,6 +508,8 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | Download menu (ui/Popover) | POP-4 | **fail** | Download: arrows/Home/End visited 1 distinct items; last focus a.block.w-full.text-left "EPUB" | components/BookDetailModal.svelte:453-491 (stub formats [] hides it; /api/books/3/formats routed to epub+pdf) |
 | overlay | Download menu (ui/Popover) | POP-5 | pass | Download: closed after Escape; focus on button#bits-c10.inline-flex.items-center.justify-center "Download" | components/BookDetailModal.svelte:453-491 (stub formats [] hides it; /api/books/3/formats routed to epub+pdf) |
 | overlay | Download menu (ui/Popover) | POP-6 | pass | Download: closed on an outside click | components/BookDetailModal.svelte:453-491 (stub formats [] hides it; /api/books/3/formats routed to epub+pdf) |
+| overlay | Download menu (ui/Popover) | POP-8 | **fail** | Download, reduced motion: 48 frames: box moved 423 px, resized 480 px; opacity 1 → 1 | components/BookDetailModal.svelte:453-491 (stub formats [] hides it; /api/books/3/formats routed to epub+pdf) |
+| overlay | Download menu (ui/Popover) | POP-9 | pass | Download, forced colours: edge border; one item only | components/BookDetailModal.svelte:453-491 (stub formats [] hides it; /api/books/3/formats routed to epub+pdf) |
 | overlay | Download menu (ui/Popover) | POP-7 | n/a | Download: no harmless item to activate with stub data | components/BookDetailModal.svelte:453-491 (stub formats [] hides it; /api/books/3/formats routed to epub+pdf) |
 | feedback | Toaster (error toast, role=alert) | FB-1 | **fail** | text in div.pointer-events-auto.bg-surface.text-ink[role=alert] "Send failed: stub refused", which was inserted with the message (no persistent region) | ui/Toaster.svelte:17-44; lib/toast.js |
 | feedback | Toaster (error toast, role=alert) | FB-2 | pass | topmost at its centre: true (p.text-sm.min-w-0.break-words "Send failed: stub refused"); in view true | ui/Toaster.svelte:17-44; lib/toast.js |
@@ -423,7 +521,7 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | Toast fired while the book dialog opens | TL-5 | pass | on top true (p.text-sm.min-w-0.break-words "Conformance toast while openin"); Dismiss clickable true; dialog stayed open after the click. Fired via /src/lib/toast.js in the page | lib/toast.js; ui/Toaster.svelte |
 | overlay | Undo | TL-2 | n/a | Bookshelf has no Undo toasts and its toaster never moves (ui/Toaster.svelte mounted once in App.svelte:181) | App.svelte:181 |
 | overlay | Undo | TL-6 | n/a | Bookshelf has no Undo toasts and its toaster never moves (ui/Toaster.svelte mounted once in App.svelte:181) | App.svelte:181 |
-| overlay | Cover flight (lib/coverFlight.js) | TL-3 | pass | clone topmost at its centre in 15/15 frames while the dialog was open (clone z-toast on <body>; Bits dialog is not in the top layer) | lib/coverFlight.js:61 |
+| overlay | Cover flight (lib/coverFlight.js) | TL-3 | pass | clone topmost at its centre in 16/16 frames while the dialog was open (clone z-toast on <body>; Bits dialog is not in the top layer) | lib/coverFlight.js:61 |
 | hover | Edit form: change-cover camera | HT-1 | **fail** | camera opacity at rest 0, on hover 1, on keyboard focus 0 | components/BookEditForm.svelte:207-229 |
 | hover | Edit form: change-cover camera | HT-2 | **fail** | camera opacity on a touch phone 0 (the button still works on tap, but the cue that it changes the cover never shows) | components/BookEditForm.svelte:207-229 |
 | overlay | Filter sheet (ui/Sheet, bottom) | DLG-1 | pass | filter sheet: role "dialog", name "Filters" | components/FilterBottomSheet.svelte:12; ui/Sheet.svelte |
@@ -435,6 +533,9 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | Filter sheet (ui/Sheet, bottom) | DLG-5 | pass | filter sheet: closed after Escape | components/FilterBottomSheet.svelte:12; ui/Sheet.svelte |
 | overlay | Filter sheet (ui/Sheet, bottom) | DLG-7 | pass | filter sheet: focus after Escape on button.inline-flex.items-center.justify-center "Open filters" (opened from button.inline-flex.items-center.justify-center "Open filters") | components/FilterBottomSheet.svelte:12; ui/Sheet.svelte |
 | overlay | Filter sheet (ui/Sheet, bottom) | DLG-6 | pass | filter sheet: closed on a click at 6,6 | components/FilterBottomSheet.svelte:12; ui/Sheet.svelte |
+| overlay | Filter sheet (ui/Sheet, bottom) | DLG-10 | **fail** | filter sheet, reduced motion: opening 62 frames: box moved 717 px, resized 0 px; opacity 1 → 1; animates transform; closing shown in one frame | components/FilterBottomSheet.svelte:12; ui/Sheet.svelte |
+| overlay | Filter sheet (ui/Sheet, bottom) | DLG-11 | pass | filter sheet, forced colours: edge border; close control visible | components/FilterBottomSheet.svelte:12; ui/Sheet.svelte |
+| overlay | Filter sheet (ui/Sheet, bottom) | DLG-12 | pass | filter sheet at 320×256: box 0,38,320,218; 0 text elements out of reach; close control in view | components/FilterBottomSheet.svelte:12; ui/Sheet.svelte |
 | overlay | More drawer (ui/Sheet, left) | DLG-1 | pass | More drawer: role "dialog", name "More" | components/FilterDrawer.svelte:28; TabBar.svelte:35-45 |
 | overlay | More drawer (ui/Sheet, left) | DLG-2 | pass | More drawer: modal=true; 0/2 outside nodes inert/aria-hidden; behind-point hits: scrim div#bits-c1.fixed.inset-0.z-bar | components/FilterDrawer.svelte:28; TabBar.svelte:35-45 |
 | overlay | More drawer (ui/Sheet, left) | DLG-3 | pass | More drawer: focus after open on button#bits-c7.text-muted.hover:text-body.p-1 "Close" | components/FilterDrawer.svelte:28; TabBar.svelte:35-45 |
@@ -444,6 +545,9 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | More drawer (ui/Sheet, left) | DLG-5 | pass | More drawer: closed after Escape | components/FilterDrawer.svelte:28; TabBar.svelte:35-45 |
 | overlay | More drawer (ui/Sheet, left) | DLG-7 | pass | More drawer: focus after Escape on button.relative.flex-1.h-14 "More" (opened from button.relative.flex-1.h-14 "More") | components/FilterDrawer.svelte:28; TabBar.svelte:35-45 |
 | overlay | More drawer (ui/Sheet, left) | DLG-6 | pass | More drawer: closed on a click at 384,6 | components/FilterDrawer.svelte:28; TabBar.svelte:35-45 |
+| overlay | More drawer (ui/Sheet, left) | DLG-10 | **fail** | More drawer, reduced motion: opening 61 frames: box moved 288 px, resized 0 px; opacity 1 → 1; animates transform; closing shown in one frame | components/FilterDrawer.svelte:28; TabBar.svelte:35-45 |
+| overlay | More drawer (ui/Sheet, left) | DLG-11 | pass | More drawer, forced colours: edge border; close control visible | components/FilterDrawer.svelte:28; TabBar.svelte:35-45 |
+| overlay | More drawer (ui/Sheet, left) | DLG-12 | pass | More drawer at 320×256: box 0,0,288,256; 0 text elements out of reach; close control in view | components/FilterDrawer.svelte:28; TabBar.svelte:35-45 |
 | interactive | Wishlist page (/wishlist) | IE-1 | pass | wishlist: 6 non-native clickables (6 div[role=button]), 0 not in Tab order | pages/Wishlist.svelte:39-57 (/api/wishlist routed: the stub answers {}) |
 | interactive | Wishlist page (/wishlist) | IE-2 | pass | wishlist: 0/6 have no key handler | pages/Wishlist.svelte:39-57 (/api/wishlist routed: the stub answers {}) |
 | interactive | Wishlist page (/wishlist) | IE-5 | pass | wishlist: 0/6 have no role | pages/Wishlist.svelte:39-57 (/api/wishlist routed: the stub answers {}) |
@@ -457,6 +561,9 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | Wishlist detail sheet (ui/Sheet) | DLG-5 | pass | wishlist sheet: closed after Escape | pages/Wishlist.svelte:80 |
 | overlay | Wishlist detail sheet (ui/Sheet) | DLG-7 | pass | wishlist sheet: focus after Escape on div.group.cursor-pointer[role=button] "Wishlist book 1 Public Domain " (opened from div.group.cursor-pointer[role=button] "Wishlist book 1 Public Domain ") | pages/Wishlist.svelte:80 |
 | overlay | Wishlist detail sheet (ui/Sheet) | DLG-6 | pass | wishlist sheet: closed on a click at 6,6 | pages/Wishlist.svelte:80 |
+| overlay | Wishlist detail sheet (ui/Sheet) | DLG-10 | **fail** | wishlist sheet, reduced motion: opening 61 frames: box moved 640 px, resized 0 px; opacity 1 → 1; animates transform; closing never shown | pages/Wishlist.svelte:80 |
+| overlay | Wishlist detail sheet (ui/Sheet) | DLG-11 | pass | wishlist sheet, forced colours: edge border; close control visible | pages/Wishlist.svelte:80 |
+| overlay | Wishlist detail sheet (ui/Sheet) | DLG-12 | pass | wishlist sheet at 320×256: box 0,51,320,205; 0 text elements out of reach; close control in view | pages/Wishlist.svelte:80 |
 | feedback | ConfirmButton (bulk delete) | IC-2 | pass | asks "Delete 1?" | ui/ConfirmButton.svelte; components/BulkActionBar.svelte:157 |
 | feedback | ConfirmButton (bulk delete) | IC-3 | **fail** | focus after first activation on body; Escape backed out, focus on body | ui/ConfirmButton.svelte; components/BulkActionBar.svelte:157 |
 | feedback | ConfirmButton (bulk delete) | IC-4 | **fail** | question not announced (no live region; focus not moved to it) | ui/ConfirmButton.svelte; components/BulkActionBar.svelte:157 |
@@ -466,15 +573,20 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 
 | Component | Instance | Outcome | Result | Observed | Source |
 |---|---|---|---|---|---|
+| feedback | Toast motion and colour | FB-7 | n/a | not measured yet: FB-7 needs each toast fired again under reduced motion (a runner gap); FB-8 is checked by hand (the runner sees one state at a time) |  |
+| feedback | Toast motion and colour | FB-8 | n/a | not measured yet: FB-7 needs each toast fired again under reduced motion (a runner gap); FB-8 is checked by hand (the runner sees one state at a time) |  |
 | interactive | Tool on the docs page (panel, pins, launcher) | IE-1 | pass | tool: no non-native element with a click handler | pinwall.js |
 | interactive | Tool on the docs page (panel, pins, launcher) | IE-2 | pass | tool: no non-native element with a click handler | pinwall.js |
 | interactive | Tool on the docs page (panel, pins, launcher) | IE-5 | pass | tool: no non-native element with a click handler | pinwall.js |
+| interactive | Tool on the docs page (panel, pins, launcher) | IE-7 | pass | tool (from the launcher on), forced colours: 0/6 Tab stops with no visible focus change | pinwall.js |
+| interactive | Tool on the docs page (panel, pins, launcher) | IE-8 | pass | tool (from the launcher on) at 320×256: page has no sideways scroll; 0/6 controls cut off at an edge | pinwall.js |
+| interactive | Tool on the docs page (panel, pins, launcher) | IE-9 | n/a | tool (from the launcher on): no links in running text | pinwall.js |
 | interactive | Tool on the docs page (panel, pins, launcher) | IE-3 | pass | tool (from the launcher on): 11 Tab stops, 0 unnamed | pinwall.js |
 | interactive | Tool on the docs page (panel, pins, launcher) | IE-4 | pass | tool (from the launcher on): 0/11 stops with no visible focus change | pinwall.js |
 | interactive | Tool on the docs page (panel, pins, launcher) | IE-6 | pass | tool (from the launcher on): 0 targets under 24×24 (size only; the spacing exception is not measured) | pinwall.js |
 | hover | title= in the tool | HT-2 | pass | 0 visible elements carry native title= text they don't show (0 distinct titles, digits folded) | pinwall.js:2913 (row status), :2764 |
 | overlay | Thread card (opened from the list) | DLG-1 | pass | thread card: role "dialog", name "Note 2 by Ash Moor" | pinwall.js:2111-2125, :1820-1842 |
-| overlay | Thread card (opened from the list) | DLG-2 | n/a | thread card: non-modal by design (thread card: modal=false; 1/2 outside nodes inert/aria-hidden; behind-point hits: PAGE main.page "Make your prototype crittable.", PAGE pin-note-board, PAGE main.page "Make your prototype crittable.") | pinwall.js:2111-2125, :1820-1842 |
+| overlay | Thread card (opened from the list) | DLG-2 | n/a | thread card: non-modal by design (thread card: modal=false; 1/2 outside nodes inert/aria-hidden; behind-point hits: PAGE main.page "Make your prototype crittable.", PAGE footer.you "FHCritting as Footnoted Heron", PAGE main.page "Make your prototype crittable.") | pinwall.js:2111-2125, :1820-1842 |
 | overlay | Thread card (opened from the list) | DLG-3 | pass | thread card: focus after open on textarea "Write a reply" | pinwall.js:2111-2125, :1820-1842 |
 | overlay | Thread card (opened from the list) | DLG-4 | n/a | thread card: non-modal by design (thread card: Tab reached body) | pinwall.js:2111-2125, :1820-1842 |
 | overlay | Thread card (opened from the list) | DLG-8 | n/a | thread card: non-modal by design (thread card: page doesn't scroll at this size) | pinwall.js:2111-2125, :1820-1842 |
@@ -482,8 +594,11 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | Thread card (opened from the list) | DLG-5 | pass | thread card: closed after Escape | pinwall.js:2111-2125, :1820-1842 |
 | overlay | Thread card (opened from the list) | DLG-7 | pass | thread card: focus after Escape on button.pick "AMAsh Moor#240 min agoDoes my " (the trigger was re-rendered) (opened from button.pick "AMAsh Moor#240 min agoDoes my "); after an outside click focus is on body (the trigger was re-rendered) (non-modal: not counted) | pinwall.js:2111-2125, :1820-1842 |
 | overlay | Thread card (opened from the list) | DLG-6 | pass | thread card: closed on a click at 6,6 | pinwall.js:2111-2125, :1820-1842 |
+| overlay | Thread card (opened from the list) | DLG-10 | pass | thread card, reduced motion: opening 61 frames: box moved 1 px, resized 0 px; opacity 1 → 1; closing never shown | pinwall.js:2111-2125, :1820-1842 |
+| overlay | Thread card (opened from the list) | DLG-11 | **fail** | thread card, forced colours: edge none (shadow and scrim dropped); close control visible | pinwall.js:2111-2125, :1820-1842 |
+| overlay | Thread card (opened from the list) | DLG-12 | pass | thread card at 320×256: box 8,94,304,154; 0 text elements out of reach; close control in view | pinwall.js:2111-2125, :1820-1842 |
 | overlay | Thread card (opened from its pin) | DLG-1 | pass | thread card from its pin: role "dialog", name "Note 1 by Rowan Vale" | pinwall.js:2204-2236 |
-| overlay | Thread card (opened from its pin) | DLG-2 | n/a | thread card from its pin: non-modal by design (thread card from its pin: modal=false; 1/2 outside nodes inert/aria-hidden; behind-point hits: PAGE main.page "Make your prototype crittable.", PAGE pin-note-board, PAGE main.page "Make your prototype crittable.") | pinwall.js:2204-2236 |
+| overlay | Thread card (opened from its pin) | DLG-2 | n/a | thread card from its pin: non-modal by design (thread card from its pin: modal=false; 1/2 outside nodes inert/aria-hidden; behind-point hits: PAGE main.page "Make your prototype crittable.", PAGE footer.you "HMCritting as Highlighted Magp", PAGE main.page "Make your prototype crittable.") | pinwall.js:2204-2236 |
 | overlay | Thread card (opened from its pin) | DLG-3 | pass | thread card from its pin: focus after open on textarea "Write a reply" | pinwall.js:2204-2236 |
 | overlay | Thread card (opened from its pin) | DLG-4 | n/a | thread card from its pin: non-modal by design (thread card from its pin: Tab reached body) | pinwall.js:2204-2236 |
 | overlay | Thread card (opened from its pin) | DLG-8 | n/a | thread card from its pin: non-modal by design (thread card from its pin: page doesn't scroll at this size) | pinwall.js:2204-2236 |
@@ -491,6 +606,9 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | Thread card (opened from its pin) | DLG-5 | pass | thread card from its pin: closed after Escape | pinwall.js:2204-2236 |
 | overlay | Thread card (opened from its pin) | DLG-7 | pass | thread card from its pin: focus after Escape on button.pin.rider "Note 1 by Rowan Vale, 0 replie" (opened from button.pin.rider "Note 1 by Rowan Vale, 0 replie"); after an outside click focus is on body (non-modal: not counted) | pinwall.js:2204-2236 |
 | overlay | Thread card (opened from its pin) | DLG-6 | pass | thread card from its pin: closed on a click at 6,6 | pinwall.js:2204-2236 |
+| overlay | Thread card (opened from its pin) | DLG-10 | pass | thread card from its pin, reduced motion: opening 60 frames: box moved 1 px, resized 0 px; opacity 1 → 1; closing never shown | pinwall.js:2204-2236 |
+| overlay | Thread card (opened from its pin) | DLG-11 | **fail** | thread card from its pin, forced colours: edge none (shadow and scrim dropped); close control visible | pinwall.js:2204-2236 |
+| overlay | Thread card (opened from its pin) | DLG-12 | pass | thread card from its pin at 320×256 (opened by the trigger's click(): a real click there did not land): box 8,94,304,154; 0 text elements out of reach; close control in view | pinwall.js:2204-2236 |
 | overlay | Adrift note (thread card, modal) | DLG-1 | pass | adrift note: role "dialog", name "Note 1 by Rowan Vale" | pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor) |
 | overlay | Adrift note (thread card, modal) | DLG-2 | **fail** | adrift note: modal=true; 1/2 outside nodes inert/aria-hidden; behind-point hits: PAGE main.page "Make your prototype crittable.", scrim html "Crittable.js /* Always paper: ", PAGE main.page "Make your prototype crittable." | pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor) |
 | overlay | Adrift note (thread card, modal) | DLG-3 | pass | adrift note: focus after open on textarea "Write a reply" | pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor) |
@@ -500,12 +618,17 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | Adrift note (thread card, modal) | DLG-5 | pass | adrift note: closed after Escape | pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor) |
 | overlay | Adrift note (thread card, modal) | DLG-7 | **fail** | adrift note: focus after Escape on button.pick "RVCan't be located on this pag" (the trigger was re-rendered) (opened from button.pick "RVCan't be located on this pag"); after outside click on body (the trigger was re-rendered) | pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor) |
 | overlay | Adrift note (thread card, modal) | DLG-6 | pass | adrift note: closed on a click at 6,6 | pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor) |
+| overlay | Adrift note (thread card, modal) | DLG-10 | pass | adrift note, reduced motion: opening 61 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing never shown | pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor) |
+| overlay | Adrift note (thread card, modal) | DLG-11 | pass | adrift note, forced colours: edge border; close control visible | pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor) |
+| overlay | Adrift note (thread card, modal) | DLG-12 | n/a | adrift note: did not open at 320×256 | pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor) |
 | overlay | List "More options" menu | POP-1 | pass | List More options: trigger <button> aria-expanded false → true, aria-haspopup menu, aria-controls resolves | pinwall.js:2721-2751 |
 | overlay | List "More options" menu | POP-2 | pass | List More options: content role "menu" name "More options", 5 menuitems, 2 buttons/links | pinwall.js:2721-2751 |
 | overlay | List "More options" menu | POP-3 | pass | List More options: opened by Enter/Space; focus on input | pinwall.js:2721-2751 |
 | overlay | List "More options" menu | POP-4 | pass | List More options: arrows/Home/End visited 2 distinct items; last focus input | pinwall.js:2721-2751 |
 | overlay | List "More options" menu | POP-5 | pass | List More options: closed after Escape; focus on button.icb "More options" | pinwall.js:2721-2751 |
 | overlay | List "More options" menu | POP-6 | pass | List More options: closed on an outside click | pinwall.js:2721-2751 |
+| overlay | List "More options" menu | POP-8 | pass | List More options, reduced motion: 46 frames: box moved 0 px, resized 0 px; opacity 1 → 1 | pinwall.js:2721-2751 |
+| overlay | List "More options" menu | POP-9 | pass | List More options, forced colours: edge border; focused item input marked | pinwall.js:2721-2751 |
 | overlay | List "More options" menu | POP-7 | pass | "Move list to other side": menu closed; focus on button.icb "More options" | pinwall.js:2721-2751 |
 | overlay | Note options menu (thread card) | POP-1 | pass | Note options: trigger <button> aria-expanded false → true, aria-haspopup menu, aria-controls none | pinwall.js:2100-2109, :2127 |
 | overlay | Note options menu (thread card) | POP-2 | pass | Note options: content role "menu" name "Note options", 4 menuitems, 4 buttons/links | pinwall.js:2100-2109, :2127 |
@@ -513,6 +636,8 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | overlay | Note options menu (thread card) | POP-4 | **fail** | Note options: arrows/Home/End visited 0 distinct items; last focus button.icb "More options" (trigger re-rendered) | pinwall.js:2100-2109, :2127 |
 | overlay | Note options menu (thread card) | POP-5 | pass | Note options: closed after Escape; focus on button.icb "More options" (trigger re-rendered) | pinwall.js:2100-2109, :2127 |
 | overlay | Note options menu (thread card) | POP-6 | **fail** | Note options: stayed open on an outside click | pinwall.js:2100-2109, :2127 |
+| overlay | Note options menu (thread card) | POP-8 | pass | Note options, reduced motion: 47 frames: box moved 0 px, resized 0 px; opacity 1 → 1 | pinwall.js:2100-2109, :2127 |
+| overlay | Note options menu (thread card) | POP-9 | pass | Note options, forced colours: edge border; focus not in the menu | pinwall.js:2100-2109, :2127 |
 | overlay | Note options menu (thread card) | POP-7 | n/a | Note options: no harmless item to activate with stub data | pinwall.js:2100-2109, :2127 |
 | overlay | Note options menu (thread card) | TL-7 | pass | menu+card open true; Escape 1: menu closed, card open; Escape 2: card closed | pinwall.js:2497-2577 |
 | hover | Pin hover preview (.peek role=tooltip) | HT-1 | pass | hover shows "RVRowan Vale1 h agoThis note i"; keyboard focus shows it | pinwall.js:1783-1817, :2213-2221 |
@@ -521,6 +646,9 @@ Instance results: portfolio 12 fail, 21 pass, 23 n/a; snowlands 32 fail, 48 pass
 | hover | Pin hover preview (.peek role=tooltip) | HT-4 | pass | pointer onto the preview: stayed | pinwall.js:1783-1817, :2213-2221 |
 | hover | Pin hover preview (.peek role=tooltip) | HT-5 | **fail** | pin aria-describedby none; the pin's name ("Note 1 by …, unread") doesn't carry the note text | pinwall.js:1783-1817, :2213-2221 |
 | hover | Pin hover preview (.peek role=tooltip) | HT-6 | pass | still shown after 3 s of hover: true | pinwall.js:1783-1817, :2213-2221 |
+| hover | Pin hover preview (.peek role=tooltip) | HT-7 | pass | pin preview, reduced motion: 58 frames: box moved 0 px, resized 0 px; opacity 1 → 1 | pinwall.js:1783-1817 |
+| hover | Pin hover preview (.peek role=tooltip) | HT-8 | **fail** | pin preview, forced colours: edge none; text rgb(0, 0, 0) on rgb(255, 255, 255) | pinwall.js:1783-1817 |
+| hover | Pin hover preview (.peek role=tooltip) | HT-9 | n/a | pin preview: nothing shown at 320 px | pinwall.js:1783-1817 |
 | feedback | Undo toast (Resolve) | FB-1 | pass | toast is div.toast[role=status] "Note 2 resolvedUndo" (born with the message); the tool's persistent region says "Note marked resolved" | pinwall.js:1847-1855, :1134 |
 | feedback | Undo toast (Resolve) | FB-2 | pass | on top true (span "Note 2 resolved"); in view true | pinwall.js:1847-1855, :1134 |
 | feedback | Undo toast (Resolve) | FB-3 | pass | buttons button "Undo"; Undo reached by Tab true | pinwall.js:1847-1855, :1134 |

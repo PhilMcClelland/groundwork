@@ -1,4 +1,4 @@
-// The checked-in typings match the components' metadata (D3). Run: node --test test/
+// The checked-in typings match the components' metadata (D3). Run: node --test
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

@@ -770,11 +770,11 @@ const portfolio = {
     const before = await said();
     await any.focus().catch(() => {}); await page.waitForTimeout(1200);
     const focusSaid = await said();
-    // touch: tap a speech trigger whose key has lines and that isn't a link (a tap on a link goes there)
+    // touch: tap a speech trigger whose key has lines and that isn't a control (a tap on a link goes there, on the email mark copies)
     const tctx = await t.mkctx('touch');
     const { page: tp } = await t.open(tctx, PFU('/index.html'), { wait: 4000 });
     await tp.evaluate(() => scrollTo(0, innerHeight * 1.2)); await tp.waitForTimeout(1000);
-    const tkey = await tp.evaluate(() => { const L = window.PHIL_LINES || {}; const c = [...document.querySelectorAll('[data-say]')].filter(el => L[el.dataset.say] && !el.closest('a[href]') && el.checkVisibility() && el.getBoundingClientRect().width > 0); c.sort((a, b) => Math.abs(a.getBoundingClientRect().top) - Math.abs(b.getBoundingClientRect().top)); if (!c[0]) return null; c[0].dataset.gwTap = '1'; return c[0].dataset.say; });
+    const tkey = await tp.evaluate(() => { const L = window.PHIL_LINES || {}; const c = [...document.querySelectorAll('[data-say]')].filter(el => L[el.dataset.say] && !el.closest('a[href], button, [role=button]') && el.checkVisibility() && el.getBoundingClientRect().width > 0); c.sort((a, b) => Math.abs(a.getBoundingClientRect().top) - Math.abs(b.getBoundingClientRect().top)); if (!c[0]) return null; c[0].dataset.gwTap = '1'; return c[0].dataset.say; });
     if (tkey) { await tp.locator('[data-gw-tap]').scrollIntoViewIfNeeded().catch(() => {}); await tp.waitForTimeout(800); await tp.locator('[data-gw-tap]').tap({ timeout: 3000 }).catch(() => {}); await tp.waitForTimeout(1200); }
     const touchSaid = await tp.evaluate(() => [...document.querySelectorAll('div[aria-live=polite]')].map(d => d.textContent.trim()).filter(Boolean).join(' | '));
     const sayKey = await any.getAttribute('data-say');
