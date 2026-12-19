@@ -79,14 +79,33 @@ Most of the unchanged-property counts come from a few sources repeated many time
 - **Elements:** "Staples", "Atraxa deck", "Lands", and "Beam Me Up Schematic" (Wishlist), and the gallery's tag swatches.
 - **Value and source:** the user's tag colours, which are data (stub `TAGS`, `scripts/ui-stub-backend.py:94`). Mantine Badge writes them inline. The gallery's palette (`UIElementsPage.tsx:500`) demonstrates the same data colours.
 
-**Counts by class (distinct findings):** raw value 2; wrong role 0; content 1; third-party 3.
+### 7. Default text paints from Mantine's scale, not the text roles
+- **Class:** wrong role (Mantine's own role bypasses Snowlands' role), with two values for one job.
+- **Where it comes from:**
+  - `index.css:3` orders the layers `theme, base, mantine, components, utilities`. So Mantine's body rule beats `body { @apply bg-background text-foreground }` (`index.css:212-214`).
+  - Every inherited text colour is therefore `--mantine-color-text` = `dark-0` = `#FAFAFA` (`theme.ts:16`), while `--foreground` is `#F4F4F5` (`index.css:90`).
+  - Under the probe, 281 text and icon paints landed on `dark-0`. Example: card names in the grid, where `CardNameLink.tsx:24` and `:49` set `style={{ color: 'inherit' }}` and so cancel the `text-foreground` class callers pass.
+  - Muted text is the same story. `c="dimmed"`, with 372 uses, paints `--mantine-color-dimmed` = `dark-2` = `#D4D4D8` (186 paints), while `--muted-foreground` is `#B4B4BC`, "brightened zinc-400: readable muted text (WCAG AA)" (`index.css:101`).
+- **Should use:** `--foreground` and `--muted-foreground`. Either point Mantine's text and dimmed at them, or make `dark-0` and `dark-2` equal them and add the pairs to `contract/invariants.json`, as shade 4 already is.
+- **Ground:** the page background is fine. `body` paints `dark-7` through Mantine, but `--background` is `var(--mantine-color-dark-7)` (`index.css:89`), so both name one value.
+
+### 8. Mantine's default border is a third line value
+- **Class:** third-party.
+- **Elements:** Tabs list rule, default and outline Buttons, ActionIcons, Badges, and the Switch track (47 border paints, on Collection, the gallery, and Dashboard).
+- **Value and source:** `--mantine-color-default-border` = `dark-4` = `#71717A`. No Snowlands line role has this value: `--border` is `rgba(255,255,255,.08)`, and `--table-border-strong` is `.12`.
+- **Should use:** a line role, after deciding which strength a control's edge should be.
+
+**Counts by class (distinct findings):** raw value 2; wrong role 1 (finding 7, text and muted); content 1; third-party 4.
 
 Two notes on what the probe couldn't see:
 - **Mantine's `-light` variants** are written as literals by Mantine itself, so a runtime override can't reach them. They do follow a `theme.ts` edit, which makes them a limit of the probe rather than drift.
-- **The price grid follows the probe.** Every row, cell, and price colour changed: the bench overlay plus #1206's row tokens hold. Its only unchanged values are the two Mantine switch thumbs.
+- **The price grid follows the probe.** Every row, cell, and price colour changed, and its only unchanged values are the two Mantine switch thumbs. It passes on main too: the probe sets each `--table-row-*` token directly, so it doesn't matter whether that token is a literal (main) or `var(--card)` (the bench overlay, which is #1206). What #1206 changes, rows following `--card`, is a role-to-role link this check doesn't measure.
 
 ### Wrong-role review
-Each landed probe colour was mapped back to its role. Then the role family was checked against the property. One rule was flagged, a "line" token on a border, which is correct use. The other candidates are the gallery's swatches (status inks shown as 48 px fills, by design) and 8 px status dots that use the ink as a fill. **No wrong-role uses.**
+Each landed probe colour was mapped back to its role, or to its namespace for Mantine shades and the `sl.*` groups. Then the role family was checked against the property.
+- **The family check:** one rule was flagged, a "line" token on a border, which is correct. The other candidates are the gallery's swatches (status inks shown as 48 px fills, by design) and 8 px status dots that use the ink as a fill.
+- **Namespaced paints:** reviewed by hand. They produced findings 7 and 8. The `--price-*`, `--table-*`, and `--sparkline-*` groups paint what their names say.
+- **Not judged:** choices within one family, such as strong vs muted ink, or card vs page.
 
 ## Not checked
 - Decks, the deck page, league, community, and the proxy and Netrunner pages. The stub doesn't serve these.
@@ -94,3 +113,17 @@ Each landed probe colour was mapped back to its role. Then the role family was c
 - Hover and focus states.
 - Phone widths.
 - The light scheme. `App.tsx` forces dark, so there is no second mode.
+- Raw `'white'` / `'#fff'` literals in screens the stub doesn't reach (source only, not probed): `TrackerSpoilerGrid.tsx:328`, `SearchResultCard.tsx:97` and `:116`, `DeckCard.tsx:277`, `FlippableCardImage.tsx:112`, `Layout.tsx:578`. Some sit on card art, where white may be right.
+
+## Suggested entries for `docs/design-context/surfaces.md`, "Known drift"
+For the later Snowlands PR. These are not filed yet.
+
+Under "Looks like a bug":
+- `Layout.tsx:266` (and `:578`): the nav count badge text is `'#fff'` on `var(--primary)`; use `var(--primary-foreground)`.
+- `UIElementsPage.tsx:753` and `:783`: the gallery's nav-pill demo has its own fills, a stale pink and an amber. The real pill uses `--brand-muted-bg` and `--warning-muted-bg`, so the gallery shows a pill that doesn't exist.
+
+New, "Two sources for one colour" (probe-theme run 2026-12-19, groundwork `docs/probe/snowlands.md`):
+- **Text.** Mantine's `--mantine-color-text` (dark-0, `#FAFAFA`) paints all inherited text, because the `mantine` layer follows `base` (`index.css:3`, `:212-214`). `--foreground` is `#F4F4F5`. `CardNameLink.tsx:24,49` `color: inherit` cancels `text-foreground`.
+- **Muted text.** `c="dimmed"` (372 uses) is dark-2, `#D4D4D8`, while `--muted-foreground` is `#B4B4BC` (chosen for AA).
+- **Lines.** Mantine's default border is dark-4, `#71717A`, a third line value beside `--border` and the table borders.
+- **Mantine `white` and `gray`.** `theme.white` is unset, so filled controls and the Switch thumb use `#fff`. `color="gray"` (96 uses) uses Mantine's default gray scale, which isn't in `theme.ts`.

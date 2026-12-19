@@ -41,11 +41,11 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 - [ ] Known gaps in portfolio Surfaces: `img/side/*` (not in git), Crittable vendor submodule, `/api/crit-token` (Worker only)
 - [x] Write-back on a branch per product: Snowlands draft PR #1206 (table rows → card/hover tokens, computed values identical), Bookshelf draft PR #100 (light faint 3:1), Crittable local `gw/wb-text-hint` (smoke + export `--check` ok), portfolio `gw/retire-dim`. Branches are made from the bench worktree's diff, so they carry exactly what planWriteBack wrote
 - [x] Probe-theme run per product (2026-12-19, `scripts/probe.mjs <product>`; results in `docs/probe/<product>.md`, images in `docs/probe/img/`)
-  - Portfolio: landing, Flow, and writing. 2 raw values: the `.hl-stage` shadow literal (`site.css:1396`), and the `#0f131a` load cover (`sign/sign.css:2,51`), which should be `--street`. The win-light chrome and sprite shade are content
-  - Snowlands: 7 screens (decks not checked: the stub's `{}` crashes the page). 2 raw values: the nav count `#fff` (`Layout.tsx:266`) and the gallery's stale nav-pill fills (`UIElementsPage.tsx:753,783`). Third-party: Mantine `white` is unthemed, the default `gray` scale (`color="gray"`, 96 uses), and generated `-light` literals. Tag colours are data
+  - Portfolio: landing, Flow, and writing. 2 raw values: the `.hl-stage` shadow literal (`site.css:1396`), and the `#0f131a` load cover (`sign/sign.css:2,51`), which should be `--street`. 1 low-priority wrong role: the cards landing uses `--night`/`--night-ink`/`--void` directly. The win-light chrome and sprite shade are content
+  - Snowlands: 7 screens (decks not checked: the stub's `{}` crashes the page). 2 raw values: the nav count `#fff` (`Layout.tsx:266`) and the gallery's stale nav-pill fills (`UIElementsPage.tsx:753,783`). 1 wrong role: Mantine's text and dimmed (`#FAFAFA`/`#D4D4D8`, via the `mantine` layer beating `base`, plus `c="dimmed"` ×372) bypass `--foreground` and `--muted-foreground` (`#F4F4F5`/`#B4B4BC`). Third-party: Mantine `white` is unthemed, the default `gray` scale (`color="gray"`, 96 uses), generated `-light` literals, and the default border dark-4. Tag colours are data
   - Bookshelf: 5 screens, light and dark. Pass: no raw values and no wrong roles
   - Crittable: list, thread, and menu, light and dark. The tool DOM passes. 1 raw value: the page-level highlight, selection, and cursor are baked from `TOKENS.light` (`pinwall.js:2396-2397`)
-  - [ ] Drift into each product's own docs, one PR per product (suggested entries in the probe docs and the run report)
+  - [ ] Drift into each product's own docs, one PR per product (suggested entries at the end of each `docs/probe/<product>.md`)
 - [x] Bookshelf dev fixture (stub in groundwork; see Surfaces)
 - [x] Move the Bookshelf fixture into the Bookshelf repo: `bookshelf/scripts/ui-stub.mjs`, draft PR books#101. Once it merges, point `bench/worktrees.mjs` at it and drop `fixtures/bookshelf-stub.mjs`
 - [x] Snowlands stub coverage: decks, league, community, dashboard (draft PR https://github.com/PhilMcClelland/snowlands/pull/1207, unmerged)
@@ -72,7 +72,7 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 - [ ] Contrast test per product, with allowlisted accepted misses
 
 ## Log
-- 2026-12-19: probe-theme run on all four products (`scripts/probe.mjs`): computed-style diff per element (shadow roots, pseudo-elements) plus a pixel mask with a noise pass. Raw values: portfolio 2, Snowlands 2 (+3 Mantine third-party), Bookshelf 0, Crittable 1. No wrong-role uses.
+- 2026-12-19: probe-theme run on all four products (`scripts/probe.mjs`): computed-style diff per element (shadow roots, pseudo-elements) plus a pixel mask with a noise pass. Raw values: portfolio 2, Snowlands 2 (+4 Mantine third-party), Bookshelf 0, Crittable 1. Wrong role: Snowlands 1 (Mantine text/dimmed vs the text roles), portfolio 1 low (primitives on the cards landing).
 - 2026-12-18: plan v2 (D0: shared components, per-product subsets/themes/semantics; web components over controllers; D5 MIT; no merges/deploys until Phil says, Snowlands and Bookshelf before portfolio). Crit v2 CLEAN after 3 rounds. Checked: PRs can't deploy (Bookshelf deploy job `if: push`; Snowlands deploy runs on `workflow_run` of main pushes only).
 - 2026-12-18: repo created; Phase 0 started on Phil's "giv'r".
 - 2026-12-18: Surfaces built on worktrees, not a proxy (DECISIONS). The e2e check caught two bugs: a trimmed `git status` line broke revert, and the bench read the main checkout's uncommitted `--a-mut:.68` while previewing main's `.7`.

@@ -43,12 +43,12 @@ This is the only colour the tool paints that ignores both the probe and the them
 **Counts by class:** raw value 1 (three uses from one source); wrong role 0; content 0 (avatars are generated from `--cm-av-*` and followed the probe); third-party 0.
 
 ### Wrong-role review
-Each landed probe colour was mapped back to its role through `classify()`. Then the role family was checked against the property. These uses were flagged, and each is intended:
+Each landed probe colour was mapped back to its role through `classify()`. Then the role family was checked against the property. Namespaced paints (`cm.pin`: the pins' ink and paper; `cm.text` author names; avatar inks) were checked by hand and paint what their names say. Choices within one family are not judged. The family check flagged these uses, and each is intended:
 - The options-menu checkboxes draw their border and tick in `--cm-accent-ink` and `--cm-on-accent`.
 - The unread `span.dot` is a 7 px dot filled with `--cm-accent-ink`.
 - The panel's hairlines use `--cm-border-hair`.
 
-**No wrong-role uses.**
+**No wrong-role uses found.**
 
 ## Not checked
 - The composer (Add note) and the sort and filter popover.
@@ -58,3 +58,7 @@ Each landed probe colour was mapped back to its role through `classify()`. Then 
 - Coarse-pointer sizes.
 - The cursor itself, which headless screenshots don't capture: its fill comes from source (finding 1).
 - The tool on a dark host page.
+
+## Suggested entry for `spec/GLOSSARY.md`, section 13 "Known drift"
+For a later local branch. Pushing to the public repo needs Phil's OK.
+- **Page-level colours are baked from the light theme.** `pinwall.js:2396-2397` writes `TOKENS.light.accent` (the aim cursor) and `TOKENS.light.halo` (the `::highlight(pw-quote)` quote highlight and `::selection` while aiming) into the document sheet as literals. They don't follow the dark theme or a host's token override, and they are the only colours the tool paints outside `var(--cm-*)`. Found by the probe-theme run, 2026-12-19. Open question: should the page highlight follow the tool's theme or the host page's ground?

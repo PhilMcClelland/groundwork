@@ -36,10 +36,14 @@ The 97.6% at the top of the landing is the pixel-art scene: the body's backgroun
 | 4 | `div.pl`, the shade mask over the walking sprite (landing) | inline `background:#000`, `sign/phil-light.js:39` | none: it is the sprite's lighting, masked by `phil-sheet.png` | content (ok) |
 | 5 | Scene art: body background, sign plates, rain canvases, and sprite (landing) | PNG and canvas | none | content (ok) |
 
-**Counts by class:** raw value 2 (one only in source); wrong role 0; content 3; third-party 0.
+| 6 | The landing's cards layout paints with ground primitives where a role exists: `.intro` (bg), `.name`, `.blurb`, `.card-bar .contact`, and `body` | `html[data-cards] .intro{background:var(--night)}` (`site.css:1830`); `.name{color:var(--night-ink)}` (`:1888`, `:1893`); `.blurb` `var(--night-ink)` (`:1923`); `.card-bar .contact` `rgb(var(--night-i) / var(--a-mut))` (`:2095`, `:2098`); `body{background:var(--void) url(img/stars.png)}` (`:1940`) | `--bg`, `--ink`, `--i`, and `--mut`, or a named scene-ground role | wrong role (primitive bypasses role); low priority |
+
+Finding 6 is probably deliberate. These elements sit over the night scene, which is always dark, so pinning them to night ink keeps them right whatever scope they're in. For now the values agree, and the bench editor follows `--ink` back to `--night-ink`. The rules only diverge if the landing ever gets a second ground. Light sections that rebind `--ink: var(--paper-ink)` locally (`site.css:963-964`, `.lightbox` at `:848`) are the intended pattern, not findings.
+
+**Counts by class:** raw value 2 (one only in source); wrong role 1 (low); content 3; third-party 0.
 
 ### Wrong-role review
-Every probe colour that landed was looked up to its token and run through `classify()`. Then the role family was checked against the property. Three uses were flagged, and none of them is wrong:
+Every probe colour that landed was looked up to its token and run through `classify()`. Then the role family was checked against the property. Paints from ground primitives (`pf.ground`) were reviewed by hand, which produced finding 6. Choices within one family (strong vs muted ink, page vs raised) are not judged. The family check flagged three uses, and none of them is wrong:
 - `a.go::after` and `b::after` paint `--on-live` as a background. These are arrow glyphs drawn with `mask-image`, so their background is the glyph's colour.
 - `a.cue::after` paints `--dim` as a background. This is the scroll cue's arrow mask.
 - `li` borders read `--line`, which is the right family.
@@ -55,3 +59,10 @@ In the light scope, `--line: rgb(var(--i) / .16)` (`site.css:964`) writes its al
 - Pitch pages.
 - Rive and canvas internals.
 - The vendored Crittable on the portfolio: its submodule is empty in the bench worktree (TRACKER, "Known gaps").
+- The cards layout's other grounds. The `html[data-cards]` literals (`#d8d5ce`, `#000`, `#141416`) are an open gap in `contract/unread.json`. None of them painted on the night landing that was checked.
+
+## Suggested entries for `design/surfaces.md`, "Known drift"
+For the later portfolio PR (staging first, on Phil's OK). These are not filed yet.
+- **`.hl-stage` edge** (`site.css:1396`): `0 0 0 1px rgb(0 0 0 / .06)` is a literal. Use the frame role (`--frame` or `--edge`), so the stage edge follows the ground like every other screen frame. Found by the probe-theme run, 2026-12-19.
+- **Night cover** (`sign/sign.css:2`, `:51`): `#0f131a` is written out. It is `--street` (`tokens.css:41`).
+- **Cards landing on primitives** (`site.css:1830`, `:1888`, `:1893`, `:1923`, `:1940`, `:2095`, `:2098`): `--night`, `--night-ink`, `--night-i`, and `--void` are used directly where `--bg`, `--ink`, and `--i` exist. Probably deliberate (always over the night scene); say so beside the rules, or move them onto the roles.

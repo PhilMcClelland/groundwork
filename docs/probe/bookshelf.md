@@ -34,13 +34,13 @@ Every colour property that paints changed under the probe, in both modes. That i
 **Counts by class:** raw value 0; wrong role 0; content 1 (covers); third-party 0.
 
 ### Wrong-role review
-Each landed probe colour was mapped back to its role through `classify()`. Then the role family was checked against the property. These uses were flagged, and each is the intended pattern:
+Each landed probe colour was mapped back to its role through `classify()`. Then the role family was checked against the property. Namespaced paints (`--color-stamp` on the read stamps) were checked by hand. Choices within one family (strong vs muted ink, page vs raised) are not judged. The family check flagged these uses, and each is the intended pattern:
 - **Outline pills** on the series and status badges, top right of a cover: the border uses the same ink as the text (`--color-info-ink`, `--color-muted`).
 - **Reading-progress track:** a 4 px bar with `bg-line`.
 - **`.rule-label::after` rule:** uses `--color-line-strong`.
 - **Generated cover frame:** the inset border uses `--color-on-solid`, on a solid cover colour.
 
-**No wrong-role uses.**
+**No wrong-role uses found.**
 
 ## Not checked
 - Magazines, sheet music, shopping, admin, and settings.
@@ -49,3 +49,6 @@ Each landed probe colour was mapped back to its role through `classify()`. Then 
 - Hover and focus states.
 - Phone widths.
 - Dark reading log: the bench serves the log in light only.
+
+## Suggested entry for `docs/design-context/surfaces.md`, "Known drift"
+None to add. If the section records sweeps, one line would do: "Probe-theme run 2026-12-19 (groundwork `docs/probe/bookshelf.md`): library, book dialog, and reading log, in light and dark; every painted colour follows a token."
