@@ -2,7 +2,7 @@
 //   node scripts/lcp.mjs <url>        (headless Chrome, --disable-gpu; wrap in ~/.claude/hooks/hardtimeout if backgrounded)
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { chromium } = require('/Users/philmcclelland/.npm/_npx/314abffa6aaf2cd1/node_modules/playwright-core');
+const { chromium } = require(process.env.PLAYWRIGHT_CORE || '/Users/philmcclelland/.npm/_npx/314abffa6aaf2cd1/node_modules/playwright-core');
 const URL = process.argv[2], RUNS = 5;
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-gpu'] });
 const out = [];
