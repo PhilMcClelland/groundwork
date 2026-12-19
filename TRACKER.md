@@ -43,7 +43,7 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 - [ ] Probe-theme run per product → drift filed (PR per product)
 - [x] Bookshelf dev fixture (stub in groundwork; see Surfaces)
 - [x] Move the Bookshelf fixture into the Bookshelf repo: `bookshelf/scripts/ui-stub.mjs`, draft PR books#101. Once it merges, point `bench/worktrees.mjs` at it and drop `fixtures/bookshelf-stub.mjs`
-- [ ] Snowlands stub coverage: decks, league, community, dashboard
+- [x] Snowlands stub coverage: decks, league, community, dashboard (draft PR https://github.com/PhilMcClelland/snowlands/pull/1207, unmerged)
 - [x] Portfolio LCP baseline (2026-12-19, `scripts/lcp.mjs`, staging `/portfolio/` at main 2e05322f, CI-built): median **LCP 1628 ms** (= FCP; the element is `h1.name`), 1316 KB transferred; 5 runs within 24 ms. Phone 390x844 @3x, 150 ms RTT, 1.6 Mbps, 4x CPU, cold cache. Re-run before and after the portfolio cutover
 - [ ] Agent tooling branches: contributor routers (Snowlands `AGENTS.md`; `CLAUDE.md` for Bookshelf, portfolio, Crittable) + router tests, CSS token lint, raw-control lint, contrast test. Each test is new guard code → brought to Phil with its diff
 - [ ] Crittable local branch: DTCG export from `export_design_system.js`, `--check` extension
