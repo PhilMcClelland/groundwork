@@ -67,11 +67,12 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 - [ ] One bench edit per product → diff passing that product's own checks
 - [ ] First write-back: identical computed values (byte-identical source for Snowlands, Crittable)
 - [x] Probe-theme results filed (`docs/probe/`; the per-product doc PRs are still open, see part B)
-- [ ] Bookshelf dev library + Snowlands stub coverage render in bench
+- [x] Bookshelf dev library + Snowlands stub coverage render in bench (2026-12-19: `bench/worktrees.mjs` STUBS runs each stub from its PR branch by `git show`, falling back to main then the groundwork fixture; Snowlands Surfaces gain Decks, League, Community, Dashboard, all rendering with no errors; Bookshelf's only 404s are the stub's deliberately missing covers)
 - [ ] Router tests + CSS token lint + raw-control lint in each product's gate (on branches; Phil's OK per guard)
 - [ ] Contrast test per product, with allowlisted accepted misses
 
 ## Log
+- 2026-12-19: portfolio CI end to end. Runner ffmpeg 6.1 → static 8.1 (6.1 squeezed full-range clips to 16-235 while tagging them full range: Bookshelf/Crittable whites at 228 vs 248). First promote of 2e05322f failed on a test false positive (`"b64"` matched inside a hex sha), fixed in #95; production = main 815567e3, smoke 30/30. Staging rollback rehearsed both ways (runs 50515807120, 50515910366); promote's check reads the version label, so it still works after a rollback. #96 (draft) updates the rollback.yml comments.
 - 2026-12-19: probe-theme run on all four products (`scripts/probe.mjs`): computed-style diff per element (shadow roots, pseudo-elements) plus a pixel mask with a noise pass. Raw values: portfolio 2, Snowlands 2 (+4 Mantine third-party), Bookshelf 0, Crittable 1. Wrong role: Snowlands 1 (Mantine text/dimmed vs the text roles), portfolio 1 low (primitives on the cards landing).
 - 2026-12-18: plan v2 (D0: shared components, per-product subsets/themes/semantics; web components over controllers; D5 MIT; no merges/deploys until Phil says, Snowlands and Bookshelf before portfolio). Crit v2 CLEAN after 3 rounds. Checked: PRs can't deploy (Bookshelf deploy job `if: push`; Snowlands deploy runs on `workflow_run` of main pushes only).
 - 2026-12-18: repo created; Phase 0 started on Phil's "giv'r".

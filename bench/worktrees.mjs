@@ -20,6 +20,20 @@ const rawShow = (wt, rel) => execFileSync('git', ['-C', wt, 'show', `HEAD:${rel}
 const GW = path.dirname(path.dirname(new URL(import.meta.url).pathname));
 const git = (cwd, ...a) => execFileSync('git', ['-C', cwd, ...a], { encoding: 'utf8' }).trim();
 
+// A product's own UI stub, run from its pull-request branch until that merges (then from main's copy, or the fallback):
+// the bench shows the stub's coverage before Phil merges it, without changing the product. git show, never a checkout.
+const STUBS = {
+  snowlands: { ref: 'origin/gw/stub-coverage', file: 'scripts/ui-stub-backend.py' },   // snowlands#1207
+  bookshelf: { ref: 'origin/gw/ui-stub', file: 'bookshelf/scripts/ui-stub.mjs' },       // books#101
+};
+function stubFile(p, fallback) {
+  const { ref, file } = STUBS[p], out = path.join(GW, 'out', 'stubs', p + path.extname(file));
+  for (const r of [ref, 'origin/main']) {
+    try { const text = execFileSync('git', ['-C', ROOTS_MAIN[p], 'show', `${r}:${file}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, text); return out; } catch {}
+  }
+  return fallback;
+}
+
 // how each product serves itself, and which pages the Surfaces view shows. Ports are scratch ports, never a product's own.
 export const SERVE = {
   portfolio: { port: 8871, dir: 'portfolio-v3-local', mounts: { '/play/': 'play' }, pages: [['Night · landing', '/index.html'], ['Paper · case page (Flow)', '/flow.html'], ['Paper · writing', '/writing/']] },
@@ -31,16 +45,16 @@ export const SERVE = {
   snowlands: {
     port: 8872, deps: { 'frontend-react/node_modules': 'frontend-react/node_modules' },
     procs: wt => [
-      ['python3', ['-I', path.join(wt, 'scripts/ui-stub-backend.py'), '--port', '8875'], { cwd: wt }],
+      ['python3', ['-I', stubFile('snowlands', path.join(wt, 'scripts/ui-stub-backend.py')), '--port', '8875'], { cwd: wt }],
       vite(wt, 'frontend-react', 8872, { SNOWLANDS_API_TARGET: 'http://127.0.0.1:8875' }, ROOTS_MAIN.snowlands),
     ],
-    pages: [['Wishlist', '/'], ['Bargains', '/bargains'], ['Collection', '/collection'], ['Orders', '/orders']],
+    pages: [['Wishlist', '/'], ['Bargains', '/bargains'], ['Collection', '/collection'], ['Orders', '/orders'], ['Decks', '/decks'], ['League', '/league'], ['Community', '/community'], ['Dashboard', '/dashboard']],
   },
-  // Vite + HMR against groundwork's own stub (fixtures/bookshelf-stub.mjs), never the real server, which starts scrapers
+  // Vite + HMR against Bookshelf's own stub (STUBS; groundwork's fixtures/bookshelf-stub.mjs if neither ref has it), never the real server, which starts scrapers
   bookshelf: {
     port: 8873, deps: { 'bookshelf/frontend/node_modules': 'bookshelf/frontend/node_modules' },
     procs: wt => [
-      [process.execPath, [path.join(path.dirname(path.dirname(new URL(import.meta.url).pathname)), 'fixtures/bookshelf-stub.mjs'), '--port', '8876'], {}],
+      [process.execPath, [stubFile('bookshelf', path.join(GW, 'fixtures/bookshelf-stub.mjs')), '--port', '8876'], {}],
       vite(wt, 'bookshelf/frontend', 8873, { API_TARGET: 'http://127.0.0.1:8876' }, ROOTS_MAIN.bookshelf),
     ],
     // Bookshelf reads its theme from localStorage "theme" before first paint (index.html).
