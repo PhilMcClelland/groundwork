@@ -50,11 +50,11 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 - [ ] Bench: Compare, Drift views
 
 - [ ] When `gw/retire-dim` merges: drop the portfolio `dim` pairs from `contract/contrast-product.json` and `dim` from the portfolio map
-- [ ] Bench: check a port is free before serving (8877 was another session's server)
+- [x] Bench: check a port is free before serving (portsOf + portFree; a held port turns that product's surfaces off with the reason)
 
 - [x] promote-guard hook (mac-setup 7d19bd0): agents can't dispatch the portfolio promotion or answer a pending deployment (D4)
 - [x] Portfolio CI rework on branch `gw/ci` (8278d46d, ef1799a8; pushed, no PR): ci/deploy-staging/promote/rollback workflows, `clips.mjs` + manifest (55 clips), `live-deploy.mjs`, `deploy.sh` token line, CLAUDE.md rules. Phil's setup steps in its `design/staging-and-ci.md`
-- [ ] At cutover of `gw/ci`: extend promote-guard to production rollback and `deploy.sh production` (today those rest on CLAUDE.md; blocking `deploy.sh production` before CI is live would break today's laptop deploys)
+- [x] At cutover of `gw/ci` (merged #94, 2026-12-19): extend promote-guard to production rollback and `deploy.sh production` : done, mac-setup ca97fac (each needs the phil-ok quote)
 
 ## Phase 0 exits (from the plan)
 - [ ] All four products render live in the bench and respond to bench edits

@@ -14,7 +14,7 @@ import { contrastAll, roleValues } from '../lib/contrast.mjs';
 import { modesOf } from '../lib/color.mjs';
 import { withEdits, setEdit, loadEdits, saveEdits } from '../lib/edits.mjs';
 import { chainOf } from '../lib/chain.mjs';
-import { SERVE, ensureWorktree, sync, serve, stopAll, restore, status, advance, frameUrl } from './worktrees.mjs';
+import { SERVE, ensureWorktree, sync, serve, stopAll, restore, status, advance, frameUrl, portsOf, portFree } from './worktrees.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PORT = +(process.argv[process.argv.indexOf('--port') + 1] || 0) || 8870;
@@ -95,7 +95,10 @@ async function withHealth(st) {
   return st;
 }
 if (!process.argv.includes('--no-surfaces')) for (const p of Object.keys(SERVE)) {
-  try { ROOTS[p] = ensureWorktree(p); restore(p); heads[p] = advance(p); BASE[p] = toDtcg(p, ADAPTERS[p]()); lastSync[p] = sync(p); serve(p); console.log(`${p}: http://127.0.0.1:${SERVE[p].port}/ at ${heads[p]} ${JSON.stringify(lastSync[p])}`); }
+  try {
+    const held = []; for (const port of portsOf(p)) if (!await portFree(port)) held.push(port);
+    if (held.length) throw new Error(`port ${held.join(', ')} is held by another process; free it or change SERVE.${p}`);
+    ROOTS[p] = ensureWorktree(p); restore(p); heads[p] = advance(p); BASE[p] = toDtcg(p, ADAPTERS[p]()); lastSync[p] = sync(p); serve(p); console.log(`${p}: http://127.0.0.1:${SERVE[p].port}/ at ${heads[p]} ${JSON.stringify(lastSync[p])}`); }
   catch (e) { lastSync[p] = { error: String(e.message || e).split('\n')[0] }; console.log(`${p}: surfaces off: ${lastSync[p].error}`); }
 }
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { stopAll(); process.exit(0); });

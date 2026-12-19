@@ -160,6 +160,12 @@ export function serve(p) {
   });
 }
 
+// every port a product's surface takes: its own, and any --port its helper processes are given
+export const portsOf = p => { const s = SERVE[p]; const extra = (s.procs ? s.procs(benchRoot(p)) : []).flatMap(([, a]) => { const i = a.indexOf('--port'); return i >= 0 ? [+a[i + 1]] : []; }); return [...new Set([s.port, ...extra])]; };
+// free = nothing listens there. Checked before serving, because a port another process already holds answers the
+// health check too, and the bench would show that process's pages as ours (a 404 on 8877, 2026-12-18).
+export const portFree = port => new Promise(done => { const srv = net.createServer(); srv.once('error', () => done(false)); srv.once('listening', () => srv.close(() => done(true))); srv.listen(port, '127.0.0.1'); });
+
 // up only when the port answers and nothing has exited
 const health = {};
 export async function status(p) {
