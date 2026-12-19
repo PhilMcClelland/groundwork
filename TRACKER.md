@@ -71,7 +71,13 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 - [ ] Router tests + CSS token lint + raw-control lint in each product's gate (on branches; Phil's OK per guard)
 - [ ] Contrast test per product, with allowlisted accepted misses
 
+## Phase 1
+- [x] Step 1: contracts (`contract/interactive.md`, `overlay.md`, `feedback.md`; 46 outcome ids) and conformance runner (`scripts/conformance.mjs`, cases in `scripts/conformance-cases.mjs`, checks in `lib/conform.mjs`), run against all four products; baseline in `docs/baseline/matrix.md` + `.json`; Gate B option 3 measured (fixture arms in the matrix)
+- [ ] Bring the Gate B option 3 result to Phil (Dialog owns overflow + an Escape guard; Snowlands points Mantine portals at it)
+- [ ] Step 2: build the core
+
 ## Log
+- 2026-12-19: Phase 1 step 1. Baseline measured on all four products (instance results: portfolio 13 fail, Snowlands 32, Bookshelf 17, Crittable 9). Gate B option 3: Portal target into a native modal dialog passes TL-4/TL-7/POP-3/5/6 and DLG-4 only with `overflow: visible` on the dialog and an Escape guard; plain target fails on clipping and on one Escape closing both layers.
 - 2026-12-19: portfolio CI end to end. Runner ffmpeg 6.1 → static 8.1 (6.1 squeezed full-range clips to 16-235 while tagging them full range: Bookshelf/Crittable whites at 228 vs 248). First promote of 2e05322f failed on a test false positive (`"b64"` matched inside a hex sha), fixed in #95; production = main 815567e3, smoke 30/30. Staging rollback rehearsed both ways (runs 50515807120, 50515910366); promote's check reads the version label, so it still works after a rollback. #96 (draft) updates the rollback.yml comments.
 - 2026-12-19: probe-theme run on all four products (`scripts/probe.mjs`): computed-style diff per element (shadow roots, pseudo-elements) plus a pixel mask with a noise pass. Raw values: portfolio 2, Snowlands 2 (+4 Mantine third-party), Bookshelf 0, Crittable 1. Wrong role: Snowlands 1 (Mantine text/dimmed vs the text roles), portfolio 1 low (primitives on the cards landing).
 - 2026-12-18: plan v2 (D0: shared components, per-product subsets/themes/semantics; web components over controllers; D5 MIT; no merges/deploys until Phil says, Snowlands and Bookshelf before portfolio). Crit v2 CLEAN after 3 rounds. Checked: PRs can't deploy (Bookshelf deploy job `if: push`; Snowlands deploy runs on `workflow_run` of main pushes only).

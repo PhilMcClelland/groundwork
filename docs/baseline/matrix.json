@@ -1,0 +1,4490 @@
+{
+ "generated": "2026-12-19T19:08:52.666Z",
+ "aggregation": "worst of instances: any fail → fail, else any pass → pass, else n/a",
+ "outcomes": {
+  "IE-1": {
+   "title": "Reachable",
+   "file": "interactive.md"
+  },
+  "IE-2": {
+   "title": "Activates from the keyboard",
+   "file": "interactive.md"
+  },
+  "IE-3": {
+   "title": "Named",
+   "file": "interactive.md"
+  },
+  "IE-4": {
+   "title": "Focus is visible",
+   "file": "interactive.md"
+  },
+  "IE-5": {
+   "title": "Role matches behaviour",
+   "file": "interactive.md"
+  },
+  "IE-6": {
+   "title": "Target size",
+   "file": "interactive.md"
+  },
+  "HT-1": {
+   "title": "Keyboard path",
+   "file": "interactive.md"
+  },
+  "HT-2": {
+   "title": "Touch path",
+   "file": "interactive.md"
+  },
+  "HT-3": {
+   "title": "Dismissible",
+   "file": "interactive.md"
+  },
+  "HT-4": {
+   "title": "Hoverable",
+   "file": "interactive.md"
+  },
+  "HT-5": {
+   "title": "Exposed to assistive tech",
+   "file": "interactive.md"
+  },
+  "HT-6": {
+   "title": "Persistent",
+   "file": "interactive.md"
+  },
+  "DLG-1": {
+   "title": "Role and name",
+   "file": "overlay.md"
+  },
+  "DLG-2": {
+   "title": "Modal to everything",
+   "file": "overlay.md"
+  },
+  "DLG-3": {
+   "title": "Focus moves in",
+   "file": "overlay.md"
+  },
+  "DLG-4": {
+   "title": "Focus is held",
+   "file": "overlay.md"
+  },
+  "DLG-5": {
+   "title": "Escape closes",
+   "file": "overlay.md"
+  },
+  "DLG-6": {
+   "title": "Outside click closes",
+   "file": "overlay.md"
+  },
+  "DLG-7": {
+   "title": "Focus returns",
+   "file": "overlay.md"
+  },
+  "DLG-8": {
+   "title": "Scroll lock",
+   "file": "overlay.md"
+  },
+  "DLG-9": {
+   "title": "Close control",
+   "file": "overlay.md"
+  },
+  "POP-1": {
+   "title": "Trigger states",
+   "file": "overlay.md"
+  },
+  "POP-2": {
+   "title": "Content role",
+   "file": "overlay.md"
+  },
+  "POP-3": {
+   "title": "Keyboard open",
+   "file": "overlay.md"
+  },
+  "POP-4": {
+   "title": "Arrow keys",
+   "file": "overlay.md"
+  },
+  "POP-5": {
+   "title": "Escape closes and returns",
+   "file": "overlay.md"
+  },
+  "POP-6": {
+   "title": "Outside click closes",
+   "file": "overlay.md"
+  },
+  "POP-7": {
+   "title": "Activation closes",
+   "file": "overlay.md"
+  },
+  "TL-1": {
+   "title": "Toast over a dialog",
+   "file": "overlay.md"
+  },
+  "TL-2": {
+   "title": "Undo outlives its dialog",
+   "file": "overlay.md"
+  },
+  "TL-3": {
+   "title": "Flight lands on top",
+   "file": "overlay.md"
+  },
+  "TL-4": {
+   "title": "Menu inside a modal",
+   "file": "overlay.md"
+  },
+  "TL-5": {
+   "title": "Toast while opening",
+   "file": "overlay.md"
+  },
+  "TL-6": {
+   "title": "Focus survives a move",
+   "file": "overlay.md"
+  },
+  "TL-7": {
+   "title": "Escape closes only the topmost",
+   "file": "overlay.md"
+  },
+  "FB-1": {
+   "title": "Announced",
+   "file": "feedback.md"
+  },
+  "FB-2": {
+   "title": "Visible and on top",
+   "file": "feedback.md"
+  },
+  "FB-3": {
+   "title": "Action reachable",
+   "file": "feedback.md"
+  },
+  "FB-4": {
+   "title": "Doesn't steal focus",
+   "file": "feedback.md"
+  },
+  "FB-5": {
+   "title": "Time to act",
+   "file": "feedback.md"
+  },
+  "FB-6": {
+   "title": "Dismissible",
+   "file": "feedback.md"
+  },
+  "IC-1": {
+   "title": "No browser dialogs",
+   "file": "feedback.md"
+  },
+  "IC-2": {
+   "title": "Asks in place",
+   "file": "feedback.md"
+  },
+  "IC-3": {
+   "title": "Keyboard path",
+   "file": "feedback.md"
+  },
+  "IC-4": {
+   "title": "Announced",
+   "file": "feedback.md"
+  },
+  "IC-5": {
+   "title": "Doesn't commit early",
+   "file": "feedback.md"
+  }
+ },
+ "runs": {
+  "portfolio": {
+   "when": "2026-12-19T19:01:57.740Z",
+   "secs": 61,
+   "errors": []
+  },
+  "snowlands": {
+   "when": "2026-12-19T19:05:12.537Z",
+   "secs": 189,
+   "errors": []
+  },
+  "bookshelf": {
+   "when": "2026-12-19T19:07:19.571Z",
+   "secs": 97,
+   "errors": []
+  },
+  "crittable": {
+   "when": "2026-12-19T18:59:26.525Z",
+   "secs": 94,
+   "errors": []
+  }
+ },
+ "matrix": {
+  "IE-1": {
+   "portfolio": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 1,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 4,
+    "pass": 1,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "IE-2": {
+   "portfolio": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 2,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 5,
+    "pass": 0,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 2,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "IE-3": {
+   "portfolio": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "IE-4": {
+   "portfolio": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "IE-5": {
+   "portfolio": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 1,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 4,
+    "pass": 1,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "IE-6": {
+   "portfolio": {
+    "result": "fail",
+    "fail": 2,
+    "pass": 0,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "fail",
+    "fail": 2,
+    "pass": 0,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "HT-1": {
+   "portfolio": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 1,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 1,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "HT-2": {
+   "portfolio": {
+    "result": "fail",
+    "fail": 3,
+    "pass": 0,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 2,
+    "pass": 1,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "fail",
+    "fail": 2,
+    "pass": 2,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   }
+  },
+  "HT-3": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "HT-4": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "HT-5": {
+   "portfolio": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "crittable": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   }
+  },
+  "HT-6": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "DLG-1": {
+   "portfolio": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 2,
+    "pass": 1,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 4,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
+    "na": 0
+   }
+  },
+  "DLG-2": {
+   "portfolio": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 4,
+    "na": 0
+   },
+   "crittable": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 2
+   }
+  },
+  "DLG-3": {
+   "portfolio": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 4,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
+    "na": 0
+   }
+  },
+  "DLG-4": {
+   "portfolio": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 4,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 2
+   }
+  },
+  "DLG-5": {
+   "portfolio": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 4,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
+    "na": 0
+   }
+  },
+  "DLG-6": {
+   "portfolio": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 4,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
+    "na": 0
+   }
+  },
+  "DLG-7": {
+   "portfolio": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 3,
+    "na": 0
+   },
+   "crittable": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 2,
+    "na": 0
+   }
+  },
+  "DLG-8": {
+   "portfolio": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 3
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
+    "na": 1
+   },
+   "crittable": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 3
+   }
+  },
+  "DLG-9": {
+   "portfolio": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 3,
+    "pass": 0,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 4,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
+    "na": 0
+   }
+  },
+  "POP-1": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   }
+  },
+  "POP-2": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "fail",
+    "fail": 2,
+    "pass": 0,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   }
+  },
+  "POP-3": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 2,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   },
+   "crittable": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "POP-4": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 1
+   },
+   "bookshelf": {
+    "result": "fail",
+    "fail": 2,
+    "pass": 0,
+    "na": 0
+   },
+   "crittable": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "POP-5": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 2,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   }
+  },
+  "POP-6": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   },
+   "crittable": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "POP-7": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 3
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 1
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 1
+   }
+  },
+  "TL-1": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 2,
+    "pass": 0,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "TL-2": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "TL-3": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "crittable": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   }
+  },
+  "TL-4": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "crittable": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   }
+  },
+  "TL-5": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "TL-6": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "bookshelf": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "crittable": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   }
+  },
+  "TL-7": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   }
+  },
+  "FB-1": {
+   "portfolio": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "FB-2": {
+   "portfolio": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "FB-3": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "FB-4": {
+   "portfolio": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "FB-5": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "FB-6": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   },
+   "crittable": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   }
+  },
+  "IC-1": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "IC-2": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "IC-3": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "bookshelf": {
+    "result": "fail",
+    "fail": 2,
+    "pass": 0,
+    "na": 0
+   },
+   "crittable": {
+    "result": "fail",
+    "fail": 1,
+    "pass": 0,
+    "na": 0
+   }
+  },
+  "IC-4": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "bookshelf": {
+    "result": "fail",
+    "fail": 2,
+    "pass": 0,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  },
+  "IC-5": {
+   "portfolio": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "snowlands": {
+    "result": "n/a",
+    "fail": 0,
+    "pass": 0,
+    "na": 1
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 0
+   }
+  }
+ },
+ "rows": [
+  {
+   "product": "portfolio",
+   "component": "interactive",
+   "instance": "Landing (/index.html)",
+   "outcome": "IE-1",
+   "result": "fail",
+   "note": "landing: 3 non-native clickables, 2 not in Tab order: div.sg-edge.sg-edge-l (listener click); div.sg-edge.sg-edge-r (listener click)",
+   "where": "index.html; site.js; lightbox.js; sign/*"
+  },
+  {
+   "product": "portfolio",
+   "component": "interactive",
+   "instance": "Landing (/index.html)",
+   "outcome": "IE-2",
+   "result": "fail",
+   "note": "landing: 2/3 have no key handler: div.sg-edge.sg-edge-l (listener click); div.sg-edge.sg-edge-r (listener click)",
+   "where": "index.html; site.js; lightbox.js; sign/*"
+  },
+  {
+   "product": "portfolio",
+   "component": "interactive",
+   "instance": "Landing (/index.html)",
+   "outcome": "IE-5",
+   "result": "fail",
+   "note": "landing: 2/3 have no role: div.sg-edge.sg-edge-l (listener click); div.sg-edge.sg-edge-r (listener click)",
+   "where": "index.html; site.js; lightbox.js; sign/*"
+  },
+  {
+   "product": "portfolio",
+   "component": "interactive",
+   "instance": "Landing (/index.html)",
+   "outcome": "IE-3",
+   "result": "pass",
+   "note": "landing: 21 Tab stops, 0 unnamed",
+   "where": "index.html; site.css:95 (focus ring)"
+  },
+  {
+   "product": "portfolio",
+   "component": "interactive",
+   "instance": "Landing (/index.html)",
+   "outcome": "IE-4",
+   "result": "pass",
+   "note": "landing: 0/21 stops with no visible focus change",
+   "where": "index.html; site.css:95 (focus ring)"
+  },
+  {
+   "product": "portfolio",
+   "component": "interactive",
+   "instance": "Landing (/index.html)",
+   "outcome": "IE-6",
+   "result": "fail",
+   "note": "landing: 3 targets under 24×24 (size only; the spacing exception is not measured) (a.li \"LinkedIn\" 20×20; a.gh \"GitHub\" 20×20; a.mail-a[role=button] \"Copy email addres 20×20)",
+   "where": "index.html; site.css:95 (focus ring)"
+  },
+  {
+   "product": "portfolio",
+   "component": "hover",
+   "instance": "title= tooltips (landing)",
+   "outcome": "HT-2",
+   "result": "fail",
+   "note": "5 native title= that add text: a.mail-a[role=button] \"Copy email address\" title=\"hello@philmcclelland.com\"; a.cite \"product-design-context\" title=\"product-design-context on GitHub\"; a.cite \"WIP evals\" title=\"product-design-context evals on GitHub\"",
+   "where": "index.html:209,239-241 (a.cite); site.js:194 (.mail-a)"
+  },
+  {
+   "product": "portfolio",
+   "component": "interactive",
+   "instance": "Case page (/flow.html)",
+   "outcome": "IE-1",
+   "result": "pass",
+   "note": "flow: no non-native element with a click handler",
+   "where": "flow.html; lightbox.js:188-200"
+  },
+  {
+   "product": "portfolio",
+   "component": "interactive",
+   "instance": "Case page (/flow.html)",
+   "outcome": "IE-2",
+   "result": "pass",
+   "note": "flow: no non-native element with a click handler",
+   "where": "flow.html; lightbox.js:188-200"
+  },
+  {
+   "product": "portfolio",
+   "component": "interactive",
+   "instance": "Case page (/flow.html)",
+   "outcome": "IE-5",
+   "result": "pass",
+   "note": "flow: no non-native element with a click handler",
+   "where": "flow.html; lightbox.js:188-200"
+  },
+  {
+   "product": "portfolio",
+   "component": "interactive",
+   "instance": "Case page (/flow.html)",
+   "outcome": "IE-3",
+   "result": "pass",
+   "note": "flow: 37 Tab stops, 0 unnamed",
+   "where": "flow.html; site.css"
+  },
+  {
+   "product": "portfolio",
+   "component": "interactive",
+   "instance": "Case page (/flow.html)",
+   "outcome": "IE-4",
+   "result": "pass",
+   "note": "flow: 0/37 stops with no visible focus change",
+   "where": "flow.html; site.css"
+  },
+  {
+   "product": "portfolio",
+   "component": "interactive",
+   "instance": "Case page (/flow.html)",
+   "outcome": "IE-6",
+   "result": "fail",
+   "note": "flow: 1 targets under 24×24 (size only; the spacing exception is not measured) (a.cite \"Saturn Press Wholesale, App St\" 311×17)",
+   "where": "flow.html; site.css"
+  },
+  {
+   "product": "portfolio",
+   "component": "hover",
+   "instance": "title= tooltips (Flow)",
+   "outcome": "HT-2",
+   "result": "fail",
+   "note": "5 native title= that add text: a.cite \"deeply used\" title=\"Shopify Q1 2026 earnings call\"; a.cite \"automating over 1B decisions e\" title=\"Shopify Flow\"; a.cite \"announced it to merchants\" title=\"Shopify changelog, December 11, 2025\"",
+   "where": "flow.html:73,218,226,239 (a.cite)"
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Lightbox (lightbox.js)",
+   "outcome": "DLG-1",
+   "result": "pass",
+   "note": "lightbox: role \"dialog\", name \"Before: Flow circa Spring 2025: The work\"",
+   "where": "lightbox.js:17-71; site.css:848-860"
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Lightbox (lightbox.js)",
+   "outcome": "DLG-2",
+   "result": "fail",
+   "note": "lightbox: modal=true; 0/1 outside nodes inert/aria-hidden; behind-point hits: none outside; but the page behind is reachable by Tab (Tab reached body)",
+   "where": "lightbox.js:17-71; site.css:848-860"
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Lightbox (lightbox.js)",
+   "outcome": "DLG-3",
+   "result": "pass",
+   "note": "lightbox: focus after open on div.lightbox[role=dialog] \"Before: Flow circa Spring 2025\"",
+   "where": "lightbox.js:17-71; site.css:848-860"
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Lightbox (lightbox.js)",
+   "outcome": "DLG-4",
+   "result": "fail",
+   "note": "lightbox: Tab reached body",
+   "where": "lightbox.js:17-71; site.css:848-860"
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Lightbox (lightbox.js)",
+   "outcome": "DLG-8",
+   "result": "fail",
+   "note": "lightbox: page scrollY 1255 → 1855 on wheel behind the dialog (html/body overflow clip visible/clip visible)",
+   "where": "lightbox.js:17-71; site.css:848-860"
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Lightbox (lightbox.js)",
+   "outcome": "DLG-9",
+   "result": "fail",
+   "note": "lightbox: no named close control found",
+   "where": "lightbox.js:17-71; site.css:848-860"
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Lightbox (lightbox.js)",
+   "outcome": "DLG-5",
+   "result": "pass",
+   "note": "lightbox: closed after Escape",
+   "where": "lightbox.js:17-71; site.css:848-860"
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Lightbox (lightbox.js)",
+   "outcome": "DLG-7",
+   "result": "pass",
+   "note": "lightbox: focus after Escape on figure.shot.win.win-light[role=button] \"Open The workflow editor befor\" (opened from figure.shot.win.win-light[role=button] \"Open The workflow editor befor\")",
+   "where": "lightbox.js:17-71; site.css:848-860"
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Lightbox (lightbox.js)",
+   "outcome": "DLG-6",
+   "result": "pass",
+   "note": "lightbox: full-viewport layer; a click on its backdrop corner closed it",
+   "where": "lightbox.js:17-71; site.css:848-860"
+  },
+  {
+   "product": "portfolio",
+   "component": "interactive",
+   "instance": "Lightbox trigger (figure role=button)",
+   "outcome": "IE-2",
+   "result": "pass",
+   "note": "Enter opens true; Space opens true",
+   "where": "lightbox.js:82,118"
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Toasts and menus",
+   "outcome": "POP-1",
+   "result": "n/a",
+   "note": "the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Toasts and menus",
+   "outcome": "POP-2",
+   "result": "n/a",
+   "note": "the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Toasts and menus",
+   "outcome": "POP-3",
+   "result": "n/a",
+   "note": "the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Toasts and menus",
+   "outcome": "POP-4",
+   "result": "n/a",
+   "note": "the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Toasts and menus",
+   "outcome": "POP-5",
+   "result": "n/a",
+   "note": "the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Toasts and menus",
+   "outcome": "POP-6",
+   "result": "n/a",
+   "note": "the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Toasts and menus",
+   "outcome": "POP-7",
+   "result": "n/a",
+   "note": "the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Toasts and menus",
+   "outcome": "TL-1",
+   "result": "n/a",
+   "note": "the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Toasts and menus",
+   "outcome": "TL-2",
+   "result": "n/a",
+   "note": "the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Toasts and menus",
+   "outcome": "TL-3",
+   "result": "n/a",
+   "note": "the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Toasts and menus",
+   "outcome": "TL-4",
+   "result": "n/a",
+   "note": "the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Toasts and menus",
+   "outcome": "TL-5",
+   "result": "n/a",
+   "note": "the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Toasts and menus",
+   "outcome": "TL-6",
+   "result": "n/a",
+   "note": "the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Toasts and menus",
+   "outcome": "TL-7",
+   "result": "n/a",
+   "note": "the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "hover",
+   "instance": "Phil's speech lines ([data-say])",
+   "outcome": "HT-1",
+   "result": "fail",
+   "note": "[data-say=linkedin]: pointer rest said \"Maybe I should put on a tie.\"; keyboard focus said nothing (no focus path)",
+   "where": "phil-look.js:188-273; phil-lines.js"
+  },
+  {
+   "product": "portfolio",
+   "component": "hover",
+   "instance": "Phil's speech lines ([data-say])",
+   "outcome": "HT-2",
+   "result": "fail",
+   "note": "touch tap: nothing (phil-look.js:263 skips touch)",
+   "where": "phil-look.js:188-273; phil-lines.js"
+  },
+  {
+   "product": "portfolio",
+   "component": "hover",
+   "instance": "Phil's speech lines ([data-say])",
+   "outcome": "HT-5",
+   "result": "pass",
+   "note": "the line is mirrored into a polite live region; the canvas bubble is aria-hidden",
+   "where": "phil-look.js:188-273; phil-lines.js"
+  },
+  {
+   "product": "portfolio",
+   "component": "hover",
+   "instance": "Gutter section index (.gut-ix)",
+   "outcome": "HT-1",
+   "result": "n/a",
+   "note": "no section index on the landing as served (cards layout off)",
+   "where": "sign/cards.js:133"
+  },
+  {
+   "product": "portfolio",
+   "component": "feedback",
+   "instance": "Email copy status (role=status)",
+   "outcome": "FB-1",
+   "result": "pass",
+   "note": "\"hello@philmcclelland.com copied\" in span.mail-ok.is-on[role=status] \"hello@philmcclelland.com copie\" (present before)",
+   "where": "index.html:167,277; site.js:199-215"
+  },
+  {
+   "product": "portfolio",
+   "component": "feedback",
+   "instance": "Email copy status (role=status)",
+   "outcome": "FB-2",
+   "result": "pass",
+   "note": "visible on top true; in view true",
+   "where": "index.html:167,277; site.js:199-215"
+  },
+  {
+   "product": "portfolio",
+   "component": "feedback",
+   "instance": "Email copy status (role=status)",
+   "outcome": "FB-4",
+   "result": "pass",
+   "note": "focus a.mail-a[role=button] \"Copy email address\" → a.mail-a[role=button] \"Copy email address\"",
+   "where": "index.html:167,277; site.js:199-215"
+  },
+  {
+   "product": "portfolio",
+   "component": "feedback",
+   "instance": "Toasts and inline confirms",
+   "outcome": "FB-3",
+   "result": "n/a",
+   "note": "no toasts with actions and no destructive actions on the portfolio",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "feedback",
+   "instance": "Toasts and inline confirms",
+   "outcome": "FB-5",
+   "result": "n/a",
+   "note": "no toasts with actions and no destructive actions on the portfolio",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "feedback",
+   "instance": "Toasts and inline confirms",
+   "outcome": "FB-6",
+   "result": "n/a",
+   "note": "no toasts with actions and no destructive actions on the portfolio",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "feedback",
+   "instance": "Toasts and inline confirms",
+   "outcome": "IC-1",
+   "result": "n/a",
+   "note": "no toasts with actions and no destructive actions on the portfolio",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "feedback",
+   "instance": "Toasts and inline confirms",
+   "outcome": "IC-2",
+   "result": "n/a",
+   "note": "no toasts with actions and no destructive actions on the portfolio",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "feedback",
+   "instance": "Toasts and inline confirms",
+   "outcome": "IC-3",
+   "result": "n/a",
+   "note": "no toasts with actions and no destructive actions on the portfolio",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "feedback",
+   "instance": "Toasts and inline confirms",
+   "outcome": "IC-4",
+   "result": "n/a",
+   "note": "no toasts with actions and no destructive actions on the portfolio",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "feedback",
+   "instance": "Toasts and inline confirms",
+   "outcome": "IC-5",
+   "result": "n/a",
+   "note": "no toasts with actions and no destructive actions on the portfolio",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "hover",
+   "instance": "Hover reveals (speech lines)",
+   "outcome": "HT-3",
+   "result": "n/a",
+   "note": "the only hover content is Phil's speech line, a canvas bubble that times out by design; Escape, hoverability, and persistence were not measured on it",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "hover",
+   "instance": "Hover reveals (speech lines)",
+   "outcome": "HT-4",
+   "result": "n/a",
+   "note": "the only hover content is Phil's speech line, a canvas bubble that times out by design; Escape, hoverability, and persistence were not measured on it",
+   "where": ""
+  },
+  {
+   "product": "portfolio",
+   "component": "hover",
+   "instance": "Hover reveals (speech lines)",
+   "outcome": "HT-6",
+   "result": "n/a",
+   "note": "the only hover content is Phil's speech line, a canvas bubble that times out by design; Escape, hoverability, and persistence were not measured on it",
+   "where": ""
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "Wishlist page (/)",
+   "outcome": "IE-1",
+   "result": "fail",
+   "note": "wishlist: 76 non-native clickables, 57 not in Tab order: tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between \"Sol Ring\" (react onClick); div#mantine-kz2voosxl-target \"Staples\" (react onClick)",
+   "where": "pages/ShoppingPage.tsx, components/shopping/*"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "Wishlist page (/)",
+   "outcome": "IE-2",
+   "result": "fail",
+   "note": "wishlist: 57/76 have no key handler: tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between \"Sol Ring\" (react onClick); div#mantine-kz2voosxl-target \"Staples\" (react onClick)",
+   "where": "pages/ShoppingPage.tsx, components/shopping/*"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "Wishlist page (/)",
+   "outcome": "IE-5",
+   "result": "fail",
+   "note": "wishlist: 57/76 have no role: tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between \"Sol Ring\" (react onClick); div#mantine-kz2voosxl-target \"Staples\" (react onClick)",
+   "where": "pages/ShoppingPage.tsx, components/shopping/*"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "Wishlist page (/)",
+   "outcome": "IE-3",
+   "result": "fail",
+   "note": "wishlist: 45 Tab stops, 1 unnamed (a.mantine-focus-auto.m_849cf0da.m_b6d8b162)",
+   "where": "components/Layout.tsx, shopping/*"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "Wishlist page (/)",
+   "outcome": "IE-4",
+   "result": "pass",
+   "note": "wishlist: 0/45 stops with no visible focus change",
+   "where": "components/Layout.tsx, shopping/*"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "Wishlist page (/)",
+   "outcome": "IE-6",
+   "result": "fail",
+   "note": "wishlist: 23 targets under 24×24 (size only; the spacing exception is not measured) (button.icon-col-header 20×16; button.icon-col-header 20×16; button.icon-col-header 20×16)",
+   "where": "components/Layout.tsx, shopping/*"
+  },
+  {
+   "product": "snowlands",
+   "component": "hover",
+   "instance": "title= tooltips (wishlist)",
+   "outcome": "HT-2",
+   "result": "fail",
+   "note": "204 native title= that add text on visible elements: button.icon-col-header title=\"Sort by starred\"; button.icon-col-header title=\"Sort by alerts\"; button.icon-col-header title=\"Sort by ordered\"",
+   "where": "shopping/column-headers.tsx:19,40; cells/star-cell.tsx:49; cells/alert-cell.tsx:79"
+  },
+  {
+   "product": "snowlands",
+   "component": "hover",
+   "instance": "Row \"Card actions\" (shown on row hover)",
+   "outcome": "HT-1",
+   "result": "pass",
+   "note": "opacity at rest 0, on row hover 1, on keyboard focus 1 (index.css:663-670 has :focus-within)",
+   "where": "shopping/cells/card-name-cell.tsx:236; index.css:663-670"
+  },
+  {
+   "product": "snowlands",
+   "component": "hover",
+   "instance": "Row \"Card actions\" (shown on row hover)",
+   "outcome": "HT-2",
+   "result": "pass",
+   "note": "phone layout (390 px, touch): More actions visible true",
+   "where": "shopping/cells/card-name-cell.tsx:236; index.css:663-670"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Row actions menu (Mantine Menu)",
+   "outcome": "POP-1",
+   "result": "pass",
+   "note": "Card actions: trigger <button> aria-expanded false → true, aria-haspopup menu, aria-controls resolves",
+   "where": "shopping/cells/card-name-cell.tsx:236"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Row actions menu (Mantine Menu)",
+   "outcome": "POP-2",
+   "result": "pass",
+   "note": "Card actions: content role \"menu\" name \"Card actions\", 5 menuitems, 5 buttons/links",
+   "where": "shopping/cells/card-name-cell.tsx:236"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Row actions menu (Mantine Menu)",
+   "outcome": "POP-3",
+   "result": "pass",
+   "note": "Card actions: opened by Enter/Space; focus on div",
+   "where": "shopping/cells/card-name-cell.tsx:236"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Row actions menu (Mantine Menu)",
+   "outcome": "POP-4",
+   "result": "pass",
+   "note": "Card actions: arrows/Home/End visited 3 distinct items; last focus button.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"",
+   "where": "shopping/cells/card-name-cell.tsx:236"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Row actions menu (Mantine Menu)",
+   "outcome": "POP-5",
+   "result": "pass",
+   "note": "Card actions: closed after Escape; focus on button#mantine-0e8bl3mco-target.mantine-focus-auto.mantine-active.row-action-idle \"Card actions\"",
+   "where": "shopping/cells/card-name-cell.tsx:236"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Row actions menu (Mantine Menu)",
+   "outcome": "POP-6",
+   "result": "pass",
+   "note": "Card actions: closed on an outside click",
+   "where": "shopping/cells/card-name-cell.tsx:236"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Row actions menu (Mantine Menu)",
+   "outcome": "POP-7",
+   "result": "n/a",
+   "note": "Card actions: no harmless item to activate with stub data",
+   "where": "shopping/cells/card-name-cell.tsx:236"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Account menu (Mantine Menu)",
+   "outcome": "POP-1",
+   "result": "pass",
+   "note": "Account menu: trigger <button> aria-expanded false → true, aria-haspopup menu, aria-controls resolves",
+   "where": "components/UserMenu.tsx:38"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Account menu (Mantine Menu)",
+   "outcome": "POP-2",
+   "result": "pass",
+   "note": "Account menu: content role \"menu\" name \"Account menu\", 4 menuitems, 4 buttons/links",
+   "where": "components/UserMenu.tsx:38"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Account menu (Mantine Menu)",
+   "outcome": "POP-3",
+   "result": "pass",
+   "note": "Account menu: opened by Enter/Space; focus on div",
+   "where": "components/UserMenu.tsx:38"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Account menu (Mantine Menu)",
+   "outcome": "POP-4",
+   "result": "pass",
+   "note": "Account menu: arrows/Home/End visited 3 distinct items; last focus a.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Settings\"",
+   "where": "components/UserMenu.tsx:38"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Account menu (Mantine Menu)",
+   "outcome": "POP-5",
+   "result": "pass",
+   "note": "Account menu: closed after Escape; focus on button#mantine-fvfh9rpe6-target.mantine-focus-auto.m_87cf2631.mantine-UnstyledButton-root \"Account menu\"",
+   "where": "components/UserMenu.tsx:38"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Account menu (Mantine Menu)",
+   "outcome": "POP-6",
+   "result": "pass",
+   "note": "Account menu: closed on an outside click",
+   "where": "components/UserMenu.tsx:38"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Account menu (Mantine Menu)",
+   "outcome": "POP-7",
+   "result": "n/a",
+   "note": "Account menu: no harmless item to activate with stub data",
+   "where": "components/UserMenu.tsx:38"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Store filter (Mantine Popover)",
+   "outcome": "POP-1",
+   "result": "pass",
+   "note": "Store filter: trigger <button> aria-expanded false → true, aria-haspopup dialog, aria-controls resolves",
+   "where": "shopping/filters/StoreFilterPopover.tsx:115"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Store filter (Mantine Popover)",
+   "outcome": "POP-2",
+   "result": "pass",
+   "note": "Store filter: content role \"dialog\" name \"All stores\", 0 menuitems, 0 buttons/links",
+   "where": "shopping/filters/StoreFilterPopover.tsx:115"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Store filter (Mantine Popover)",
+   "outcome": "POP-3",
+   "result": "fail",
+   "note": "Store filter: opened by Enter/Space; focus on button#mantine-o86rq3jzw-target.mantine-focus-auto.mantine-active.m_77c9d27d \"All stores\"",
+   "where": "shopping/filters/StoreFilterPopover.tsx:115"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Store filter (Mantine Popover)",
+   "outcome": "POP-4",
+   "result": "n/a",
+   "note": "Store filter: not a menu",
+   "where": "shopping/filters/StoreFilterPopover.tsx:115"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Store filter (Mantine Popover)",
+   "outcome": "POP-5",
+   "result": "fail",
+   "note": "Store filter: still open after Escape; focus on button#mantine-o86rq3jzw-target.mantine-focus-auto.mantine-active.m_77c9d27d \"All stores\"",
+   "where": "shopping/filters/StoreFilterPopover.tsx:115"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Store filter (Mantine Popover)",
+   "outcome": "POP-6",
+   "result": "pass",
+   "note": "Store filter: closed on an outside click",
+   "where": "shopping/filters/StoreFilterPopover.tsx:115"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Store filter (Mantine Popover)",
+   "outcome": "POP-7",
+   "result": "n/a",
+   "note": "Store filter: no harmless item to activate with stub data",
+   "where": "shopping/filters/StoreFilterPopover.tsx:115"
+  },
+  {
+   "product": "snowlands",
+   "component": "hover",
+   "instance": "Store header Tooltip (Mantine)",
+   "outcome": "HT-1",
+   "result": "fail",
+   "note": "\"Tabletop Giant\" shows on hover; on keyboard focus: not shown (Mantine Tooltip events default focus:false)",
+   "where": "shopping/headers/store-header.tsx:78"
+  },
+  {
+   "product": "snowlands",
+   "component": "hover",
+   "instance": "Store header Tooltip (Mantine)",
+   "outcome": "HT-2",
+   "result": "fail",
+   "note": "on a touch tap (1280 px, coarse pointer): not shown",
+   "where": "shopping/headers/store-header.tsx:78"
+  },
+  {
+   "product": "snowlands",
+   "component": "hover",
+   "instance": "Store header Tooltip (Mantine)",
+   "outcome": "HT-3",
+   "result": "pass",
+   "note": "Escape hid it",
+   "where": "shopping/headers/store-header.tsx:78"
+  },
+  {
+   "product": "snowlands",
+   "component": "hover",
+   "instance": "Store header Tooltip (Mantine)",
+   "outcome": "HT-4",
+   "result": "fail",
+   "note": "pointer moved onto the tooltip: disappeared (plain label repeating a truncated name)",
+   "where": "shopping/headers/store-header.tsx:78"
+  },
+  {
+   "product": "snowlands",
+   "component": "hover",
+   "instance": "Store header Tooltip (Mantine)",
+   "outcome": "HT-5",
+   "result": "pass",
+   "note": "trigger aria-describedby while open → \"Tabletop Giant\"",
+   "where": "shopping/headers/store-header.tsx:78"
+  },
+  {
+   "product": "snowlands",
+   "component": "hover",
+   "instance": "Store header Tooltip (Mantine)",
+   "outcome": "HT-6",
+   "result": "pass",
+   "note": "still shown after 3 s of hover: true",
+   "where": "shopping/headers/store-header.tsx:78"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "CardNameLink (span role=button, /bargains)",
+   "outcome": "IE-1",
+   "result": "pass",
+   "note": "\"Fierce Guardianship\": role=button, tabIndex 0",
+   "where": "common/CardNameLink.tsx:43-53; shopping/cells/card-info-sheet.tsx:21"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "CardNameLink (span role=button, /bargains)",
+   "outcome": "IE-2",
+   "result": "fail",
+   "note": "click opens CardInfoPopup: true; Enter: false; Space: false",
+   "where": "common/CardNameLink.tsx:43-53; shopping/cells/card-info-sheet.tsx:21"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "CardNameLink (span role=button, /bargains)",
+   "outcome": "IE-5",
+   "result": "pass",
+   "note": "role button; it opens a dialog in place, so button is right",
+   "where": "common/CardNameLink.tsx:43-53; shopping/cells/card-info-sheet.tsx:21"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CardInfoPopup (Mantine Modal)",
+   "outcome": "DLG-1",
+   "result": "fail",
+   "note": "CardInfoPopup: role \"dialog\", name \"\"",
+   "where": "common/CardInfoPopup.tsx:238"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CardInfoPopup (Mantine Modal)",
+   "outcome": "DLG-2",
+   "result": "pass",
+   "note": "CardInfoPopup: modal=true; 0/41 outside nodes inert/aria-hidden; behind-point hits: scrim div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root, scrim div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root, scrim div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root",
+   "where": "common/CardInfoPopup.tsx:238"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CardInfoPopup (Mantine Modal)",
+   "outcome": "DLG-3",
+   "result": "pass",
+   "note": "CardInfoPopup: focus after open on button.mantine-focus-auto.mantine-active.m_220c80f2",
+   "where": "common/CardInfoPopup.tsx:238"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CardInfoPopup (Mantine Modal)",
+   "outcome": "DLG-4",
+   "result": "pass",
+   "note": "CardInfoPopup: 25 Tab + 25 Shift+Tab stayed inside",
+   "where": "common/CardInfoPopup.tsx:238"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CardInfoPopup (Mantine Modal)",
+   "outcome": "DLG-8",
+   "result": "n/a",
+   "note": "CardInfoPopup: page doesn't scroll at this size",
+   "where": "common/CardInfoPopup.tsx:238"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CardInfoPopup (Mantine Modal)",
+   "outcome": "DLG-9",
+   "result": "fail",
+   "note": "CardInfoPopup: no named close control found",
+   "where": "common/CardInfoPopup.tsx:238"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CardInfoPopup (Mantine Modal)",
+   "outcome": "DLG-5",
+   "result": "pass",
+   "note": "CardInfoPopup: closed after Escape",
+   "where": "common/CardInfoPopup.tsx:238"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CardInfoPopup (Mantine Modal)",
+   "outcome": "DLG-7",
+   "result": "pass",
+   "note": "CardInfoPopup: focus after Escape on span.font-medium.text-sm.text-foreground[role=button] \"Fierce Guardianship\" (opened from span.font-medium.text-sm.text-foreground[role=button] \"Fierce Guardianship\")",
+   "where": "common/CardInfoPopup.tsx:238"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CardInfoPopup (Mantine Modal)",
+   "outcome": "DLG-6",
+   "result": "pass",
+   "note": "CardInfoPopup: closed on a click at 6,6",
+   "where": "common/CardInfoPopup.tsx:238"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "Bargains page (/bargains)",
+   "outcome": "IE-1",
+   "result": "fail",
+   "note": "bargains: 22 non-native clickables, 22 not in Tab order: tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); span \"Fierce Guardianship\" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick)",
+   "where": "pages/BargainHunterPage.tsx"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "Bargains page (/bargains)",
+   "outcome": "IE-2",
+   "result": "fail",
+   "note": "bargains: 22/22 have no key handler: tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); span \"Fierce Guardianship\" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick)",
+   "where": "pages/BargainHunterPage.tsx"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "Bargains page (/bargains)",
+   "outcome": "IE-5",
+   "result": "fail",
+   "note": "bargains: 22/22 have no role: tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); span \"Fierce Guardianship\" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick)",
+   "where": "pages/BargainHunterPage.tsx"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "KeyboardHelpModal (Mantine Modal)",
+   "outcome": "DLG-1",
+   "result": "pass",
+   "note": "Keyboard shortcuts: role \"dialog\", name \"Keyboard shortcuts\"",
+   "where": "components/ui/KeyboardHelpModal.tsx:66-130"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "KeyboardHelpModal (Mantine Modal)",
+   "outcome": "DLG-2",
+   "result": "pass",
+   "note": "Keyboard shortcuts: modal=true; 0/101 outside nodes inert/aria-hidden; behind-point hits: scrim div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root, scrim div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root, scrim div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root",
+   "where": "components/ui/KeyboardHelpModal.tsx:66-130"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "KeyboardHelpModal (Mantine Modal)",
+   "outcome": "DLG-3",
+   "result": "pass",
+   "note": "Keyboard shortcuts: focus after open on button.mantine-focus-auto.mantine-active.m_220c80f2",
+   "where": "components/ui/KeyboardHelpModal.tsx:66-130"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "KeyboardHelpModal (Mantine Modal)",
+   "outcome": "DLG-4",
+   "result": "pass",
+   "note": "Keyboard shortcuts: 25 Tab + 25 Shift+Tab stayed inside",
+   "where": "components/ui/KeyboardHelpModal.tsx:66-130"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "KeyboardHelpModal (Mantine Modal)",
+   "outcome": "DLG-8",
+   "result": "n/a",
+   "note": "Keyboard shortcuts: page doesn't scroll at this size",
+   "where": "components/ui/KeyboardHelpModal.tsx:66-130"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "KeyboardHelpModal (Mantine Modal)",
+   "outcome": "DLG-9",
+   "result": "fail",
+   "note": "Keyboard shortcuts: no named close control found",
+   "where": "components/ui/KeyboardHelpModal.tsx:66-130"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "KeyboardHelpModal (Mantine Modal)",
+   "outcome": "DLG-5",
+   "result": "pass",
+   "note": "Keyboard shortcuts: closed after Escape",
+   "where": "components/ui/KeyboardHelpModal.tsx:66-130"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "KeyboardHelpModal (Mantine Modal)",
+   "outcome": "DLG-7",
+   "result": "pass",
+   "note": "Keyboard shortcuts: focus after Escape on body (opened from body)",
+   "where": "components/ui/KeyboardHelpModal.tsx:66-130"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "KeyboardHelpModal (Mantine Modal)",
+   "outcome": "DLG-6",
+   "result": "pass",
+   "note": "Keyboard shortcuts: closed on a click at 6,6",
+   "where": "components/ui/KeyboardHelpModal.tsx:66-130"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "CommandPalette result rows",
+   "outcome": "IE-1",
+   "result": "fail",
+   "note": "command palette: 19 non-native clickables, 19 not in Tab order: div \"Atraxa Superfriendscommander\" (react onClick); div \"Urza cEDHcommander\" (react onClick); div \"Kogla and Yidaro: Two Dinosaur\" (react onClick)",
+   "where": "components/CommandPalette.tsx:332-357"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "CommandPalette result rows",
+   "outcome": "IE-2",
+   "result": "fail",
+   "note": "command palette: 19/19 have no key handler: div \"Atraxa Superfriendscommander\" (react onClick); div \"Urza cEDHcommander\" (react onClick); div \"Kogla and Yidaro: Two Dinosaur\" (react onClick)",
+   "where": "components/CommandPalette.tsx:332-357"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "CommandPalette result rows",
+   "outcome": "IE-5",
+   "result": "fail",
+   "note": "command palette: 19/19 have no role: div \"Atraxa Superfriendscommander\" (react onClick); div \"Urza cEDHcommander\" (react onClick); div \"Kogla and Yidaro: Two Dinosaur\" (react onClick)",
+   "where": "components/CommandPalette.tsx:332-357"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CommandPalette (Mantine Modal)",
+   "outcome": "DLG-1",
+   "result": "fail",
+   "note": "Command palette: role \"dialog\", name \"\"; its input: aria-label null, role null, aria-activedescendant null",
+   "where": "components/CommandPalette.tsx:191"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CommandPalette (Mantine Modal)",
+   "outcome": "DLG-2",
+   "result": "pass",
+   "note": "Command palette: modal=true; 0/29 outside nodes inert/aria-hidden; behind-point hits: scrim div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root, scrim div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root, scrim div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root",
+   "where": "components/CommandPalette.tsx:191"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CommandPalette (Mantine Modal)",
+   "outcome": "DLG-3",
+   "result": "pass",
+   "note": "Command palette: focus after open on input#mantine-6q78jwnbk.m_8fb7ebe7.mantine-Input-input.mantine-TextInput-input",
+   "where": "components/CommandPalette.tsx:191"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CommandPalette (Mantine Modal)",
+   "outcome": "DLG-4",
+   "result": "pass",
+   "note": "Command palette: 25 Tab + 25 Shift+Tab stayed inside",
+   "where": "components/CommandPalette.tsx:191"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CommandPalette (Mantine Modal)",
+   "outcome": "DLG-8",
+   "result": "n/a",
+   "note": "Command palette: page doesn't scroll at this size",
+   "where": "components/CommandPalette.tsx:191"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CommandPalette (Mantine Modal)",
+   "outcome": "DLG-9",
+   "result": "fail",
+   "note": "Command palette: no named close control found",
+   "where": "components/CommandPalette.tsx:191"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CommandPalette (Mantine Modal)",
+   "outcome": "DLG-5",
+   "result": "pass",
+   "note": "Command palette: closed after Escape",
+   "where": "components/CommandPalette.tsx:191"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CommandPalette (Mantine Modal)",
+   "outcome": "DLG-7",
+   "result": "pass",
+   "note": "Command palette: focus after Escape on body (opened from body)",
+   "where": "components/CommandPalette.tsx:191"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CommandPalette (Mantine Modal)",
+   "outcome": "DLG-6",
+   "result": "pass",
+   "note": "Command palette: closed on a click at 6,6",
+   "where": "components/CommandPalette.tsx:191"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "League page (/league)",
+   "outcome": "IE-1",
+   "result": "fail",
+   "note": "league: 43 non-native clickables, 38 not in Tab order: div._playerAvatar_bqg2p_37._seatLoser_bqg2p_70 \"R\" (react onClick); div._playerAvatar_bqg2p_37._seatLoser_bqg2p_70 \"M\" (react onClick); div._playerAvatar_bqg2p_37._seatWinner_bqg2p_62 \"B\" (react onClick)",
+   "where": "pages/LeaguePage.tsx:147 (StandingRow), :180 (Back)"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "League page (/league)",
+   "outcome": "IE-2",
+   "result": "fail",
+   "note": "league: 9/43 have no key handler: span (react onClick); span (react onClick); span (react onClick)",
+   "where": "pages/LeaguePage.tsx:147 (StandingRow), :180 (Back)"
+  },
+  {
+   "product": "snowlands",
+   "component": "interactive",
+   "instance": "League page (/league)",
+   "outcome": "IE-5",
+   "result": "fail",
+   "note": "league: 38/43 have no role: div._playerAvatar_bqg2p_37._seatLoser_bqg2p_70 \"R\" (react onClick); div._playerAvatar_bqg2p_37._seatLoser_bqg2p_70 \"M\" (react onClick); div._playerAvatar_bqg2p_37._seatWinner_bqg2p_62 \"B\" (react onClick)",
+   "where": "pages/LeaguePage.tsx:147 (StandingRow), :180 (Back)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Undo toast from the shortcuts modal",
+   "outcome": "TL-1",
+   "result": "fail",
+   "note": "on top true (span \"Removed Arcane SignetUndo\"); Undo clicked true, row back true, modal stayed open; Undo reached by Tab false (Mantine traps Tab in the modal)",
+   "where": "hooks/useWishlistApi.ts:138-238; common/UndoMessage.tsx; App.tsx:88"
+  },
+  {
+   "product": "snowlands",
+   "component": "feedback",
+   "instance": "Mantine Notifications (Undo toast)",
+   "outcome": "FB-1",
+   "result": "fail",
+   "note": "text in div#remove-arcane signet.m_5ed0edd0.mantine-Notifications-notification.m_a513464[role=alert] \"Removed Arcane SignetUndo\" (role=alert born with the message; the container has no live region)",
+   "where": "App.tsx:88; common/UndoMessage.tsx:9-15"
+  },
+  {
+   "product": "snowlands",
+   "component": "feedback",
+   "instance": "Mantine Notifications (Undo toast)",
+   "outcome": "FB-2",
+   "result": "pass",
+   "note": "topmost at its centre true; in view true",
+   "where": "App.tsx:88; common/UndoMessage.tsx:9-15"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Undo toast after its modal closes",
+   "outcome": "TL-2",
+   "result": "pass",
+   "note": "modal closed true; Undo clicked true; \"Rhystic Study\" back true",
+   "where": "hooks/useWishlistApi.ts"
+  },
+  {
+   "product": "snowlands",
+   "component": "feedback",
+   "instance": "Mantine Notifications (Undo toast)",
+   "outcome": "FB-3",
+   "result": "fail",
+   "note": "Undo is a named button: button.mantine-focus-auto.mantine-active.m_77c9d27d \"Undo\"; reached by keyboard (Shift+Tab from the page): false",
+   "where": "hooks/useWishlistApi.ts:138-238"
+  },
+  {
+   "product": "snowlands",
+   "component": "feedback",
+   "instance": "Mantine Notifications (Undo toast)",
+   "outcome": "FB-4",
+   "result": "pass",
+   "note": "focus before body, after body",
+   "where": "hooks/useWishlistApi.ts:138-238"
+  },
+  {
+   "product": "snowlands",
+   "component": "feedback",
+   "instance": "Mantine Notifications (Undo toast)",
+   "outcome": "FB-5",
+   "result": "fail",
+   "note": "autoClose 5000; with the pointer on it for 6.5 s it went (useWishlistApi.ts:190 runs its own 5 s timer that hides the toast and commits, so hover cannot pause it)",
+   "where": "hooks/useWishlistApi.ts:138-238"
+  },
+  {
+   "product": "snowlands",
+   "component": "feedback",
+   "instance": "Mantine Notifications (Undo toast)",
+   "outcome": "FB-6",
+   "result": "fail",
+   "note": "withCloseButton: false; no close control, and Escape doesn't reach it",
+   "where": "hooks/useWishlistApi.ts:138-238"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Toast region",
+   "outcome": "TL-6",
+   "result": "n/a",
+   "note": "Mantine's Notifications container never moves",
+   "where": "App.tsx:88"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Flights",
+   "outcome": "TL-3",
+   "result": "n/a",
+   "note": "Snowlands has no element flown across the page over a dialog",
+   "where": ""
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Toast over CardInfoPopup (zIndex 1000)",
+   "outcome": "TL-1",
+   "result": "fail",
+   "note": "toast on top false; topmost at its centre: div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root (fired via the app's @mantine/notifications instance)",
+   "where": "common/CardInfoPopup.tsx:238 (zIndex 1000) vs Notifications z 400"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Toast fired while the shortcuts modal opens",
+   "outcome": "TL-5",
+   "result": "pass",
+   "note": "on top true; a click on the toast kept the modal (no action on this toast)",
+   "where": "KeyboardHelpModal.tsx; App.tsx:88"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Select \"Condition\" in PreferencesModal",
+   "outcome": "TL-4",
+   "result": "pass",
+   "note": "6 options, portalled outside the modal; last option topmost true; chose \"Damaged (D)\" → value \"Damaged (D)\"; modal stayed open",
+   "where": "components/PreferencesModal.tsx:360"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Select \"Condition\" in PreferencesModal",
+   "outcome": "TL-7",
+   "result": "pass",
+   "note": "dropdown open true; Escape 1: dropdown closed, modal open; Escape 2: modal closed",
+   "where": "components/PreferencesModal.tsx:360"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"body\" (default portal to <body>)",
+   "outcome": "TL-4",
+   "result": "fail",
+   "note": "selectPointer: 0/6 options topmost at their centre; dropdown outside the dialog; 13px from its input, dx 5; clicked \"Any condition\" → \"\"; dialog open | menuPointer: menu did not open",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"body\" (default portal to <body>)",
+   "outcome": "TL-7",
+   "result": "fail",
+   "note": "selectEscape: dropdown open true; one Escape → dropdown closed, dialog closed | menuKeyboard: Enter opened true, focus in menu false, ArrowDown → button#mantine-ont8byjom-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"; Escape → menu open, dialog closed, focus on body",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"body\" (default portal to <body>)",
+   "outcome": "POP-3",
+   "result": "fail",
+   "note": "menuOpen: Enter opened true, focus in menu false, ArrowDown → button#mantine-ont8byjom-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"body\" (default portal to <body>)",
+   "outcome": "POP-5",
+   "result": "fail",
+   "note": "menuKeyboard: Enter opened true, focus in menu false, ArrowDown → button#mantine-ont8byjom-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"; Escape → menu open, dialog closed, focus on body",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"body\" (default portal to <body>)",
+   "outcome": "POP-6",
+   "result": "pass",
+   "note": "selectOutside: click elsewhere in the dialog → dropdown closed, dialog open",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"body\" (default portal to <body>)",
+   "outcome": "DLG-4",
+   "result": "pass",
+   "note": "tab: Tab stayed inside the dialog | selectKeyboard: ArrowDown, ArrowDown, Enter → \"Lightly Played\"; dialog open",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target\" (portalProps.target = dialog, UA dialog style)",
+   "outcome": "TL-4",
+   "result": "fail",
+   "note": "selectPointer: 5/6 options topmost at their centre; dropdown inside the dialog, clipped: the dialog (UA overflow:auto) scrolls to hold it; 13px from its input, dx 5; clicked \"Any condition\" → \"Any condition\"; dialog open | menuPointer: menu did not open",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target\" (portalProps.target = dialog, UA dialog style)",
+   "outcome": "TL-7",
+   "result": "fail",
+   "note": "selectEscape: dropdown open true; one Escape → dropdown closed, dialog closed | menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"; Escape → menu closed, dialog closed, focus on body",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target\" (portalProps.target = dialog, UA dialog style)",
+   "outcome": "POP-3",
+   "result": "pass",
+   "note": "menuOpen: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target\" (portalProps.target = dialog, UA dialog style)",
+   "outcome": "POP-5",
+   "result": "fail",
+   "note": "menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"; Escape → menu closed, dialog closed, focus on body",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target\" (portalProps.target = dialog, UA dialog style)",
+   "outcome": "POP-6",
+   "result": "fail",
+   "note": "selectOutside: click elsewhere in the dialog → dropdown open, dialog open",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target\" (portalProps.target = dialog, UA dialog style)",
+   "outcome": "DLG-4",
+   "result": "pass",
+   "note": "tab: Tab stayed inside the dialog | selectKeyboard: ArrowDown, ArrowDown, Enter → \"Near Mint\"; dialog open | actions that failed: TimeoutError: locator.click: Timeout 2000ms exceeded. / TimeoutError: locator.click: Timeout 2000ms exceeded.",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target+visible\" (target = dialog, dialog overflow:visible)",
+   "outcome": "TL-4",
+   "result": "pass",
+   "note": "selectPointer: 6/6 options topmost at their centre; dropdown inside the dialog; 13px from its input, dx 5; clicked \"Any condition\" → \"Any condition\"; dialog open | menuPointer: 3/3 items topmost; menu inside the dialog, 8px from its trigger; clicked \"Choose printing\" → handler ran true; dialog open",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target+visible\" (target = dialog, dialog overflow:visible)",
+   "outcome": "TL-7",
+   "result": "fail",
+   "note": "selectEscape: dropdown open true; one Escape → dropdown closed, dialog closed | menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"; Escape → menu closed, dialog closed, focus on body",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target+visible\" (target = dialog, dialog overflow:visible)",
+   "outcome": "POP-3",
+   "result": "pass",
+   "note": "menuOpen: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target+visible\" (target = dialog, dialog overflow:visible)",
+   "outcome": "POP-5",
+   "result": "fail",
+   "note": "menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"; Escape → menu closed, dialog closed, focus on body",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target+visible\" (target = dialog, dialog overflow:visible)",
+   "outcome": "POP-6",
+   "result": "pass",
+   "note": "selectOutside: click elsewhere in the dialog → dropdown closed, dialog open",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target+visible\" (target = dialog, dialog overflow:visible)",
+   "outcome": "DLG-4",
+   "result": "pass",
+   "note": "tab: Tab stayed inside the dialog | selectKeyboard: ArrowDown, ArrowDown, Enter → \"Near Mint\"; dialog open",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target+visible+guard\" (as before, plus an Escape guard on the dialog)",
+   "outcome": "TL-4",
+   "result": "pass",
+   "note": "selectPointer: 6/6 options topmost at their centre; dropdown inside the dialog; 13px from its input, dx 5; clicked \"Any condition\" → \"Any condition\"; dialog open | menuPointer: 3/3 items topmost; menu inside the dialog, 8px from its trigger; clicked \"Choose printing\" → handler ran true; dialog open",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target+visible+guard\" (as before, plus an Escape guard on the dialog)",
+   "outcome": "TL-7",
+   "result": "pass",
+   "note": "selectEscape: dropdown open true; one Escape → dropdown closed, dialog open; second Escape → dialog closed | menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"; Escape → menu closed, dialog open, focus on button#mantine-updxzmhso-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target+visible+guard\" (as before, plus an Escape guard on the dialog)",
+   "outcome": "POP-3",
+   "result": "pass",
+   "note": "menuOpen: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target+visible+guard\" (as before, plus an Escape guard on the dialog)",
+   "outcome": "POP-5",
+   "result": "pass",
+   "note": "menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"; Escape → menu closed, dialog open, focus on button#mantine-updxzmhso-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target+visible+guard\" (as before, plus an Escape guard on the dialog)",
+   "outcome": "POP-6",
+   "result": "pass",
+   "note": "selectOutside: click elsewhere in the dialog → dropdown closed, dialog open",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Gate B fixture, arm \"target+visible+guard\" (as before, plus an Escape guard on the dialog)",
+   "outcome": "DLG-4",
+   "result": "pass",
+   "note": "tab: Tab stayed inside the dialog | selectKeyboard: ArrowDown, ArrowDown, Enter → \"Near Mint\"; dialog open",
+   "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
+  },
+  {
+   "product": "snowlands",
+   "component": "feedback",
+   "instance": "Inline confirm",
+   "outcome": "IC-1",
+   "result": "n/a",
+   "note": "Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm",
+   "where": ""
+  },
+  {
+   "product": "snowlands",
+   "component": "feedback",
+   "instance": "Inline confirm",
+   "outcome": "IC-2",
+   "result": "n/a",
+   "note": "Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm",
+   "where": ""
+  },
+  {
+   "product": "snowlands",
+   "component": "feedback",
+   "instance": "Inline confirm",
+   "outcome": "IC-3",
+   "result": "n/a",
+   "note": "Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm",
+   "where": ""
+  },
+  {
+   "product": "snowlands",
+   "component": "feedback",
+   "instance": "Inline confirm",
+   "outcome": "IC-4",
+   "result": "n/a",
+   "note": "Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm",
+   "where": ""
+  },
+  {
+   "product": "snowlands",
+   "component": "feedback",
+   "instance": "Inline confirm",
+   "outcome": "IC-5",
+   "result": "n/a",
+   "note": "Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm",
+   "where": ""
+  },
+  {
+   "product": "bookshelf",
+   "component": "interactive",
+   "instance": "Library page (/)",
+   "outcome": "IE-1",
+   "result": "pass",
+   "note": "library: no non-native element with a click handler",
+   "where": "pages/Library.svelte, components/BookCard.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "interactive",
+   "instance": "Library page (/)",
+   "outcome": "IE-2",
+   "result": "pass",
+   "note": "library: no non-native element with a click handler",
+   "where": "pages/Library.svelte, components/BookCard.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "interactive",
+   "instance": "Library page (/)",
+   "outcome": "IE-5",
+   "result": "pass",
+   "note": "library: no non-native element with a click handler",
+   "where": "pages/Library.svelte, components/BookCard.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "interactive",
+   "instance": "Library page (/)",
+   "outcome": "IE-3",
+   "result": "pass",
+   "note": "library: 45 Tab stops, 0 unnamed",
+   "where": "pages/Library.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "interactive",
+   "instance": "Library page (/)",
+   "outcome": "IE-4",
+   "result": "pass",
+   "note": "library: 0/45 stops with no visible focus change",
+   "where": "pages/Library.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "interactive",
+   "instance": "Library page (/)",
+   "outcome": "IE-6",
+   "result": "fail",
+   "note": "library: 8 targets under 24×24 (size only; the spacing exception is not measured) (button.inline-flex.items-center.justify- 44×16; button.inline-flex.items-center.justify- 22×24; button.block.text-left.text-sm \"Anna Kar 98×19)",
+   "where": "pages/Library.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "hover",
+   "instance": "title= tooltips (library)",
+   "outcome": "HT-2",
+   "result": "fail",
+   "note": "5 native title= on visible elements: button.block.text-left.text-sm \"Middlemarch: A Study of Provin\" title=\"Open Middlemarch: A Study of Provincial \"; button.block.text-left.text-sm \"Anna Karenina\" title=\"Open Anna Karenina\"; button.block.text-left.text-sm \"The Woman in White\" title=\"Open The Woman in White\"",
+   "where": "StatusDot.svelte:23,33; CurrentlyReading.svelte:141,160,167"
+  },
+  {
+   "product": "bookshelf",
+   "component": "hover",
+   "instance": "BookCard action slip",
+   "outcome": "HT-1",
+   "result": "pass",
+   "note": "\"Read The Count of Monte Cristo\": on top at rest false, on card hover true, on keyboard focus true",
+   "where": "components/BookCard.svelte:167-198"
+  },
+  {
+   "product": "bookshelf",
+   "component": "hover",
+   "instance": "BookCard action slip",
+   "outcome": "HT-2",
+   "result": "pass",
+   "note": "hidden on touch (not shown, sm:pointer-fine only); the same actions are in the book dialog a tap away",
+   "where": "components/BookCard.svelte:167-198"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Book dialog (BookDetailModal on ui/Dialog)",
+   "outcome": "DLG-1",
+   "result": "pass",
+   "note": "book dialog: role \"dialog\", name \"The Count of Monte Cristo\"",
+   "where": "components/BookDetailModal.svelte:233; ui/Dialog.svelte:25-40"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Book dialog (BookDetailModal on ui/Dialog)",
+   "outcome": "DLG-2",
+   "result": "pass",
+   "note": "book dialog: modal=true; 0/2 outside nodes inert/aria-hidden; behind-point hits: scrim div#bits-c6.fixed.inset-0.z-overlay, scrim div#bits-c6.fixed.inset-0.z-overlay, scrim div#bits-c6.fixed.inset-0.z-overlay",
+   "where": "components/BookDetailModal.svelte:233; ui/Dialog.svelte:25-40"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Book dialog (BookDetailModal on ui/Dialog)",
+   "outcome": "DLG-3",
+   "result": "pass",
+   "note": "book dialog: focus after open on button.text-sm.text-muted.mt-0.5 \"Alexandre Dumas\"",
+   "where": "components/BookDetailModal.svelte:233; ui/Dialog.svelte:25-40"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Book dialog (BookDetailModal on ui/Dialog)",
+   "outcome": "DLG-4",
+   "result": "pass",
+   "note": "book dialog: 25 Tab + 25 Shift+Tab stayed inside",
+   "where": "components/BookDetailModal.svelte:233; ui/Dialog.svelte:25-40"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Book dialog (BookDetailModal on ui/Dialog)",
+   "outcome": "DLG-8",
+   "result": "pass",
+   "note": "book dialog: page scrollY 200 → 200 on wheel behind the dialog (html/body overflow visible/hidden)",
+   "where": "components/BookDetailModal.svelte:233; ui/Dialog.svelte:25-40"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Book dialog (BookDetailModal on ui/Dialog)",
+   "outcome": "DLG-9",
+   "result": "pass",
+   "note": "book dialog: close control button.inline-flex.items-center.justify-center \"Close\"",
+   "where": "components/BookDetailModal.svelte:233; ui/Dialog.svelte:25-40"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Book dialog (BookDetailModal on ui/Dialog)",
+   "outcome": "DLG-5",
+   "result": "pass",
+   "note": "book dialog: closed after Escape",
+   "where": "components/BookDetailModal.svelte:233; ui/Dialog.svelte:25-40"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Book dialog (BookDetailModal on ui/Dialog)",
+   "outcome": "DLG-7",
+   "result": "fail",
+   "note": "book dialog: focus after Escape on body (opened from button.absolute.inset-0.w-full \"Open The Count of Monte Cristo\")",
+   "where": "components/BookDetailModal.svelte:233; ui/Dialog.svelte:25-40"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Book dialog (BookDetailModal on ui/Dialog)",
+   "outcome": "DLG-6",
+   "result": "pass",
+   "note": "book dialog: closed on a click at 6,6",
+   "where": "components/BookDetailModal.svelte:233; ui/Dialog.svelte:25-40"
+  },
+  {
+   "product": "bookshelf",
+   "component": "interactive",
+   "instance": "Book dialog controls",
+   "outcome": "IE-3",
+   "result": "pass",
+   "note": "book dialog: 7 Tab stops, 0 unnamed",
+   "where": "components/BookDetailModal.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "interactive",
+   "instance": "Book dialog controls",
+   "outcome": "IE-4",
+   "result": "pass",
+   "note": "book dialog: 0/7 stops with no visible focus change",
+   "where": "components/BookDetailModal.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "interactive",
+   "instance": "Book dialog controls",
+   "outcome": "IE-6",
+   "result": "fail",
+   "note": "book dialog: 2 targets under 24×24 (size only; the spacing exception is not measured) (input.text-xs.border-0.border-b[role=com 64×21; button.text-sm.text-muted.mt-0.5 \"Alexan 114×20)",
+   "where": "components/BookDetailModal.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "hover",
+   "instance": "title= tooltips (book dialog)",
+   "outcome": "HT-2",
+   "result": "pass",
+   "note": "0 native title= in the open dialog",
+   "where": "BookDetailModal.svelte:310,329"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "BookAdminMenu (ui/Popover)",
+   "outcome": "POP-1",
+   "result": "pass",
+   "note": "More actions: trigger <button> aria-expanded false → true, aria-haspopup dialog, aria-controls resolves",
+   "where": "components/BookAdminMenu.svelte:175-291; ui/Popover.svelte:29-42"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "BookAdminMenu (ui/Popover)",
+   "outcome": "POP-2",
+   "result": "fail",
+   "note": "More actions: content role \"generic\" name \"\", 0 menuitems, 6 buttons/links",
+   "where": "components/BookAdminMenu.svelte:175-291; ui/Popover.svelte:29-42"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "BookAdminMenu (ui/Popover)",
+   "outcome": "POP-3",
+   "result": "pass",
+   "note": "More actions: opened by Enter/Space; focus on button.block.w-full.text-left \"Edit\"",
+   "where": "components/BookAdminMenu.svelte:175-291; ui/Popover.svelte:29-42"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "BookAdminMenu (ui/Popover)",
+   "outcome": "POP-4",
+   "result": "fail",
+   "note": "More actions: arrows/Home/End visited 1 distinct items; last focus button.block.w-full.text-left \"Edit\"",
+   "where": "components/BookAdminMenu.svelte:175-291; ui/Popover.svelte:29-42"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "BookAdminMenu (ui/Popover)",
+   "outcome": "POP-5",
+   "result": "pass",
+   "note": "More actions: closed after Escape; focus on button#bits-c8.inline-flex.items-center.justify-center \"More actions\"",
+   "where": "components/BookAdminMenu.svelte:175-291; ui/Popover.svelte:29-42"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "BookAdminMenu (ui/Popover)",
+   "outcome": "POP-6",
+   "result": "pass",
+   "note": "More actions: closed on an outside click",
+   "where": "components/BookAdminMenu.svelte:175-291; ui/Popover.svelte:29-42"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "BookAdminMenu (ui/Popover)",
+   "outcome": "POP-7",
+   "result": "pass",
+   "note": "More actions: \"Edit\" closed the menu; focus moved to input#edit-title.border-[1.5px].border-line-control.rounded-lg (Edit opens the form, so focus there is right)",
+   "where": "components/BookAdminMenu.svelte:175-291; ui/Popover.svelte:29-42"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "BookAdminMenu (ui/Popover)",
+   "outcome": "TL-4",
+   "result": "pass",
+   "note": "menu inside the book dialog: last item topmost at its centre true (button.block.w-full.text-left \"Delete\"); choosing \"Populate metadata\" kept the dialog",
+   "where": "BookAdminMenu.svelte:175"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "BookAdminMenu (ui/Popover)",
+   "outcome": "TL-7",
+   "result": "pass",
+   "note": "Escape 1: menu closed, dialog open; Escape 2: dialog closed",
+   "where": "BookAdminMenu.svelte:175"
+  },
+  {
+   "product": "bookshelf",
+   "component": "feedback",
+   "instance": "Delete confirm in BookAdminMenu",
+   "outcome": "IC-1",
+   "result": "pass",
+   "note": "no window.confirm/alert",
+   "where": "components/BookAdminMenu.svelte:51-57, Delete"
+  },
+  {
+   "product": "bookshelf",
+   "component": "feedback",
+   "instance": "Delete confirm in BookAdminMenu",
+   "outcome": "IC-2",
+   "result": "pass",
+   "note": "after Delete the menu reads \"Edit Add physical edition Populate metadata Find EPUB Upload EPUB Are \"",
+   "where": "components/BookAdminMenu.svelte:51-57, Delete"
+  },
+  {
+   "product": "bookshelf",
+   "component": "feedback",
+   "instance": "Delete confirm in BookAdminMenu",
+   "outcome": "IC-3",
+   "result": "fail",
+   "note": "focus after first activation on button.block.w-full.text-left \"Edit\" (not the confirm control); Escape closed the menu (backs out), focus on button#bits-c8.inline-flex.items-center.justify-center \"More actions\"",
+   "where": "components/BookAdminMenu.svelte:51-57, Delete"
+  },
+  {
+   "product": "bookshelf",
+   "component": "feedback",
+   "instance": "Delete confirm in BookAdminMenu",
+   "outcome": "IC-4",
+   "result": "fail",
+   "note": "the confirm question is not in a live region and the focused control's name doesn't carry it",
+   "where": "components/BookAdminMenu.svelte:51-57, Delete"
+  },
+  {
+   "product": "bookshelf",
+   "component": "feedback",
+   "instance": "Delete confirm in BookAdminMenu",
+   "outcome": "IC-5",
+   "result": "pass",
+   "note": "0 write requests before confirming",
+   "where": "components/BookAdminMenu.svelte:51-57, Delete"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Download menu (ui/Popover)",
+   "outcome": "POP-1",
+   "result": "pass",
+   "note": "Download: trigger <button> aria-expanded false → true, aria-haspopup dialog, aria-controls resolves",
+   "where": "components/BookDetailModal.svelte:453-491 (stub formats [] hides it; /api/books/3/formats routed to epub+pdf)"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Download menu (ui/Popover)",
+   "outcome": "POP-2",
+   "result": "fail",
+   "note": "Download: content role \"generic\" name \"\", 0 menuitems, 2 buttons/links",
+   "where": "components/BookDetailModal.svelte:453-491 (stub formats [] hides it; /api/books/3/formats routed to epub+pdf)"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Download menu (ui/Popover)",
+   "outcome": "POP-3",
+   "result": "pass",
+   "note": "Download: opened by Enter/Space; focus on a.block.w-full.text-left \"EPUB\"",
+   "where": "components/BookDetailModal.svelte:453-491 (stub formats [] hides it; /api/books/3/formats routed to epub+pdf)"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Download menu (ui/Popover)",
+   "outcome": "POP-4",
+   "result": "fail",
+   "note": "Download: arrows/Home/End visited 1 distinct items; last focus a.block.w-full.text-left \"EPUB\"",
+   "where": "components/BookDetailModal.svelte:453-491 (stub formats [] hides it; /api/books/3/formats routed to epub+pdf)"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Download menu (ui/Popover)",
+   "outcome": "POP-5",
+   "result": "pass",
+   "note": "Download: closed after Escape; focus on button#bits-c10.inline-flex.items-center.justify-center \"Download\"",
+   "where": "components/BookDetailModal.svelte:453-491 (stub formats [] hides it; /api/books/3/formats routed to epub+pdf)"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Download menu (ui/Popover)",
+   "outcome": "POP-6",
+   "result": "pass",
+   "note": "Download: closed on an outside click",
+   "where": "components/BookDetailModal.svelte:453-491 (stub formats [] hides it; /api/books/3/formats routed to epub+pdf)"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Download menu (ui/Popover)",
+   "outcome": "POP-7",
+   "result": "n/a",
+   "note": "Download: no harmless item to activate with stub data",
+   "where": "components/BookDetailModal.svelte:453-491 (stub formats [] hides it; /api/books/3/formats routed to epub+pdf)"
+  },
+  {
+   "product": "bookshelf",
+   "component": "feedback",
+   "instance": "Toaster (error toast, role=alert)",
+   "outcome": "FB-1",
+   "result": "fail",
+   "note": "text in div.pointer-events-auto.bg-surface.text-ink[role=alert] \"Send failed: stub refused\", which was inserted with the message (no persistent region)",
+   "where": "ui/Toaster.svelte:17-44; lib/toast.js"
+  },
+  {
+   "product": "bookshelf",
+   "component": "feedback",
+   "instance": "Toaster (error toast, role=alert)",
+   "outcome": "FB-2",
+   "result": "pass",
+   "note": "topmost at its centre: true (p.text-sm.min-w-0.break-words \"Send failed: stub refused\"); in view true",
+   "where": "ui/Toaster.svelte:17-44; lib/toast.js"
+  },
+  {
+   "product": "bookshelf",
+   "component": "feedback",
+   "instance": "Toaster (error toast, role=alert)",
+   "outcome": "FB-4",
+   "result": "pass",
+   "note": "focus on the dialog's Close stayed on button.inline-flex.items-center.justify-center \"Close\" when a toast appeared (fired via /src/lib/toast.js). After the failed send itself focus fell to body: the Send button disables while sending",
+   "where": "lib/toast.js"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Error toast from the book dialog",
+   "outcome": "TL-1",
+   "result": "pass",
+   "note": "readable: on top true over the open dialog; no action on the toast; clicking its Dismiss kept the dialog (Bits outside-click ignores it)",
+   "where": "BookDetailModal.svelte:153"
+  },
+  {
+   "product": "bookshelf",
+   "component": "feedback",
+   "instance": "Toaster (error toast, role=alert)",
+   "outcome": "FB-3",
+   "result": "n/a",
+   "note": "Bookshelf toasts carry no action (no Undo, by its toast-plus-inline-confirm decision); Dismiss is a close control",
+   "where": "ui/Toaster.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "feedback",
+   "instance": "Toaster (error toast, role=alert)",
+   "outcome": "FB-5",
+   "result": "n/a",
+   "note": "no action toasts",
+   "where": "ui/Toaster.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "feedback",
+   "instance": "Toaster (error toast, role=alert)",
+   "outcome": "FB-6",
+   "result": "fail",
+   "note": "Dismiss message did not remove the toast by pointer; by keyboard it is unreachable while the dialog traps Tab (Escape closes the dialog, not the toast)",
+   "where": "ui/Toaster.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Toast fired while the book dialog opens",
+   "outcome": "TL-5",
+   "result": "pass",
+   "note": "on top true (p.text-sm.min-w-0.break-words \"Conformance toast while openin\"); Dismiss clickable true; dialog stayed open after the click. Fired via /src/lib/toast.js in the page",
+   "where": "lib/toast.js; ui/Toaster.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Undo",
+   "outcome": "TL-2",
+   "result": "n/a",
+   "note": "Bookshelf has no Undo toasts and its toaster never moves (ui/Toaster.svelte mounted once in App.svelte:181)",
+   "where": "App.svelte:181"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Undo",
+   "outcome": "TL-6",
+   "result": "n/a",
+   "note": "Bookshelf has no Undo toasts and its toaster never moves (ui/Toaster.svelte mounted once in App.svelte:181)",
+   "where": "App.svelte:181"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Cover flight (lib/coverFlight.js)",
+   "outcome": "TL-3",
+   "result": "pass",
+   "note": "clone topmost at its centre in 15/15 frames while the dialog was open (clone z-toast on <body>; Bits dialog is not in the top layer)",
+   "where": "lib/coverFlight.js:61"
+  },
+  {
+   "product": "bookshelf",
+   "component": "hover",
+   "instance": "Edit form: change-cover camera",
+   "outcome": "HT-1",
+   "result": "fail",
+   "note": "camera opacity at rest 0, on hover 1, on keyboard focus 0",
+   "where": "components/BookEditForm.svelte:207-229"
+  },
+  {
+   "product": "bookshelf",
+   "component": "hover",
+   "instance": "Edit form: change-cover camera",
+   "outcome": "HT-2",
+   "result": "fail",
+   "note": "camera opacity on a touch phone 0 (the button still works on tap, but the cue that it changes the cover never shows)",
+   "where": "components/BookEditForm.svelte:207-229"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Filter sheet (ui/Sheet, bottom)",
+   "outcome": "DLG-1",
+   "result": "pass",
+   "note": "filter sheet: role \"dialog\", name \"Filters\"",
+   "where": "components/FilterBottomSheet.svelte:12; ui/Sheet.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Filter sheet (ui/Sheet, bottom)",
+   "outcome": "DLG-2",
+   "result": "pass",
+   "note": "filter sheet: modal=true; 0/2 outside nodes inert/aria-hidden; behind-point hits: scrim div#bits-c4.fixed.inset-0.z-bar",
+   "where": "components/FilterBottomSheet.svelte:12; ui/Sheet.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Filter sheet (ui/Sheet, bottom)",
+   "outcome": "DLG-3",
+   "result": "pass",
+   "note": "filter sheet: focus after open on button#bits-c7.text-muted.hover:text-body.p-1 \"Close\"",
+   "where": "components/FilterBottomSheet.svelte:12; ui/Sheet.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Filter sheet (ui/Sheet, bottom)",
+   "outcome": "DLG-4",
+   "result": "pass",
+   "note": "filter sheet: 25 Tab + 25 Shift+Tab stayed inside",
+   "where": "components/FilterBottomSheet.svelte:12; ui/Sheet.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Filter sheet (ui/Sheet, bottom)",
+   "outcome": "DLG-8",
+   "result": "pass",
+   "note": "filter sheet: page scrollY 200 → 200 on wheel behind the dialog (html/body overflow visible/hidden)",
+   "where": "components/FilterBottomSheet.svelte:12; ui/Sheet.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Filter sheet (ui/Sheet, bottom)",
+   "outcome": "DLG-9",
+   "result": "pass",
+   "note": "filter sheet: close control button#bits-c7.text-muted.hover:text-body.p-1 \"Close\"",
+   "where": "components/FilterBottomSheet.svelte:12; ui/Sheet.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Filter sheet (ui/Sheet, bottom)",
+   "outcome": "DLG-5",
+   "result": "pass",
+   "note": "filter sheet: closed after Escape",
+   "where": "components/FilterBottomSheet.svelte:12; ui/Sheet.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Filter sheet (ui/Sheet, bottom)",
+   "outcome": "DLG-7",
+   "result": "pass",
+   "note": "filter sheet: focus after Escape on button.inline-flex.items-center.justify-center \"Open filters\" (opened from button.inline-flex.items-center.justify-center \"Open filters\")",
+   "where": "components/FilterBottomSheet.svelte:12; ui/Sheet.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Filter sheet (ui/Sheet, bottom)",
+   "outcome": "DLG-6",
+   "result": "pass",
+   "note": "filter sheet: closed on a click at 6,6",
+   "where": "components/FilterBottomSheet.svelte:12; ui/Sheet.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "More drawer (ui/Sheet, left)",
+   "outcome": "DLG-1",
+   "result": "pass",
+   "note": "More drawer: role \"dialog\", name \"More\"",
+   "where": "components/FilterDrawer.svelte:28; TabBar.svelte:35-45"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "More drawer (ui/Sheet, left)",
+   "outcome": "DLG-2",
+   "result": "pass",
+   "note": "More drawer: modal=true; 0/2 outside nodes inert/aria-hidden; behind-point hits: scrim div#bits-c1.fixed.inset-0.z-bar",
+   "where": "components/FilterDrawer.svelte:28; TabBar.svelte:35-45"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "More drawer (ui/Sheet, left)",
+   "outcome": "DLG-3",
+   "result": "pass",
+   "note": "More drawer: focus after open on button#bits-c7.text-muted.hover:text-body.p-1 \"Close\"",
+   "where": "components/FilterDrawer.svelte:28; TabBar.svelte:35-45"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "More drawer (ui/Sheet, left)",
+   "outcome": "DLG-4",
+   "result": "pass",
+   "note": "More drawer: 25 Tab + 25 Shift+Tab stayed inside",
+   "where": "components/FilterDrawer.svelte:28; TabBar.svelte:35-45"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "More drawer (ui/Sheet, left)",
+   "outcome": "DLG-8",
+   "result": "pass",
+   "note": "More drawer: page scrollY 200 → 200 on wheel behind the dialog (html/body overflow visible/hidden)",
+   "where": "components/FilterDrawer.svelte:28; TabBar.svelte:35-45"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "More drawer (ui/Sheet, left)",
+   "outcome": "DLG-9",
+   "result": "pass",
+   "note": "More drawer: close control button#bits-c7.text-muted.hover:text-body.p-1 \"Close\"",
+   "where": "components/FilterDrawer.svelte:28; TabBar.svelte:35-45"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "More drawer (ui/Sheet, left)",
+   "outcome": "DLG-5",
+   "result": "pass",
+   "note": "More drawer: closed after Escape",
+   "where": "components/FilterDrawer.svelte:28; TabBar.svelte:35-45"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "More drawer (ui/Sheet, left)",
+   "outcome": "DLG-7",
+   "result": "pass",
+   "note": "More drawer: focus after Escape on button.relative.flex-1.h-14 \"More\" (opened from button.relative.flex-1.h-14 \"More\")",
+   "where": "components/FilterDrawer.svelte:28; TabBar.svelte:35-45"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "More drawer (ui/Sheet, left)",
+   "outcome": "DLG-6",
+   "result": "pass",
+   "note": "More drawer: closed on a click at 384,6",
+   "where": "components/FilterDrawer.svelte:28; TabBar.svelte:35-45"
+  },
+  {
+   "product": "bookshelf",
+   "component": "interactive",
+   "instance": "Wishlist page (/wishlist)",
+   "outcome": "IE-1",
+   "result": "pass",
+   "note": "wishlist: 6 non-native clickables, 0 not in Tab order",
+   "where": "pages/Wishlist.svelte:39-57 (/api/wishlist routed: the stub answers {})"
+  },
+  {
+   "product": "bookshelf",
+   "component": "interactive",
+   "instance": "Wishlist page (/wishlist)",
+   "outcome": "IE-2",
+   "result": "pass",
+   "note": "wishlist: 0/6 have no key handler",
+   "where": "pages/Wishlist.svelte:39-57 (/api/wishlist routed: the stub answers {})"
+  },
+  {
+   "product": "bookshelf",
+   "component": "interactive",
+   "instance": "Wishlist page (/wishlist)",
+   "outcome": "IE-5",
+   "result": "pass",
+   "note": "wishlist: 0/6 have no role",
+   "where": "pages/Wishlist.svelte:39-57 (/api/wishlist routed: the stub answers {})"
+  },
+  {
+   "product": "bookshelf",
+   "component": "interactive",
+   "instance": "Wishlist tile (div role=button)",
+   "outcome": "IE-2",
+   "result": "fail",
+   "note": "Enter opens the sheet: true; Space: false",
+   "where": "pages/Wishlist.svelte:51-57"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Wishlist detail sheet (ui/Sheet)",
+   "outcome": "DLG-1",
+   "result": "pass",
+   "note": "wishlist sheet: role \"dialog\", name \"Wishlist book 1\"",
+   "where": "pages/Wishlist.svelte:80"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Wishlist detail sheet (ui/Sheet)",
+   "outcome": "DLG-2",
+   "result": "pass",
+   "note": "wishlist sheet: modal=true; 0/2 outside nodes inert/aria-hidden; behind-point hits: scrim div#bits-c5.fixed.inset-0.z-bar, scrim div#bits-c5.fixed.inset-0.z-bar, scrim div#bits-c5.fixed.inset-0.z-bar",
+   "where": "pages/Wishlist.svelte:80"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Wishlist detail sheet (ui/Sheet)",
+   "outcome": "DLG-3",
+   "result": "pass",
+   "note": "wishlist sheet: focus after open on button.absolute.top-3.right-3 \"Close\"",
+   "where": "pages/Wishlist.svelte:80"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Wishlist detail sheet (ui/Sheet)",
+   "outcome": "DLG-4",
+   "result": "pass",
+   "note": "wishlist sheet: 25 Tab + 25 Shift+Tab stayed inside",
+   "where": "pages/Wishlist.svelte:80"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Wishlist detail sheet (ui/Sheet)",
+   "outcome": "DLG-8",
+   "result": "n/a",
+   "note": "wishlist sheet: page doesn't scroll at this size",
+   "where": "pages/Wishlist.svelte:80"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Wishlist detail sheet (ui/Sheet)",
+   "outcome": "DLG-9",
+   "result": "pass",
+   "note": "wishlist sheet: close control button.absolute.top-3.right-3 \"Close\"",
+   "where": "pages/Wishlist.svelte:80"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Wishlist detail sheet (ui/Sheet)",
+   "outcome": "DLG-5",
+   "result": "pass",
+   "note": "wishlist sheet: closed after Escape",
+   "where": "pages/Wishlist.svelte:80"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Wishlist detail sheet (ui/Sheet)",
+   "outcome": "DLG-7",
+   "result": "pass",
+   "note": "wishlist sheet: focus after Escape on div.group.cursor-pointer[role=button] \"Wishlist book 1 Public Domain \" (opened from div.group.cursor-pointer[role=button] \"Wishlist book 1 Public Domain \")",
+   "where": "pages/Wishlist.svelte:80"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Wishlist detail sheet (ui/Sheet)",
+   "outcome": "DLG-6",
+   "result": "pass",
+   "note": "wishlist sheet: closed on a click at 6,6",
+   "where": "pages/Wishlist.svelte:80"
+  },
+  {
+   "product": "bookshelf",
+   "component": "feedback",
+   "instance": "ConfirmButton (bulk delete)",
+   "outcome": "IC-2",
+   "result": "pass",
+   "note": "asks \"Delete 1?\"",
+   "where": "ui/ConfirmButton.svelte; components/BulkActionBar.svelte:157"
+  },
+  {
+   "product": "bookshelf",
+   "component": "feedback",
+   "instance": "ConfirmButton (bulk delete)",
+   "outcome": "IC-3",
+   "result": "fail",
+   "note": "focus after first activation on body; Escape backed out, focus on body",
+   "where": "ui/ConfirmButton.svelte; components/BulkActionBar.svelte:157"
+  },
+  {
+   "product": "bookshelf",
+   "component": "feedback",
+   "instance": "ConfirmButton (bulk delete)",
+   "outcome": "IC-4",
+   "result": "fail",
+   "note": "question not announced (no live region; focus not moved to it)",
+   "where": "ui/ConfirmButton.svelte; components/BulkActionBar.svelte:157"
+  },
+  {
+   "product": "bookshelf",
+   "component": "feedback",
+   "instance": "ConfirmButton (bulk delete)",
+   "outcome": "IC-5",
+   "result": "pass",
+   "note": "0 write requests before confirming",
+   "where": "ui/ConfirmButton.svelte; components/BulkActionBar.svelte:157"
+  },
+  {
+   "product": "bookshelf",
+   "component": "hover",
+   "instance": "Hover reveals (CSS)",
+   "outcome": "HT-3",
+   "result": "n/a",
+   "note": "Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe",
+   "where": ""
+  },
+  {
+   "product": "bookshelf",
+   "component": "hover",
+   "instance": "Hover reveals (CSS)",
+   "outcome": "HT-4",
+   "result": "n/a",
+   "note": "Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe",
+   "where": ""
+  },
+  {
+   "product": "bookshelf",
+   "component": "hover",
+   "instance": "Hover reveals (CSS)",
+   "outcome": "HT-5",
+   "result": "n/a",
+   "note": "Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe",
+   "where": ""
+  },
+  {
+   "product": "bookshelf",
+   "component": "hover",
+   "instance": "Hover reveals (CSS)",
+   "outcome": "HT-6",
+   "result": "n/a",
+   "note": "Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe",
+   "where": ""
+  },
+  {
+   "product": "crittable",
+   "component": "interactive",
+   "instance": "Tool on the docs page (panel, pins, launcher)",
+   "outcome": "IE-1",
+   "result": "pass",
+   "note": "tool: no non-native element with a click handler",
+   "where": "pinwall.js"
+  },
+  {
+   "product": "crittable",
+   "component": "interactive",
+   "instance": "Tool on the docs page (panel, pins, launcher)",
+   "outcome": "IE-2",
+   "result": "pass",
+   "note": "tool: no non-native element with a click handler",
+   "where": "pinwall.js"
+  },
+  {
+   "product": "crittable",
+   "component": "interactive",
+   "instance": "Tool on the docs page (panel, pins, launcher)",
+   "outcome": "IE-5",
+   "result": "pass",
+   "note": "tool: no non-native element with a click handler",
+   "where": "pinwall.js"
+  },
+  {
+   "product": "crittable",
+   "component": "interactive",
+   "instance": "Tool on the docs page (panel, pins, launcher)",
+   "outcome": "IE-3",
+   "result": "pass",
+   "note": "tool (from the launcher on): 11 Tab stops, 0 unnamed",
+   "where": "pinwall.js"
+  },
+  {
+   "product": "crittable",
+   "component": "interactive",
+   "instance": "Tool on the docs page (panel, pins, launcher)",
+   "outcome": "IE-4",
+   "result": "pass",
+   "note": "tool (from the launcher on): 0/11 stops with no visible focus change",
+   "where": "pinwall.js"
+  },
+  {
+   "product": "crittable",
+   "component": "interactive",
+   "instance": "Tool on the docs page (panel, pins, launcher)",
+   "outcome": "IE-6",
+   "result": "pass",
+   "note": "tool (from the launcher on): 0 targets under 24×24 (size only; the spacing exception is not measured)",
+   "where": "pinwall.js"
+  },
+  {
+   "product": "crittable",
+   "component": "hover",
+   "instance": "title= in the tool",
+   "outcome": "HT-2",
+   "result": "pass",
+   "note": "0 native title= that add text",
+   "where": "pinwall.js:2913 (row status), :2764"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from the list)",
+   "outcome": "DLG-1",
+   "result": "pass",
+   "note": "thread card: role \"dialog\", name \"Note 2 by Ash Moor\"",
+   "where": "pinwall.js:2111-2125, :1820-1842"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from the list)",
+   "outcome": "DLG-2",
+   "result": "n/a",
+   "note": "thread card: non-modal by design (thread card: modal=false; 1/2 outside nodes inert/aria-hidden; behind-point hits: PAGE main.page \"Make your prototype crittable.\", PAGE pin-note-board, PAGE main.page \"Make your prototype crittable.\")",
+   "where": "pinwall.js:2111-2125, :1820-1842"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from the list)",
+   "outcome": "DLG-3",
+   "result": "pass",
+   "note": "thread card: focus after open on textarea \"Write a reply\"",
+   "where": "pinwall.js:2111-2125, :1820-1842"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from the list)",
+   "outcome": "DLG-4",
+   "result": "n/a",
+   "note": "thread card: non-modal by design (thread card: Tab reached body)",
+   "where": "pinwall.js:2111-2125, :1820-1842"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from the list)",
+   "outcome": "DLG-8",
+   "result": "n/a",
+   "note": "thread card: non-modal by design (thread card: page doesn't scroll at this size)",
+   "where": "pinwall.js:2111-2125, :1820-1842"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from the list)",
+   "outcome": "DLG-9",
+   "result": "pass",
+   "note": "thread card: close control button.icb \"Close note\"",
+   "where": "pinwall.js:2111-2125, :1820-1842"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from the list)",
+   "outcome": "DLG-5",
+   "result": "pass",
+   "note": "thread card: closed after Escape",
+   "where": "pinwall.js:2111-2125, :1820-1842"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from the list)",
+   "outcome": "DLG-7",
+   "result": "pass",
+   "note": "thread card: focus after Escape on button.pick \"AMAsh Moor#240 min agoDoes my \" (the trigger was re-rendered) (opened from button.pick \"AMAsh Moor#240 min agoDoes my \"); after an outside click focus is on body (the trigger was re-rendered) (non-modal: not counted)",
+   "where": "pinwall.js:2111-2125, :1820-1842"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from the list)",
+   "outcome": "DLG-6",
+   "result": "pass",
+   "note": "thread card: closed on a click at 6,6",
+   "where": "pinwall.js:2111-2125, :1820-1842"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from its pin)",
+   "outcome": "DLG-1",
+   "result": "pass",
+   "note": "thread card from its pin: role \"dialog\", name \"Note 1 by Rowan Vale\"",
+   "where": "pinwall.js:2204-2236"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from its pin)",
+   "outcome": "DLG-2",
+   "result": "n/a",
+   "note": "thread card from its pin: non-modal by design (thread card from its pin: modal=false; 1/2 outside nodes inert/aria-hidden; behind-point hits: PAGE main.page \"Make your prototype crittable.\", PAGE pin-note-board, PAGE main.page \"Make your prototype crittable.\")",
+   "where": "pinwall.js:2204-2236"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from its pin)",
+   "outcome": "DLG-3",
+   "result": "pass",
+   "note": "thread card from its pin: focus after open on textarea \"Write a reply\"",
+   "where": "pinwall.js:2204-2236"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from its pin)",
+   "outcome": "DLG-4",
+   "result": "n/a",
+   "note": "thread card from its pin: non-modal by design (thread card from its pin: Tab reached body)",
+   "where": "pinwall.js:2204-2236"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from its pin)",
+   "outcome": "DLG-8",
+   "result": "n/a",
+   "note": "thread card from its pin: non-modal by design (thread card from its pin: page doesn't scroll at this size)",
+   "where": "pinwall.js:2204-2236"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from its pin)",
+   "outcome": "DLG-9",
+   "result": "pass",
+   "note": "thread card from its pin: close control button.icb \"Close note\"",
+   "where": "pinwall.js:2204-2236"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from its pin)",
+   "outcome": "DLG-5",
+   "result": "pass",
+   "note": "thread card from its pin: closed after Escape",
+   "where": "pinwall.js:2204-2236"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from its pin)",
+   "outcome": "DLG-7",
+   "result": "pass",
+   "note": "thread card from its pin: focus after Escape on button.pin.rider \"Note 1 by Rowan Vale, 0 replie\" (opened from button.pin.rider \"Note 1 by Rowan Vale, 0 replie\"); after an outside click focus is on body (non-modal: not counted)",
+   "where": "pinwall.js:2204-2236"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from its pin)",
+   "outcome": "DLG-6",
+   "result": "pass",
+   "note": "thread card from its pin: closed on a click at 6,6",
+   "where": "pinwall.js:2204-2236"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Adrift note (thread card, modal)",
+   "outcome": "DLG-1",
+   "result": "pass",
+   "note": "adrift note: role \"dialog\", name \"Note 1 by Rowan Vale\"",
+   "where": "pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor)"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Adrift note (thread card, modal)",
+   "outcome": "DLG-2",
+   "result": "fail",
+   "note": "adrift note: modal=true; 1/2 outside nodes inert/aria-hidden; behind-point hits: PAGE main.page \"Make your prototype crittable.\", scrim html \"Crittable.js /* Always paper: \", PAGE main.page \"Make your prototype crittable.\"",
+   "where": "pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor)"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Adrift note (thread card, modal)",
+   "outcome": "DLG-3",
+   "result": "pass",
+   "note": "adrift note: focus after open on textarea \"Write a reply\"",
+   "where": "pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor)"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Adrift note (thread card, modal)",
+   "outcome": "DLG-4",
+   "result": "pass",
+   "note": "adrift note: 25 Tab + 25 Shift+Tab stayed inside",
+   "where": "pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor)"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Adrift note (thread card, modal)",
+   "outcome": "DLG-8",
+   "result": "n/a",
+   "note": "adrift note: page doesn't scroll at this size",
+   "where": "pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor)"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Adrift note (thread card, modal)",
+   "outcome": "DLG-9",
+   "result": "pass",
+   "note": "adrift note: close control button.icb \"Close note\"",
+   "where": "pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor)"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Adrift note (thread card, modal)",
+   "outcome": "DLG-5",
+   "result": "pass",
+   "note": "adrift note: closed after Escape",
+   "where": "pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor)"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Adrift note (thread card, modal)",
+   "outcome": "DLG-7",
+   "result": "fail",
+   "note": "adrift note: focus after Escape on button.pick \"RVCan't be located on this pag\" (the trigger was re-rendered) (opened from button.pick \"RVCan't be located on this pag\"); after outside click on body (the trigger was re-rendered)",
+   "where": "pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor)"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Adrift note (thread card, modal)",
+   "outcome": "DLG-6",
+   "result": "pass",
+   "note": "adrift note: closed on a click at 6,6",
+   "where": "pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor)"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "List \"More options\" menu",
+   "outcome": "POP-1",
+   "result": "pass",
+   "note": "List More options: trigger <button> aria-expanded false → true, aria-haspopup menu, aria-controls resolves",
+   "where": "pinwall.js:2721-2751"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "List \"More options\" menu",
+   "outcome": "POP-2",
+   "result": "pass",
+   "note": "List More options: content role \"menu\" name \"More options\", 5 menuitems, 2 buttons/links",
+   "where": "pinwall.js:2721-2751"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "List \"More options\" menu",
+   "outcome": "POP-3",
+   "result": "pass",
+   "note": "List More options: opened by Enter/Space; focus on input",
+   "where": "pinwall.js:2721-2751"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "List \"More options\" menu",
+   "outcome": "POP-4",
+   "result": "pass",
+   "note": "List More options: arrows/Home/End visited 2 distinct items; last focus input",
+   "where": "pinwall.js:2721-2751"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "List \"More options\" menu",
+   "outcome": "POP-5",
+   "result": "pass",
+   "note": "List More options: closed after Escape; focus on button.icb \"More options\"",
+   "where": "pinwall.js:2721-2751"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "List \"More options\" menu",
+   "outcome": "POP-6",
+   "result": "pass",
+   "note": "List More options: closed on an outside click",
+   "where": "pinwall.js:2721-2751"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "List \"More options\" menu",
+   "outcome": "POP-7",
+   "result": "pass",
+   "note": "\"Move list to other side\": menu closed; focus on button.icb \"More options\"",
+   "where": "pinwall.js:2721-2751"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Note options menu (thread card)",
+   "outcome": "POP-1",
+   "result": "pass",
+   "note": "Note options: trigger <button> aria-expanded false → true, aria-haspopup menu, aria-controls none",
+   "where": "pinwall.js:2100-2109, :2127"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Note options menu (thread card)",
+   "outcome": "POP-2",
+   "result": "pass",
+   "note": "Note options: content role \"menu\" name \"Note options\", 4 menuitems, 4 buttons/links",
+   "where": "pinwall.js:2100-2109, :2127"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Note options menu (thread card)",
+   "outcome": "POP-3",
+   "result": "fail",
+   "note": "Note options: opened by Enter/Space; focus on button.icb \"More options\" (trigger re-rendered)",
+   "where": "pinwall.js:2100-2109, :2127"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Note options menu (thread card)",
+   "outcome": "POP-4",
+   "result": "fail",
+   "note": "Note options: arrows/Home/End visited 0 distinct items; last focus button.icb \"More options\" (trigger re-rendered)",
+   "where": "pinwall.js:2100-2109, :2127"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Note options menu (thread card)",
+   "outcome": "POP-5",
+   "result": "pass",
+   "note": "Note options: closed after Escape; focus on button.icb \"More options\" (trigger re-rendered)",
+   "where": "pinwall.js:2100-2109, :2127"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Note options menu (thread card)",
+   "outcome": "POP-6",
+   "result": "fail",
+   "note": "Note options: stayed open on an outside click",
+   "where": "pinwall.js:2100-2109, :2127"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Note options menu (thread card)",
+   "outcome": "POP-7",
+   "result": "n/a",
+   "note": "Note options: no harmless item to activate with stub data",
+   "where": "pinwall.js:2100-2109, :2127"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Note options menu (thread card)",
+   "outcome": "TL-7",
+   "result": "pass",
+   "note": "menu+card open true; Escape 1: menu closed, card open; Escape 2: card closed",
+   "where": "pinwall.js:2497-2577"
+  },
+  {
+   "product": "crittable",
+   "component": "hover",
+   "instance": "Pin hover preview (.peek role=tooltip)",
+   "outcome": "HT-1",
+   "result": "pass",
+   "note": "hover shows \"RVRowan Vale1 h agoThis note i\"; keyboard focus shows it",
+   "where": "pinwall.js:1783-1817, :2213-2221"
+  },
+  {
+   "product": "crittable",
+   "component": "hover",
+   "instance": "Pin hover preview (.peek role=tooltip)",
+   "outcome": "HT-2",
+   "result": "pass",
+   "note": "touch tap: preview skipped, the note opens with the same text (RVRowan Vale1 h agoThis note i)",
+   "where": "pinwall.js:1783-1817, :2213-2221"
+  },
+  {
+   "product": "crittable",
+   "component": "hover",
+   "instance": "Pin hover preview (.peek role=tooltip)",
+   "outcome": "HT-3",
+   "result": "pass",
+   "note": "Escape hid the preview",
+   "where": "pinwall.js:1783-1817, :2213-2221"
+  },
+  {
+   "product": "crittable",
+   "component": "hover",
+   "instance": "Pin hover preview (.peek role=tooltip)",
+   "outcome": "HT-4",
+   "result": "pass",
+   "note": "pointer onto the preview: stayed",
+   "where": "pinwall.js:1783-1817, :2213-2221"
+  },
+  {
+   "product": "crittable",
+   "component": "hover",
+   "instance": "Pin hover preview (.peek role=tooltip)",
+   "outcome": "HT-5",
+   "result": "fail",
+   "note": "pin aria-describedby none; the pin's name (\"Note 1 by …, unread\") doesn't carry the note text",
+   "where": "pinwall.js:1783-1817, :2213-2221"
+  },
+  {
+   "product": "crittable",
+   "component": "hover",
+   "instance": "Pin hover preview (.peek role=tooltip)",
+   "outcome": "HT-6",
+   "result": "pass",
+   "note": "still shown after 3 s of hover: true",
+   "where": "pinwall.js:1783-1817, :2213-2221"
+  },
+  {
+   "product": "crittable",
+   "component": "feedback",
+   "instance": "Undo toast (Resolve)",
+   "outcome": "FB-1",
+   "result": "pass",
+   "note": "toast is div.toast[role=status] \"Note 2 resolvedUndo\" (born with the message); the tool's persistent region says \"Note marked resolved\"",
+   "where": "pinwall.js:1847-1855, :1134"
+  },
+  {
+   "product": "crittable",
+   "component": "feedback",
+   "instance": "Undo toast (Resolve)",
+   "outcome": "FB-2",
+   "result": "pass",
+   "note": "on top true (span \"Note 2 resolved\"); in view true",
+   "where": "pinwall.js:1847-1855, :1134"
+  },
+  {
+   "product": "crittable",
+   "component": "feedback",
+   "instance": "Undo toast (Resolve)",
+   "outcome": "FB-3",
+   "result": "pass",
+   "note": "buttons button \"Undo\"; Undo reached by Tab true",
+   "where": "pinwall.js:1847-1855, :1134"
+  },
+  {
+   "product": "crittable",
+   "component": "feedback",
+   "instance": "Undo toast (Resolve)",
+   "outcome": "FB-4",
+   "result": "pass",
+   "note": "focus did not go to the toast: button.tb.resolve \"Resolve\" → textarea \"Write a reply\" (Resolve hands focus to the reply box itself)",
+   "where": "pinwall.js:1847-1855, :1134"
+  },
+  {
+   "product": "crittable",
+   "component": "feedback",
+   "instance": "Undo toast (Resolve)",
+   "outcome": "FB-5",
+   "result": "pass",
+   "note": "5 s toast; with the pointer on it for 6 s it stayed",
+   "where": "pinwall.js:1847-1855, :1134"
+  },
+  {
+   "product": "crittable",
+   "component": "feedback",
+   "instance": "Undo toast (Resolve)",
+   "outcome": "FB-6",
+   "result": "fail",
+   "note": "only Undo: no way to dismiss it early except waiting (Escape closes the note, not the toast)",
+   "where": "pinwall.js:1847-1855, :1134"
+  },
+  {
+   "product": "crittable",
+   "component": "feedback",
+   "instance": "Delete confirm (thread card)",
+   "outcome": "IC-1",
+   "result": "pass",
+   "note": "no window.confirm/alert",
+   "where": "pinwall.js:2076-2080, :2518"
+  },
+  {
+   "product": "crittable",
+   "component": "feedback",
+   "instance": "Delete confirm (thread card)",
+   "outcome": "IC-2",
+   "result": "pass",
+   "note": "asks \"Confirm delete: Delete this note and its replies?KeepDelete\"",
+   "where": "pinwall.js:2076-2080, :2518"
+  },
+  {
+   "product": "crittable",
+   "component": "feedback",
+   "instance": "Delete confirm (thread card)",
+   "outcome": "IC-3",
+   "result": "fail",
+   "note": "focus after Delete on button.quiet \"Keep\"; Escape backed out, focus on textarea \"Write a reply\"",
+   "where": "pinwall.js:2076-2080, :2518"
+  },
+  {
+   "product": "crittable",
+   "component": "feedback",
+   "instance": "Delete confirm (thread card)",
+   "outcome": "IC-4",
+   "result": "pass",
+   "note": "focus moves into a group named \"Confirm delete\", so the question is announced",
+   "where": "pinwall.js:2076-2080, :2518"
+  },
+  {
+   "product": "crittable",
+   "component": "feedback",
+   "instance": "Delete confirm (thread card)",
+   "outcome": "IC-5",
+   "result": "pass",
+   "note": "notes before confirming 3 → 3",
+   "where": "pinwall.js:2076-2080, :2518"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Undo toast inside a host modal <dialog>",
+   "outcome": "TL-1",
+   "result": "pass",
+   "note": "host moved into the dialog true; toast on top true; Undo reached by Tab true; dialog open (host dialog injected into the docs page)",
+   "where": "pinwall.js:1095-1132, :1847-1855"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Undo toast inside a host modal <dialog>",
+   "outcome": "TL-6",
+   "result": "fail",
+   "note": "focus on Undo before the host closed its dialog true; host moved back to <body> true; focus then on body (a closing modal <dialog> restores focus to what had it before showModal, which wins over the move)",
+   "where": "pinwall.js:1100-1126 (moveBefore)"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Undo toast inside a host modal <dialog>",
+   "outcome": "TL-2",
+   "result": "pass",
+   "note": "after the dialog closed: Undo clicked true; note reopened true",
+   "where": "pinwall.js:1847-1855"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Toast while a host dialog opens",
+   "outcome": "TL-5",
+   "result": "pass",
+   "note": "toast on top true (span \"Note 1 resolved\"); Undo clickable true",
+   "where": "pinwall.js:1095-1132"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Note open inside a host modal <dialog>",
+   "outcome": "TL-7",
+   "result": "pass",
+   "note": "note open true inside the dialog; Escape → note closed, host dialog open",
+   "where": "pinwall.js:2497-2577 (0.9.0 \"Escape in dialogs\")"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Flights and nested menus",
+   "outcome": "TL-3",
+   "result": "n/a",
+   "note": "Crittable flies nothing across the page; its menus open inside its own (moved) host, covered by the menu cases",
+   "where": ""
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Flights and nested menus",
+   "outcome": "TL-4",
+   "result": "n/a",
+   "note": "Crittable flies nothing across the page; its menus open inside its own (moved) host, covered by the menu cases",
+   "where": ""
+  }
+ ]
+}

@@ -10,7 +10,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { PAGE_HELPERS, contractIds } from '../lib/conform.mjs';
-import { CASES } from './conformance-cases.mjs';
+import { CASES, DECLARED } from './conformance-cases.mjs';
 const require = createRequire(import.meta.url);
 
 const GW = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -20,7 +20,7 @@ const OUT = opt('--out', path.join(GW, 'out', 'conformance'));
 const IDS = contractIds(path.join(GW, 'contract'));
 const ORDER = ['portfolio', 'snowlands', 'bookshelf', 'crittable'];
 
-if (args.includes('--matrix')) { (await import('./conformance-matrix.mjs')).writeMatrix({ GW, OUT, IDS, ORDER }); process.exit(0); }
+if (args.includes('--matrix')) { (await import('./conformance-matrix.mjs')).writeMatrix({ GW, OUT, IDS, ORDER, DECLARED }); process.exit(0); }
 
 const { chromium } = require(process.env.PLAYWRIGHT_CORE || '/Users/philmcclelland/.npm/_npx/314abffa6aaf2cd1/node_modules/playwright-core');
 const products = args.filter(a => !a.startsWith('--') && a !== opt('--out')).length ? args.filter(a => ORDER.includes(a)) : ORDER;
@@ -43,6 +43,7 @@ for (const product of products) {
   };
   const open = async (ctx, url, { wait = 1500 } = {}) => {
     const page = await ctx.newPage();
+    page.setDefaultTimeout(8000);
     page.on('pageerror', e => errors.push(`${url}: ${e.message.slice(0, 160)}`));
     page.on('dialog', d => { errors.push(`${url}: browser ${d.type()} dialog "${d.message().slice(0, 60)}"`); d.dismiss().catch(() => {}); });
     await page.goto(url, { waitUntil: 'load', timeout: 30000 });
@@ -59,6 +60,7 @@ for (const product of products) {
     }
   };
   const t = { product, mkctx, open, record, errors, log: (...a) => console.log(`  ${product}:`, ...a) };
+  if (!only) for (const [component, instance, ids, note] of DECLARED[product] || []) record(component, instance, Object.fromEntries(ids.map(id => [id, ['n/a', note]])));
   for (const [name, fn] of Object.entries(CASES[product])) {
     if (only && !name.includes(only)) continue;
     const c0 = Date.now();

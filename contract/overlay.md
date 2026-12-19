@@ -4,6 +4,8 @@ Phase 1, component 2 (`docs/plan.md`, L2 and "L1: the top-layer policy"). Outcom
 
 A Sheet is a Dialog anchored to an edge, so the Dialog outcomes apply to it unchanged.
 
+Modal and non-modal: DLG-2, DLG-4, and DLG-8 apply to modal dialogs only. A non-modal dialog (one that deliberately leaves the page usable beside it, such as a note card next to the text it is about) is measured on DLG-1, DLG-3, DLG-5, DLG-6, DLG-7, and DLG-9, and is n/a for the others.
+
 ## Dialog and Sheet (DLG)
 
 - **DLG-1 Role and name.** The dialog is exposed as `dialog` (or `alertdialog`) with a non-empty accessible name, usually its heading through `aria-labelledby`.
@@ -12,7 +14,7 @@ A Sheet is a Dialog anchored to an edge, so the Dialog outcomes apply to it unch
 - **DLG-4 Focus is held.** Tab and Shift+Tab cycle inside the dialog; focus never lands on the page behind it.
 - **DLG-5 Escape closes.** Escape closes the dialog (when it is the topmost layer; see TL-7).
 - **DLG-6 Outside click closes.** A click on the scrim or outside the dialog's box closes it, unless the dialog holds unsaved input and says so.
-- **DLG-7 Focus returns.** On close, by any route (Escape, outside click, close control, or the dialog unmounting), focus returns to the element that opened it, or, if that element is gone, to a sensible place in the page, never to `<body>`.
+- **DLG-7 Focus returns.** On close by Escape, the close control, a click on a modal's scrim, or the dialog unmounting, focus returns to the element that opened it, or, if that element is gone, to a sensible place in the page, never to `<body>`. A click past a non-modal dialog leaves focus where the click put it.
 - **DLG-8 Scroll lock.** The page behind a modal dialog doesn't scroll while it is open, and its scroll position is unchanged after close.
 - **DLG-9 Close control.** The dialog has a visible close control with an accessible name, so a person who can't press Escape or click outside can still leave.
 

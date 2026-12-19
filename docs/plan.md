@@ -96,7 +96,7 @@ Whether a manifest matches a real Groundwork tag is checked from the Groundwork 
 
 Code-derived only; nobody ran a build or looked at a screen. Detail and file:line refs are in [data/surveys.md](surveys.md).
 
-**Behaviour × product matrix** (failures the surveys found; blank means none found, not none present):
+**Behaviour × product matrix** (failures the surveys found; blank means none found, not none present). *Superseded by the measured baseline, [baseline/matrix.md](baseline/matrix.md) (Phase 1 step 1, 2026-12-19); kept for the record.*
 
 | Contract | Portfolio | Snowlands | Bookshelf | Crittable.js | Count |
 |---|---|---|---|---|---|
