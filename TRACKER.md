@@ -42,7 +42,7 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 - [x] Write-back on a branch per product: Snowlands draft PR #1206 (table rows → card/hover tokens, computed values identical), Bookshelf draft PR #100 (light faint 3:1), Crittable local `gw/wb-text-hint` (smoke + export `--check` ok), portfolio `gw/retire-dim`. Branches are made from the bench worktree's diff, so they carry exactly what planWriteBack wrote
 - [ ] Probe-theme run per product → drift filed (PR per product)
 - [x] Bookshelf dev fixture (stub in groundwork; see Surfaces)
-- [ ] Move the Bookshelf fixture into the Bookshelf repo (branch), so Phase 1 conformance runs in its CI
+- [x] Move the Bookshelf fixture into the Bookshelf repo: `bookshelf/scripts/ui-stub.mjs`, draft PR books#101. Once it merges, point `bench/worktrees.mjs` at it and drop `fixtures/bookshelf-stub.mjs`
 - [ ] Snowlands stub coverage: decks, league, community, dashboard
 - [ ] Portfolio LCP baseline (headless, mobile throttling, median of 5)
 - [ ] Agent tooling branches: contributor routers (Snowlands `AGENTS.md`; `CLAUDE.md` for Bookshelf, portfolio, Crittable) + router tests, CSS token lint, raw-control lint, contrast test. Each test is new guard code → brought to Phil with its diff
