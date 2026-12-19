@@ -12,6 +12,9 @@ Scope: any element a person can activate (button, link, row, tile, tab, chip, ic
 - **IE-4 Focus is visible.** When an element takes focus from the keyboard, its rendering changes (outline, ring, background, border, or underline), so a person can see where focus is. Removing the browser ring without a replacement fails.
 - **IE-5 Role matches behaviour.** Something that navigates is a link; something that acts in place is a button. A clickable element exposes one of those roles (or a more specific one: tab, menuitem, option, switch, checkbox), not a generic `div`/`span`.
 - **IE-6 Target size.** A pointer target is at least 24×24 CSS px, or has enough space around it (WCAG 2.5.8). Inline links in running text are exempt.
+- **IE-7 Focus visible in forced colours.** In forced-colours mode (Windows High Contrast), keyboard focus still changes the rendering. Forced colours drop box-shadows and flatten backgrounds to the system palette, so a ring drawn only with `box-shadow` or a background tint disappears; an outline (a transparent one becomes visible there) or a border survives (WCAG 2.4.7, 1.4.11).
+- **IE-8 Reflows at 320 CSS px.** At 320 CSS px wide (1280 px at 400% zoom), the page doesn't need sideways scrolling and every control is inside the viewport, not cut off at an edge (WCAG 1.4.10). Exempt: content that needs two dimensions (a canvas, a data table, a wide screenshot) may scroll inside its own box.
+- **IE-9 Not colour alone.** A link in running text is told from the text around it by more than its colour (an underline, a weight, an icon, a border), at rest and not only on hover (WCAG 1.4.1). States (selected, current, error) are covered by the same rule; the runner measures links in running text, and states are checked by hand.
 
 ## Hover target (HT)
 
@@ -21,6 +24,9 @@ Scope: any element a person can activate (button, link, row, tile, tab, chip, ic
 - **HT-4 Hoverable.** The pointer can move from the trigger onto the shown content without it disappearing (WCAG 1.4.13), unless the content is a plain-text label that repeats the trigger's name.
 - **HT-5 Exposed to assistive tech.** A tooltip is referenced from its trigger (`aria-describedby` or `aria-labelledby` to an element with `role="tooltip"`, or the trigger's name carries the same text). Content that only exists as pixels on hover is not exposed.
 - **HT-6 Persistent.** Hover content stays while the pointer is on the trigger or the content, or focus is on the trigger; it doesn't time out on its own.
+- **HT-7 Reduced motion.** With `prefers-reduced-motion: reduce`, hover and focus content appears and leaves in place: no slide, scale, or spin (a fade is fine). If a product turns the content off under reduced motion instead, the runner reports it as n/a with that note, and whether the content was essential is the product's call.
+- **HT-8 Visible in forced colours.** In forced-colours mode, shown content is still visible: its text keeps a colour distinct from its ground, and a box drawn over the page has a visible edge (a border or an outline, since shadows are dropped). Pixels drawn in a canvas or image aren't adjusted by forced colours and carry their own contrast.
+- **HT-9 Fits at 320 CSS px.** At 320 CSS px wide, shown content fits inside the viewport: it isn't cut off at an edge and doesn't push the page sideways.
 
 ## What is out of scope here
 - Which element a product uses for which job, its look, and its copy. Those are the product's.

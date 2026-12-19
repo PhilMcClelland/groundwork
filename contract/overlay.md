@@ -17,6 +17,9 @@ Modal and non-modal: DLG-2, DLG-4, and DLG-8 apply to modal dialogs only. A non-
 - **DLG-7 Focus returns.** On close by Escape, the close control, a click on a modal's scrim, or the dialog unmounting, focus returns to the element that opened it, or, if that element is gone, to a sensible place in the page, never to `<body>`. A click past a non-modal dialog leaves focus where the click put it.
 - **DLG-8 Scroll lock.** The page behind a modal dialog doesn't scroll while it is open, and its scroll position is unchanged after close.
 - **DLG-9 Close control.** The dialog has a visible close control with an accessible name, so a person who can't press Escape or click outside can still leave.
+- **DLG-10 Reduced motion.** With `prefers-reduced-motion: reduce`, opening and closing the dialog doesn't slide, scale, or spin it (a fade is fine).
+- **DLG-11 Visible in forced colours.** In forced-colours mode, the dialog's edge is visible against the page (a border or an outline, since shadows and scrim tints are dropped; a dialog that fills the viewport needs none), and its close control is visible.
+- **DLG-12 Reflows at 320 CSS px.** At 320×256 CSS px (1280×1024 at 400% zoom), the dialog fits the viewport's width, its close control is in view, and all of its content can be reached by scrolling inside it, so nothing is clipped out of reach (WCAG 1.4.10).
 
 ## Popover and Menu (POP)
 
@@ -27,6 +30,8 @@ Modal and non-modal: DLG-2, DLG-4, and DLG-8 apply to modal dialogs only. A non-
 - **POP-5 Escape closes and returns.** Escape closes the content and returns focus to the trigger.
 - **POP-6 Outside click closes.** A click outside the content and trigger closes it, and the click isn't swallowed by an invisible layer.
 - **POP-7 Activation closes.** Choosing a menu item runs it and closes the menu; focus goes back to the trigger unless the item opens something else.
+- **POP-8 Reduced motion.** With `prefers-reduced-motion: reduce`, the content opens and closes without sliding, scaling, or spinning (a fade is fine).
+- **POP-9 Visible in forced colours.** In forced-colours mode, the content has a visible edge against the page, and the focused item is visibly marked (a background tint alone is flattened away).
 
 ## Top layer (TL): the seven outcomes
 

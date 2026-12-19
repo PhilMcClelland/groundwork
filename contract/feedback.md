@@ -10,6 +10,8 @@ Phase 1, component 3 (`docs/plan.md`, L2). Outcomes with ids; the conformance ru
 - **FB-4 Doesn't steal focus.** Showing a toast leaves focus where it was.
 - **FB-5 Time to act.** A toast with an action stays at least 5 s, and its dismissal timer pauses while the pointer is on it or focus is inside it (WCAG 2.2.1). A toast with no action may time out.
 - **FB-6 Dismissible.** A person can dismiss a toast before it times out (a close control, or Escape while focus is in it), and dismissing it moves focus nowhere surprising.
+- **FB-7 Reduced motion.** With `prefers-reduced-motion: reduce`, a toast or status message appears and leaves without sliding, scaling, or spinning (a fade is fine).
+- **FB-8 Not colour alone.** Success, error, and warning are told apart by words or an icon, not only by colour (WCAG 1.4.1). Checked by hand: the runner sees one state at a time.
 
 ## Inline confirm (IC)
 

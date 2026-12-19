@@ -1,6 +1,6 @@
 // Per-product cases for scripts/conformance.mjs: which real surfaces to open, and how. Each case records results
 // against the contract ids with the source location of the instance (bench worktree paths, which match main).
-import { scanClickables, summarizeClickables, tabWalk, summarizeTabWalk, titleTooltips, titleNote, testDialog, testMenu, inspectToast, markLiveRegions, openBy, openByKey } from '../lib/conform.mjs';
+import { scanClickables, summarizeClickables, tabWalk, summarizeTabWalk, titleTooltips, titleNote, testDialog, testMenu, inspectToast, markLiveRegions, openBy, openByKey, hoverModes, testTooltip, startMotion, readMotion } from '../lib/conform.mjs';
 
 const NA = (ids, note) => Object.fromEntries(ids.map(id => [id, ['n/a', note]]));
 const DLG = ['DLG-1', 'DLG-2', 'DLG-3', 'DLG-4', 'DLG-5', 'DLG-6', 'DLG-7', 'DLG-8', 'DLG-9'];
@@ -365,6 +365,7 @@ const snowlands = {
         'HT-5': [desc ? 'pass' : 'fail', `trigger aria-describedby while open → ${desc ? '"' + desc.slice(0, 30) + '"' : 'none'}`],
         'HT-6': [persists ? 'pass' : 'fail', `still shown after 3 s of hover: ${persists}`],
       }, 'shopping/headers/store-header.tsx:78');
+      t.record('hover', 'Store header Tooltip (Mantine)', await hoverModes(page, { show: async () => { await page.locator('th button').nth(idx).hover({ timeout: 3000 }).catch(() => {}); }, hide: async () => { await page.mouse.move(1, 1); await page.keyboard.press('Escape'); await page.waitForTimeout(400); }, sel: '[role=tooltip]', label: 'store header Tooltip' }), 'shopping/headers/store-header.tsx:78');
     }
     // pinned-printings badge: a Tooltip on a non-focusable span
     await page.mouse.move(1, 1);
@@ -679,13 +680,20 @@ snowlands['Gate B: Mantine Portal target inside a native modal dialog'] = async 
 
 // ================================================================================================================
 // Portfolio: static pages (no framework), served from the bench worktree. Paths under portfolio-v3-local.
-const PF = 'http://127.0.0.1:8871';
+// GW_PORTFOLIO=http://127.0.0.1:8881/portfolio GW_PORTFOLIO_BUILT=1: a local build (site-dist) served like the Worker
+// serves it, under its real Content-Security-Policy, where pages have clean addresses (/ and /flow).
+const PF = process.env.GW_PORTFOLIO || 'http://127.0.0.1:8871';
+const PFU = p => PF + (process.env.GW_PORTFOLIO_BUILT ? ({ '/index.html': '/', '/flow.html': '/flow' })[p] || p : p);
+// the lightbox: a div[role=dialog] before Groundwork, a native <dialog> after
+const LB = '.lightbox:is([role=dialog], dialog[open])';
 // Start a Tab walk from the top without clicking the page (a click on the night landing can land on a link).
 const fromTop = page => async () => { await page.evaluate(() => { scrollTo(0, 0); document.body.tabIndex = -1; document.body.focus(); document.body.removeAttribute('tabindex'); }); };
+// the side projects' lightbox set on the landing (public; no locked material)
+const toSide = async page => { await page.evaluate(() => document.querySelector('#side-projects, .side-grid')?.scrollIntoView({ block: 'center' })); await page.waitForTimeout(1500); };
 const portfolio = {
   async 'landing: interactive elements and title tooltips'(t) {
     const ctx = await t.mkctx();
-    const { page, cdp } = await t.open(ctx, PF + '/index.html', { wait: 3500 });
+    const { page, cdp } = await t.open(ctx, PFU('/index.html'), { wait: 3500 });
     t.record('interactive', 'Landing (/index.html)', summarizeClickables(await scanClickables(page, cdp, { vanilla: true }), 'landing'), 'index.html; site.js; lightbox.js; sign/*');
     t.record('interactive', 'Landing (/index.html)', summarizeTabWalk(await tabWalk(page, cdp, { max: 45, start: fromTop(page) }), 'landing'), 'index.html; site.css:95 (focus ring)');
     const titles = await titleTooltips(page);
@@ -694,7 +702,7 @@ const portfolio = {
 
   async 'case page (Flow): interactive elements'(t) {
     const ctx = await t.mkctx();
-    const { page, cdp } = await t.open(ctx, PF + '/flow.html', { wait: 2500 });
+    const { page, cdp } = await t.open(ctx, PFU('/flow.html'), { wait: 2500 });
     t.record('interactive', 'Case page (/flow.html)', summarizeClickables(await scanClickables(page, cdp, { vanilla: true }), 'flow'), 'flow.html; lightbox.js:188-200');
     t.record('interactive', 'Case page (/flow.html)', summarizeTabWalk(await tabWalk(page, cdp, { max: 45, start: fromTop(page) }), 'flow'), 'flow.html; site.css');
     const titles = await titleTooltips(page);
@@ -703,23 +711,33 @@ const portfolio = {
 
   async 'lightbox (Flow)'(t) {
     const ctx = await t.mkctx();
-    const { page, cdp } = await t.open(ctx, PF + '/flow.html', { wait: 2500 });
+    const { page, cdp } = await t.open(ctx, PFU('/flow.html'), { wait: 2500 });
     const trig = page.locator('[role=button].zoomable').first();
     await trig.scrollIntoViewIfNeeded();
-    const R = await testDialog(page, cdp, { open: openBy(page, trig), sel: '.lightbox[role=dialog]', label: 'lightbox' });
+    const R = await testDialog(page, cdp, { open: openBy(page, trig), sel: LB, label: 'lightbox' });
     t.record('overlay', 'Lightbox (lightbox.js)', R, 'lightbox.js:17-71; site.css:848-860');
     // trigger keyboard path
-    await trig.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(500); const e1 = await dialogOpen(page, '.lightbox[role=dialog]');
+    await trig.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(500); const e1 = await dialogOpen(page, LB);
     if (e1) { await page.keyboard.press('Escape'); await page.waitForTimeout(400); }
-    await trig.focus(); await page.keyboard.press(' '); await page.waitForTimeout(500); const e2 = await dialogOpen(page, '.lightbox[role=dialog]');
+    await trig.focus(); await page.keyboard.press(' '); await page.waitForTimeout(500); const e2 = await dialogOpen(page, LB);
     if (e2) { await page.keyboard.press('Escape'); await page.waitForTimeout(400); }
     t.record('interactive', 'Lightbox trigger (figure role=button)', { 'IE-2': [e1 && e2 ? 'pass' : 'fail', `Enter opens ${e1}; Space opens ${e2}`] }, 'lightbox.js:82,118');
-    t.record('overlay', 'Toasts and menus', NA(['POP-1', 'POP-2', 'POP-3', 'POP-4', 'POP-5', 'POP-6', 'POP-7', 'TL-1', 'TL-2', 'TL-3', 'TL-4', 'TL-5', 'TL-6', 'TL-7'], 'the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable'), '');
+    t.record('overlay', 'Toasts and menus', NA(['POP-1', 'POP-2', 'POP-3', 'POP-4', 'POP-5', 'POP-6', 'POP-7', 'POP-8', 'POP-9', 'TL-1', 'TL-2', 'TL-3', 'TL-4', 'TL-5', 'TL-6', 'TL-7'], 'the portfolio has no menus, popovers, toasts, or nested layers; its Crittable embed is measured under Crittable'), '');
+  },
+
+  async 'lightbox (landing, side projects)'(t) {
+    const ctx = await t.mkctx();
+    const { page, cdp } = await t.open(ctx, PFU('/index.html'), { wait: 3500 });
+    await toSide(page);
+    const trig = page.locator('.side-grid figure.zoomable').first();
+    if (!(await trig.count())) { t.record('overlay', 'Lightbox on the landing (side projects)', NA(DLG, 'no zoomable side-project figure'), 'lightbox.js'); return; }
+    const R = await testDialog(page, cdp, { open: async () => { await toSide(page); await openBy(page, trig.locator('img, video').first())(); await page.evaluate(() => { window.__gw.triggerEl = document.querySelector('.side-grid figure.zoomable'); }); }, sel: LB, label: 'landing lightbox' });
+    t.record('overlay', 'Lightbox on the landing (side projects)', R, 'lightbox.js; site.css (LIGHTBOX)');
   },
 
   async "Phil's lines and the gutter index (hover reveals)"(t) {
     const ctx = await t.mkctx();
-    const { page } = await t.open(ctx, PF + '/index.html', { wait: 4000 });
+    const { page } = await t.open(ctx, PFU('/index.html'), { wait: 4000 });
     // speech: the polite live region phil-look.js fills when a line is said
     const said = () => page.evaluate(() => [...document.querySelectorAll('div[aria-live=polite]')].map(d => d.textContent.trim()).filter(Boolean).join(' | '));
     await page.evaluate(() => scrollTo(0, innerHeight * 1.2)); await page.waitForTimeout(1200);
@@ -752,17 +770,35 @@ const portfolio = {
     const before = await said();
     await any.focus().catch(() => {}); await page.waitForTimeout(1200);
     const focusSaid = await said();
+    // touch: tap a speech trigger whose key has lines and that isn't a link (a tap on a link goes there)
     const tctx = await t.mkctx('touch');
-    const { page: tp } = await t.open(tctx, PF + '/index.html', { wait: 4000 });
+    const { page: tp } = await t.open(tctx, PFU('/index.html'), { wait: 4000 });
     await tp.evaluate(() => scrollTo(0, innerHeight * 1.2)); await tp.waitForTimeout(1000);
-    await tp.locator('[data-say]').first().tap({ timeout: 3000 }).catch(() => {}); await tp.waitForTimeout(1200);
+    const tkey = await tp.evaluate(() => { const L = window.PHIL_LINES || {}; const c = [...document.querySelectorAll('[data-say]')].filter(el => L[el.dataset.say] && !el.closest('a[href]') && el.checkVisibility() && el.getBoundingClientRect().width > 0); c.sort((a, b) => Math.abs(a.getBoundingClientRect().top) - Math.abs(b.getBoundingClientRect().top)); if (!c[0]) return null; c[0].dataset.gwTap = '1'; return c[0].dataset.say; });
+    if (tkey) { await tp.locator('[data-gw-tap]').scrollIntoViewIfNeeded().catch(() => {}); await tp.waitForTimeout(800); await tp.locator('[data-gw-tap]').tap({ timeout: 3000 }).catch(() => {}); await tp.waitForTimeout(1200); }
     const touchSaid = await tp.evaluate(() => [...document.querySelectorAll('div[aria-live=polite]')].map(d => d.textContent.trim()).filter(Boolean).join(' | '));
     const sayKey = await any.getAttribute('data-say');
+    // HT-5: a tooltip referenced from the trigger, or the polite live region
+    const desc = await any.evaluate(el => { const id = el.getAttribute('aria-describedby'); const d = id && document.getElementById(id); return d ? (d.getAttribute('role') || d.tagName.toLowerCase()) : null; });
+    // HT-7/8/9: raise a line by keyboard focus (the path HT-1 needs) or, before Groundwork, by a pointer rest
+    // the bubble canvas (phil-look.js): fixed, z-index 60, aria-hidden; data-phil-say once Groundwork names it
+    const SAY = 'canvas[data-phil-say], canvas[aria-hidden=true][style*="z-index: 60"]';
+    const show = async () => { await page.mouse.move(2, 2); await page.evaluate(() => { document.activeElement?.blur?.(); }); await page.waitForTimeout(300); const b = await any.boundingBox().catch(() => null); if (focusSaid && focusSaid !== before) { await any.focus(); } else if (b) { await page.mouse.move(b.x + 5, b.y + 5); for (let k = 0; k < 6; k++) { await page.mouse.move(b.x + 8 + k * 2, b.y + 6 + k); await page.waitForTimeout(80); } } };
+    const hide = async () => { await page.keyboard.press('Escape'); await page.evaluate(() => document.activeElement?.blur?.()); await page.mouse.move(2, 2); await page.waitForTimeout(4500); };
+    const HM = await hoverModes(page, { show, hide, sel: SAY, label: `[data-say=${sayKey}]` });
+    // phil-look.js reads prefers-reduced-motion once, at load: HT-7 is measured on a page loaded under it
+    const rctx = await t.mkctx('desktop', { reducedMotion: 'reduce' });
+    const { page: rp } = await t.open(rctx, PFU('/index.html'), { wait: 4000 });
+    await rp.evaluate(() => scrollTo(0, innerHeight * 1.2)); await rp.waitForTimeout(1000);
+    const rt = rp.locator(`[data-say="${sayKey}"]`).first();
+    await startMotion(rp, SAY, 2500); await rt.focus().catch(() => {}); const rb = await rt.boundingBox().catch(() => null); if (rb) { await rp.mouse.move(rb.x + 5, rb.y + 5); for (let k = 0; k < 6; k++) { await rp.mouse.move(rb.x + 8 + k * 2, rb.y + 6 + k); await rp.waitForTimeout(80); } }
+    await rp.waitForTimeout(1500); const rm = await readMotion(rp); const rsaid = await rp.evaluate(() => [...document.querySelectorAll('div[aria-live=polite]')].map(d => d.textContent.trim()).filter(Boolean).join(' | '));
+    HM['HT-7'] = rm.seen ? [rm.moved ? 'fail' : 'pass', `[data-say=${sayKey}], page loaded under reduced motion: ${rm.note}`] : ['n/a', `[data-say=${sayKey}], page loaded under reduced motion: no line shown${rsaid ? ' (live region: "' + rsaid.slice(0, 30) + '")' : ''}; phil-look.js returns before drawing anything there (no lines, no eye tracking), so there is no motion to measure and no content either`];
     t.record('hover', "Phil's speech lines ([data-say])", {
       'HT-1': [focusSaid && focusSaid !== before ? 'pass' : 'fail', `[data-say=${sayKey}]: pointer rest said "${hover.slice(0, 50)}"; keyboard focus said ${focusSaid && focusSaid !== before ? '"' + focusSaid.slice(0, 40) + '"' : 'nothing (no focus path)'}`],
-      'HT-2': [touchSaid ? 'pass' : 'fail', `touch tap: ${touchSaid ? 'said "' + touchSaid.slice(0, 40) + '"' : 'nothing (phil-look.js:263 skips touch)'}`],
-      'HT-5': [hover ? 'pass' : 'fail', hover ? 'the line is mirrored into a polite live region; the canvas bubble is aria-hidden' : 'no line observed on hover'],
-      'HT-3': ht3, 'HT-4': ht4, 'HT-6': ht6,
+      'HT-2': [touchSaid ? 'pass' : 'fail', `touch tap on [data-say=${tkey}]: ${touchSaid ? 'said "' + touchSaid.slice(0, 40) + '"' : 'nothing (phil-look.js skips touch)'}`],
+      'HT-5': [desc === 'tooltip' || hover ? 'pass' : 'fail', desc === 'tooltip' ? 'aria-describedby → role=tooltip holding the line; the canvas bubble is aria-hidden' : hover ? 'the line is mirrored into a polite live region; the canvas bubble is aria-hidden' : 'no line observed on hover'],
+      'HT-3': ht3, 'HT-4': ht4, 'HT-6': ht6, ...HM,
     }, 'phil-look.js:188-273; phil-lines.js');
     // gutter section index (landing cards): rows fade in on :hover or [aria-current]
     const ix = await page.evaluate(() => { const ul = document.querySelector('ul[aria-label=Sections]'); if (!ul) return null; const li = [...ul.querySelectorAll('li')].find(l => !l.hasAttribute('aria-current') && !l.querySelector('[aria-current]')); if (!li) return null; li.dataset.gwIx = '1'; return li.textContent.trim().slice(0, 30); });
@@ -776,21 +812,46 @@ const portfolio = {
     } else t.record('hover', 'Gutter section index (.gut-ix)', NA(['HT-1'], 'no section index on the landing as served (cards layout off)'), 'sign/cards.js:133');
   },
 
+  async 'citation hover text (a.cite)'(t) {
+    const ctx = await t.mkctx();
+    const { page } = await t.open(ctx, PFU('/index.html'), { wait: 3500 });
+    const tctx = await t.mkctx('touch');
+    const { page: tp } = await t.open(tctx, PFU('/index.html'), { wait: 3500 });
+    // the side projects' first citation (the earnings-call one sits in a tile that is itself a link target on phones)
+    await toSide(page); await toSide(tp);
+    const trig = page.locator('.side-grid a.cite').first(), ttrig = tp.locator('.side-grid a.cite').first();
+    if (!(await trig.count())) { t.record('hover', 'Citation hover text (a.cite)', NA(['HT-1', 'HT-2', 'HT-3', 'HT-4', 'HT-5', 'HT-6'], 'no citation in the side projects'), 'index.html:239-241'); return; }
+    const R = await testTooltip(page, { trigger: trig, label: 'a.cite', touchPage: tp, touchTrigger: ttrig });
+    if (await page.locator('.side-grid a.cite[aria-describedby]').count()) {
+      const id = await trig.getAttribute('aria-describedby');
+      const sel = `#${id.split(/\s+/)[0]}`;
+      Object.assign(R, await hoverModes(page, { show: async () => { await toSide(page); await trig.focus(); }, hide: async () => { await page.keyboard.press('Escape'); await trig.evaluate(el => el.blur()); await page.mouse.move(1, 1); await page.waitForTimeout(300); }, sel, label: 'a.cite tooltip' }));
+    } else Object.assign(R, NA(['HT-7', 'HT-8', 'HT-9'], 'native title= text: drawn by the browser outside the page, never in it'));
+    t.record('hover', 'Citation hover text (a.cite)', R, 'index.html:209,239-241');
+  },
+
   async 'email copy status (feedback)'(t) {
     const ctx = await t.mkctx();
-    await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: PF });
-    const { page, cdp } = await t.open(ctx, PF + '/index.html', { wait: 3500 });
+    await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(PF).origin });
+    const { page, cdp } = await t.open(ctx, PFU('/index.html'), { wait: 3500 });
     await markLiveRegions(page);
     const btn = page.locator('.mail-a[role=button]:visible, .mail button:visible').first();
-    if (!(await btn.count())) { t.record('feedback', 'Email copy status', NA(['FB-1', 'FB-2', 'FB-4'], 'no copy control found'), 'site.js:194-215'); return; }
+    if (!(await btn.count())) { t.record('feedback', 'Email copy status', NA(['FB-1', 'FB-2', 'FB-4', 'FB-7', 'FB-8'], 'no copy control found'), 'site.js:194-215'); return; }
     await btn.scrollIntoViewIfNeeded(); await btn.focus(); const f0 = await page.evaluate(() => window.__gw.desc(window.__gw.deepActive()));
     await page.keyboard.press('Enter'); await page.waitForTimeout(300);
     const info = await inspectToast(page, cdp, { textRe: /copied|Couldn.t copy/i });
+    // FB-7: the same status under reduced motion, once the first has gone
+    await page.waitForTimeout(3500);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await startMotion(page, '.mail-ok', 900); await btn.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(1000);
+    const m = await readMotion(page); await page.emulateMedia({ reducedMotion: 'no-preference' });
     t.record('feedback', 'Email copy status (role=status)', info ? {
       'FB-1': [info.live && info.live.born === 'before' ? 'pass' : 'fail', `"${info.text}" in ${info.live ? info.live.desc + (info.live.born === 'before' ? ' (present before)' : ' (new)') : 'no live region'}`],
       'FB-2': [info.onTop && info.inView ? 'pass' : 'fail', `visible on top ${info.onTop}; in view ${info.inView}`],
       'FB-4': [info.active === f0 ? 'pass' : 'fail', `focus ${f0} → ${info.active}`],
-    } : NA(['FB-1', 'FB-2', 'FB-4'], 'no status text appeared'), 'index.html:167,277; site.js:199-215');
+      'FB-7': m.seen ? [m.moved ? 'fail' : 'pass', `reduced motion: ${m.note}`] : ['n/a', 'status not seen under reduced motion'],
+      'FB-8': ['pass', `the result is in words ("${info.text}"; the failure reads "Couldn't copy"), not a colour`],
+    } : NA(['FB-1', 'FB-2', 'FB-4', 'FB-7', 'FB-8'], 'no status text appeared'), 'index.html:167,277; site.js:199-215; site.css:361-364');
     t.record('feedback', 'Toasts and inline confirms', NA(['FB-3', 'FB-5', 'FB-6', 'IC-1', 'IC-2', 'IC-3', 'IC-4', 'IC-5'], 'no toasts with actions and no destructive actions on the portfolio'), '');
   },
 };
@@ -879,6 +940,7 @@ const crittable = {
       'HT-5': [desc ? 'pass' : 'fail', `pin aria-describedby ${desc || 'none'}; the pin's name ("Note 1 by …, unread") doesn't carry the note text`],
       'HT-6': [persists ? 'pass' : 'fail', `still shown after 3 s of hover: ${persists}`],
     }, 'pinwall.js:1783-1817, :2213-2221');
+    t.record('hover', 'Pin hover preview (.peek role=tooltip)', await hoverModes(page, { show: async () => { await pin.hover().catch(() => {}); }, hide: async () => { await page.mouse.move(2, 2); await page.keyboard.press('Escape'); await page.waitForTimeout(500); }, sel: '.peek[role=tooltip]', label: 'pin preview' }), 'pinwall.js:1783-1817');
   },
 
   async 'undo toast (resolve) and announcements'(t) {
@@ -986,13 +1048,18 @@ export const CASES = { bookshelf, snowlands, portfolio, crittable };
 
 // Outcomes a product has no instance of, with the reason. Recorded on every run (and merged by --matrix into runs
 // made before an entry was added), so "not run" in the matrix always means a gap in the runner, never a silent n/a.
+// FB-7 on the toast products: the toasts are fired once per case today; firing each again under reduced motion is a
+// runner gap, recorded as such rather than left as "not run". FB-8 needs both states side by side: checked by hand.
+const FB78 = ['feedback', 'Toast motion and colour', ['FB-7', 'FB-8'], 'not measured yet: FB-7 needs each toast fired again under reduced motion (a runner gap); FB-8 is checked by hand (the runner sees one state at a time)'];
 export const DECLARED = {
   portfolio: [],
   snowlands: [
     ['feedback', 'Inline confirm', ['IC-1', 'IC-2', 'IC-3', 'IC-4', 'IC-5'], 'Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm'],
+    FB78,
   ],
   bookshelf: [
-    ['hover', 'Hover reveals (CSS)', ['HT-3', 'HT-4', 'HT-5', 'HT-6'], 'Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe'],
+    ['hover', 'Hover reveals (CSS)', ['HT-3', 'HT-4', 'HT-5', 'HT-6', 'HT-7', 'HT-8', 'HT-9'], 'Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe'],
+    FB78,
   ],
-  crittable: [],
+  crittable: [FB78],
 };
