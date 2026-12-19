@@ -87,6 +87,11 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
 - **Phil:** "ya"
 - **Covers:** preparing them on branches (Crittable local only). Each is guard code: none merges, and none is pushed to crittablejs, without his word on its diff.
 
+## 2026-12-19: portfolio Groundwork work on one long-running branch
+- **Phil:** "Do the portfolio work on a long running branch. I want to keep going, but won't be able to get it to safe confidence today. I'll need images and or video. I'm on remote today"
+- **So:** the portfolio side of Groundwork lives on `gw/portfolio` in portfolio-art-log, off main, with `gw/retire-dim` and `gw/guards` (#97) folded in, and one draft PR whose body lists each part. It collects work over days; main is merged in at checkpoints; pushes only at checkpoints (each runs `test.mjs` on the one runner). Nothing merges or reaches staging until he says. An exception to the portfolio's short-branch rule, for this work only.
+- **Review is by files sent to him** (stills for looks, short clips for behaviour), not localhost URLs.
+
 ## Open (Phil's)
 - **Public or private:** whether `groundwork` ever goes public.
 
