@@ -1,0 +1,39 @@
+# Contract: overlay family (Dialog, Sheet, Popover, Menu) and the top-layer policy
+
+Phase 1, component 2 (`docs/plan.md`, L2 and "L1: the top-layer policy"). Outcomes with ids; the conformance runner (`scripts/conformance.mjs`) reports against them. They say what must be true, not how: a native `<dialog>`, a gw element, Bits UI, or Mantine can each pass. Whether a product uses a dialog, a sheet, or a page for a job is the product's call.
+
+A Sheet is a Dialog anchored to an edge, so the Dialog outcomes apply to it unchanged.
+
+## Dialog and Sheet (DLG)
+
+- **DLG-1 Role and name.** The dialog is exposed as `dialog` (or `alertdialog`) with a non-empty accessible name, usually its heading through `aria-labelledby`.
+- **DLG-2 Modal to everything.** While a modal dialog is open, content outside it can't be reached by pointer, Tab, or assistive tech (`aria-modal="true"` with the rest inert or hidden, or a native modal `<dialog>`).
+- **DLG-3 Focus moves in.** Opening the dialog moves focus inside it (to the first control, the close control, or the dialog itself).
+- **DLG-4 Focus is held.** Tab and Shift+Tab cycle inside the dialog; focus never lands on the page behind it.
+- **DLG-5 Escape closes.** Escape closes the dialog (when it is the topmost layer; see TL-7).
+- **DLG-6 Outside click closes.** A click on the scrim or outside the dialog's box closes it, unless the dialog holds unsaved input and says so.
+- **DLG-7 Focus returns.** On close, by any route (Escape, outside click, close control, or the dialog unmounting), focus returns to the element that opened it, or, if that element is gone, to a sensible place in the page, never to `<body>`.
+- **DLG-8 Scroll lock.** The page behind a modal dialog doesn't scroll while it is open, and its scroll position is unchanged after close.
+- **DLG-9 Close control.** The dialog has a visible close control with an accessible name, so a person who can't press Escape or click outside can still leave.
+
+## Popover and Menu (POP)
+
+- **POP-1 Trigger states.** The trigger is a button with `aria-expanded` that matches the open state, and `aria-controls` (or `aria-haspopup` for a menu) that points at the content.
+- **POP-2 Content role.** A menu of actions is `role="menu"` with `menuitem` (or `menuitemcheckbox`/`menuitemradio`) children; a popover that isn't a menu is a `dialog` or a labelled group, not a bare `div`.
+- **POP-3 Keyboard open.** Opening the trigger with Enter or Space opens the content and moves focus into it (the first item, for a menu).
+- **POP-4 Arrow keys.** In a menu, Up and Down move between items (wrapping or stopping at the ends), and Home and End go to the first and last. Tab leaves the menu and closes it.
+- **POP-5 Escape closes and returns.** Escape closes the content and returns focus to the trigger.
+- **POP-6 Outside click closes.** A click outside the content and trigger closes it, and the click isn't swallowed by an invisible layer.
+- **POP-7 Activation closes.** Choosing a menu item runs it and closes the menu; focus goes back to the trigger unless the item opens something else.
+
+## Top layer (TL): the seven outcomes
+
+From the plan's top-layer policy. Each is measured where the product has the situation; otherwise it is n/a with the reason.
+
+- **TL-1 Toast over a dialog.** A toast fired from inside an open modal dialog is readable (visible and on top, FB-2). If it has an action, the action is reachable by pointer and by keyboard, and using it doesn't dismiss the dialog.
+- **TL-2 Undo outlives its dialog.** Where a product has Undo, Undo stays clickable after the dialog that fired it closes.
+- **TL-3 Flight lands on top.** An element animated across the page (a cover flight) is painted above any open dialog for its whole path.
+- **TL-4 Menu inside a modal.** A menu, popover, tooltip, or input dropdown opened inside a modal dialog is visible in full and clickable, and choosing from it doesn't close the dialog.
+- **TL-5 Toast while opening.** A toast fired while a dialog is still animating open lands correctly: on top, readable, and (if it has an action) clickable, once the dialog has finished opening.
+- **TL-6 Focus survives a move.** If a toast region (or an embed) moves between `<body>` and an open dialog, a focused control inside it keeps focus across the move.
+- **TL-7 Escape closes only the topmost.** With layers nested (a menu or tooltip inside a dialog, a dialog over a dialog), one Escape closes only the innermost layer, whichever library owns each; the next Escape closes the next one out.
