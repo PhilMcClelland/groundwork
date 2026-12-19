@@ -1,0 +1,69 @@
+# gw-dialog
+
+A modal dialog on the native `<dialog>` and `showModal()`. Contract: `contract/overlay.md` (DLG-1 to DLG-12, TL-4, TL-7). Code: `src/dialog.js`, `src/dialog.css`. Conformance on the fixture pages: `docs/components/conformance.md`.
+
+## Use
+
+```html
+<gw-dialog>
+  <dialog data-gw-part="surface">
+    <button type="button" data-gw-part="close" aria-label="Close">×</button>
+    <h2 data-gw-part="title">Edit book</h2>
+    <div data-gw-part="body">…</div>
+  </dialog>
+</gw-dialog>
+```
+
+```js
+import { define } from './vendor/groundwork/core.js';
+import { GwDialog } from './vendor/groundwork/dialog.js';
+define([GwDialog]);                       // once, before the app mounts
+dlg.open = true;                          // the product owns open
+dlg.addEventListener('gw-toggle', e => { state.open = e.detail.open; });   // and follows the person's closes
+```
+
+The markup is the product's: the element never creates, moves, or removes children, so React and Svelte can own all of it. It sets only `data-gw-root`, `data-gw-state`, `aria-labelledby` (from `[data-gw-part=title]`, when the dialog has no name), and `tabindex="-1"` on the `<dialog>` (so the dialog itself can take focus).
+
+## What it does
+- **Platform first.** `showModal()` gives the top layer and makes the page inert to pointer, Tab, and assistive tech (DLG-2). No portal, no z-index.
+- **Open is the product's state.** Set `open` (property, or the attribute) to open or close. When the person closes it, the element closes and then fires `gw-toggle` with `{ open: false, reason }`: `escape`, `close-control`, `backdrop`, `native` (a close request the platform made, or `<form method="dialog">`), or `disconnect`. `gw-toggle` doesn't bubble, so a tooltip's toggle inside a dialog never reaches the dialog's handler. `open` may be set before the element is connected or defined; it acts on connect.
+- **Focus.** In: the product's `[autofocus]` control, otherwise the dialog itself, so a pointer open draws no ring on the first button (DLG-3). Held: Tab and Shift+Tab wrap inside; Chrome otherwise lets Tab fall out of a modal dialog to the document (DLG-4). Back: to whatever had focus when it opened, or `returnFocus` if that element is gone; never `<body>` (DLG-7).
+- **Escape** goes through the core's layer stack (one window-capture listener): the topmost gw layer takes it. The dialog cancels the platform's own close request for that key (`preventDefault` on the keydown, which holds without a user activation in between, unlike cancelling `cancel`), then closes, unless an inner layer is open (below).
+- **Scroll lock.** The page behind doesn't scroll and keeps its position (DLG-8). Set on `<html>` through CSSOM (`overflow: hidden`, plus `scrollbar-gutter: stable` when the page has a classic scrollbar), so it works under a strict `style-src` and beats a product's unlayered `html {}` rules; put back on close.
+- **Close control.** A `[data-gw-part=close]` (or `[data-gw-close]`) button closes it. It's required (DLG-9): the element warns in the console when there is none.
+- **Backdrop click** closes it (`light-dismiss="off"` to turn off). A dialog that fills the viewport has no backdrop to click; its product decides what a click inside does.
+
+## Gate B fixes (from the baseline, `docs/baseline/matrix.md`)
+1. **Content can overflow instead of clipping.** The `<dialog>` is `overflow: visible`; `[data-gw-part=body]` scrolls. A dropdown another library renders inside the dialog (Mantine's `Portal target`, Bits UI) can reach past the box and stay clickable (TL-4).
+2. **Escape closes an open inner dropdown or menu first.** If the dialog holds a trigger with `aria-expanded="true"` whose popup is showing, or a showing popover that isn't a gw layer, the dialog cancels the close request and leaves the key to that layer's own handler (TL-7). The next Escape closes the dialog. gw layers inside (a tooltip) are above the dialog in the stack and close first by construction.
+
+## Toasts and dialogs (the top-layer policy, `docs/plan.md` L1)
+A modal dialog makes everything outside it inert, including a toast raised into the top layer beside it: it is visible but can't be clicked or reached by Tab (measured: "a `popover="manual"` toast shown over an open modal is visible but inert"). So:
+- **Render the toast region inside the open dialog** while one is open: it then sits inside the dialog's focus and outside-click boundaries, and its action is reachable by pointer and keyboard without dismissing the dialog (TL-1).
+- Only a gw-owned toast region may be moved between `<body>` and a dialog (it's a shadow-DOM leaf); never move nodes React or Svelte rendered (the light-DOM rule). Move with `moveBefore` where available; the fallback (remove and append) must put focus back on a focused Undo (TL-6).
+- Where a product has Undo, Undo outlives the dialog that fired it: after close, the region moves back to `<body>` with the toast still showing (TL-2).
+- A toast fired while the dialog is still animating open is placed once it has opened (TL-5).
+
+## Tokens (`--gw-dialog-*`)
+Bind them from the product's own semantic tokens under `:where([data-gw-root])` (`docs/plan.md`, L3). Defaults are system colours and plain values, so an unbound dialog is readable and looks like no product.
+
+| Token | Default |
+|---|---|
+| `--gw-dialog-bg` / `--gw-dialog-fg` | `Canvas` / `CanvasText` |
+| `--gw-dialog-border` | `1px solid CanvasText` |
+| `--gw-dialog-radius` | `0` |
+| `--gw-dialog-shadow` | `none` |
+| `--gw-dialog-padding` | `1rem` |
+| `--gw-dialog-width` | `min(40rem, 100% - 2rem)` |
+| `--gw-dialog-max-height` | `calc(100% - 2rem)` |
+| `--gw-dialog-scrim` | `rgb(0 0 0 / 0.5)` |
+| `--gw-dialog-duration` | `0s` (motion is opt-in, and only a fade; none under reduced motion) |
+| `--gw-dialog-close-size` | `2.75rem` (the close control's minimum box) |
+
+In forced colours the box keeps a 1px `CanvasText` border, since shadows and the scrim's tint are dropped (DLG-11).
+
+## Layer order
+Anatomy is in `@layer gw`. A product's unlayered rules beat it (the portfolio has no layers, so its `.lightbox` rules win wherever it writes them); a product with layers places `gw` in its own `@layer` statement (`docs/plan.md`, "Layer order").
+
+## Floor
+`<dialog>` and `showModal()`: Baseline widely available. `:modal`, `@starting-style`, `transition-behavior: allow-discrete`, and `overlay` are enhancements; without them the dialog opens and closes without a fade.

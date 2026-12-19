@@ -1,0 +1,14 @@
+{
+  "$comment": "Which Groundwork components each product has adopted (docs/plan.md, L2: adoption is per product, per component, and recorded). gw vendor reads it to decide what to copy. status: adopted (on a branch until Phil cuts over), planned, or not-adopted with a reason.",
+  "portfolio": {
+    "branch": "gw/portfolio (draft PR #98, do not merge)",
+    "vendorDir": "portfolio-v3-local/vendor/groundwork",
+    "components": {
+      "gw-dialog": { "status": "adopted", "where": "the lightbox (lightbox.js)" },
+      "gw-tooltip": { "status": "adopted", "where": "Phil's speech lines (phil-look.js, presentation=product) and a.cite citations (gw.js)" }
+    }
+  },
+  "bookshelf": { "vendorDir": "bookshelf/frontend/vendor/groundwork", "components": { "gw-dialog": { "status": "planned", "where": "the book dialog family (first adopter, docs/plan.md Phase 1 step 3)" }, "gw-tooltip": { "status": "planned", "where": "title= tooltips" } } },
+  "snowlands": { "vendorDir": "frontend-react/src/vendor/groundwork", "components": { "gw-tooltip": { "status": "planned", "where": "title= and Mantine Tooltip, together" }, "gw-dialog": { "status": "planned", "where": "under Gate B, surface by surface" } } },
+  "crittable": { "vendorDir": null, "components": { "gw-dialog": { "status": "not-adopted", "reason": "Phase 3: controllers and CSS inside its own shadow root, no custom elements on host pages" } } }
+}

@@ -1,0 +1,39 @@
+/* gw-dialog anatomy (src/dialog.js). Reads only --gw-dialog-* tokens; each default is a system colour or a plain
+   value, so an unthemed dialog is readable and looks like no product. A product binds the tokens from its own
+   semantic tokens under :where([data-gw-root]) (docs/plan.md, L3). Everything is in @layer gw, so a product's own
+   rules win where it has any (a product without layers wins with every rule it writes). */
+@layer gw {
+  gw-dialog { display: contents; }
+  gw-dialog > dialog {
+    box-sizing: border-box;
+    width: var(--gw-dialog-width, min(40rem, 100% - 2rem));
+    max-width: 100%;
+    max-height: var(--gw-dialog-max-height, calc(100% - 2rem));
+    margin: auto;
+    padding: var(--gw-dialog-padding, 1rem);
+    border: var(--gw-dialog-border, 1px solid CanvasText);
+    border-radius: var(--gw-dialog-radius, 0);
+    background: var(--gw-dialog-bg, Canvas);
+    color: var(--gw-dialog-fg, CanvasText);
+    box-shadow: var(--gw-dialog-shadow, none);
+    /* Gate B: an inner menu or dropdown can overflow the box instead of being clipped; the body scrolls instead */
+    overflow: visible;
+    overscroll-behavior: contain;
+    flex-direction: column;
+    transition: opacity var(--gw-dialog-duration, 0s), overlay var(--gw-dialog-duration, 0s) allow-discrete, display var(--gw-dialog-duration, 0s) allow-discrete;
+  }
+  gw-dialog > dialog[open] { display: flex; }
+  gw-dialog > dialog:focus { outline: none; }
+  gw-dialog > dialog::backdrop { background: var(--gw-dialog-scrim, rgb(0 0 0 / 0.5)); }
+  gw-dialog [data-gw-part=body] { overflow: auto; min-height: 0; flex: 1 1 auto; overscroll-behavior: contain; }
+  gw-dialog [data-gw-part=close] {
+    min-width: var(--gw-dialog-close-size, 2.75rem);
+    min-height: var(--gw-dialog-close-size, 2.75rem);
+    cursor: pointer;
+  }
+  /* motion is opt-in (a product sets --gw-dialog-duration) and only ever a fade; none at all under reduced motion */
+  @starting-style { gw-dialog > dialog[open] { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { gw-dialog > dialog { transition: none; } }
+  /* forced colours: shadows and the scrim's tint are dropped, so the box keeps a real edge */
+  @media (forced-colors: active) { gw-dialog > dialog { border: 1px solid CanvasText; } }
+}

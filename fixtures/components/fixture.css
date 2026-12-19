@@ -1,0 +1,12 @@
+/* the fixtures' own "product" styles: a theme binding block and a little layout, as a product would write */
+:root { font: 16px/1.5 system-ui, sans-serif; color-scheme: light; }
+:where([data-gw-root]) { --gw-dialog-radius: 8px; --gw-dialog-max-height: 60vh; --gw-tooltip-radius: 4px; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.head h2 { margin: 0; font-size: 1.25rem; }
+#menu { position: absolute; z-index: 1; padding: 4px; border: 1px solid CanvasText; background: Canvas; display: flex; flex-direction: column; min-width: 10rem; }
+#menu[hidden] { display: none; }
+.foot { padding-top: 0.5rem; border-top: 1px solid color-mix(in srgb, CanvasText 20%, transparent); }
+#menu [role=menuitem] { text-align: left; padding: 6px 10px; }
+button:focus-visible, a:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+.intro { min-height: 320px; }
+button { min-height: 28px; min-width: 28px; }

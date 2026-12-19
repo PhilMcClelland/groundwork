@@ -1,0 +1,41 @@
+# gw-tooltip
+
+Supplementary text for a trigger: on a resting pointer, on keyboard focus, and on a tap. Contract: `contract/interactive.md` (HT-1 to HT-9). Code: `src/tooltip.js`, `src/tooltip.css`. Follows the WAI-ARIA APG Tooltip pattern, adds the touch path the APG leaves out, and meets WCAG 1.4.13 (dismissible, hoverable, persistent).
+
+## Use
+
+```html
+<a href="https://…" id="src">About two-thirds</a>
+<gw-tooltip for="src" popover="manual">Shopify earnings call transcript</gw-tooltip>
+```
+
+`popover="manual"` in the markup keeps the text hidden before the script runs; the element adds it, `role="tooltip"`, and an id when they're missing, and adds its id to each trigger's `aria-describedby` beside the product's own ids (HT-5). A tooltip is for supplementary text: never put a control or the only copy of essential information in one (use a dialog or a toggletip, later).
+
+## What it does
+- **Opens** after `delay` ms of pointer rest (default 300), at once on keyboard focus (`:focus-visible`, so a mouse click that focuses a link doesn't open it), and on a tap (a touch that comes up where it went down; a touch that turns into a scroll doesn't count) (HT-1, HT-2).
+- **Stays** while the pointer is on the trigger or the tooltip, or focus is on the trigger. It never times out (HT-6). Leaving the trigger starts a `grace` (default 150 ms) that entering the tooltip cancels, so the pointer can move onto it (HT-4). `holdUntil` lets a product keep it a little longer after the pointer leaves (the portfolio holds Phil's line for the time it takes him to say it).
+- **Escape** hides it without moving focus and without closing anything else: it is a layer in the core's stack, so inside a dialog the first Escape closes the tooltip and the second the dialog (HT-3, TL-7).
+- **Placed** in the top layer (`popover="manual"`), above its trigger, flipping below and sliding sideways to stay in the viewport (HT-9): by CSS anchor positioning with an implicit anchor (`showPopover({ source })`) where the browser has both, else by a few lines of script (`data-gw-anchor="js"`). `placement="manual"` leaves placement to the product.
+- **`presentation="product"`**: the element keeps the same open state (hover intent, focus, tap, Escape, persistence) but draws nothing; the product renders its own content from `gw-toggle`. For content that is a product object rather than a label: the portfolio's speech bubble is pixel text on a canvas above Phil's head, not next to the trigger.
+- **`shouldOpen(trigger, reason)`**: a product filter, asked before hover, focus, or tap opens it (the portfolio uses it to keep Phil quiet while the page scrolls under a still pointer).
+- **Events:** `gw-toggle` `{ open, reason, trigger }`, not bubbling. Reasons: `hover`, `focus`, `tap`, `leave`, `blur`, `escape`, `outside`, `product`.
+
+## Tokens (`--gw-tooltip-*`)
+
+| Token | Default |
+|---|---|
+| `--gw-tooltip-bg` / `--gw-tooltip-fg` | `Canvas` / `CanvasText` |
+| `--gw-tooltip-border-color` | `CanvasText` (a 1px border, so it has an edge in forced colours: HT-8) |
+| `--gw-tooltip-radius` | `0.25rem` |
+| `--gw-tooltip-padding` | `0.25rem 0.5rem` |
+| `--gw-tooltip-font` | `inherit` |
+| `--gw-tooltip-shadow` | `none` |
+| `--gw-tooltip-offset` | `6px` (gap to the trigger) |
+| `--gw-tooltip-max-width` | `min(20rem, 100vw - 16px)` |
+| `--gw-tooltip-duration` | `0s` (opt-in fade; none under reduced motion: HT-7) |
+
+## Touch, and links
+A tap on a trigger that is also a link both shows the tooltip and follows the link. On a link that opens elsewhere, the person may never see the tooltip; that is acceptable only because a tooltip holds supplementary text. Whether a product wants the first tap to show and the second to go is the product's call, not a default here (it isn't an APG pattern).
+
+## Floor
+`popover`: Baseline 2024 (newly available). CSS anchor positioning and `showPopover({ source })` are enhancements; the script fallback places it everywhere else. On a floor without `popover` (Crittable's 2023 floor) the component is not adopted (Phase 3 uses the controller inside Crittable's own shadow root).

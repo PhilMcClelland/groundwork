@@ -6,6 +6,8 @@
 //   gw contrast [product]    contrast of the pairs declared in contract/pairs.<product>.json
 //   gw tokens <product> [q]  list tokens (name, set, value, reason), filtered by q
 //   gw check                 all of the above that can fail; exit 1 on any failure
+//   gw vendor <p> --root <w> copy the components <p> adopted (contract/adoption.json) into worktree <w>, with a
+//                            sha256 manifest and check.mjs; --audit checks a vendored copy against groundwork
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +25,8 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const tokFile = p => path.join(ROOT, 'tokens', `${p}.tokens.json`);
 export const loadDoc = p => withEdits(p, JSON.parse(fs.readFileSync(tokFile(p), 'utf8')));
 const [cmd = 'help', arg, q] = process.argv.slice(2);
+// gw vendor <product> --root <worktree> [--audit]: copy adopted components into a product (lib/vendor.mjs)
+if (cmd === 'vendor') { (await import('../lib/vendor.mjs')).main(process.argv.slice(3)); process.exit(0); }
 // every set each adapter must find: a renamed or missed block fails `gw read` instead of silently shrinking the product
 const EXPECT = { bookshelf: ['light', 'dark'], snowlands: ['tailwind', 'dark', 'mantine'], portfolio: ['base', 'phone', 'night', 'paper'], crittable: ['light', 'dark', 'base'] };
 const which = arg && PRODUCTS.includes(arg) ? [arg] : PRODUCTS;

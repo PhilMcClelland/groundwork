@@ -1,0 +1,36 @@
+/* gw-tooltip anatomy (src/tooltip.js). Reads only --gw-tooltip-* tokens; defaults are system colours and plain values.
+   A product binds them under :where([data-gw-root]). In @layer gw: a product's own rules win. */
+@layer gw {
+  gw-tooltip[popover] {
+    box-sizing: border-box;
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    width: max-content;
+    max-width: var(--gw-tooltip-max-width, min(20rem, 100vw - 16px));
+    padding: var(--gw-tooltip-padding, 0.25rem 0.5rem);
+    border: 1px solid var(--gw-tooltip-border-color, CanvasText);
+    border-radius: var(--gw-tooltip-radius, 0.25rem);
+    background: var(--gw-tooltip-bg, Canvas);
+    color: var(--gw-tooltip-fg, CanvasText);
+    font: var(--gw-tooltip-font, inherit);
+    box-shadow: var(--gw-tooltip-shadow, none);
+    overflow: visible;
+    pointer-events: auto;
+    transition: opacity var(--gw-tooltip-duration, 0s), overlay var(--gw-tooltip-duration, 0s) allow-discrete, display var(--gw-tooltip-duration, 0s) allow-discrete;
+  }
+  /* placed by CSS anchor positioning (an implicit anchor from showPopover({ source })): above, flipping and
+     sliding to stay in the viewport */
+  gw-tooltip[data-gw-anchor=css] {
+    position-area: top;
+    margin: var(--gw-tooltip-offset, 6px) 0;
+    position-try-fallbacks: top span-right, top span-left, bottom, bottom span-right, bottom span-left;
+  }
+  gw-tooltip[data-gw-anchor=css][placement=bottom] { position-area: bottom; position-try-fallbacks: bottom span-right, bottom span-left, top, top span-right, top span-left; }
+  /* placed by script where anchor positioning is missing (src/tooltip.js, #measure) */
+  gw-tooltip[data-gw-anchor=js] { left: var(--gw-tooltip-x, 0); top: var(--gw-tooltip-y, 0); }
+  /* the product draws it (presentation="product"): the element only keeps the state */
+  gw-tooltip[presentation=product] { display: none; }
+  @starting-style { gw-tooltip[popover]:popover-open { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { gw-tooltip[popover] { transition: none; } }
+}
