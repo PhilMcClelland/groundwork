@@ -6,7 +6,7 @@ Scope: any element a person can activate (button, link, row, tile, tab, chip, ic
 
 ## Interactive element (IE)
 
-- **IE-1 Reachable.** Every element that does something when clicked is in the Tab order: a native control (`button`, `a[href]`, `input`, `select`, `textarea`, `summary`), or an element with an interactive role and `tabindex="0"`. Nothing clickable is reachable only by pointer.
+- **IE-1 Reachable.** Every element that does something when clicked can be reached from the keyboard: it is in the Tab order (a native control such as `button`, `a[href]`, `input`, `select`, `textarea`, or `summary`, or an element with an interactive role and `tabindex="0"`), or it is an item of a composite widget (grid, listbox, menu, tablist) whose own keyboard model reaches it. Nothing clickable is reachable only by pointer. Exempt: a pointer-only shortcut hidden from assistive tech (`aria-hidden`) that repeats a control the keyboard can already reach.
 - **IE-2 Activates from the keyboard.** A button-like element activates on Enter and on Space; a link activates on Enter. The keyboard does what the click does.
 - **IE-3 Named.** Every interactive element has a non-empty accessible name (its text, `aria-label`, `aria-labelledby`, or a labelled image). An icon-only control is not named by its icon file.
 - **IE-4 Focus is visible.** When an element takes focus from the keyboard, its rendering changes (outline, ring, background, border, or underline), so a person can see where focus is. Removing the browser ring without a replacement fails.

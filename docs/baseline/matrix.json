@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T19:08:52.666Z",
+ "generated": "2026-12-19T19:24:27.314Z",
  "aggregation": "worst of instances: any fail → fail, else any pass → pass, else n/a",
  "outcomes": {
   "IE-1": {
@@ -189,22 +189,22 @@
  },
  "runs": {
   "portfolio": {
-   "when": "2026-12-19T19:01:57.740Z",
-   "secs": 61,
+   "when": "2026-12-19T19:19:00.077Z",
+   "secs": 79,
    "errors": []
   },
   "snowlands": {
-   "when": "2026-12-19T19:05:12.537Z",
-   "secs": 189,
+   "when": "2026-12-19T19:21:33.245Z",
+   "secs": 148,
    "errors": []
   },
   "bookshelf": {
-   "when": "2026-12-19T19:07:19.571Z",
+   "when": "2026-12-19T19:17:30.970Z",
    "secs": 97,
    "errors": []
   },
   "crittable": {
-   "when": "2026-12-19T18:59:26.525Z",
+   "when": "2026-12-19T19:15:54.189Z",
    "secs": 94,
    "errors": []
   }
@@ -212,9 +212,9 @@
  "matrix": {
   "IE-1": {
    "portfolio": {
-    "result": "fail",
-    "fail": 1,
-    "pass": 1,
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
     "na": 0
    },
    "snowlands": {
@@ -238,9 +238,9 @@
   },
   "IE-2": {
    "portfolio": {
-    "result": "fail",
-    "fail": 1,
-    "pass": 2,
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
     "na": 0
    },
    "snowlands": {
@@ -316,9 +316,9 @@
   },
   "IE-5": {
    "portfolio": {
-    "result": "fail",
-    "fail": 1,
-    "pass": 1,
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
     "na": 0
    },
    "snowlands": {
@@ -420,10 +420,10 @@
   },
   "HT-3": {
    "portfolio": {
-    "result": "n/a",
-    "fail": 0,
+    "result": "fail",
+    "fail": 1,
     "pass": 0,
-    "na": 1
+    "na": 0
    },
    "snowlands": {
     "result": "pass",
@@ -446,10 +446,10 @@
   },
   "HT-4": {
    "portfolio": {
-    "result": "n/a",
+    "result": "pass",
     "fail": 0,
-    "pass": 0,
-    "na": 1
+    "pass": 1,
+    "na": 0
    },
    "snowlands": {
     "result": "fail",
@@ -498,10 +498,10 @@
   },
   "HT-6": {
    "portfolio": {
-    "result": "n/a",
-    "fail": 0,
+    "result": "fail",
+    "fail": 1,
     "pass": 0,
-    "na": 1
+    "na": 0
    },
    "snowlands": {
     "result": "pass",
@@ -1413,8 +1413,8 @@
    "component": "interactive",
    "instance": "Landing (/index.html)",
    "outcome": "IE-1",
-   "result": "fail",
-   "note": "landing: 3 non-native clickables, 2 not in Tab order: div.sg-edge.sg-edge-l (listener click); div.sg-edge.sg-edge-r (listener click)",
+   "result": "pass",
+   "note": "landing: 1 non-native clickables (1 a[role=button]), 0 not in Tab order; 2 aria-hidden pointer-only shortcut(s) exempt (div.sg-edge.sg-edge-l; div.sg-edge.sg-edge-r)",
    "where": "index.html; site.js; lightbox.js; sign/*"
   },
   {
@@ -1422,8 +1422,8 @@
    "component": "interactive",
    "instance": "Landing (/index.html)",
    "outcome": "IE-2",
-   "result": "fail",
-   "note": "landing: 2/3 have no key handler: div.sg-edge.sg-edge-l (listener click); div.sg-edge.sg-edge-r (listener click)",
+   "result": "pass",
+   "note": "landing: 0/1 have no key handler",
    "where": "index.html; site.js; lightbox.js; sign/*"
   },
   {
@@ -1431,8 +1431,8 @@
    "component": "interactive",
    "instance": "Landing (/index.html)",
    "outcome": "IE-5",
-   "result": "fail",
-   "note": "landing: 2/3 have no role: div.sg-edge.sg-edge-l (listener click); div.sg-edge.sg-edge-r (listener click)",
+   "result": "pass",
+   "note": "landing: 0/1 have no role",
    "where": "index.html; site.js; lightbox.js; sign/*"
   },
   {
@@ -1468,7 +1468,7 @@
    "instance": "title= tooltips (landing)",
    "outcome": "HT-2",
    "result": "fail",
-   "note": "5 native title= that add text: a.mail-a[role=button] \"Copy email address\" title=\"hello@philmcclelland.com\"; a.cite \"product-design-context\" title=\"product-design-context on GitHub\"; a.cite \"WIP evals\" title=\"product-design-context evals on GitHub\"",
+   "note": "5 visible elements carry native title= text they don't show (5 distinct titles, digits folded): \"hello@philmcclelland.com\", \"product-design-context on GitHub\", \"product-design-context evals on GitHub\", \"Crittable.js site\", \"Persistable.js site\"",
    "where": "index.html:209,239-241 (a.cite); site.js:194 (.mail-a)"
   },
   {
@@ -1531,7 +1531,7 @@
    "instance": "title= tooltips (Flow)",
    "outcome": "HT-2",
    "result": "fail",
-   "note": "5 native title= that add text: a.cite \"deeply used\" title=\"Shopify Q1 2026 earnings call\"; a.cite \"automating over 1B decisions e\" title=\"Shopify Flow\"; a.cite \"announced it to merchants\" title=\"Shopify changelog, December 11, 2025\"",
+   "note": "5 visible elements carry native title= text they don't show (4 distinct titles, digits folded): \"Shopify Q# # earnings call\", \"Shopify Flow\", \"Shopify changelog, December #, #\", \"Shopify Flow reviews on the Shopify App \"",
    "where": "flow.html:73,218,226,239 (a.cite)"
   },
   {
@@ -1780,6 +1780,33 @@
   {
    "product": "portfolio",
    "component": "hover",
+   "instance": "Phil's speech lines ([data-say])",
+   "outcome": "HT-3",
+   "result": "fail",
+   "note": "Escape left the bubble up",
+   "where": "phil-look.js:188-273; phil-lines.js"
+  },
+  {
+   "product": "portfolio",
+   "component": "hover",
+   "instance": "Phil's speech lines ([data-say])",
+   "outcome": "HT-4",
+   "result": "pass",
+   "note": "pointer moved onto the bubble: stayed",
+   "where": "phil-look.js:188-273; phil-lines.js"
+  },
+  {
+   "product": "portfolio",
+   "component": "hover",
+   "instance": "Phil's speech lines ([data-say])",
+   "outcome": "HT-6",
+   "result": "fail",
+   "note": "bubble with the pointer resting on the link: gone after 3 s",
+   "where": "phil-look.js:188-273; phil-lines.js"
+  },
+  {
+   "product": "portfolio",
+   "component": "hover",
    "instance": "Gutter section index (.gut-ix)",
    "outcome": "HT-1",
    "result": "n/a",
@@ -1886,30 +1913,48 @@
    "where": ""
   },
   {
-   "product": "portfolio",
-   "component": "hover",
-   "instance": "Hover reveals (speech lines)",
-   "outcome": "HT-3",
+   "product": "snowlands",
+   "component": "feedback",
+   "instance": "Inline confirm",
+   "outcome": "IC-1",
    "result": "n/a",
-   "note": "the only hover content is Phil's speech line, a canvas bubble that times out by design; Escape, hoverability, and persistence were not measured on it",
+   "note": "Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm",
    "where": ""
   },
   {
-   "product": "portfolio",
-   "component": "hover",
-   "instance": "Hover reveals (speech lines)",
-   "outcome": "HT-4",
+   "product": "snowlands",
+   "component": "feedback",
+   "instance": "Inline confirm",
+   "outcome": "IC-2",
    "result": "n/a",
-   "note": "the only hover content is Phil's speech line, a canvas bubble that times out by design; Escape, hoverability, and persistence were not measured on it",
+   "note": "Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm",
    "where": ""
   },
   {
-   "product": "portfolio",
-   "component": "hover",
-   "instance": "Hover reveals (speech lines)",
-   "outcome": "HT-6",
+   "product": "snowlands",
+   "component": "feedback",
+   "instance": "Inline confirm",
+   "outcome": "IC-3",
    "result": "n/a",
-   "note": "the only hover content is Phil's speech line, a canvas bubble that times out by design; Escape, hoverability, and persistence were not measured on it",
+   "note": "Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm",
+   "where": ""
+  },
+  {
+   "product": "snowlands",
+   "component": "feedback",
+   "instance": "Inline confirm",
+   "outcome": "IC-4",
+   "result": "n/a",
+   "note": "Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm",
+   "where": ""
+  },
+  {
+   "product": "snowlands",
+   "component": "feedback",
+   "instance": "Inline confirm",
+   "outcome": "IC-5",
+   "result": "n/a",
+   "note": "Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm",
    "where": ""
   },
   {
@@ -1918,7 +1963,7 @@
    "instance": "Wishlist page (/)",
    "outcome": "IE-1",
    "result": "fail",
-   "note": "wishlist: 76 non-native clickables, 57 not in Tab order: tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between \"Sol Ring\" (react onClick); div#mantine-kz2voosxl-target \"Staples\" (react onClick)",
+   "note": "wishlist: 76 non-native clickables (38 div, 19 tr, 19 span[role=button]), 57 not in Tab order (38 div, 19 tr): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between \"Sol Ring\" (react onClick); div#mantine-uo7hva9iy-target \"Staples\" (react onClick)",
    "where": "pages/ShoppingPage.tsx, components/shopping/*"
   },
   {
@@ -1927,7 +1972,7 @@
    "instance": "Wishlist page (/)",
    "outcome": "IE-2",
    "result": "fail",
-   "note": "wishlist: 57/76 have no key handler: tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between \"Sol Ring\" (react onClick); div#mantine-kz2voosxl-target \"Staples\" (react onClick)",
+   "note": "wishlist: 57/76 have no key handler (38 div, 19 tr): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between \"Sol Ring\" (react onClick); div#mantine-uo7hva9iy-target \"Staples\" (react onClick)",
    "where": "pages/ShoppingPage.tsx, components/shopping/*"
   },
   {
@@ -1936,7 +1981,7 @@
    "instance": "Wishlist page (/)",
    "outcome": "IE-5",
    "result": "fail",
-   "note": "wishlist: 57/76 have no role: tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between \"Sol Ring\" (react onClick); div#mantine-kz2voosxl-target \"Staples\" (react onClick)",
+   "note": "wishlist: 57/76 have no role (38 div, 19 tr): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between \"Sol Ring\" (react onClick); div#mantine-uo7hva9iy-target \"Staples\" (react onClick)",
    "where": "pages/ShoppingPage.tsx, components/shopping/*"
   },
   {
@@ -1972,7 +2017,7 @@
    "instance": "title= tooltips (wishlist)",
    "outcome": "HT-2",
    "result": "fail",
-   "note": "204 native title= that add text on visible elements: button.icon-col-header title=\"Sort by starred\"; button.icon-col-header title=\"Sort by alerts\"; button.icon-col-header title=\"Sort by ordered\"",
+   "note": "204 visible elements carry native title= text they don't show (120 distinct titles, digits folded): \"Sort by starred\", \"Sort by alerts\", \"Sort by ordered\", \"Sort by owned count\", \"[CMM] · TTG · #h\"",
    "where": "shopping/column-headers.tsx:19,40; cells/star-cell.tsx:49; cells/alert-cell.tsx:79"
   },
   {
@@ -2035,7 +2080,7 @@
    "instance": "Row actions menu (Mantine Menu)",
    "outcome": "POP-5",
    "result": "pass",
-   "note": "Card actions: closed after Escape; focus on button#mantine-0e8bl3mco-target.mantine-focus-auto.mantine-active.row-action-idle \"Card actions\"",
+   "note": "Card actions: closed after Escape; focus on button#mantine-dj4h2nf23-target.mantine-focus-auto.mantine-active.row-action-idle \"Card actions\"",
    "where": "shopping/cells/card-name-cell.tsx:236"
   },
   {
@@ -2098,7 +2143,7 @@
    "instance": "Account menu (Mantine Menu)",
    "outcome": "POP-5",
    "result": "pass",
-   "note": "Account menu: closed after Escape; focus on button#mantine-fvfh9rpe6-target.mantine-focus-auto.m_87cf2631.mantine-UnstyledButton-root \"Account menu\"",
+   "note": "Account menu: closed after Escape; focus on button#mantine-nr8z9w75g-target.mantine-focus-auto.m_87cf2631.mantine-UnstyledButton-root \"Account menu\"",
    "where": "components/UserMenu.tsx:38"
   },
   {
@@ -2143,7 +2188,7 @@
    "instance": "Store filter (Mantine Popover)",
    "outcome": "POP-3",
    "result": "fail",
-   "note": "Store filter: opened by Enter/Space; focus on button#mantine-o86rq3jzw-target.mantine-focus-auto.mantine-active.m_77c9d27d \"All stores\"",
+   "note": "Store filter: opened by Enter/Space; focus on button#mantine-luu5r0o6x-target.mantine-focus-auto.mantine-active.m_77c9d27d \"All stores\"",
    "where": "shopping/filters/StoreFilterPopover.tsx:115"
   },
   {
@@ -2161,7 +2206,7 @@
    "instance": "Store filter (Mantine Popover)",
    "outcome": "POP-5",
    "result": "fail",
-   "note": "Store filter: still open after Escape; focus on button#mantine-o86rq3jzw-target.mantine-focus-auto.mantine-active.m_77c9d27d \"All stores\"",
+   "note": "Store filter: still open after Escape; focus on button#mantine-luu5r0o6x-target.mantine-focus-auto.mantine-active.m_77c9d27d \"All stores\"",
    "where": "shopping/filters/StoreFilterPopover.tsx:115"
   },
   {
@@ -2350,7 +2395,7 @@
    "instance": "Bargains page (/bargains)",
    "outcome": "IE-1",
    "result": "fail",
-   "note": "bargains: 22 non-native clickables, 22 not in Tab order: tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); span \"Fierce Guardianship\" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick)",
+   "note": "bargains: 22 non-native clickables (11 tr, 11 span), 22 not in Tab order (11 tr, 11 span): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); span \"Fierce Guardianship\" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick)",
    "where": "pages/BargainHunterPage.tsx"
   },
   {
@@ -2359,7 +2404,7 @@
    "instance": "Bargains page (/bargains)",
    "outcome": "IE-2",
    "result": "fail",
-   "note": "bargains: 22/22 have no key handler: tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); span \"Fierce Guardianship\" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick)",
+   "note": "bargains: 22/22 have no key handler (11 tr, 11 span): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); span \"Fierce Guardianship\" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick)",
    "where": "pages/BargainHunterPage.tsx"
   },
   {
@@ -2368,7 +2413,7 @@
    "instance": "Bargains page (/bargains)",
    "outcome": "IE-5",
    "result": "fail",
-   "note": "bargains: 22/22 have no role: tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); span \"Fierce Guardianship\" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick)",
+   "note": "bargains: 22/22 have no role (11 tr, 11 span): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); span \"Fierce Guardianship\" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick)",
    "where": "pages/BargainHunterPage.tsx"
   },
   {
@@ -2440,7 +2485,7 @@
    "instance": "KeyboardHelpModal (Mantine Modal)",
    "outcome": "DLG-7",
    "result": "pass",
-   "note": "Keyboard shortcuts: focus after Escape on body (opened from body)",
+   "note": "Keyboard shortcuts: focus after Escape on body (opened from body); opened by a shortcut with focus on <body>, so this pass says little",
    "where": "components/ui/KeyboardHelpModal.tsx:66-130"
   },
   {
@@ -2458,7 +2503,7 @@
    "instance": "CommandPalette result rows",
    "outcome": "IE-1",
    "result": "fail",
-   "note": "command palette: 19 non-native clickables, 19 not in Tab order: div \"Atraxa Superfriendscommander\" (react onClick); div \"Urza cEDHcommander\" (react onClick); div \"Kogla and Yidaro: Two Dinosaur\" (react onClick)",
+   "note": "command palette: 19 non-native clickables (19 div), 19 not in Tab order (19 div): div \"Atraxa Superfriendscommander\" (react onClick); div \"Urza cEDHcommander\" (react onClick); div \"Kogla and Yidaro: Two Dinosaur\" (react onClick)",
    "where": "components/CommandPalette.tsx:332-357"
   },
   {
@@ -2467,7 +2512,7 @@
    "instance": "CommandPalette result rows",
    "outcome": "IE-2",
    "result": "fail",
-   "note": "command palette: 19/19 have no key handler: div \"Atraxa Superfriendscommander\" (react onClick); div \"Urza cEDHcommander\" (react onClick); div \"Kogla and Yidaro: Two Dinosaur\" (react onClick)",
+   "note": "command palette: 19/19 have no key handler (19 div): div \"Atraxa Superfriendscommander\" (react onClick); div \"Urza cEDHcommander\" (react onClick); div \"Kogla and Yidaro: Two Dinosaur\" (react onClick)",
    "where": "components/CommandPalette.tsx:332-357"
   },
   {
@@ -2476,7 +2521,7 @@
    "instance": "CommandPalette result rows",
    "outcome": "IE-5",
    "result": "fail",
-   "note": "command palette: 19/19 have no role: div \"Atraxa Superfriendscommander\" (react onClick); div \"Urza cEDHcommander\" (react onClick); div \"Kogla and Yidaro: Two Dinosaur\" (react onClick)",
+   "note": "command palette: 19/19 have no role (19 div): div \"Atraxa Superfriendscommander\" (react onClick); div \"Urza cEDHcommander\" (react onClick); div \"Kogla and Yidaro: Two Dinosaur\" (react onClick)",
    "where": "components/CommandPalette.tsx:332-357"
   },
   {
@@ -2503,7 +2548,7 @@
    "instance": "CommandPalette (Mantine Modal)",
    "outcome": "DLG-3",
    "result": "pass",
-   "note": "Command palette: focus after open on input#mantine-6q78jwnbk.m_8fb7ebe7.mantine-Input-input.mantine-TextInput-input",
+   "note": "Command palette: focus after open on input#mantine-j9shgeaw4.m_8fb7ebe7.mantine-Input-input.mantine-TextInput-input",
    "where": "components/CommandPalette.tsx:191"
   },
   {
@@ -2548,7 +2593,7 @@
    "instance": "CommandPalette (Mantine Modal)",
    "outcome": "DLG-7",
    "result": "pass",
-   "note": "Command palette: focus after Escape on body (opened from body)",
+   "note": "Command palette: focus after Escape on body (opened from body); opened by a shortcut with focus on <body>, so this pass says little",
    "where": "components/CommandPalette.tsx:191"
   },
   {
@@ -2566,7 +2611,7 @@
    "instance": "League page (/league)",
    "outcome": "IE-1",
    "result": "fail",
-   "note": "league: 43 non-native clickables, 38 not in Tab order: div._playerAvatar_bqg2p_37._seatLoser_bqg2p_70 \"R\" (react onClick); div._playerAvatar_bqg2p_37._seatLoser_bqg2p_70 \"M\" (react onClick); div._playerAvatar_bqg2p_37._seatWinner_bqg2p_62 \"B\" (react onClick)",
+   "note": "league: 43 non-native clickables (30 div, 5 div[role=button], 4 span, 4 img), 38 not in Tab order (30 div, 4 span, 4 img): div._playerAvatar_bqg2p_37._seatLoser_bqg2p_70 \"R\" (react onClick); div._playerAvatar_bqg2p_37._seatLoser_bqg2p_70 \"M\" (react onClick); div._playerAvatar_bqg2p_37._seatWinner_bqg2p_62 \"B\" (react onClick)",
    "where": "pages/LeaguePage.tsx:147 (StandingRow), :180 (Back)"
   },
   {
@@ -2575,7 +2620,7 @@
    "instance": "League page (/league)",
    "outcome": "IE-2",
    "result": "fail",
-   "note": "league: 9/43 have no key handler: span (react onClick); span (react onClick); span (react onClick)",
+   "note": "league: 9/43 have no key handler (5 div, 4 span): span (react onClick); span (react onClick); span (react onClick)",
    "where": "pages/LeaguePage.tsx:147 (StandingRow), :180 (Back)"
   },
   {
@@ -2584,8 +2629,44 @@
    "instance": "League page (/league)",
    "outcome": "IE-5",
    "result": "fail",
-   "note": "league: 38/43 have no role: div._playerAvatar_bqg2p_37._seatLoser_bqg2p_70 \"R\" (react onClick); div._playerAvatar_bqg2p_37._seatLoser_bqg2p_70 \"M\" (react onClick); div._playerAvatar_bqg2p_37._seatWinner_bqg2p_62 \"B\" (react onClick)",
+   "note": "league: 38/43 have no role (30 div, 4 span, 4 img): div._playerAvatar_bqg2p_37._seatLoser_bqg2p_70 \"R\" (react onClick); div._playerAvatar_bqg2p_37._seatLoser_bqg2p_70 \"M\" (react onClick); div._playerAvatar_bqg2p_37._seatWinner_bqg2p_62 \"B\" (react onClick)",
    "where": "pages/LeaguePage.tsx:147 (StandingRow), :180 (Back)"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Toast over CardInfoPopup (zIndex 1000)",
+   "outcome": "TL-1",
+   "result": "fail",
+   "note": "toast on top false; topmost at its centre: div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root (fired via the app's @mantine/notifications instance)",
+   "where": "common/CardInfoPopup.tsx:238 (zIndex 1000) vs Notifications z 400"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Toast fired while the shortcuts modal opens",
+   "outcome": "TL-5",
+   "result": "pass",
+   "note": "on top true; a click on the toast kept the modal (no action on this toast)",
+   "where": "KeyboardHelpModal.tsx; App.tsx:88"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Select \"Condition\" in PreferencesModal",
+   "outcome": "TL-4",
+   "result": "pass",
+   "note": "6 options, portalled outside the modal; last option topmost true; chose \"Damaged (D)\" → value \"Damaged (D)\"; modal stayed open",
+   "where": "components/PreferencesModal.tsx:360"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "Select \"Condition\" in PreferencesModal",
+   "outcome": "TL-7",
+   "result": "pass",
+   "note": "dropdown open true; Escape 1: dropdown closed, modal open; Escape 2: modal closed",
+   "where": "components/PreferencesModal.tsx:360"
   },
   {
    "product": "snowlands",
@@ -2629,7 +2710,7 @@
    "instance": "Mantine Notifications (Undo toast)",
    "outcome": "FB-3",
    "result": "fail",
-   "note": "Undo is a named button: button.mantine-focus-auto.mantine-active.m_77c9d27d \"Undo\"; reached by keyboard (Shift+Tab from the page): false",
+   "note": "Undo is a named button: button.mantine-focus-auto.mantine-active.m_77c9d27d \"Undo\" (tabIndex 0, not hidden); Tab from the top of the page didn't reach it in 400 presses before the toast's 5 s ran out",
    "where": "hooks/useWishlistApi.ts:138-238"
   },
   {
@@ -2680,46 +2761,10 @@
   {
    "product": "snowlands",
    "component": "overlay",
-   "instance": "Toast over CardInfoPopup (zIndex 1000)",
-   "outcome": "TL-1",
-   "result": "fail",
-   "note": "toast on top false; topmost at its centre: div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root (fired via the app's @mantine/notifications instance)",
-   "where": "common/CardInfoPopup.tsx:238 (zIndex 1000) vs Notifications z 400"
-  },
-  {
-   "product": "snowlands",
-   "component": "overlay",
-   "instance": "Toast fired while the shortcuts modal opens",
-   "outcome": "TL-5",
-   "result": "pass",
-   "note": "on top true; a click on the toast kept the modal (no action on this toast)",
-   "where": "KeyboardHelpModal.tsx; App.tsx:88"
-  },
-  {
-   "product": "snowlands",
-   "component": "overlay",
-   "instance": "Select \"Condition\" in PreferencesModal",
-   "outcome": "TL-4",
-   "result": "pass",
-   "note": "6 options, portalled outside the modal; last option topmost true; chose \"Damaged (D)\" → value \"Damaged (D)\"; modal stayed open",
-   "where": "components/PreferencesModal.tsx:360"
-  },
-  {
-   "product": "snowlands",
-   "component": "overlay",
-   "instance": "Select \"Condition\" in PreferencesModal",
-   "outcome": "TL-7",
-   "result": "pass",
-   "note": "dropdown open true; Escape 1: dropdown closed, modal open; Escape 2: modal closed",
-   "where": "components/PreferencesModal.tsx:360"
-  },
-  {
-   "product": "snowlands",
-   "component": "overlay",
    "instance": "Gate B fixture, arm \"body\" (default portal to <body>)",
    "outcome": "TL-4",
    "result": "fail",
-   "note": "selectPointer: 0/6 options topmost at their centre; dropdown outside the dialog; 13px from its input, dx 5; clicked \"Any condition\" → \"\"; dialog open | menuPointer: menu did not open",
+   "note": "selectPointer: 0/6 options topmost at their centre; dropdown outside the dialog; 13px from its input, dx 5; clicked \"Any condition\" → \"\"; dialog open | menuPointer: 0/3 items topmost; menu outside the dialog, 8px from its trigger; clicked \"Choose printing\" → handler ran false; dialog open",
    "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
   },
   {
@@ -2728,7 +2773,7 @@
    "instance": "Gate B fixture, arm \"body\" (default portal to <body>)",
    "outcome": "TL-7",
    "result": "fail",
-   "note": "selectEscape: dropdown open true; one Escape → dropdown closed, dialog closed | menuKeyboard: Enter opened true, focus in menu false, ArrowDown → button#mantine-ont8byjom-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"; Escape → menu open, dialog closed, focus on body",
+   "note": "selectEscape: dropdown open true; one Escape → dropdown closed, dialog closed | menuKeyboard: Enter opened true, focus in menu false, ArrowDown → button#mantine-m5met0kfb-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"; Escape → menu open, dialog closed, focus on body",
    "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
   },
   {
@@ -2737,7 +2782,7 @@
    "instance": "Gate B fixture, arm \"body\" (default portal to <body>)",
    "outcome": "POP-3",
    "result": "fail",
-   "note": "menuOpen: Enter opened true, focus in menu false, ArrowDown → button#mantine-ont8byjom-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"",
+   "note": "menuOpen: Enter opened true, focus in menu false, ArrowDown → button#mantine-m5met0kfb-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"",
    "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
   },
   {
@@ -2746,7 +2791,7 @@
    "instance": "Gate B fixture, arm \"body\" (default portal to <body>)",
    "outcome": "POP-5",
    "result": "fail",
-   "note": "menuKeyboard: Enter opened true, focus in menu false, ArrowDown → button#mantine-ont8byjom-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"; Escape → menu open, dialog closed, focus on body",
+   "note": "menuKeyboard: Enter opened true, focus in menu false, ArrowDown → button#mantine-m5met0kfb-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"; Escape → menu open, dialog closed, focus on body",
    "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
   },
   {
@@ -2773,7 +2818,7 @@
    "instance": "Gate B fixture, arm \"target\" (portalProps.target = dialog, UA dialog style)",
    "outcome": "TL-4",
    "result": "fail",
-   "note": "selectPointer: 5/6 options topmost at their centre; dropdown inside the dialog, clipped: the dialog (UA overflow:auto) scrolls to hold it; 13px from its input, dx 5; clicked \"Any condition\" → \"Any condition\"; dialog open | menuPointer: menu did not open",
+   "note": "selectPointer: 5/6 options topmost at their centre; dropdown inside the dialog, clipped: the dialog (UA overflow:auto) scrolls to hold it; 13px from its input, dx 5; clicked \"Any condition\" → \"Any condition\"; dialog open | menuPointer: 3/3 items topmost; menu inside the dialog, 8px from its trigger; clicked \"Choose printing\" → handler ran true; dialog open",
    "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
   },
   {
@@ -2818,7 +2863,7 @@
    "instance": "Gate B fixture, arm \"target\" (portalProps.target = dialog, UA dialog style)",
    "outcome": "DLG-4",
    "result": "pass",
-   "note": "tab: Tab stayed inside the dialog | selectKeyboard: ArrowDown, ArrowDown, Enter → \"Near Mint\"; dialog open | actions that failed: TimeoutError: locator.click: Timeout 2000ms exceeded. / TimeoutError: locator.click: Timeout 2000ms exceeded.",
+   "note": "tab: Tab stayed inside the dialog | selectKeyboard: ArrowDown, ArrowDown, Enter → \"Near Mint\"; dialog open",
    "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
   },
   {
@@ -2890,7 +2935,7 @@
    "instance": "Gate B fixture, arm \"target+visible+guard\" (as before, plus an Escape guard on the dialog)",
    "outcome": "TL-7",
    "result": "pass",
-   "note": "selectEscape: dropdown open true; one Escape → dropdown closed, dialog open; second Escape → dialog closed | menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"; Escape → menu closed, dialog open, focus on button#mantine-updxzmhso-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"",
+   "note": "selectEscape: dropdown open true; one Escape → dropdown closed, dialog open; second Escape → dialog closed | menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"; Escape → menu closed, dialog open, focus on button#mantine-bx7nsqrxo-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\" | two guarded Escapes, no user activation between: open true → Escape → dropdown closed, dialog open; open true → Escape → dropdown closed, dialog open",
    "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
   },
   {
@@ -2908,7 +2953,7 @@
    "instance": "Gate B fixture, arm \"target+visible+guard\" (as before, plus an Escape guard on the dialog)",
    "outcome": "POP-5",
    "result": "pass",
-   "note": "menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"; Escape → menu closed, dialog open, focus on button#mantine-updxzmhso-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"",
+   "note": "menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"; Escape → menu closed, dialog open, focus on button#mantine-bx7nsqrxo-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"",
    "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
   },
   {
@@ -2930,48 +2975,39 @@
    "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
   },
   {
-   "product": "snowlands",
-   "component": "feedback",
-   "instance": "Inline confirm",
-   "outcome": "IC-1",
+   "product": "bookshelf",
+   "component": "hover",
+   "instance": "Hover reveals (CSS)",
+   "outcome": "HT-3",
    "result": "n/a",
-   "note": "Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm",
+   "note": "Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe",
    "where": ""
   },
   {
-   "product": "snowlands",
-   "component": "feedback",
-   "instance": "Inline confirm",
-   "outcome": "IC-2",
+   "product": "bookshelf",
+   "component": "hover",
+   "instance": "Hover reveals (CSS)",
+   "outcome": "HT-4",
    "result": "n/a",
-   "note": "Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm",
+   "note": "Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe",
    "where": ""
   },
   {
-   "product": "snowlands",
-   "component": "feedback",
-   "instance": "Inline confirm",
-   "outcome": "IC-3",
+   "product": "bookshelf",
+   "component": "hover",
+   "instance": "Hover reveals (CSS)",
+   "outcome": "HT-5",
    "result": "n/a",
-   "note": "Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm",
+   "note": "Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe",
    "where": ""
   },
   {
-   "product": "snowlands",
-   "component": "feedback",
-   "instance": "Inline confirm",
-   "outcome": "IC-4",
+   "product": "bookshelf",
+   "component": "hover",
+   "instance": "Hover reveals (CSS)",
+   "outcome": "HT-6",
    "result": "n/a",
-   "note": "Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm",
-   "where": ""
-  },
-  {
-   "product": "snowlands",
-   "component": "feedback",
-   "instance": "Inline confirm",
-   "outcome": "IC-5",
-   "result": "n/a",
-   "note": "Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm",
+   "note": "Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe",
    "where": ""
   },
   {
@@ -3034,7 +3070,7 @@
    "instance": "title= tooltips (library)",
    "outcome": "HT-2",
    "result": "fail",
-   "note": "5 native title= on visible elements: button.block.text-left.text-sm \"Middlemarch: A Study of Provin\" title=\"Open Middlemarch: A Study of Provincial \"; button.block.text-left.text-sm \"Anna Karenina\" title=\"Open Anna Karenina\"; button.block.text-left.text-sm \"The Woman in White\" title=\"Open The Woman in White\"",
+   "note": "5 visible elements carry native title= text they don't show (5 distinct titles, digits folded): \"Open Middlemarch: A Study of Provincial \", \"Open Anna Karenina\", \"Open The Woman in White\", \"Open Twenty Thousand Leagues Under the S\", \"Open Kim\"",
    "where": "StatusDot.svelte:23,33; CurrentlyReading.svelte:141,160,167"
   },
   {
@@ -3169,7 +3205,7 @@
    "instance": "title= tooltips (book dialog)",
    "outcome": "HT-2",
    "result": "pass",
-   "note": "0 native title= in the open dialog",
+   "note": "0 visible elements carry native title= text they don't show (0 distinct titles, digits folded)",
    "where": "BookDetailModal.svelte:310,329"
   },
   {
@@ -3646,7 +3682,7 @@
    "instance": "Wishlist page (/wishlist)",
    "outcome": "IE-1",
    "result": "pass",
-   "note": "wishlist: 6 non-native clickables, 0 not in Tab order",
+   "note": "wishlist: 6 non-native clickables (6 div[role=button]), 0 not in Tab order",
    "where": "pages/Wishlist.svelte:39-57 (/api/wishlist routed: the stub answers {})"
   },
   {
@@ -3794,42 +3830,6 @@
    "where": "ui/ConfirmButton.svelte; components/BulkActionBar.svelte:157"
   },
   {
-   "product": "bookshelf",
-   "component": "hover",
-   "instance": "Hover reveals (CSS)",
-   "outcome": "HT-3",
-   "result": "n/a",
-   "note": "Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe",
-   "where": ""
-  },
-  {
-   "product": "bookshelf",
-   "component": "hover",
-   "instance": "Hover reveals (CSS)",
-   "outcome": "HT-4",
-   "result": "n/a",
-   "note": "Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe",
-   "where": ""
-  },
-  {
-   "product": "bookshelf",
-   "component": "hover",
-   "instance": "Hover reveals (CSS)",
-   "outcome": "HT-5",
-   "result": "n/a",
-   "note": "Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe",
-   "where": ""
-  },
-  {
-   "product": "bookshelf",
-   "component": "hover",
-   "instance": "Hover reveals (CSS)",
-   "outcome": "HT-6",
-   "result": "n/a",
-   "note": "Bookshelf has no tooltip component: its hover content is title= (HT-2) and CSS reveals of controls that stay while hovered; nothing to dismiss, hover onto, or describe",
-   "where": ""
-  },
-  {
    "product": "crittable",
    "component": "interactive",
    "instance": "Tool on the docs page (panel, pins, launcher)",
@@ -3889,7 +3889,7 @@
    "instance": "title= in the tool",
    "outcome": "HT-2",
    "result": "pass",
-   "note": "0 native title= that add text",
+   "note": "0 visible elements carry native title= text they don't show (0 distinct titles, digits folded)",
    "where": "pinwall.js:2913 (row status), :2764"
   },
   {
@@ -4438,7 +4438,7 @@
    "instance": "Undo toast inside a host modal <dialog>",
    "outcome": "TL-6",
    "result": "fail",
-   "note": "focus on Undo before the host closed its dialog true; host moved back to <body> true; focus then on body (a closing modal <dialog> restores focus to what had it before showModal, which wins over the move)",
+   "note": "focus on Undo before the host closed its dialog true; host moved back to <body> true; focus then on body (likely the closing <dialog>'s own focus restore: focus was on <body> before showModal)",
    "where": "pinwall.js:1100-1126 (moveBefore)"
   },
   {

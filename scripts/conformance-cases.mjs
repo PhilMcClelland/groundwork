@@ -1,6 +1,6 @@
 // Per-product cases for scripts/conformance.mjs: which real surfaces to open, and how. Each case records results
 // against the contract ids with the source location of the instance (bench worktree paths, which match main).
-import { scanClickables, summarizeClickables, tabWalk, summarizeTabWalk, titleTooltips, testDialog, testMenu, inspectToast, markLiveRegions, openBy, openByKey } from '../lib/conform.mjs';
+import { scanClickables, summarizeClickables, tabWalk, summarizeTabWalk, titleTooltips, titleNote, testDialog, testMenu, inspectToast, markLiveRegions, openBy, openByKey } from '../lib/conform.mjs';
 
 const NA = (ids, note) => Object.fromEntries(ids.map(id => [id, ['n/a', note]]));
 const DLG = ['DLG-1', 'DLG-2', 'DLG-3', 'DLG-4', 'DLG-5', 'DLG-6', 'DLG-7', 'DLG-8', 'DLG-9'];
@@ -35,7 +35,7 @@ const bookshelf = {
     const stops = await tabWalk(page, cdp, { max: 45 });
     t.record('interactive', 'Library page (/)', summarizeTabWalk(stops, 'library'), 'pages/Library.svelte');
     const titles = await titleTooltips(page);
-    t.record('hover', 'title= tooltips (library)', { 'HT-2': [titles.length ? 'fail' : 'pass', `${titles.length} native title= on visible elements${titles.length ? ': ' + titles.slice(0, 3).join('; ') : ''}`] }, 'StatusDot.svelte:23,33; CurrentlyReading.svelte:141,160,167');
+    t.record('hover', 'title= tooltips (library)', { 'HT-2': [titles.length ? 'fail' : 'pass', titleNote(titles, 'visible elements')] }, 'StatusDot.svelte:23,33; CurrentlyReading.svelte:141,160,167');
   },
 
   async 'book card action slip (hover reveal)'(t) {
@@ -68,7 +68,7 @@ const bookshelf = {
     t.record('interactive', 'Book dialog controls', summarizeTabWalk(stops, 'book dialog'), 'components/BookDetailModal.svelte');
     if (!(await dialogOpen(page, '[role=dialog][data-dialog-content]'))) { await trig.click(); await page.waitForTimeout(800); }
     const titles = await titleTooltips(page, '[role=dialog][data-dialog-content]');
-    t.record('hover', 'title= tooltips (book dialog)', { 'HT-2': [titles.length ? 'fail' : 'pass', `${titles.length} native title= in the open dialog${titles.length ? ': ' + titles.slice(0, 3).join('; ') : ''}`] }, 'BookDetailModal.svelte:310,329');
+    t.record('hover', 'title= tooltips (book dialog)', { 'HT-2': [titles.length ? 'fail' : 'pass', titleNote(titles, 'visible elements')] }, 'BookDetailModal.svelte:310,329');
   },
 
   async 'admin menu in the book dialog (+ TL-4, TL-7, inline confirm)'(t) {
@@ -290,7 +290,7 @@ const snowlands = {
     t.record('interactive', 'Wishlist page (/)', summarizeClickables(await scanClickables(page, cdp), 'wishlist'), 'pages/ShoppingPage.tsx, components/shopping/*');
     t.record('interactive', 'Wishlist page (/)', summarizeTabWalk(await tabWalk(page, cdp, { max: 45 }), 'wishlist'), 'components/Layout.tsx, shopping/*');
     const titles = await titleTooltips(page);
-    t.record('hover', 'title= tooltips (wishlist)', { 'HT-2': [titles.length ? 'fail' : 'pass', `${titles.length} native title= that add text on visible elements${titles.length ? ': ' + titles.slice(0, 3).join('; ') : ''}`] }, 'shopping/column-headers.tsx:19,40; cells/star-cell.tsx:49; cells/alert-cell.tsx:79');
+    t.record('hover', 'title= tooltips (wishlist)', { 'HT-2': [titles.length ? 'fail' : 'pass', titleNote(titles, 'visible elements')] }, 'shopping/column-headers.tsx:19,40; cells/star-cell.tsx:49; cells/alert-cell.tsx:79');
   },
 
   async 'row actions: hover-revealed control and menu'(t) {
@@ -471,15 +471,18 @@ const snowlands = {
     await page.keyboard.press('Delete'); await page.waitForTimeout(500);
     const t3 = await inspectToast(page, cdp, { textRe: /^Removed\b/ });
     const focusAfter = await page.evaluate(() => window.__gw.desc(window.__gw.deepActive()));
-    let reach = false; await page.evaluate(() => document.activeElement?.blur());
-    for (let k = 0; k < 6 && !reach; k++) { await page.keyboard.press('Shift+Tab'); reach = await page.evaluate(() => /Undo/.test(window.__gw.deepActive()?.textContent || '')); }
+    const tabbable = await page.evaluate(() => { const g = window.__gw; const b = g.all().filter(e => e.tagName === 'BUTTON' && /Undo/.test(e.textContent) && g.visible(e)).pop(); if (!b) return 'no Undo button'; let hidden = false; for (let n = b; n; n = g.up(n)) if (n.inert || (n.getAttribute && n.getAttribute('aria-hidden') === 'true')) hidden = true; return `tabIndex ${b.tabIndex}, ${hidden ? 'inside inert/aria-hidden' : 'not hidden'}`; });
+    // Tab forward from the top of the page, as fast as keys go, while the 5 s toast is up
+    let reach = false, presses = 0; const t0 = Date.now(); await page.evaluate(() => { document.activeElement?.blur(); scrollTo(0, 0); });
+    while (!reach && presses < 400 && Date.now() - t0 < 4500) { await page.keyboard.press('Tab'); presses++; reach = await page.evaluate(() => /Undo/.test(window.__gw.deepActive()?.textContent || '')); }
+    const secs = ((Date.now() - t0) / 1000).toFixed(1);
     const toastBox = await page.locator('.mantine-Notification-root').last().boundingBox();
     if (toastBox) await page.mouse.move(toastBox.x + 10, toastBox.y + 10);
     await page.waitForTimeout(6500);
     const lasted = !!(await inspectToast(page, cdp, { textRe: /^Removed\b/ }));
     const close = await page.evaluate(() => !!document.querySelector('.mantine-Notification-root .mantine-Notification-closeButton'));
     t.record('feedback', 'Mantine Notifications (Undo toast)', {
-      'FB-3': [t3 && t3.buttons.some(b => /Undo/.test(b)) && reach ? 'pass' : 'fail', `Undo is a named button: ${t3 ? t3.buttons.join(', ') : 'no toast'}; reached by keyboard (Shift+Tab from the page): ${reach}`],
+      'FB-3': [t3 && t3.buttons.some(b => /Undo/.test(b)) && reach ? 'pass' : 'fail', `Undo is a named button: ${t3 ? t3.buttons.join(', ') : 'no toast'} (${tabbable}); Tab from the top of the page ${reach ? `reached it after ${presses} presses (${secs} s at machine speed)` : `didn't reach it in ${presses} presses before the toast's 5 s ran out`}`],
       'FB-4': [focusBefore === focusAfter || /body/.test(focusAfter) && /body/.test(focusBefore) ? 'pass' : 'fail', `focus before ${focusBefore}, after ${focusAfter}`],
       'FB-5': [lasted ? 'pass' : 'fail', `autoClose 5000; with the pointer on it for 6.5 s it ${lasted ? 'stayed' : 'went'}${lasted ? '' : ' (useWishlistApi.ts:190 runs its own 5 s timer that hides the toast and commits, so hover cannot pause it)'}`],
       'FB-6': [close ? 'pass' : 'fail', close ? 'close control present' : 'withCloseButton: false; no close control, and Escape doesn\'t reach it'],
@@ -584,6 +587,7 @@ async function gateBArm(page, cdp, arm) {
     const br = box.getBoundingClientRect(), tr = trig.getBoundingClientRect();
     return { n: opts.length, hit: res.filter(Boolean).length, inDialog: d.contains(box), gap: Math.round(Math.min(Math.abs(br.top - tr.bottom), Math.abs(tr.top - br.bottom))), dx: Math.round(br.left - tr.left), firstText: opts[0]?.textContent.trim(), lastText: opts[opts.length - 1]?.textContent.trim(), dialogScroll: d.contains(box) && getComputedStyle(d).overflowY !== 'visible' && d.scrollHeight > d.clientHeight + 2 };
   }, role);
+  const remount = () => page.evaluate(GATEB_MOUNT, [urls, arm]);
   const R = {}; const errs = []; const noteErr = e => errs.push(String(e).split('\n')[0].slice(0, 90));
   // Select by pointer
   await page.locator('#gw-select').click({ timeout: 2000 }).catch(noteErr); await page.waitForTimeout(400);
@@ -607,12 +611,23 @@ async function gateBArm(page, cdp, arm) {
   R.selectEscape = { ok: s3a.listbox && !s3.listbox && s3.dlg && !s3b.dlg, note: `dropdown open ${s3a.listbox}; one Escape → dropdown ${s3.listbox ? 'open' : 'closed'}, dialog ${s3.dlg ? 'open' : 'closed'}${s3.dlg ? `; second Escape → dialog ${s3b.dlg ? 'open' : 'closed'}` : ''}` };
   if (!s3b.dlg) await page.evaluate(() => document.getElementById('gw-gateb').showModal());
   // outside click inside the dialog
+  await remount();
   await page.locator('#gw-select').click({ timeout: 2000 }).catch(noteErr); await page.waitForTimeout(300);
   await page.locator('#gw-first').click({ timeout: 2000 }).catch(() => {}); await page.waitForTimeout(300);
   const s4 = await st();
   R.selectOutside = { ok: !s4.listbox && s4.dlg, note: `click elsewhere in the dialog → dropdown ${s4.listbox ? 'open' : 'closed'}, dialog ${s4.dlg ? 'open' : 'closed'}` };
   if (!s4.dlg) await page.evaluate(() => document.getElementById('gw-gateb').showModal());
+  // each menu sub-check starts from a fresh fixture, so a dropdown left open or a scrolled dialog can't cascade
+  if (arm === 'target+visible+guard') {
+    // two guarded Escapes with no user activation between: the dropdown is opened by a script click each time
+    const seq = [];
+    // programmatic focus() and click() are not user activation; the dropdown needs focus on its input to hear Escape
+    await remount();
+    for (let k = 0; k < 2; k++) { await page.evaluate(() => { const i = document.getElementById('gw-select'); i.focus(); if (!document.querySelector('#gw-gateb [role=listbox]')?.checkVisibility()) i.click(); }); await page.waitForTimeout(300); const o = await st(); await page.keyboard.press('Escape'); await page.waitForTimeout(300); const a = await st(); seq.push(`open ${o.listbox} → Escape → dropdown ${a.listbox ? 'open' : 'closed'}, dialog ${a.dlg ? 'open' : 'closed'}`); if (!a.dlg) break; }
+    R.guardTwice = { ok: seq.length === 2 && seq.every(x => /dialog open$/.test(x)), note: seq.join('; ') };
+  }
   // Menu: keyboard open, arrows, item hit, Escape returns focus, Tab stays in the dialog
+  await remount();
   await page.locator('[data-gw=menu-trigger]').focus({ timeout: 2000 }).catch(noteErr); await page.keyboard.press('Enter'); await page.waitForTimeout(400);
   const m0 = await st(); const gm = await geom('menu');
   const inMenu = await page.evaluate(() => !!window.__gw.deepActive()?.closest('[role=menu]'));
@@ -622,14 +637,14 @@ async function gateBArm(page, cdp, arm) {
   const m1 = await st();
   R.menuOpen = { ok: m0.menu && inMenu, note: `Enter opened ${m0.menu}, focus in menu ${inMenu}, ArrowDown → ${moved}` };
   R.menuKeyboard = { ok: m0.menu && inMenu && m1.dlg && !m1.menu && /Card actions/.test(m1.a), note: `Enter opened ${m0.menu}, focus in menu ${inMenu}, ArrowDown → ${moved}; Escape → menu ${m1.menu ? 'open' : 'closed'}, dialog ${m1.dlg ? 'open' : 'closed'}, focus on ${m1.a}` };
-  if (!m1.dlg) await page.evaluate(() => document.getElementById('gw-gateb').showModal());
+  await remount();
   await page.locator('[data-gw=menu-trigger]').click({ timeout: 2000 }).catch(noteErr); await page.waitForTimeout(400);
   const gm2 = await geom('menu');
   await page.locator('[role=menuitem]', { hasText: 'Choose printing' }).click({ timeout: 2000 }).catch(() => {}); await page.waitForTimeout(300);
   const m2 = await st();
   R.menuPointer = { ok: !!gm2 && gm2.hit === gm2.n && m2.item === 2 && m2.dlg, note: gm2 ? `${gm2.hit}/${gm2.n} items topmost; menu ${gm2.inDialog ? 'inside' : 'outside'} the dialog, ${gm2.gap}px from its trigger; clicked "Choose printing" → handler ran ${m2.item === 2}; dialog ${m2.dlg ? 'open' : 'closed'}` : 'menu did not open' };
   // Tab containment with the menu open
-  if (!m2.dlg) await page.evaluate(() => document.getElementById('gw-gateb').showModal());
+  await remount();
   await page.locator('[data-gw=menu-trigger]').click({ timeout: 2000 }).catch(noteErr); await page.waitForTimeout(300);
   let out = null; for (let k = 0; k < 8 && !out; k++) { await page.keyboard.press('Tab'); out = await page.evaluate(() => { const a = window.__gw.deepActive(); return a && !document.getElementById('gw-gateb').contains(a) && a !== document.body ? window.__gw.desc(a) : null; }); }
   R.tab = { ok: !out, note: out ? `Tab left the dialog to ${out}` : 'Tab stayed inside the dialog' };
@@ -653,7 +668,7 @@ snowlands['Gate B: Mantine Portal target inside a native modal dialog'] = async 
     const inst = `Gate B fixture, arm "${arm}" (${{ body: 'default portal to <body>', target: 'portalProps.target = dialog, UA dialog style', 'target+visible': 'target = dialog, dialog overflow:visible', 'target+visible+guard': 'as before, plus an Escape guard on the dialog' }[arm]})`;
     t.record('overlay', inst, {
       'TL-4': [rf(arm, ['selectPointer', 'menuPointer']) ? 'pass' : 'fail', note(arm, ['selectPointer', 'menuPointer'])],
-      'TL-7': [rf(arm, ['selectEscape', 'menuKeyboard']) ? 'pass' : 'fail', note(arm, ['selectEscape', 'menuKeyboard'])],
+      'TL-7': [rf(arm, ['selectEscape', 'menuKeyboard']) && (!out[arm].guardTwice || out[arm].guardTwice.ok) ? 'pass' : 'fail', note(arm, ['selectEscape', 'menuKeyboard']) + (out[arm].guardTwice ? ` | two guarded Escapes, no user activation between: ${out[arm].guardTwice.note}` : '')],
       'POP-3': [out[arm].menuOpen.ok ? 'pass' : 'fail', note(arm, ['menuOpen'])],
       'POP-5': [out[arm].menuKeyboard.ok ? 'pass' : 'fail', note(arm, ['menuKeyboard'])],
       'POP-6': [out[arm].selectOutside.ok ? 'pass' : 'fail', note(arm, ['selectOutside'])],
@@ -674,7 +689,7 @@ const portfolio = {
     t.record('interactive', 'Landing (/index.html)', summarizeClickables(await scanClickables(page, cdp, { vanilla: true }), 'landing'), 'index.html; site.js; lightbox.js; sign/*');
     t.record('interactive', 'Landing (/index.html)', summarizeTabWalk(await tabWalk(page, cdp, { max: 45, start: fromTop(page) }), 'landing'), 'index.html; site.css:95 (focus ring)');
     const titles = await titleTooltips(page);
-    t.record('hover', 'title= tooltips (landing)', { 'HT-2': [titles.length ? 'fail' : 'pass', `${titles.length} native title= that add text${titles.length ? ': ' + titles.slice(0, 3).join('; ') : ''}`] }, 'index.html:209,239-241 (a.cite); site.js:194 (.mail-a)');
+    t.record('hover', 'title= tooltips (landing)', { 'HT-2': [titles.length ? 'fail' : 'pass', titleNote(titles, 'visible elements')] }, 'index.html:209,239-241 (a.cite); site.js:194 (.mail-a)');
   },
 
   async 'case page (Flow): interactive elements'(t) {
@@ -683,7 +698,7 @@ const portfolio = {
     t.record('interactive', 'Case page (/flow.html)', summarizeClickables(await scanClickables(page, cdp, { vanilla: true }), 'flow'), 'flow.html; lightbox.js:188-200');
     t.record('interactive', 'Case page (/flow.html)', summarizeTabWalk(await tabWalk(page, cdp, { max: 45, start: fromTop(page) }), 'flow'), 'flow.html; site.css');
     const titles = await titleTooltips(page);
-    t.record('hover', 'title= tooltips (Flow)', { 'HT-2': [titles.length ? 'fail' : 'pass', `${titles.length} native title= that add text${titles.length ? ': ' + titles.slice(0, 3).join('; ') : ''}`] }, 'flow.html:73,218,226,239 (a.cite)');
+    t.record('hover', 'title= tooltips (Flow)', { 'HT-2': [titles.length ? 'fail' : 'pass', titleNote(titles, 'visible elements')] }, 'flow.html:73,218,226,239 (a.cite)');
   },
 
   async 'lightbox (Flow)'(t) {
@@ -712,7 +727,27 @@ const portfolio = {
     const any = (await target.count()) ? target : page.locator('a[data-say], [data-say]').first();
     const box = await any.boundingBox().catch(() => null);
     let hover = '';
-    if (box) { await page.mouse.move(box.x + 5, box.y + 5); await page.waitForTimeout(100); for (let k = 0; k < 6; k++) { await page.mouse.move(box.x + 8 + k * 2, box.y + 6 + k); await page.waitForTimeout(80); } await page.waitForTimeout(900); hover = await said(); }
+    // the bubble: a canvas phil-look.js shows while a line is up; mark the canvases already visible
+    await page.evaluate(() => document.querySelectorAll('canvas').forEach(c => { if (c.checkVisibility({ opacityProperty: true })) c.dataset.gwOld = '1'; }));
+    const bubble = () => page.evaluate(() => { const c = [...document.querySelectorAll('canvas[aria-hidden=true]')].find(c => !c.dataset.gwOld && c.checkVisibility({ opacityProperty: true }) && c.getBoundingClientRect().width > 0); if (!c) return null; const r = c.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    // other speech links, so each check raises a fresh line (a line isn't repeated on the same rest)
+    const others = [];
+    for (const h of await page.locator('[data-say]').all()) { const b = await h.boundingBox().catch(() => null); if (b && b.y > 0 && b.y < 790 && b.width > 4 && (!box || Math.abs(b.x - box.x) + Math.abs(b.y - box.y) > 20)) others.push(b); }
+    const nudgeAt = async bx => { await page.mouse.move(2, 2); await page.waitForTimeout(700); await page.mouse.move(bx.x + 5, bx.y + 5); await page.waitForTimeout(100); for (let k = 0; k < 6; k++) { await page.mouse.move(bx.x + 8 + k * 2, bx.y + 6 + k); await page.waitForTimeout(80); } await page.waitForTimeout(900); };
+    const nudge = async () => { await page.mouse.move(box.x + 5, box.y + 5); await page.waitForTimeout(100); for (let k = 0; k < 6; k++) { await page.mouse.move(box.x + 8 + k * 2, box.y + 6 + k); await page.waitForTimeout(80); } await page.waitForTimeout(900); };
+    let ht3 = ['n/a', 'no bubble seen'], ht4 = ['n/a', 'no bubble seen'], ht6 = ['n/a', 'no bubble seen'];
+    if (box) {
+      await nudge(); hover = await said();
+      const b0 = await bubble();
+      if (b0) {
+        await page.waitForTimeout(3000); const b6 = await bubble();
+        ht6 = [b6 ? 'pass' : 'fail', `bubble with the pointer resting on the link: ${b6 ? 'still up' : 'gone'} after 3 s`];
+        let b1 = null; for (const o of others.slice(0, 4)) { await nudgeAt(o); b1 = await bubble(); if (b1) { others.splice(others.indexOf(o), 1); break; } }
+        if (b1) { await page.keyboard.press('Escape'); await page.waitForTimeout(300); const b3 = await bubble(); ht3 = [!b3 ? 'pass' : 'fail', `Escape ${b3 ? 'left the bubble up' : 'hid it'}`]; } else ht3 = ['n/a', 'could not raise a second line to test Escape on (tried 4 other speech links)'];
+        let b2 = null; for (const o of others.slice(0, 4)) { await nudgeAt(o); b2 = await bubble(); if (b2) break; }
+        if (b2) { await page.mouse.move(b2[0], b2[1], { steps: 5 }); await page.waitForTimeout(500); const b4 = await bubble(); ht4 = [b4 ? 'pass' : 'fail', `pointer moved onto the bubble: ${b4 ? 'stayed' : 'went'}`]; } else ht4 = ['n/a', 'could not raise a third line to move onto'];
+      }
+    }
     await page.mouse.move(2, 2); await page.waitForTimeout(1500);
     const before = await said();
     await any.focus().catch(() => {}); await page.waitForTimeout(1200);
@@ -727,6 +762,7 @@ const portfolio = {
       'HT-1': [focusSaid && focusSaid !== before ? 'pass' : 'fail', `[data-say=${sayKey}]: pointer rest said "${hover.slice(0, 50)}"; keyboard focus said ${focusSaid && focusSaid !== before ? '"' + focusSaid.slice(0, 40) + '"' : 'nothing (no focus path)'}`],
       'HT-2': [touchSaid ? 'pass' : 'fail', `touch tap: ${touchSaid ? 'said "' + touchSaid.slice(0, 40) + '"' : 'nothing (phil-look.js:263 skips touch)'}`],
       'HT-5': [hover ? 'pass' : 'fail', hover ? 'the line is mirrored into a polite live region; the canvas bubble is aria-hidden' : 'no line observed on hover'],
+      'HT-3': ht3, 'HT-4': ht4, 'HT-6': ht6,
     }, 'phil-look.js:188-273; phil-lines.js');
     // gutter section index (landing cards): rows fade in on :hover or [aria-current]
     const ix = await page.evaluate(() => { const ul = document.querySelector('ul[aria-label=Sections]'); if (!ul) return null; const li = [...ul.querySelectorAll('li')].find(l => !l.hasAttribute('aria-current') && !l.querySelector('[aria-current]')); if (!li) return null; li.dataset.gwIx = '1'; return li.textContent.trim().slice(0, 30); });
@@ -771,7 +807,7 @@ const crittable = {
     const stops = await tabWalk(page, cdp, { max: 40, start: async () => { await page.locator('pin-note-board button[aria-label="Notes"]').focus(); await page.keyboard.press('Shift+Tab'); } });
     t.record('interactive', 'Tool on the docs page (panel, pins, launcher)', summarizeTabWalk(stops, 'tool (from the launcher on)'), 'pinwall.js');
     const titles = await titleTooltips(page, 'pin-note-board');
-    t.record('hover', 'title= in the tool', { 'HT-2': [titles.length ? 'fail' : 'pass', `${titles.length} native title= that add text${titles.length ? ': ' + titles.slice(0, 3).join('; ') : ''}`] }, 'pinwall.js:2913 (row status), :2764');
+    t.record('hover', 'title= in the tool', { 'HT-2': [titles.length ? 'fail' : 'pass', titleNote(titles, 'visible elements')] }, 'pinwall.js:2913 (row status), :2764');
   },
 
   async 'thread card (non-modal dialog)'(t) {
@@ -951,9 +987,7 @@ export const CASES = { bookshelf, snowlands, portfolio, crittable };
 // Outcomes a product has no instance of, with the reason. Recorded on every run (and merged by --matrix into runs
 // made before an entry was added), so "not run" in the matrix always means a gap in the runner, never a silent n/a.
 export const DECLARED = {
-  portfolio: [
-    ['hover', 'Hover reveals (speech lines)', ['HT-3', 'HT-4', 'HT-6'], "the only hover content is Phil's speech line, a canvas bubble that times out by design; Escape, hoverability, and persistence were not measured on it"],
-  ],
+  portfolio: [],
   snowlands: [
     ['feedback', 'Inline confirm', ['IC-1', 'IC-2', 'IC-3', 'IC-4', 'IC-5'], 'Snowlands confirms removals with Undo toasts and asks with modal confirms (modals.openConfirmModal: Replace wishlist, Delete tag); it has no inline confirm'],
   ],
