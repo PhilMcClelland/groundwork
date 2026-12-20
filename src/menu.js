@@ -111,7 +111,7 @@ export class GwMenu extends GwElement {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     const items = this.items; if (!items.length) return;
     const i = items.indexOf(activeElement());
-    const go = n => { e.preventDefault(); items[(n + items.length) % items.length].focus(); };
+    const go = n => { e.preventDefault(); this.#focusItem(items[(n + items.length) % items.length]); };
     switch (e.key) {
       case 'ArrowDown': return go(i < 0 ? 0 : i + 1);
       case 'ArrowUp': return go(i < 0 ? items.length - 1 : i - 1);
@@ -125,9 +125,17 @@ export class GwMenu extends GwElement {
       const label = el => (el.getAttribute('aria-label') || el.textContent || '').trim().toLowerCase();
       const order = [...items.slice(i + (this.#typed.length > 1 ? 0 : 1)), ...items.slice(0, i + (this.#typed.length > 1 ? 0 : 1))];
       const hit = order.find(el => label(el).startsWith(this.#typed));
-      if (hit) { e.preventDefault(); hit.focus(); }
+      if (hit) { e.preventDefault(); this.#focusItem(hit); }
     }
   };
+
+  // Focus an item and keep it in view inside the menu, without letting the browser scroll anything else to it.
+  #focusItem(el) {
+    el.focus({ preventScroll: true });
+    const top = el.offsetTop, bottom = top + el.offsetHeight;
+    if (top < this.scrollTop) this.scrollTop = top;
+    else if (bottom > this.scrollTop + this.clientHeight) this.scrollTop = bottom - this.clientHeight;
+  }
 
   #onItemClick = e => {
     const it = e.target.closest?.(ITEM);
