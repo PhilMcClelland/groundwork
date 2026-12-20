@@ -287,7 +287,8 @@ const bookshelf = {
 
 // ================================================================================================================
 // Snowlands: React 19 + Mantine 7.17, the repo's UI stub backend (admin user). Paths under frontend-react/src.
-const SL = 'http://127.0.0.1:8872';
+// GW_SNOWLANDS_URL: a branch served on another port (an adoption branch, before/after runs)
+const SL = process.env.GW_SNOWLANDS_URL || 'http://127.0.0.1:8872';
 // The exact pre-bundled module URLs the page already loaded (the bench's own Vite cache), so an in-page import gets
 // the app's instance of React, Mantine, and the notifications store, not a second copy.
 const depUrl = (page, name) => page.evaluate(n => performance.getEntriesByType('resource').map(e => e.name).find(u => u.includes('/deps/' + n + '.js')), name);
@@ -295,13 +296,40 @@ async function mantineNotify(page, message) {
   const u = await depUrl(page, '@mantine_notifications');
   await page.evaluate(([u, m]) => import(u).then(mod => mod.notifications.show({ message: m, autoClose: 8000 })), [u, message]);
 }
+// IE-1's composite exemption, proved by keyboard: the grid's one Tab stop is a row; ArrowDown moves focus to the next
+// row, and Enter selects it (aria-selected). Returns { ok, note } for summarizeClickables.
+async function proveRowGrid(page) {
+  const start = await page.evaluate(() => { const r = document.querySelector('[role=grid] [data-table-row][tabindex="0"]'); if (!r) return null; r.scrollIntoView({ block: 'center' }); r.focus(); return document.activeElement === r; });
+  if (!start) return { ok: false, note: 'no row of a grid is in the Tab order' };
+  await page.keyboard.press('ArrowDown'); await page.waitForTimeout(150);
+  const moved = await page.evaluate(() => { const a = document.activeElement; return a?.matches?.('[role=grid] [data-table-row]') && a.tabIndex === 0 && a.previousElementSibling ? a.querySelector('.card-name-link')?.textContent?.trim() || 'a row' : null; });
+  await page.keyboard.press('Enter'); await page.waitForTimeout(250);
+  const sel = await page.evaluate(() => document.activeElement?.getAttribute('aria-selected'));
+  const ok = !!moved && sel === 'true';
+  return { ok, note: `focus a row, ArrowDown → ${moved ? `"${moved}"` : 'focus did not move to the next row'}; Enter → aria-selected ${sel}` };
+}
+// The same for a combobox with a listbox (APG): focus stays in the input; ArrowDown moves aria-activedescendant to the
+// next option, and Enter acts on it (the palette closes).
+async function proveListbox(page, scope) {
+  const read = () => page.evaluate(sc => { const i = document.querySelector(sc + ' [role=combobox]'); const id = i?.getAttribute('aria-activedescendant'); const o = id && document.getElementById(id); return { focused: document.activeElement === i, id, opt: o?.getAttribute('role') === 'option' && o.closest('[role=listbox]')?.id === i.getAttribute('aria-controls'), sel: o?.getAttribute('aria-selected'), text: o?.textContent?.trim().slice(0, 30) }; }, scope);
+  const a = await read();
+  if (!a.focused) return { ok: false, note: 'focus is not on a combobox' };
+  await page.keyboard.press('ArrowDown'); await page.waitForTimeout(150);
+  const b = await read();
+  await page.keyboard.press('Enter'); await page.waitForTimeout(600);
+  const closed = !(await page.evaluate(sc => !!document.querySelector(sc), scope));
+  const ok = !!(a.opt && b.opt && a.id !== b.id && b.sel === 'true' && closed);
+  return { ok, note: `active option "${a.text}" → ArrowDown → "${b.text}" (aria-selected ${b.sel}); Enter → palette ${closed ? 'closed (acted)' : 'still open'}` };
+}
 const MODAL = '.mantine-Modal-content[role=dialog], section[role=dialog].mantine-Modal-content, [role=dialog].mantine-Modal-content';
 const anyModal = '.mantine-Modal-content, .mantine-Drawer-content';
 const snowlands = {
   async 'wishlist page: interactive elements and title tooltips'(t) {
     const ctx = await t.mkctx();
     const { page, cdp } = await t.open(ctx, SL + '/', { wait: 2500 });
-    t.record('interactive', 'Wishlist page (/)', summarizeClickables(await scanClickables(page, cdp), 'wishlist'), 'pages/ShoppingPage.tsx, components/shopping/*');
+    const wl = await scanClickables(page, cdp);
+    t.record('interactive', 'Wishlist page (/)', summarizeClickables(wl, 'wishlist', { composite: await proveRowGrid(page) }), 'pages/ShoppingPage.tsx, components/shopping/*');
+    await page.reload(); await page.waitForTimeout(2500);
     t.record('interactive', 'Wishlist page (/)', summarizeTabWalk(await tabWalk(page, cdp, { max: 45 }), 'wishlist'), 'components/Layout.tsx, shopping/*');
     const titles = await titleTooltips(page);
     t.record('hover', 'title= tooltips (wishlist)', { 'HT-2': [titles.length ? 'fail' : 'pass', titleNote(titles, 'visible elements')] }, 'shopping/column-headers.tsx:19,40; cells/star-cell.tsx:49; cells/alert-cell.tsx:79');
@@ -396,7 +424,7 @@ const snowlands = {
     const link = page.locator('.card-name-link').first();
     if (!(await link.count())) { t.record('interactive', 'CardNameLink', NA(['IE-1', 'IE-2'], 'no .card-name-link on /bargains'), 'common/CardNameLink.tsx:43-53'); return; }
     const name = await link.textContent();
-    const info = await link.evaluate(e => ({ tab: e.tabIndex, role: e.getAttribute('role') }));
+    const info = await link.evaluate(e => ({ tab: e.tabIndex, role: e.getAttribute('role') || (e.tagName === 'BUTTON' ? 'button (native)' : null) }));
     const popupOpen = () => dialogOpen(page, anyModal);
     await link.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(700); const byEnter = await popupOpen();
     if (byEnter) { await page.keyboard.press('Escape'); await page.waitForTimeout(500); }
@@ -404,14 +432,15 @@ const snowlands = {
     if (bySpace) { await page.keyboard.press('Escape'); await page.waitForTimeout(500); }
     await link.click(); await page.waitForTimeout(700); const byClick = await popupOpen();
     if (byClick) { await page.keyboard.press('Escape'); await page.waitForTimeout(500); }
-    t.record('interactive', 'CardNameLink (span role=button, /bargains)', {
+    t.record('interactive', 'CardNameLink (/bargains)', {
       'IE-1': [info.tab >= 0 ? 'pass' : 'fail', `"${name.trim()}": role=${info.role}, tabIndex ${info.tab}`],
       'IE-2': [byEnter && bySpace ? 'pass' : 'fail', `click opens CardInfoPopup: ${byClick}; Enter: ${byEnter}; Space: ${bySpace}`],
-      'IE-5': [info.role === 'button' ? 'pass' : 'fail', `role ${info.role}; it opens a dialog in place, so button is right`],
+      'IE-5': [/^button/.test(info.role || '') ? 'pass' : 'fail', `role ${info.role}; it opens a dialog in place, so button is right`],
     }, 'common/CardNameLink.tsx:43-53; shopping/cells/card-info-sheet.tsx:21');
     const R = await testDialog(page, cdp, { open: openBy(page, link), sel: anyModal, label: 'CardInfoPopup' });
     t.record('overlay', 'CardInfoPopup (Mantine Modal)', R, 'common/CardInfoPopup.tsx:238');
-    t.record('interactive', 'Bargains page (/bargains)', summarizeClickables(await scanClickables(page, cdp), 'bargains'), 'pages/BargainHunterPage.tsx');
+    const bg = await scanClickables(page, cdp);
+    t.record('interactive', 'Bargains page (/bargains)', summarizeClickables(bg, 'bargains', { composite: await proveRowGrid(page) }), 'pages/BargainHunterPage.tsx');
   },
 
   async 'keyboard help modal'(t) {
@@ -427,9 +456,12 @@ const snowlands = {
     const { page, cdp } = await t.open(ctx, SL + '/orders', { wait: 2500 });
     await page.keyboard.press('Control+k'); await page.waitForTimeout(700);
     if (!(await dialogOpen(page, anyModal))) { t.record('interactive', 'CommandPalette rows', NA(['IE-1'], 'palette did not open on Ctrl+K'), 'components/CommandPalette.tsx:332-357'); return; }
-    t.record('interactive', 'CommandPalette result rows', summarizeClickables(await scanClickables(page, cdp, { scope: '.mantine-Modal-content' }), 'command palette'), 'components/CommandPalette.tsx:332-357');
+    const pc = await scanClickables(page, cdp, { scope: '.mantine-Modal-content' });
     const ax = await page.evaluate(() => { const i = document.querySelector('.mantine-Modal-content input'); return { label: i?.getAttribute('aria-label'), labelledby: i?.getAttribute('aria-labelledby'), role: i?.getAttribute('role'), ad: i?.getAttribute('aria-activedescendant') }; });
-    await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+    const proof = await proveListbox(page, '.mantine-Modal-content');
+    t.record('interactive', 'CommandPalette result rows', summarizeClickables(pc, 'command palette', { composite: proof }), 'components/CommandPalette.tsx:332-357');
+    if (await dialogOpen(page, anyModal)) { await page.keyboard.press('Escape'); await page.waitForTimeout(400); }
+    else { await page.goto(SL + '/orders'); await page.waitForTimeout(2500); }
     const R = await testDialog(page, cdp, { open: openByKey(page, 'Control+k'), sel: anyModal, label: 'Command palette' });
     R['DLG-1'][1] += `; its input: aria-label ${ax.label}, role ${ax.role}, aria-activedescendant ${ax.ad}`;
     t.record('overlay', 'CommandPalette (Mantine Modal)', R, 'components/CommandPalette.tsx:191');
@@ -482,10 +514,13 @@ const snowlands = {
     // FB-3, FB-4, FB-5, FB-6 outside a modal
     const row3 = page.locator('[data-table-row]').nth(3);
     await selectRow(row3);
-    const focusBefore = await page.evaluate(() => window.__gw.desc(window.__gw.deepActive()));
+    const focusBefore = await page.evaluate(() => { window.__gw.f4 = window.__gw.deepActive(); return window.__gw.desc(window.__gw.f4); });
     await page.keyboard.press('Delete'); await page.waitForTimeout(500);
     const t3 = await inspectToast(page, cdp, { textRe: /^Removed\b/ });
     const focusAfter = await page.evaluate(() => window.__gw.desc(window.__gw.deepActive()));
+    // When the focused element is the row Delete removed, where focus goes is the removal's doing, not the toast's:
+    // then FB-4 asks only that the toast didn't take it.
+    const removed = await page.evaluate(() => { const g = window.__gw; return g.f4 !== document.body && !g.f4.isConnected ? { inToast: g.within(g.deepActive(), g.toast) } : null; });
     const tabbable = await page.evaluate(() => { const g = window.__gw; const b = g.all().filter(e => e.tagName === 'BUTTON' && /Undo/.test(e.textContent) && g.visible(e)).pop(); if (!b) return 'no Undo button'; let hidden = false; for (let n = b; n; n = g.up(n)) if (n.inert || (n.getAttribute && n.getAttribute('aria-hidden') === 'true')) hidden = true; return `tabIndex ${b.tabIndex}, ${hidden ? 'inside inert/aria-hidden' : 'not hidden'}`; });
     // Tab forward from the top of the page, as fast as keys go, while the 5 s toast is up
     let reach = false, presses = 0; const t0 = Date.now(); await page.evaluate(() => { document.activeElement?.blur(); scrollTo(0, 0); });
@@ -498,7 +533,7 @@ const snowlands = {
     const close = await page.evaluate(() => !!document.querySelector('.mantine-Notification-root .mantine-Notification-closeButton'));
     t.record('feedback', 'Mantine Notifications (Undo toast)', {
       'FB-3': [t3 && t3.buttons.some(b => /Undo/.test(b)) && reach ? 'pass' : 'fail', `Undo is a named button: ${t3 ? t3.buttons.join(', ') : 'no toast'} (${tabbable}); Tab from the top of the page ${reach ? `reached it after ${presses} presses (${secs} s at machine speed)` : `didn't reach it in ${presses} presses before the toast's 5 s ran out`}`],
-      'FB-4': [focusBefore === focusAfter || /body/.test(focusAfter) && /body/.test(focusBefore) ? 'pass' : 'fail', `focus before ${focusBefore}, after ${focusAfter}`],
+      'FB-4': [(removed ? !removed.inToast : focusBefore === focusAfter || /body/.test(focusAfter) && /body/.test(focusBefore)) ? 'pass' : 'fail', `focus before ${focusBefore}, after ${focusAfter}${removed ? ` (the focused row was the one removed; focus ${removed.inToast ? 'went into' : 'did not go to'} the toast)` : ''}`],
       'FB-5': [lasted ? 'pass' : 'fail', `autoClose 5000; with the pointer on it for 6.5 s it ${lasted ? 'stayed' : 'went'}${lasted ? '' : ' (useWishlistApi.ts:190 runs its own 5 s timer that hides the toast and commits, so hover cannot pause it)'}`],
       'FB-6': [close ? 'pass' : 'fail', close ? 'close control present' : 'withCloseButton: false; no close control, and Escape doesn\'t reach it'],
     }, 'hooks/useWishlistApi.ts:138-238');
