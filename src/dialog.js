@@ -119,7 +119,8 @@ export class GwDialog extends GwElement {
   #show() {
     const d = this.surface; if (!d) { console.warn('gw-dialog: needs a <dialog> child'); return; }
     if (!d.hasAttribute('aria-label') && !d.hasAttribute('aria-labelledby')) { const t = d.querySelector('[data-gw-part=title]'); if (t) d.setAttribute('aria-labelledby', ensureId(t, 'gw-dialog-title')); }
-    if (!d.querySelector('[data-gw-part=close], [data-gw-close]')) console.warn('gw-dialog: no close control ([data-gw-part=close]); DLG-9 needs one');
+    // checked after the current render: a framework may set open before it renders the dialog's contents
+    queueMicrotask(() => { if (this.#open && !d.querySelector('[data-gw-part=close], [data-gw-close]')) console.warn('gw-dialog: no close control ([data-gw-part=close]); DLG-9 needs one'); });
     this.#opener = activeElement();
     if (!d.open) d.showModal();
     // focus in: the product's [autofocus], else the dialog itself (showModal may have picked the first button)
