@@ -80,7 +80,6 @@ export class GwMenu extends GwElement {
       this.addEventListener('pointermove', e => { const it = e.target.closest?.(ITEM); if (it && this.contains(it) && activeElement() !== it && this.items.includes(it)) it.focus({ preventScroll: true }); });
     }
     this.#fromFor();
-    document.addEventListener('pointerdown', this.#outside, true);
     if (this.#open) { this.#open = false; this.show('none', 'product'); }
   }
   disconnected() {
@@ -160,6 +159,7 @@ export class GwMenu extends GwElement {
     }
     this.#layer = { host: this, press: true, escape: ev => { if (!this.#open) return false; ev.preventDefault(); ev.stopPropagation(); this.hide('escape', true); return true; } };
     openLayer(this.#layer);
+    document.addEventListener('pointerdown', this.#outside, true);   // only while open: a long list may hold many closed menus
     this.#trigger?.setAttribute('aria-expanded', 'true');
     this.setAttribute('data-gw-state', 'open');
     const items = this.items;
@@ -172,6 +172,7 @@ export class GwMenu extends GwElement {
     if (!this.#open) return;
     this.#open = false;
     const hadFocus = this.contains(activeElement());
+    document.removeEventListener('pointerdown', this.#outside, true);
     if (this.#layer) { closeLayer(this.#layer); this.#layer = null; }
     if (this.matches(':popover-open')) this.hidePopover();
     removeEventListener('scroll', this.#follow, { capture: true }); removeEventListener('resize', this.#follow);

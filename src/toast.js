@@ -61,6 +61,8 @@ export class GwToastRegion extends GwElement {
     this.#wired = true;
     this.addEventListener('pointerover', e => { if (e.target.closest?.('[data-gw-toast]')) this.#setPointer(true); });
     this.addEventListener('pointerout', e => { const to = e.relatedTarget; if (!to || !to.closest?.('[data-gw-toast]') || !this.contains(to)) this.#setPointer(false); });
+    // a toast removed under the pointer may fire no pointerout: when toasts go, let go unless one is still hovered
+    new MutationObserver(() => { if (this.#pointer && !this.querySelector('[data-gw-toast]:hover')) this.#setPointer(false); }).observe(this, { childList: true, subtree: true });
     this.addEventListener('focusin', e => {
       if (!this.#focus && e.relatedTarget && !this.contains(e.relatedTarget)) this.#returnTo = e.relatedTarget;
       this.#focus = true; this.#hold();

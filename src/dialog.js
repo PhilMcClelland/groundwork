@@ -43,10 +43,12 @@ function unlockScroll() {
   if (scrollX !== v.x || scrollY !== v.y) scrollTo(v.x, v.y);
 }
 
-// An open layer inside the dialog that this library doesn't own: a trigger inside with aria-expanded="true" whose
-// popup is showing (Mantine, Bits UI), or a showing popover that is not a gw layer.
+// An open layer inside the dialog that this library doesn't own: a popup trigger inside (aria-haspopup, or a
+// combobox) with aria-expanded="true" whose popup is showing (Mantine, Bits UI), or a showing popover that is not a
+// gw layer. A disclosure (aria-expanded without aria-haspopup: an expanded section) is not a layer and never holds
+// Escape (found in Bookshelf's filter sheet, where an open "All authors" list left Escape dead).
 function innerLayerOpen(d) {
-  for (const t of d.querySelectorAll('[aria-expanded="true"]')) {
+  for (const t of d.querySelectorAll('[aria-expanded="true"]:is([aria-haspopup]:not([aria-haspopup="false"]), [role=combobox])')) {
     const id = t.getAttribute('aria-controls'); const p = id && (t.getRootNode().getElementById?.(id) || document.getElementById(id));
     if (!id || (p && p.checkVisibility?.())) return true;
   }
