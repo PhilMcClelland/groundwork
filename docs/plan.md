@@ -304,6 +304,7 @@ Each phase has an exit criterion. Gates and decisions are Phil's.
   - Keep Mantine overlays and adopt only the non-overlay components.
 
 ### Phase 2: relationship layout and media
+- **Stack (DECISIONS 2026-12-19):** Snowlands retires Mantine as a stated goal, surface by surface. At the Ledger, measure the cost of sharing compositions across React and Svelte and bring Phil the Bookshelf/Snowlands framework question with that evidence.
 1. **Ledger.** Written from Snowlands' price grid: measured columns, header pairing (subgrid where the floor allows it), phone expansion. Virtualisation stays the product's. Snowlands' four table systems become one: TanStack for rows, Ledger for layout, with the store price cell as a product cell. Bookshelf's admin pages move to IndexRow.
 2. **Image with fallback and MediaPlayer.** Bookshelf's `Cover` is built on Image with fallback, fixing its 12 raw images. The portfolio's three Rive loaders become one player.
 - **Exit:**

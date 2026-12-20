@@ -5,7 +5,8 @@
 //   <gw-tooltip for="src" popover="manual">Shopify earnings call transcript</gw-tooltip>
 //
 // popover="manual" in the markup keeps the text hidden before the script runs (the element adds it if missing).
-// - Opens on a resting pointer (after `delay`), on keyboard focus (:focus-visible, at once), and on a tap.
+// - Opens on a resting pointer (after `delay`), on keyboard focus (:focus-visible, at once), and on a tap. On a link,
+//   tap-link="preview" makes the first tap only show it and a second tap follow the link (the product's call).
 // - Stays while the pointer is on the trigger or the tooltip, or focus is on the trigger; never times out (HT-6).
 // - The pointer can move onto it: leaving the trigger starts a short `grace`, which entering the tooltip cancels (HT-4).
 // - Escape hides it without moving focus and without closing anything else (HT-3, TL-7: the core's layer stack).
@@ -37,6 +38,7 @@ export class GwTooltip extends GwElement {
       grace: { type: 'number', doc: 'Milliseconds it waits after the pointer leaves, so the pointer can reach it (default 150).' },
       describe: { type: "'on' | 'off'", doc: "Add its id to each trigger's aria-describedby (default 'on'). 'off' when the product announces the content another way." },
       tap: { type: "'on' | 'off'", doc: "A tap on a touch screen toggles it (default 'on')." },
+      'tap-link': { type: "'follow' | 'preview'", doc: "A tap on a trigger that is a link (default 'follow': it shows and the link is followed). 'preview': the first tap only shows it, a tap while it is open follows the link. Mouse clicks, Enter, and assistive tech follow at once either way." },
     },
     properties: {
       open: { type: 'boolean', doc: 'Open state. Uncontrolled unless the product sets it.' },
@@ -59,12 +61,12 @@ export class GwTooltip extends GwElement {
     },
   };
 
-  #open = false; #trigger = null; #triggers = new Set(); #layer = null;
-  #tOpen = 0; #tClose = 0; #over = false; #down = null; #wired = false;
+  #open = false; #trigger = null; #triggers = new Map(); #byFor = new Set(); #layer = null;   // trigger -> its handlers (per tooltip: a trigger may carry two)
+  #tOpen = 0; #tClose = 0; #over = false; #down = null; #wired = false; #swallow = null;
   holdUntil = 0; shouldOpen = null;
 
   get open() { return this.#open; }
-  set open(v) { v ? this.show(this.#trigger || [...this.#triggers][0] || null, 'product') : this.hide('product'); }
+  set open(v) { v ? this.show(this.#trigger || [...this.#triggers.keys()][0] || null, 'product') : this.hide('product'); }
   get trigger() { return this.#trigger; }
   get #product() { return this.getAttribute('presentation') === 'product'; }
   #num(attr, d) { const v = parseFloat(this.getAttribute(attr)); return Number.isFinite(v) ? v : d; }
@@ -95,34 +97,45 @@ export class GwTooltip extends GwElement {
   #fromFor() {
     const root = this.getRootNode();
     const want = (this.getAttribute('for') || '').split(/\s+/).filter(Boolean).map(id => root.getElementById?.(id) || document.getElementById(id)).filter(Boolean);
-    for (const t of [...this.#triggers]) if (t._gwFor && !want.includes(t)) this.detach(t);
-    for (const t of want) { this.attach(t); t._gwFor = true; }
+    for (const t of [...this.#byFor]) if (!want.includes(t)) this.detach(t);
+    for (const t of want) { this.attach(t); this.#byFor.add(t); }
   }
 
   attach(t) {
     if (this.#triggers.has(t)) return;
-    this.#triggers.add(t);
     if (this.getAttribute('describe') !== 'off' && !this.#product) idList(t, 'aria-describedby', ensureId(this, 'gw-tip'), true);
-    const h = t._gwTip = {
+    const h = {
       enter: e => { if (e.pointerType === 'touch') return; clearTimeout(this.#tClose); if (this.#open && this.#trigger === t) return; clearTimeout(this.#tOpen); if (this.#open) this.#want(t, 'hover'); else this.#tOpen = setTimeout(() => this.#want(t, 'hover'), this.#num('delay', 300)); },
       leave: e => { if (e.pointerType === 'touch') return; clearTimeout(this.#tOpen); if (this.#open && this.#trigger === t && !this.#focused(t)) this.#later('leave'); },
       focus: () => { if (t.matches(':focus-visible')) { clearTimeout(this.#tOpen); this.#want(t, 'focus'); } },
       blur: () => { if (this.#open && this.#trigger === t && !t.matches(':hover') && !this.#over) this.#later('blur'); },
       down: e => { this.#down = e.pointerType === 'touch' ? [e.pointerId, e.clientX, e.clientY, e.timeStamp] : null; },
       cancel: () => { this.#down = null; },
-      up: e => { const d = this.#down; this.#down = null; if (!d || d[0] !== e.pointerId || this.getAttribute('tap') === 'off') return; if (Math.hypot(e.clientX - d[1], e.clientY - d[2]) > 10 || e.timeStamp - d[3] > 600) return; if (this.#open && this.#trigger === t) this.hide('tap'); else this.#want(t, 'tap'); },
+      up: e => {
+        const d = this.#down; this.#down = null; if (!d || d[0] !== e.pointerId || this.getAttribute('tap') === 'off') return; if (Math.hypot(e.clientX - d[1], e.clientY - d[2]) > 10 || e.timeStamp - d[3] > 600) return;
+        const preview = this.getAttribute('tap-link') === 'preview';
+        if (this.#open && this.#trigger === t) { if (!preview) this.hide('tap'); return; }   // preview: the second tap's click goes through, and it stays open
+        this.#want(t, 'tap');
+        if (preview && this.#open && this.#trigger === t) this.#swallow = [t, e.timeStamp];   // only a tap that opened it holds back its click
+      },
+      // the click a preview tap makes (it follows pointerup at once) is held back; nothing else sets #swallow, so a
+      // mouse click, Enter (a click with detail 0), or an assistive-tech activation follows the link at once
+      click: e => { const s = this.#swallow; this.#swallow = null; if (s && s[0] === t && e.timeStamp - s[1] < 1000) e.preventDefault(); },
     };
+    this.#triggers.set(t, h);
     t.addEventListener('pointerenter', h.enter); t.addEventListener('pointerleave', h.leave);
     t.addEventListener('focus', h.focus); t.addEventListener('blur', h.blur);
     t.addEventListener('pointerdown', h.down); t.addEventListener('pointercancel', h.cancel); t.addEventListener('pointerup', h.up);
+    t.addEventListener('click', h.click);
   }
   detach(t) {
-    const h = t._gwTip; if (!h) return;
+    const h = this.#triggers.get(t); if (!h) return;
     t.removeEventListener('pointerenter', h.enter); t.removeEventListener('pointerleave', h.leave);
     t.removeEventListener('focus', h.focus); t.removeEventListener('blur', h.blur);
     t.removeEventListener('pointerdown', h.down); t.removeEventListener('pointercancel', h.cancel); t.removeEventListener('pointerup', h.up);
+    t.removeEventListener('click', h.click);
     if (!this.#product) idList(t, 'aria-describedby', this.id, false);
-    delete t._gwTip; delete t._gwFor; this.#triggers.delete(t);
+    this.#byFor.delete(t); this.#triggers.delete(t);
     if (this.#trigger === t) this.hide('product');
   }
 

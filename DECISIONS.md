@@ -100,6 +100,15 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
 - **Phil:** "2 blanket."
 - **So:** per product, a draft branch changes the failing token values to clear the minimum with the least visible move; a miss whose dimming the product's docs call deliberate is instead recorded as accepted, with that doc as its source. Value changes still reach him as diffs with before/after stills; nothing merges without his word (cutover rule).
 
+## 2026-12-19: stack convergence, selective
+- **Phil:** "We can refactor crittable snowlands etc to share a stack if appropriate", then "Yep" to the recommendation below.
+- **Component layer:** already shared (plain JS and light-DOM web components, D3). Crittable sets the floor: it runs inside other people's pages, so it stays tiny, framework-free, isolated, and build-free.
+- **Snowlands:** keeps React; **retiring Mantine is a stated goal**, piece by piece as Groundwork components land (the probe showed Mantine's colours overriding its tokens; the baseline put most of its accessibility gaps in Mantine-era patterns). Gate B's per-surface moves are the mechanism.
+- **Portfolio:** stays static (strict CSP, LCP tracked).
+- **Bookshelf:** keeps Svelte for now.
+- **Reopened later, with evidence:** whether Bookshelf and Snowlands share one app framework, decided at Phase 2's Ledger by measuring how painful sharing compositions across React and Svelte is. If painful, Bookshelf to React is the smaller rewrite.
+- **Converge now, cheaply:** one tool per job (Vite, Vitest, Playwright, one lint setup), one token format (DTCG), one guard set (router test, colour lint, contrast test).
+
 ## Open (Phil's)
 - **Public or private:** whether `groundwork` ever goes public.
 
