@@ -2,7 +2,7 @@
 // `node scripts/typings.mjs` rewrites it and `node scripts/typings.mjs --check` fails when it is stale.
 // Svelte 5 element types for the gw- elements. Svelte sets these as properties once define() has run.
 import type { HTMLAttributes } from 'svelte/elements';
-import type { GwDialogElement, GwTooltipElement } from './gw-elements';
+import type { GwDialogElement, GwTooltipElement, GwMenuElement, GwToastRegionElement } from './gw-elements';
 
 declare module 'svelte/elements' {
   interface SvelteHTMLElements {
@@ -13,6 +13,8 @@ declare module 'svelte/elements' {
       open?: boolean;
       /** Where focus goes on close if the opener is gone. */
       returnFocus?: HTMLElement | null;
+      /** Before a close the person asked for (Escape, the close control, the backdrop), while the dialog still shows. preventDefault() keeps it open (unsaved input, DLG-6); not cancelable for a native close that already happened. */
+      'ongw-beforetoggle'?: (event: CustomEvent<{ open: false; reason: string }>) => void;
       /** After the dialog opens or closes. reason: 'product' (open was set), 'escape', 'close-control', 'backdrop', 'native' (a close request the platform made, or <form method=dialog>), 'disconnect'. */
       'ongw-toggle'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
     };
@@ -41,6 +43,22 @@ declare module 'svelte/elements' {
       shouldOpen?: ((trigger: Element, reason: string) => boolean) | null;
       /** After it opens or closes. reason: 'hover', 'focus', 'tap', 'leave', 'blur', 'escape', 'outside', 'product'. */
       'ongw-toggle'?: (event: CustomEvent<{ open: boolean; reason: string; trigger: Element | null }>) => void;
+    };
+    'gw-menu': HTMLAttributes<GwMenuElement> & {
+      /** The id of the trigger button, looked up in the same root. */
+      'for'?: string;
+      /** Side and alignment against the trigger (default 'bottom-start'); flips to the other side when there is more room there. 'manual': the product places it. */
+      'placement'?: 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end' | 'manual';
+      /** Open state. Uncontrolled unless the product sets it; setting it does not move focus. */
+      open?: boolean;
+      /** After it opens or closes. reason: 'trigger', 'key', 'escape', 'outside', 'tab', 'item', 'product', 'disconnect'. */
+      'ongw-toggle'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+    };
+    'gw-toast-region': HTMLAttributes<GwToastRegionElement> & {
+      /** The person (or a data-gw-duration timer) dismissed the toast whose data-gw-toast is id. The product removes it. */
+      'ongw-dismiss'?: (event: CustomEvent<{ id: string; reason: 'close-control' | 'escape' | 'timeout' | 'product' }>) => void;
+      /** The pointer entered a toast or focus entered the region (held), or both left. Pause and resume timers. */
+      'ongw-hold'?: (event: CustomEvent<{ held: boolean }>) => void;
     };
   }
 }

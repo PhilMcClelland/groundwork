@@ -10,3 +10,8 @@
 button:focus-visible, a:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
 .intro { min-height: 320px; }
 button { min-height: 28px; min-width: 28px; }
+.toaster { position: fixed; right: 1rem; bottom: 4rem; z-index: 10; }
+.toasts { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end; }
+.toast { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.25rem 0.25rem 0.75rem; border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
+.toast p { margin: 0; }
+gw-menu [role=menuitem] { text-align: left; padding: 6px 10px; border: 0; background: none; font: inherit; color: inherit; }

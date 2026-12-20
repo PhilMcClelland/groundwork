@@ -7,7 +7,24 @@ import { createRoot } from 'react-dom/client';
 import { define } from '/src/core.js';
 import { GwDialog } from '/src/dialog.js';
 import { GwTooltip } from '/src/tooltip.js';
-define([GwDialog, GwTooltip]);
+import { GwMenu } from '/src/menu.js';
+import { GwToastRegion } from '/src/toast.js';
+define([GwDialog, GwTooltip, GwMenu, GwToastRegion]);
+
+// toasts: a tiny store, rendered by React into a region created by script (src/toast.js: only it may move)
+let toasts = [], subs = new Set(), n = 0;
+const setToasts = next => { toasts = next; subs.forEach(f => f()); };
+const toast = m => setToasts([...toasts, { id: String(++n), m }]);
+function Toaster() {
+  const [, force] = useState(0);
+  useEffect(() => { const f = () => force(x => x + 1); subs.add(f); return () => subs.delete(f); }, []);
+  return <div className="toaster"><div className="toasts" role="status">{toasts.map(t => <div key={t.id} className="toast" data-gw-toast={t.id} data-gw-duration="2500"><p>{t.m}</p><button type="button" data-gw-part="close" aria-label="Dismiss">×</button></div>)}</div></div>;
+}
+const region = document.createElement('gw-toast-region'); document.body.append(region);
+region.addEventListener('gw-dismiss', e => { setToasts(toasts.filter(t => t.id !== e.detail.id)); window.__gwDismissed = (window.__gwDismissed || []).concat(e.detail.reason); });
+region.addEventListener('gw-hold', e => { window.__gwHeld = e.detail.held; });
+createRoot(region).render(<Toaster />);
+const menuPicked = e => { const it = e.target.closest('[role=menuitem]'); if (it) window.__gwMenuPicked = it.textContent; };
 
 function App() {
   const [open, setOpen] = useState(false);
@@ -32,6 +49,8 @@ function App() {
       <gw-tooltip for="icon" popover="manual">Settings for this page</gw-tooltip>
       <div className="intro">An introduction tall enough that the page is scrolled when the dialog opens.</div>
       <p><button type="button" id="open" onClick={() => setOpen(true)}>Open dialog</button></p>
+      <p><button type="button" id="page-menu-btn">Page actions</button> <button type="button" id="page-toast" onClick={() => toast('Saved')}>Save</button></p>
+      <gw-menu for="page-menu-btn" popover="manual" aria-label="Page actions" onClick={menuPicked}><button type="button" role="menuitem">Rename</button><button type="button" role="menuitem">Duplicate</button><button type="button" role="menuitem" data-gw-keep-open="">Pin</button><button type="button" role="menuitem">Archive</button></gw-menu>
       <div className="tall">{Array.from({ length: 40 }, (_, i) => <p key={i}>Page text that makes the page scroll.</p>)}</div>
       <gw-dialog id="dlg" open={open} ongw-toggle={e => { setOpen(e.detail.open); window.__gwToggles = (window.__gwToggles || []).concat(e.detail.reason); }}>
         <dialog data-gw-part="surface" ref={dlgEl}>
@@ -41,7 +60,8 @@ function App() {
             <gw-tooltip for="in-tip-btn" popover="manual">A tooltip inside the dialog</gw-tooltip>
             {Array.from({ length: 30 }, (_, i) => <p key={i}>Dialog content that scrolls inside the body.</p>)}
           </div>
-          <footer className="foot"><button type="button" id="menu-btn" ref={mb} aria-expanded={String(menu)} aria-controls="menu" aria-haspopup="menu" onClick={() => setMenu(m => !m)}>Choose</button></footer>
+          <footer className="foot"><button type="button" id="menu-btn" ref={mb} aria-expanded={String(menu)} aria-controls="menu" aria-haspopup="menu" onClick={() => setMenu(m => !m)}>Choose</button> <button type="button" id="dlg-menu-btn">More</button> <button type="button" id="dlg-toast" onClick={() => toast('Sent from the dialog')}>Notify</button>
+            <gw-menu for="dlg-menu-btn" popover="manual" placement="top-start" aria-label="More" onClick={menuPicked}><button type="button" role="menuitem">Edit</button><button type="button" role="menuitem">Copy link</button><button type="button" role="menuitem">Delete</button></gw-menu></footer>
           <div id="menu" role="menu" aria-label="Choices" hidden={!menu} ref={menuEl}>
             {['First choice', 'Second choice', 'Third choice'].map(t => <button key={t} type="button" role="menuitem" onClick={() => choose(t)}>{t}</button>)}
           </div>

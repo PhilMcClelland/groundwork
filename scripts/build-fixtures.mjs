@@ -17,8 +17,8 @@ const OUT = path.join(GW, 'out', 'fixtures'); fs.mkdirSync(OUT, { recursive: tru
 const FX = path.join(GW, 'fixtures', 'components');
 const external = ['/src/*'];
 await esbuild.build({ entryPoints: [path.join(FX, 'react-app.jsx')], bundle: true, format: 'esm', jsx: 'automatic', outfile: path.join(OUT, 'react.js'), nodePaths: [SL], external, define: { 'process.env.NODE_ENV': '"development"' }, logLevel: 'warning' });
-const { compile } = await import(path.join(BS, 'svelte/src/compiler/index.js'));
-const svelte = { name: 'svelte', setup(b) { b.onLoad({ filter: /\.svelte$/ }, a => ({ contents: compile(fs.readFileSync(a.path, 'utf8'), { filename: a.path, generate: 'client', dev: false }).js.code, loader: 'js' })); } };
+const { compile, compileModule } = await import(path.join(BS, 'svelte/src/compiler/index.js'));
+const svelte = { name: 'svelte', setup(b) { b.onLoad({ filter: /\.svelte$/ }, a => ({ contents: compile(fs.readFileSync(a.path, 'utf8'), { filename: a.path, generate: 'client', dev: false }).js.code, loader: 'js' })); b.onLoad({ filter: /\.svelte\.js$/ }, a => ({ contents: compileModule(fs.readFileSync(a.path, 'utf8'), { filename: a.path, generate: 'client', dev: false }).js.code, loader: 'js' })); } };
 await esbuild.build({ entryPoints: [path.join(FX, 'svelte-main.js')], bundle: true, format: 'esm', outfile: path.join(OUT, 'svelte.js'), nodePaths: [BS], external, conditions: ['svelte', 'browser'], mainFields: ['svelte', 'browser', 'module', 'main'], plugins: [svelte], logLevel: 'warning' });
 const v = p => JSON.parse(fs.readFileSync(path.join(p, 'package.json'), 'utf8')).version;
 console.log(`built out/fixtures/react.js (react ${v(path.join(SL, 'react'))}) and svelte.js (svelte ${v(path.join(BS, 'svelte'))})`);

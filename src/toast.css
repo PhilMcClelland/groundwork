@@ -1,0 +1,6 @@
+/* gw-toast-region anatomy (src/toast.js). The region has no box of its own: the product's toaster inside places and
+   draws the toasts (fixed to a corner, its own look), so this binds no tokens. It moves into an open modal <dialog>;
+   the <dialog> is overflow: visible (dialog.css), so a toast fixed to a viewport corner isn't clipped by it. */
+@layer gw {
+  gw-toast-region { display: contents; }
+}

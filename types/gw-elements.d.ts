@@ -12,6 +12,7 @@ export interface GwDialogElement extends HTMLElement {
   readonly surface: HTMLDialogElement | null;
   /** Close as if the person did: fires gw-toggle. */
   requestClose(reason?: string): void;
+  addEventListener(type: 'gw-beforetoggle', listener: (event: CustomEvent<{ open: false; reason: string }>) => void, options?: boolean | AddEventListenerOptions): void;
   addEventListener(type: 'gw-toggle', listener: (event: CustomEvent<{ open: boolean; reason: string }>) => void, options?: boolean | AddEventListenerOptions): void;
   addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: GwDialogElement, ev: HTMLElementEventMap[K]) => unknown, options?: boolean | AddEventListenerOptions): void;
   addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
@@ -40,10 +41,43 @@ export interface GwTooltipElement extends HTMLElement {
   addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
 }
 
+/** A menu of actions on a button (APG menu button): role=menu, arrow keys, Home/End, typeahead, Escape returns focus; native popover in the top layer. */
+export interface GwMenuElement extends HTMLElement {
+  /** Open state. Uncontrolled unless the product sets it; setting it does not move focus. */
+  open: boolean;
+  /** The trigger button. */
+  readonly trigger: HTMLElement | null;
+  /** The enabled, visible menu items, in order. */
+  readonly items: HTMLElement[];
+  /** Open it. */
+  show(focus?: 'first' | 'last' | 'none', reason?: string): void;
+  /** Close it; refocus puts focus back on the trigger. */
+  hide(reason?: string, refocus?: boolean): void;
+  addEventListener(type: 'gw-toggle', listener: (event: CustomEvent<{ open: boolean; reason: string }>) => void, options?: boolean | AddEventListenerOptions): void;
+  addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: GwMenuElement, ev: HTMLElementEventMap[K]) => unknown, options?: boolean | AddEventListenerOptions): void;
+  addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+}
+
+/** The home of a product's toasts: follows the topmost modal dialog so toasts stay readable and reachable, pauses on hover and focus, dismisses on Escape and its close control. */
+export interface GwToastRegionElement extends HTMLElement {
+  /** True while the pointer is on a toast or focus is in the region. */
+  readonly held: boolean;
+  /** Where it lives now: <body>, or the <dialog> of the topmost open modal gw-dialog. */
+  readonly home: Element | null;
+  /** Ask the product to remove a toast (fires gw-dismiss), moving focus first if it was inside. */
+  dismiss(toast: Element, reason?: string): void;
+  addEventListener(type: 'gw-dismiss', listener: (event: CustomEvent<{ id: string; reason: 'close-control' | 'escape' | 'timeout' | 'product' }>) => void, options?: boolean | AddEventListenerOptions): void;
+  addEventListener(type: 'gw-hold', listener: (event: CustomEvent<{ held: boolean }>) => void, options?: boolean | AddEventListenerOptions): void;
+  addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: GwToastRegionElement, ev: HTMLElementEventMap[K]) => unknown, options?: boolean | AddEventListenerOptions): void;
+  addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+}
+
 declare global {
   interface HTMLElementTagNameMap {
     'gw-dialog': GwDialogElement;
     'gw-tooltip': GwTooltipElement;
+    'gw-menu': GwMenuElement;
+    'gw-toast-region': GwToastRegionElement;
   }
 }
 

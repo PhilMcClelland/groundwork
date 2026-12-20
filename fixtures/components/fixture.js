@@ -5,6 +5,9 @@
 import { define } from '../../src/core.js';
 import { GwDialog } from '../../src/dialog.js';
 import { GwTooltip } from '../../src/tooltip.js';
+import { GwMenu } from '../../src/menu.js';
+import { GwToastRegion } from '../../src/toast.js';
+import { makeToaster } from './toaster.js';
 
 const MARKUP = `
 <main>
@@ -14,6 +17,8 @@ const MARKUP = `
   <gw-tooltip for="icon" popover="manual">Settings for this page</gw-tooltip>
   <div class="intro">An introduction tall enough that the page is scrolled when the dialog opens.</div>
   <p><button type="button" id="open">Open dialog</button></p>
+  <p><button type="button" id="page-menu-btn">Page actions</button> <button type="button" id="page-toast">Save</button></p>
+  <gw-menu for="page-menu-btn" popover="manual" aria-label="Page actions"><button type="button" role="menuitem">Rename</button><button type="button" role="menuitem">Duplicate</button><button type="button" role="menuitem" data-gw-keep-open>Pin</button><button type="button" role="menuitem">Archive</button></gw-menu>
   <div class="tall">${'<p>Page text that makes the page scroll.</p>'.repeat(40)}</div>
   <gw-dialog id="dlg">
     <dialog data-gw-part="surface">
@@ -23,7 +28,8 @@ const MARKUP = `
         <gw-tooltip for="in-tip-btn" popover="manual">A tooltip inside the dialog</gw-tooltip>
         ${'<p>Dialog content that scrolls inside the body.</p>'.repeat(30)}
       </div>
-      <footer class="foot"><button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-haspopup="menu">Choose</button></footer>
+      <footer class="foot"><button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-haspopup="menu">Choose</button> <button type="button" id="dlg-menu-btn">More</button> <button type="button" id="dlg-toast">Notify</button>
+        <gw-menu for="dlg-menu-btn" popover="manual" placement="top-start" aria-label="More"><button type="button" role="menuitem">Edit</button><button type="button" role="menuitem">Copy link</button><button type="button" role="menuitem">Delete</button></gw-menu></footer>
       <div id="menu" role="menu" aria-label="Choices" hidden><button type="button" role="menuitem">First choice</button><button type="button" role="menuitem">Second choice</button><button type="button" role="menuitem">Third choice</button></div>
     </dialog>
   </gw-dialog>
@@ -49,8 +55,14 @@ export function render(root, { label = '', defineAt = 0 } = {}) {
   mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && mb.getAttribute('aria-expanded') === 'true') { setMenu(false); mb.focus(); } });
   for (const it of menu.querySelectorAll('[role=menuitem]')) it.addEventListener('click', () => { setMenu(false); mb.focus(); window.__gwPicked = it.textContent; });
+  // gw-menu activations, and toasts from the page and from inside the dialog
+  for (const m of root.querySelectorAll('gw-menu')) m.addEventListener('click', e => { const it = e.target.closest('[role=menuitem]'); if (it) window.__gwMenuPicked = it.textContent; });
+  const toast = makeToaster();
+  $('#page-toast').addEventListener('click', () => toast('Saved'));
+  $('#dlg-toast').addEventListener('click', () => toast('Sent from the dialog'));
   // late define: React/Svelte would set the property before the element is defined
-  if (defineAt) { dlg.open = false; setTimeout(() => define([GwDialog, GwTooltip]), defineAt); }
-  else define([GwDialog, GwTooltip]);
+  const all = [GwDialog, GwTooltip, GwMenu, GwToastRegion];
+  if (defineAt) { dlg.open = false; setTimeout(() => define(all), defineAt); }
+  else define(all);
   return { dlg };
 }

@@ -5,7 +5,7 @@
 // removes, or reorders children a framework owns. It sets only `data-gw-*` and the ARIA attributes its contract lists.
 // Hosts never take focus themselves; focus goes to the native controls inside them.
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 
 // ── layer stack ─────────────────────────────────────────────────────────────────────────────────────────────────
 // Every open gw layer (Dialog, Tooltip; later Menu and Popover), in the order opened. One window-capture keydown
@@ -14,17 +14,24 @@ export const VERSION = '0.1.0';
 // calls preventDefault(), which also cancels a native dialog's close request for that key.
 const layers = [];
 let adapter = {};
+const watchers = new Set();
 export function openLayer(layer) {
   const i = layers.indexOf(layer); if (i >= 0) layers.splice(i, 1);
   layers.push(layer);
   adapter.onLayerOpen?.(layer.host, layer);
+  for (const w of watchers) w();
 }
 export function closeLayer(layer) {
   const i = layers.indexOf(layer); if (i < 0) return;
   layers.splice(i, 1);
   adapter.onLayerClose?.(layer.host, layer);
+  for (const w of watchers) w();
 }
 export const openLayers = () => layers.slice();
+// Called after any layer opens or closes (the toast region follows the topmost modal with it). Returns an unwatch.
+export function watchLayers(fn) { watchers.add(fn); return () => watchers.delete(fn); }
+// The <dialog> of the topmost open modal gw layer (a layer that carries `surface`), or null.
+export function topModal() { for (let i = layers.length - 1; i >= 0; i--) if (layers[i].surface) return layers[i].surface; return null; }
 function onKeydown(e) {
   if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented) return;
   for (let i = layers.length - 1; i >= 0; i--) if (layers[i].escape(e)) return;

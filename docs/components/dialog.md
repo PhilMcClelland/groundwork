@@ -26,11 +26,12 @@ The markup is the product's: the element never creates, moves, or removes childr
 
 ## What it does
 - **Platform first.** `showModal()` gives the top layer and makes the page inert to pointer, Tab, and assistive tech (DLG-2). No portal, no z-index.
+- **Before a person's close**, `gw-beforetoggle` fires with `{ open: false, reason }` while the dialog still shows, so the product can measure or save from it (Bookshelf flies the cover back from the dialog's cover). `preventDefault()` keeps it open (unsaved input, DLG-6); a native close that already happened can't be cancelled.
 - **Open is the product's state.** Set `open` (property, or the attribute) to open or close. When the person closes it, the element closes and then fires `gw-toggle` with `{ open: false, reason }`: `escape`, `close-control`, `backdrop`, `native` (a close request the platform made, or `<form method="dialog">`), or `disconnect`. `gw-toggle` doesn't bubble, so a tooltip's toggle inside a dialog never reaches the dialog's handler. `open` may be set before the element is connected or defined; it acts on connect.
 - **Focus.** In: the product's `[autofocus]` control, otherwise the dialog itself, so a pointer open draws no ring on the first button (DLG-3). Held: Tab and Shift+Tab wrap inside; Chrome otherwise lets Tab fall out of a modal dialog to the document (DLG-4). Back: to whatever had focus when it opened, or `returnFocus` if that element is gone; never `<body>` (DLG-7).
 - **Escape** goes through the core's layer stack (one window-capture listener): the topmost gw layer takes it. The dialog cancels the platform's own close request for that key (`preventDefault` on the keydown, which holds without a user activation in between, unlike cancelling `cancel`), then closes, unless an inner layer is open (below).
 - **Scroll lock.** The page behind doesn't scroll and keeps its position (DLG-8). Set on `<html>` through CSSOM (`overflow: hidden`, plus `scrollbar-gutter: stable` when the page has a classic scrollbar), so it works under a strict `style-src` and beats a product's unlayered `html {}` rules; put back on close.
-- **Close control.** A `[data-gw-part=close]` (or `[data-gw-close]`) button closes it. It's required (DLG-9): the element warns in the console when there is none.
+- **Close control.** A `[data-gw-part=close]` (or `[data-gw-close]`) button closes it, if its nearest `[data-gw-root]` is this dialog: a toast's Dismiss inside a moved `gw-toast-region` belongs to the region, not the dialog (found by the React fixture, where React removes the toast after the click has reached the dialog). It's required (DLG-9): the element warns in the console when there is none.
 - **Backdrop click** closes it (`light-dismiss="off"` to turn off). A dialog that fills the viewport has no backdrop to click; its product decides what a click inside does.
 
 ## Gate B fixes (from the baseline, `docs/baseline/matrix.md`)
@@ -39,7 +40,7 @@ The markup is the product's: the element never creates, moves, or removes childr
 
 ## Toasts and dialogs (the top-layer policy, `docs/plan.md` L1)
 A modal dialog makes everything outside it inert, including a toast raised into the top layer beside it: it is visible but can't be clicked or reached by Tab (measured: "a `popover="manual"` toast shown over an open modal is visible but inert"). So:
-- **Render the toast region inside the open dialog** while one is open: it then sits inside the dialog's focus and outside-click boundaries, and its action is reachable by pointer and keyboard without dismissing the dialog (TL-1).
+- **`gw-toast-region`** (`docs/components/toast.md`) does this: it moves into the topmost open gw-dialog and back. In general, **render the toast region inside the open dialog** while one is open: it then sits inside the dialog's focus and outside-click boundaries, and its action is reachable by pointer and keyboard without dismissing the dialog (TL-1).
 - Only a gw-owned toast region may be moved between `<body>` and a dialog (it's a shadow-DOM leaf); never move nodes React or Svelte rendered (the light-DOM rule). Move with `moveBefore` where available; the fallback (remove and append) must put focus back on a focused Undo (TL-6).
 - Where a product has Undo, Undo outlives the dialog that fired it: after close, the region moves back to `<body>` with the toast still showing (TL-2).
 - A toast fired while the dialog is still animating open is placed once it has opened (TL-5).
@@ -66,4 +67,4 @@ In forced colours the box keeps a 1px `CanvasText` border, since shadows and the
 Anatomy is in `@layer gw`. A product's unlayered rules beat it (the portfolio has no layers, so its `.lightbox` rules win wherever it writes them); a product with layers places `gw` in its own `@layer` statement (`docs/plan.md`, "Layer order").
 
 ## Floor
-`<dialog>` and `showModal()`: Baseline widely available. `:modal`, `@starting-style`, `transition-behavior: allow-discrete`, and `overlay` are enhancements; without them the dialog opens and closes without a fade.
+`<dialog>` and `showModal()`: Baseline widely available. `:modal`, `@starting-style`, `transition-behavior: allow-discrete`, and `overlay` are enhancements; without them the dialog opens and closes without a fade. With `--gw-dialog-duration` set, it fades in and out, backdrop included.

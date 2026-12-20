@@ -1,0 +1,35 @@
+/* gw-menu anatomy (src/menu.js). Reads only --gw-menu-* tokens; defaults are system colours and plain values, so an
+   unthemed menu is readable and looks like no product. A product binds them under :where([data-gw-root]). In @layer
+   gw: a product's own rules win. The items are the product's markup and styles; this only makes them a column. */
+@layer gw {
+  gw-menu[popover] {
+    box-sizing: border-box;
+    position: fixed;
+    inset: auto;
+    left: var(--gw-menu-x, 0);
+    top: var(--gw-menu-y, 0);
+    margin: 0;
+    min-width: var(--gw-menu-min-width, 10rem);
+    max-width: var(--gw-menu-max-width, min(20rem, 100vw - 16px));
+    max-height: var(--gw-menu-available-height, calc(100vh - 2 * var(--gw-menu-viewport-margin, 8px)));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--gw-menu-padding, 0.25rem 0);
+    border: var(--gw-menu-border, 1px solid CanvasText);
+    border-radius: var(--gw-menu-radius, 0);
+    background: var(--gw-menu-bg, Canvas);
+    color: var(--gw-menu-fg, CanvasText);
+    box-shadow: var(--gw-menu-shadow, none);
+    transition: opacity var(--gw-menu-duration, 0s), overlay var(--gw-menu-duration, 0s) allow-discrete, display var(--gw-menu-duration, 0s) allow-discrete;
+  }
+  gw-menu[popover]:popover-open { display: flex; flex-direction: column; }
+  gw-menu [role^=menuitem] { flex: none; }
+  /* motion is opt-in (--gw-menu-duration) and only a fade; none under reduced motion */
+  @starting-style { gw-menu[popover]:popover-open { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { gw-menu[popover] { transition: none; } }
+  /* forced colours: shadows go, so the box keeps an edge, and the focused item gets an outline (a tint is flattened) */
+  @media (forced-colors: active) {
+    gw-menu[popover] { border: 1px solid CanvasText; }
+    gw-menu [role^=menuitem]:focus { outline: 2px solid Highlight; outline-offset: -2px; }
+  }
+}

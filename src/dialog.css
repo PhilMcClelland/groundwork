@@ -24,7 +24,13 @@
   }
   gw-dialog > dialog[open] { display: flex; }
   gw-dialog > dialog:focus { outline: none; }
-  gw-dialog > dialog::backdrop { background: var(--gw-dialog-scrim, rgb(0 0 0 / 0.5)); }
+  gw-dialog > dialog::backdrop {
+    background: var(--gw-dialog-scrim, rgb(0 0 0 / 0.5));
+    transition: background-color var(--gw-dialog-duration, 0s), overlay var(--gw-dialog-duration, 0s) allow-discrete, display var(--gw-dialog-duration, 0s) allow-discrete;
+  }
+  /* closing: fade out too (with a duration set, display and overlay keep it in the top layer until the fade ends) */
+  gw-dialog > dialog:not([open]) { opacity: 0; }
+  gw-dialog > dialog:not([open])::backdrop { background-color: transparent; }
   gw-dialog [data-gw-part=body] { overflow: auto; min-height: 0; flex: 1 1 auto; overscroll-behavior: contain; }
   gw-dialog [data-gw-part=close] {
     min-width: var(--gw-dialog-close-size, 2.75rem);
@@ -32,7 +38,7 @@
     cursor: pointer;
   }
   /* motion is opt-in (a product sets --gw-dialog-duration) and only ever a fade; none at all under reduced motion */
-  @starting-style { gw-dialog > dialog[open] { opacity: 0; } }
+  @starting-style { gw-dialog > dialog[open] { opacity: 0; } gw-dialog > dialog[open]::backdrop { background-color: transparent; } }
   @media (prefers-reduced-motion: reduce) { gw-dialog > dialog { transition: none; } }
   /* forced colours: shadows and the scrim's tint are dropped, so the box keeps a real edge */
   @media (forced-colors: active) { gw-dialog > dialog { border: 1px solid CanvasText; } }

@@ -70,7 +70,7 @@ export class GwDialog extends GwElement {
       surface: { type: 'HTMLDialogElement | null', readonly: true, doc: 'The <dialog> child.' },
     },
     methods: { requestClose: { signature: '(reason?: string) => void', doc: 'Close as if the person did: fires gw-toggle.' } },
-    events: { 'gw-toggle': { detail: '{ open: boolean; reason: string }', doc: "After the dialog opens or closes. reason: 'product' (open was set), 'escape', 'close-control', 'backdrop', 'native' (a close request the platform made, or <form method=dialog>), 'disconnect'." } },
+    events: { 'gw-beforetoggle': { detail: '{ open: false; reason: string }', doc: 'Before a close the person asked for (Escape, the close control, the backdrop), while the dialog still shows. preventDefault() keeps it open (unsaved input, DLG-6); not cancelable for a native close that already happened.' }, 'gw-toggle': { detail: '{ open: boolean; reason: string }', doc: "After the dialog opens or closes. reason: 'product' (open was set), 'escape', 'close-control', 'backdrop', 'native' (a close request the platform made, or <form method=dialog>), 'disconnect'." } },
     parts: { surface: 'the <dialog>', close: 'a close button (required: DLG-9)', title: 'the heading that names it', body: 'the content; it scrolls when the content is taller than the viewport' },
     tokens: {
       '--gw-dialog-bg': 'Canvas', '--gw-dialog-fg': 'CanvasText', '--gw-dialog-border': '1px solid CanvasText', '--gw-dialog-radius': '0',
@@ -103,6 +103,12 @@ export class GwDialog extends GwElement {
 
   #set(open, reason, emit, already = false) {
     if (open === this.#open) return;
+    // a close the person asked for is announced first, while the dialog is still showing, so the product can measure
+    // or save from it (Bookshelf's cover flies back from the dialog's cover). Cancelable, unless it already happened.
+    if (!open && emit && this.isConnected) {
+      const ok = this.dispatchEvent(new CustomEvent('gw-beforetoggle', { detail: { open: false, reason }, bubbles: false, composed: false, cancelable: !already }));
+      if (!ok && !already) return;
+    }
     this.#open = open;
     if (!this.isConnected) return;   // acted on in connected()
     if (open) this.#show(); else this.#hide(reason, emit, already);
@@ -120,7 +126,7 @@ export class GwDialog extends GwElement {
     if (!d.querySelector('[autofocus]')) { if (!d.hasAttribute('tabindex')) d.tabIndex = -1; d.focus({ preventScroll: true }); }
     lockScroll();
     this.setAttribute('data-gw-state', 'open');
-    this.#layer = { host: this, escape: e => this.#escape(e) };
+    this.#layer = { host: this, surface: d, escape: e => this.#escape(e) };
     openLayer(this.#layer);
   }
 
@@ -146,7 +152,9 @@ export class GwDialog extends GwElement {
 
   #onClick(e) {
     const d = this.surface; if (!d || !this.#open) return;
-    if (e.target.closest?.('[data-gw-part=close], [data-gw-close]') && d.contains(e.target)) { this.#set(false, 'close-control', true); return; }
+    // its own close control: not one that belongs to a gw component inside it (a toast's Dismiss, in a moved toast region)
+    const c = e.target.closest?.('[data-gw-part=close], [data-gw-close]');
+    if (c && d.contains(c) && c.closest('[data-gw-root]') === this) { this.#set(false, 'close-control', true); return; }
     // the backdrop: a click whose target is the <dialog> itself, outside its box
     if (e.target === d && this.getAttribute('light-dismiss') !== 'off') {
       const r = d.getBoundingClientRect();
