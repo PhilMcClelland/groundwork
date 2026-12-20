@@ -92,6 +92,14 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
 - **So:** the portfolio side of Groundwork lives on `gw/portfolio` in portfolio-art-log, off main, with `gw/retire-dim` and `gw/guards` (#97) folded in, and one draft PR whose body lists each part. It collects work over days; main is merged in at checkpoints; pushes only at checkpoints (each runs `test.mjs` on the one runner). Nothing merges or reaches staging until he says. An exception to the portfolio's short-branch rule, for this work only.
 - **Review is by files sent to him** (stills for looks, short clips for behaviour), not localhost URLs.
 
+## 2026-12-19: portfolio component calls, and a blanket contrast rule
+- **Asked (portfolio, five calls):** keep the lightbox's × close button; speech lines start on keyboard focus and on a tap; first tap on a citation link only shows its tooltip (a second tap follows the link); the citation tooltip's look (a still to follow); the guard edits for vendored files (allowlist, hash check in build.mjs, style-lint exemption). Then the five remaining portfolio conformance failures fixed on the branch.
+- **Phil:** "1 yes, but still stay in the branch till I eventually review."
+- **So:** all of it lands on `gw/portfolio` only; nothing merges until he reviews.
+- **Asked (contrast misses found by the guard tests):** decide each, or a blanket rule: "fix anything under the minimum unless the dimming is deliberate, and write those down as accepted".
+- **Phil:** "2 blanket."
+- **So:** per product, a draft branch changes the failing token values to clear the minimum with the least visible move; a miss whose dimming the product's docs call deliberate is instead recorded as accepted, with that doc as its source. Value changes still reach him as diffs with before/after stills; nothing merges without his word (cutover rule).
+
 ## Open (Phil's)
 - **Public or private:** whether `groundwork` ever goes public.
 
