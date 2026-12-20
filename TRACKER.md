@@ -53,7 +53,7 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 - [ ] Agent tooling branches: contributor routers (Snowlands `AGENTS.md`; `CLAUDE.md` for Bookshelf, portfolio, Crittable) + router tests, CSS token lint, raw-control lint, contrast test. Each test is new guard code → brought to Phil with its diff
 - [ ] Crittable local branch: DTCG export from `export_design_system.js`, `--check` extension
 - [ ] Bench: Compare, Drift views
-- [ ] Portfolio `var-check` false positive (found 2026-12-19): its rule walk ignores whether an `@media` block matches, so `--cl` (set inside `@media (min-width:900px)` on `html[data-cards] .intro-crop`, added 12-18) reads as unresolved at 390 px. Fix: skip a `CSSMediaRule` whose `matchMedia(r.media.mediaText)` is false. Guard code: goes on `gw/portfolio` for Phil's review, after the current portfolio agent finishes
+- [x] Portfolio `var-check` false positive (fixed on `gw/portfolio`, not yet pushed) (found 2026-12-19): its rule walk ignores whether an `@media` block matches, so `--cl` (set inside `@media (min-width:900px)` on `html[data-cards] .intro-crop`, added 12-18) reads as unresolved at 390 px. Fix: skip a `CSSMediaRule` whose `matchMedia(r.media.mediaText)` is false. Guard code: goes on `gw/portfolio` for Phil's review, after the current portfolio agent finishes
 
 - [ ] When `gw/retire-dim` merges: drop the portfolio `dim` pairs from `contract/contrast-product.json` and `dim` from the portfolio map
 - [x] Bench: check a port is free before serving (portsOf + portFree; a held port turns that product's surfaces off with the reason)
