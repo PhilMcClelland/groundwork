@@ -33,6 +33,8 @@ declare module 'react' {
         'describe'?: 'on' | 'off';
         /** A tap on a touch screen toggles it (default 'on'). */
         'tap'?: 'on' | 'off';
+        /** A tap on a trigger that is a link (default 'follow': it shows and the link is followed). 'preview': the first tap only shows it, a tap while it is open follows the link. Mouse clicks, Enter, and assistive tech follow at once either way. */
+        'tap-link'?: 'follow' | 'preview';
         /** Open state. Uncontrolled unless the product sets it. */
         open?: boolean;
         /** A performance.now() time before which leaving the trigger does not close it (Escape still does). */

@@ -20,6 +20,7 @@ Supplementary text for a trigger: on a resting pointer, on keyboard focus, and o
 - **Placed** in the top layer (`popover="manual"`), above its trigger, flipping below and sliding sideways to stay in the viewport (HT-9), by a few lines of script that follow the trigger while the page scrolls (`data-gw-anchor="js"`). Not by CSS anchor positioning with an implicit anchor: `showPopover({ source })` also makes the trigger the popover's invoker, which changed the page's Tab order on the portfolio (Tab went from a citation to Crittable's launcher and back). `placement="manual"` leaves placement to the product.
 - **Behind a modal dialog** (a trigger outside an open `dialog:modal`), it doesn't open: it would sit under the dialog and take the next Escape.
 - **`presentation="product"`**: the element keeps the same open state (hover intent, focus, tap, Escape, persistence) but draws nothing; the product renders its own content from `gw-toggle`. For content that is a product object rather than a label: the portfolio's speech bubble is pixel text on a canvas above Phil's head, not next to the trigger.
+- **`tap-link`**: `follow` (default) or `preview`, for a trigger that is a link; see "Touch, and links" below.
 - **`shouldOpen(trigger, reason)`**: a product filter, asked before hover, focus, or tap opens it (the portfolio uses it to keep Phil quiet while the page scrolls under a still pointer).
 - **Events:** `gw-toggle` `{ open, reason, trigger }`, not bubbling. Reasons: `hover`, `focus`, `tap`, `leave`, `blur`, `escape`, `outside`, `product`.
 
@@ -38,7 +39,9 @@ Supplementary text for a trigger: on a resting pointer, on keyboard focus, and o
 | `--gw-tooltip-duration` | `0s` (opt-in fade; none under reduced motion: HT-7) |
 
 ## Touch, and links
-A tap on a trigger that is also a link both shows the tooltip and follows the link. On a link that opens elsewhere, the person may never see the tooltip; that is acceptable only because a tooltip holds supplementary text. Whether a product wants the first tap to show and the second to go is the product's call, not a default here (it isn't an APG pattern).
+By default (`tap-link="follow"`) a tap on a trigger that is also a link both shows the tooltip and follows the link. On a link that opens elsewhere, the person may never see the tooltip; that is acceptable only because a tooltip holds supplementary text.
+
+`tap-link="preview"` is the product's opt-in for the other behaviour: the first tap only shows the tooltip (the click that tap makes is cancelled), and a tap while it is open for that link follows the link and leaves it open. Only a touch tap that opened the tooltip holds its click back, so a mouse click, Enter (a click with `detail` 0), and an assistive-tech activation follow the link at once. A screen-reader user on a touch screen hears the tooltip through `aria-describedby`; if their activation arrives as a touch tap, the first one shows the tooltip and the second follows. The second tap is on the link itself, not on a link inside the tooltip: a tooltip never holds a control (APG), and one that did would be a toggletip. The portfolio uses it on its citations (Phil, 2026-12-19). Checked by `scripts/tap-link-check.mjs` (plain and shadow-root fixtures; also that two tooltips on one trigger stay independent, as the portfolio's email mark has).
 
 ## Floor
 `popover`: Baseline 2024 (newly available). Placement is script, so it needs nothing newer. On a floor without `popover` (Crittable's 2023 floor) the component is not adopted (Phase 3 uses the controller inside Crittable's own shadow root).

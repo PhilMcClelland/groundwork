@@ -107,6 +107,7 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
 - **Portfolio:** stays static (strict CSP, LCP tracked).
 - **Bookshelf:** keeps Svelte for now.
 - **Reopened later, with evidence:** whether Bookshelf and Snowlands share one app framework, decided at Phase 2's Ledger by measuring how painful sharing compositions across React and Svelte is. If painful, Bookshelf to React is the smaller rewrite.
+- **Reaffirming D0 (same day):** "All else being equal, I'd like a shared component set but systems that differ by product in the other layers (semantics etc)". So when a product needs behaviour a shared component lacks, extend the shared component rather than fork it; a product keeps its own only with a stated reason in `adoption.json`.
 - **Converge now, cheaply:** one tool per job (Vite, Vitest, Playwright, one lint setup), one token format (DTCG), one guard set (router test, colour lint, contrast test).
 
 ## Open (Phil's)
