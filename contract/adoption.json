@@ -18,6 +18,6 @@
       "gw-tooltip": { "status": "planned", "where": "title= tooltips" }
     }
   },
-  "snowlands": { "vendorDir": "frontend-react/src/vendor/groundwork", "components": { "gw-tooltip": { "status": "planned", "where": "title= and Mantine Tooltip, together" }, "gw-dialog": { "status": "planned", "where": "under Gate B, surface by surface" } } },
+  "snowlands": { "branch": "gw/interactive (draft PR #1210, do not merge)", "vendorDir": "frontend-react/src/vendor/groundwork", "components": { "interactive-element": { "status": "adopted", "where": "native buttons (CardNameLink, League, the tag trigger) and the command palette as an APG combobox + listbox; no gw element needed (plan L2.1: native elements, CSS only)" }, "row-keyboard": { "status": "not-adopted", "reason": "product-local for now: the price grid's selectable-row keyboard model (frontend-react/src/components/shopping/use-row-keyboard.ts) has no second consumer in any product; candidate for Groundwork with Phase 2's Ledger" }, "gw-tooltip": { "status": "planned", "where": "title= and Mantine Tooltip, together" }, "gw-dialog": { "status": "planned", "where": "under Gate B, surface by surface" } } },
   "crittable": { "vendorDir": null, "components": { "gw-dialog": { "status": "not-adopted", "reason": "Phase 3: controllers and CSS inside its own shadow root, no custom elements on host pages" } } }
 }
