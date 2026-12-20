@@ -150,7 +150,7 @@ export class GwMenu extends GwElement {
       this.#place();
       addEventListener('scroll', this.#follow, { capture: true, passive: true }); addEventListener('resize', this.#follow, { passive: true });
     }
-    this.#layer = { host: this, escape: ev => { if (!this.#open) return false; ev.preventDefault(); ev.stopPropagation(); this.hide('escape', true); return true; } };
+    this.#layer = { host: this, press: true, escape: ev => { if (!this.#open) return false; ev.preventDefault(); ev.stopPropagation(); this.hide('escape', true); return true; } };
     openLayer(this.#layer);
     this.#trigger?.setAttribute('aria-expanded', 'true');
     this.setAttribute('data-gw-state', 'open');

@@ -115,6 +115,11 @@ for (const [key, file, about] of PAGES) {
     const inMenu = await page.evaluate(() => { const g = window.__gw; const m = g.all().find(e => e.matches('gw-menu:popover-open')); if (!m) return null; const it = [...m.querySelectorAll('[role=menuitem]')]; const ok = it.every(el => { const r = el.getBoundingClientRect(); let h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); while (h && h.shadowRoot) { const x = h.shadowRoot.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!x || x === h) break; h = x; } return h === el; }); const a = g.deepActive(); return { ok, n: it.length, focus: a && a.textContent, inert: !!m.closest('[inert]') }; });
     await page.locator('gw-menu:popover-open [role=menuitem]').last().click(); await page.waitForTimeout(300);
     const after = await page.evaluate(() => ({ picked: window.__gwMenuPicked, dlg: !!window.__gw.all().find(e => e.matches('gw-dialog > dialog[open]')), a: window.__gw.deepActive()?.id }));
+    // one press, one layer: a press on the backdrop with the menu open closes the menu and leaves the dialog
+    await dm.click(); await page.waitForTimeout(300);
+    await page.mouse.click(4, 4); await page.waitForTimeout(400);
+    const bp = await page.evaluate(() => ({ menu: !!window.__gw.all().find(e => e.matches('gw-menu:popover-open')), dlg: !!window.__gw.all().find(e => e.matches('gw-dialog > dialog[open]')) }));
+    if (!bp.dlg) { await trig.click(); await page.waitForTimeout(400); }
     await dm.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
     const m0 = await st(); const mo = await page.evaluate(() => !!window.__gw.all().find(e => e.matches('gw-menu:popover-open')));
     await page.keyboard.press('Escape'); await page.waitForTimeout(300);
@@ -123,7 +128,7 @@ for (const [key, file, about] of PAGES) {
     const e2 = await st();
     rec('overlay', 'gw-menu inside gw-dialog', {
       'TL-4': [inMenu && inMenu.ok && !inMenu.inert && after.picked === 'Delete' && after.dlg ? 'pass' : 'fail', inMenu ? `${inMenu.n} items, each topmost at its centre: ${inMenu.ok}; focus on "${inMenu.focus}"; choosing "${after.picked}" ${after.dlg ? 'kept the dialog open' : 'closed the dialog'}, focus on #${after.a}` : 'menu did not open'],
-      'TL-7': [mo && m0.dlg && !e1.menu && e1.dlg && e1.a === 'dlg-menu-btn' && !e2.dlg ? 'pass' : 'fail', `Escape 1 → menu ${e1.menu ? 'open' : 'closed'}, dialog ${e1.dlg ? 'open' : 'closed'}, focus on #${e1.a}; Escape 2 → dialog ${e2.dlg ? 'open' : 'closed'}`],
+      'TL-7': [mo && m0.dlg && !e1.menu && e1.dlg && e1.a === 'dlg-menu-btn' && !e2.dlg && !bp.menu && bp.dlg ? 'pass' : 'fail', `Escape 1 → menu ${e1.menu ? 'open' : 'closed'}, dialog ${e1.dlg ? 'open' : 'closed'}, focus on #${e1.a}; Escape 2 → dialog ${e2.dlg ? 'open' : 'closed'}; a press on the backdrop with the menu open → menu ${bp.menu ? 'open' : 'closed'}, dialog ${bp.dlg ? 'open' : 'closed'}`],
     });
     if (e2.dlg) { await page.keyboard.press('Escape'); await page.waitForTimeout(300); }
     // ---- gw-toast-region on the page: FB-1, 2, 4, 5, 6 --------------------------------------------------------------

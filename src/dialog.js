@@ -25,7 +25,7 @@
 //   - Gate B fixes (docs/baseline/matrix.md): content may overflow the dialog instead of being clipped (anatomy CSS:
 //     overflow is visible on the surface and the body scrolls), and Escape closes an open inner menu or dropdown first,
 //     whichever library owns it, instead of the dialog.
-import { GwElement, openLayer, closeLayer, activeElement, tabbables, ensureId } from './core.js';
+import { GwElement, openLayer, closeLayer, pressedAbove, activeElement, tabbables, ensureId } from './core.js';
 
 const locks = { n: 0, saved: null };
 function lockScroll() {
@@ -156,7 +156,8 @@ export class GwDialog extends GwElement {
     const c = e.target.closest?.('[data-gw-part=close], [data-gw-close]');
     if (c && d.contains(c) && c.closest('[data-gw-root]') === this) { this.#set(false, 'close-control', true); return; }
     // the backdrop: a click whose target is the <dialog> itself, outside its box
-    if (e.target === d && this.getAttribute('light-dismiss') !== 'off') {
+    // not when the press began with a menu open above it: that press was the menu's outside click (one press closes one layer)
+    if (e.target === d && !pressedAbove(this.#layer) && this.getAttribute('light-dismiss') !== 'off') {
       const r = d.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) this.#set(false, 'backdrop', true);
     }

@@ -32,6 +32,12 @@ export const openLayers = () => layers.slice();
 export function watchLayers(fn) { watchers.add(fn); return () => watchers.delete(fn); }
 // The <dialog> of the topmost open modal gw layer (a layer that carries `surface`), or null.
 export function topModal() { for (let i = layers.length - 1; i >= 0; i--) if (layers[i].surface) return layers[i].surface; return null; }
+// The layers open when the current press began (one window-capture pointerdown listener, ahead of every layer's own).
+// A layer marked `press` (a menu) closes on a press outside it; pressedAbove(layer) says such a layer sat above
+// `layer` then, so the same press must not also dismiss `layer` (a backdrop click under an open menu).
+let pressed = [];
+function onPointerdown() { pressed = layers.slice(); }
+export function pressedAbove(layer) { const i = pressed.indexOf(layer); return i >= 0 && pressed.slice(i + 1).some(l => l.press); }
 function onKeydown(e) {
   if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented) return;
   for (let i = layers.length - 1; i >= 0; i--) if (layers[i].escape(e)) return;
@@ -47,7 +53,7 @@ function onKeydown(e) {
 let keyInstalled = false;
 export function define(components = [], options = {}) {
   adapter = { ...adapter, ...options };
-  if (!keyInstalled) { addEventListener('keydown', onKeydown, true); keyInstalled = true; }
+  if (!keyInstalled) { addEventListener('keydown', onKeydown, true); addEventListener('pointerdown', onPointerdown, true); keyInstalled = true; }
   for (const C of components) if (!customElements.get(C.tag)) customElements.define(C.tag, C);
 }
 

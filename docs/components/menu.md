@@ -54,3 +54,5 @@ The items' look is the product's. In forced colours the box keeps a 1px `CanvasT
 
 ## Floor
 The `popover` attribute and `showPopover()`: Baseline 2024 (Firefox 125). `@starting-style`, `overlay`, and `transition-behavior: allow-discrete` are enhancements.
+
+Inside a gw-dialog, a press on the backdrop with the menu open closes the menu only; the dialog stays (core's `pressedAbove`). Found by the Bookshelf conformance run (POP-6 in the book dialog).
