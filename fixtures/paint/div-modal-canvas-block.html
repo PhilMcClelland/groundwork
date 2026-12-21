@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><title>aria-modal div under an opaque canvas block, page scrolled (fails DLG-13: pixels confirm)</title>
+<link rel=stylesheet href=paint.css>
+<main inert><h1>Page</h1><p>A full-viewport canvas (z-index 50, an effect layer) fills a block over a positioned-div modal (z-index 10), with the page scrolled, so the pixel clip has to convert document to viewport coordinates.</p></main>
+<div class=scrim></div>
+<div class="box divmodal" role=dialog aria-modal=true aria-labelledby=h><h2 id=h>Div modal</h2><p>z-index 10.</p><button>Close</button></div>
+<canvas id=suspect style="left:0;top:0;width:100vw;height:100vh;z-index:50;background:none;pointer-events:none"></canvas>
+<script>
+const c = document.getElementById('suspect'); c.width = innerWidth; c.height = innerHeight;
+const x = c.getContext('2d'); x.strokeStyle = '#335'; x.lineWidth = 1;
+x.fillStyle = "#a33"; x.fillRect(innerWidth / 2 - 100, innerHeight / 2 - 60, 200, 120); scrollTo(0, 300);
+</script>

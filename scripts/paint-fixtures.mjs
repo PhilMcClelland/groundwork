@@ -17,6 +17,7 @@ const CASES = [
   ['div-modal-covered.html', 'fail', true],
   ['div-modal-clear.html', 'pass', true],
   ['div-modal-canvas.html', 'pass', true],
+  ['div-modal-canvas-block.html', 'fail', true],
 ];
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-gpu'] });
