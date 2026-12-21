@@ -143,3 +143,44 @@ Skill: `~/Documents/Code/skills-public/skills/product-design-context/`. Evals: `
 ## 6. Fern "Rhizome" design system for agents (https://design.buildwithfern.com/agents, read 2026-12-18)
 
 Internal DS for Fern's dashboard. Agent resources: `DESIGN.md` rules, `COMPONENTS.md` catalogue (source, stories, import, props, variants), `TOKENS.md` "single source of truth", `design-system.css`, a design-review skill and a pasteable agent brief. Rules: "Never use raw `<button>`, `<input>`…", "NEVER create new primitive components", semantic tokens, "Never a generic sparkle, robot or 'AI' label". Tiers: fronds (atoms), fiddles (molecules), understories (organisms); nothing above a frond restyles it. Stories as contract; every component needs Default + loading/empty/error. **Drift check** `check:design-system` fingerprints each source against `designSystemSync.generated.json`, names the docs pages to update, ack with `design-system:ack`; "Reformatting alone never counts." Coverage gap list "only shrinks". Non-blocking CI design review comment; designer asked only for new components. CLI rules: glyph + words never colour alone; "Every prompt has a flag"; `--yes`; Ctrl-C exits 130. Agent voice: "Show the work," "Ask, don't assume," "Nothing sparkles"; no layout shift while streaming. Not found: llms.txt, MCP, JSON token export.
+
+## 7. Popover uses, and the plan for Snowlands' second overlay family (2026-12-21)
+Read for `gw-popover`, with Snowlands at `.gw-bench/snowlands-overlays` (branch gw/overlays, snowlands#1212) and Bookshelf main.
+
+**What the products put in popovers.**
+- Snowlands has 13 Mantine Popovers. Eight are non-modal panels holding several controls: TagEdit (a search box, tag checkboxes, Create, and "Manage all tags…"); BatchTag in BulkActionBar and MobileSelectionBar (the `t` key opens it); TrackerBulkBar's tag search; the price alert form (AlertPresets); StoreFilter (a sort Select plus store checkboxes); the tag-chip filter; and the tablet filters (Selects plus chips).
+- Four are menus or selects in disguise, because they hold one choice and close on picking it: FilterButton (×4: Orders, Starred, Owned, In stock), the mobile sort popover, Bracket (a Select inside a Popover), and Archetype (a MultiSelect inside a Popover). The last is a popover around one combobox, so it could be either.
+- The last is the UI Elements gallery's demo.
+- Bookshelf's `ui/Popover` (Bits UI) has three uses, and all three are menus: Download, admin More (with inline confirms), and Deals' add menu. books#104 already moves them to gw-menu. The portfolio has no popover; its lock field is inline on purpose.
+
+**Plan: price grid, Decks, and Collection as one family per surface (Gate B).** Each surface moves whole, on one branch, so no Mantine overlay is left to open over or under a gw one there. It needs gw-popover vendored (Groundwork 0.4.0), plus a product wrapper `ui/Popover.tsx` with Mantine's compound shape (Target, Dropdown), as `ui/Menu.tsx` has.
+
+| Surface | Mantine overlay (file:line on gw/overlays) | Becomes |
+|---|---|---|
+| Price grid | BulkActionBar.tsx:66 and MobileSelectionBar.tsx:99 Popover (BatchTag, `t` key) | gw-popover; the shortcut sets `open`, which moves focus in |
+| | TagEditPopover.tsx:288 (TagsCell) | gw-popover, `autofocus` on the search field; drop its own Escape handler (gw-popover's does it) |
+| | alert-cell.tsx:55 Popover (AlertPresets) | gw-popover with a fixed width; gw-beforetoggle holds it open while a save is running |
+| | FilterBar.tsx:193 tag-chip Popover; :250 tablet filter Popover with Selects | gw-popover; its Selects get `comboboxProps={{ withinPortal: false }}` (inside the popover, POP-13) |
+| | StoreFilterPopover.tsx:115 | gw-popover (its Select already has withinPortal false); fix `onChange={onToggle}` so it doesn't toggle on its own close |
+| | FilterBar.tsx:80 FilterButton ×4; UnifiedToolbar.tsx:291 sort | gw-menu with `menuitemradio` (Phil's call, below) |
+| | UnifiedToolbar.tsx:379 view Menu; card-name-cell.tsx:236 Menu; own/purchased/best-price/store-header Menus | gw-menu through `ui/Menu` (view switch as `menuitemradio`) |
+| | MobileFilterSheet.tsx:102 Drawer | gw-dialog `sheet="bottom"` through `ui/Dialog`; its Selects portal into it (LayerRoot) |
+| | BulkEditModal.tsx:329 and TagManagementModal.tsx:255 Modals, with their `openConfirmModal` confirms and the ColorInput dropdown | gw-dialog through `ui/Dialog`; the confirms through `confirmDialog`; ColorInput portals into the dialog |
+| | CardSearchBar.tsx:291 Autocomplete | stays (a combobox; the `/` key) |
+| Decks | DeckCard.tsx:209 Menu | gw-menu; its "Review sim swaps" item opens SimSwapsModal (POP-14 brings focus back to the menu's trigger) |
+| | SimSwapsModal.tsx:27, SimAnalysis.tsx:218, ComparisonModal.tsx:202 Modals | gw-dialog; SimSwaps over SimAnalysis is a dialog over a dialog (TL-7 holds) |
+| | DeckViewHeader.tsx:146 Archetype Popover + MultiSelect | gw-popover around the MultiSelect (withinPortal false), and the Badge trigger becomes a button |
+| | DeckViewHeader.tsx:185 Bracket Popover + Select | gw-menu with `menuitemradio` on a button (Phil's call, below) |
+| | DeckSearchAndSort.tsx Selects ×4 | stay (selects) |
+| Collection | CollectionPage.tsx:567 CSV Modal (`closeOnEscape`/outside off while uploading) | gw-dialog; gw-beforetoggle cancels while uploading |
+| | CollectionBulkEditModal.tsx:109, AddTrackerModal.tsx:172 (with MultiSelect) | gw-dialog; MultiSelect portals into it |
+| | TrackerView.tsx:232 `openConfirmModal` | `confirmDialog` |
+| | TrackerBulkBar.tsx:87 Popover (uncontrolled, `onClose` clears the search) | gw-popover; clear the search on gw-toggle `open: false` |
+| | TrackerSpoilerGrid.tsx:405 Menu | gw-menu |
+| | TrackerView.tsx Selects | stay |
+
+**Found on the way, to fix in the same branches.**
+- `use-keyboard-shortcuts.tsx:96-108` skips shortcuts only inside `.mantine-Popover-dropdown`, `role=menu`/`listbox`, and `data-radix-*`. It must also skip `gw-popover`, `[role=dialog]`, and `dialog[open]`. Otherwise typing in a gw-popover (or pressing `s`, `t`, Delete, or Escape in BulkEditModal, PreferencesModal, or CardInfoPopup) acts on the selected rows today.
+- Popovers rendered in a grid row get the row's click and keydown: keep the `stopPropagation` on the content and have `use-row-keyboard` ignore events from inside an open layer.
+- LayerRoot points Mantine portals at the topmost gw-dialog. With gw-popover, a Select inside a popover must not portal there (it would be drawn under the popover): withinPortal false, as above.
+- Badges used as triggers (DeckViewHeader, SimAnalysis) can't be reached from the keyboard; they become buttons.

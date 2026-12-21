@@ -178,6 +178,14 @@ Phil (round 4, r4-menufocus), verbatim: "Only from the keyboard. A menu still mo
 
 ## Open (Phil's)
 - **Public or private:** whether `groundwork` ever goes public.
+- **gw-popover (2026-12-21), built on these recommendations; each can change without touching a product:**
+  - **Pick-one popovers become menus.** Snowlands' FilterButton ×4, the mobile sort, and Bracket hold one choice and close on picking it, so they move to gw-menu with `menuitemradio`. Arrow keys then move through the choices instead of Tab, and screen readers announce "menu". Recommendation: yes. It is the APG pattern for a pick-one on a button, and it keeps gw-popover for panels with several controls.
+  - **Focus leaving closes it.** Tabbing past the last control, or focusing anything outside it, closes the popover without moving focus. Mantine leaves it open. Recommendation: close (POP-11). A popover left open covers the control that now has focus (WCAG 2.4.11).
+  - **Placement by script, not CSS anchor positioning.** In Chrome 159, an anchored popover too tall for either side at 320×256 was shifted over its own trigger instead of taking a height-capped fallback. Recommendation: script, shared with gw-menu (`placeAgainst`). Revisit when anchor positioning can cap height to the larger side.
+  - **manual, not auto.** Escape and outside presses go through Groundwork's one layer stack, so Escape closes one layer at a time across libraries, and a press in a dropdown that another library renders elsewhere doesn't close it. Recommendation: manual. Native `auto` light-dismiss would close the popover on a press inside a portalled Select.
+  - **No arrow, for now.** Snowlands draws `withArrow` on 9 of its 13 Popovers. Recommendation: leave it out until a product asks. gw-tooltip's optional arrow can be copied if wanted.
+  - **Narrow screens stay a popover.** At 320 px it caps itself and scrolls (POP-10). Recommendation: a product that wants a bottom sheet on phones (Snowlands' MobileFilterSheet already is one) uses gw-dialog `sheet` there, chosen by the product, not switched by the component.
+  - **Info-only content leaves focus on the trigger.** Recommendation: keep. Nothing in the products is info-only today; the content is next in reading order.
 
 ## 2026-12-18: bench edits are an overlay, applied by name
 Edits live in `tokens/<product>.edits.json` as `{from, to}` keyed by set.name, never in the generated DTCG. Write-back re-reads the target checkout and refuses where the source no longer says `from`. Why: offsets recorded from a moving main checkout would splice into the wrong text, and a re-read would wipe tuning (advisor, 2026-12-18).
