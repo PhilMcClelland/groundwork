@@ -144,6 +144,27 @@ g-guards: Approve all
 - **c-hint "Approve and push":** push the Crittable branch to the public repo and open a PR; merging it is still his word.
 - **b-canon "Re-approve all":** the Bookshelf canonicals citing replaced components (book dialog, menus, toaster, sheet motion, cover flight) are re-approved by name, with these words on their Approved lines.
 
+## 2026-12-21: review page round 2 answers
+Phil, verbatim:
+
+```
+r2-cite: Looks right
+r2-email: Looks right
+r2-test: Push it
+r2-warn: Looks right
+r2-swipe: It's approved
+r2-ice: Looks right
+r2-agents: Approve
+r2-tog: Not right (note) — I'd imagine it to be centre-aligned w/ the dot beside. is it? higher?
+r2-quote: Looks right
+r2-lint: Approve
+```
+
+- **r2-test:** the portfolio test.mjs fix (guard code) is pushed on gw/portfolio.
+- **r2-swipe:** Bookshelf's Swipe row is an approved canonical, stamped with his words on #104.
+- **r2-agents, r2-lint:** guard/doc edits approved (Snowlands AGENTS.md controls line; Crittable colour-lint entry for the host-page highlight).
+- **r2-tog:** open: measure the spinner against the unread dot and centre it.
+
 ## Open (Phil's)
 - **Public or private:** whether `groundwork` ever goes public.
 
