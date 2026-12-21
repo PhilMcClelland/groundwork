@@ -37,6 +37,7 @@ Supplementary text for a trigger: on a resting pointer, on keyboard focus, and o
 | `--gw-tooltip-offset` | `6px` (gap to the trigger) |
 | `--gw-tooltip-max-width` | `min(20rem, 100vw - 16px)` |
 | `--gw-tooltip-duration` | `0s` (opt-in fade; none under reduced motion: HT-7) |
+| `--gw-tooltip-arrow-size` | `0px` (no arrow). A size turns on an arrow on the side facing the trigger, centred on it; it takes the tooltip's background and border, so it keeps the edge in forced colours. The element sets `data-gw-side` (`top` or `bottom`) and `--gw-tooltip-arrow-x` when it places itself |
 
 ## Touch, and links
 By default (`tap-link="follow"`) a tap on a trigger that is also a link both shows the tooltip and follows the link. On a link that opens elsewhere, the person may never see the tooltip; that is acceptable only because a tooltip holds supplementary text.

@@ -21,6 +21,24 @@
   }
   /* placed by script (src/tooltip.js, #measure): above its trigger, flipping below, kept in the viewport */
   gw-tooltip[data-gw-anchor=js] { left: var(--gw-tooltip-x, 0); top: var(--gw-tooltip-y, 0); }
+  /* optional arrow, off by default (--gw-tooltip-arrow-size: 0px): a square turned 45deg, half outside the edge that
+     faces the trigger, centred on the trigger (data-gw-side and --gw-tooltip-arrow-x come from #measure). It takes the
+     tooltip's own background, and its border on the outer two sides, so it has the same edge in forced colours. */
+  gw-tooltip[data-gw-anchor=js][data-gw-side]::before {
+    content: '';
+    position: absolute;
+    box-sizing: border-box;
+    width: var(--gw-tooltip-arrow-size, 0px);
+    height: var(--gw-tooltip-arrow-size, 0px);
+    left: calc(var(--gw-tooltip-arrow-x, 50%) - var(--gw-tooltip-arrow-size, 0px) / 2 - 1px);
+    background: inherit;
+    border: inherit;
+    border-width: min(var(--gw-tooltip-arrow-size, 0px), 1px);   /* nothing at all when the arrow is off */
+    border-radius: 0;
+    pointer-events: none;
+  }
+  gw-tooltip[data-gw-anchor=js][data-gw-side=top]::before { top: calc(100% + 1px - var(--gw-tooltip-arrow-size, 0px) / 2); transform: rotate(45deg); border-top-color: transparent; border-left-color: transparent; }
+  gw-tooltip[data-gw-anchor=js][data-gw-side=bottom]::before { bottom: calc(100% + 1px - var(--gw-tooltip-arrow-size, 0px) / 2); transform: rotate(45deg); border-bottom-color: transparent; border-right-color: transparent; }
   /* the product draws it (presentation="product"): the element only keeps the state */
   gw-tooltip[presentation=product] { display: none; }
   @starting-style { gw-tooltip[popover]:popover-open { opacity: 0; } }

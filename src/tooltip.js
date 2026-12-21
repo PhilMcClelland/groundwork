@@ -57,7 +57,7 @@ export class GwTooltip extends GwElement {
     tokens: {
       '--gw-tooltip-bg': 'Canvas', '--gw-tooltip-fg': 'CanvasText', '--gw-tooltip-border-color': 'CanvasText', '--gw-tooltip-radius': '0.25rem',
       '--gw-tooltip-padding': '0.25rem 0.5rem', '--gw-tooltip-font': 'inherit', '--gw-tooltip-shadow': 'none', '--gw-tooltip-offset': '6px',
-      '--gw-tooltip-max-width': 'min(20rem, 100vw - 16px)', '--gw-tooltip-duration': '0s',
+      '--gw-tooltip-max-width': 'min(20rem, 100vw - 16px)', '--gw-tooltip-duration': '0s', '--gw-tooltip-arrow-size': '0px',
     },
   };
 
@@ -201,5 +201,8 @@ export class GwTooltip extends GwElement {
     const x = Math.min(Math.max(4, r.left + r.width / 2 - w / 2), Math.max(4, vw - w - 4));
     this.style.setProperty('--gw-tooltip-x', `${Math.round(x)}px`);
     this.style.setProperty('--gw-tooltip-y', `${Math.round(y)}px`);
+    // the side it ended up on, and the trigger's centre along its edge, for the optional arrow (--gw-tooltip-arrow-size)
+    this.setAttribute('data-gw-side', y >= r.bottom ? 'bottom' : 'top');
+    this.style.setProperty('--gw-tooltip-arrow-x', `${Math.round(Math.min(Math.max(r.left + r.width / 2 - x, 10), w - 10))}px`);
   }
 }
