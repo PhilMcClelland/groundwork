@@ -870,6 +870,9 @@ const portfolio = {
     await toSide(page); await toSide(tp);
     const trig = page.locator('.side-grid a.cite').first(), ttrig = tp.locator('.side-grid a.cite').first();
     if (!(await trig.count())) { t.record('hover', 'Citation hover text (a.cite)', NA(['HT-1', 'HT-2', 'HT-3', 'HT-4', 'HT-5', 'HT-6'], 'no citation in the side projects'), 'index.html:239-241'); return; }
+    // a plain link, with no title= and no tooltip, has no supplementary text to test (Phil, 2026-12-21: "The link doesn't
+    // need a tooltip. It's just a link"): its words say what it is
+    if (!(await trig.evaluate(el => el.hasAttribute('title') || el.hasAttribute('aria-describedby')))) { t.record('hover', 'Citation hover text (a.cite)', NA(['HT-1', 'HT-2', 'HT-3', 'HT-4', 'HT-5', 'HT-6', 'HT-7', 'HT-8', 'HT-9'], 'a plain link: no title= and no tooltip, so no hover text (Phil, 2026-12-21)'), 'index.html:239-241'); return; }
     const R = await testTooltip(page, { trigger: trig, label: 'a.cite', touchPage: tp, touchTrigger: ttrig });
     if (await page.locator('.side-grid a.cite[aria-describedby]').count()) {
       const id = await trig.getAttribute('aria-describedby');
