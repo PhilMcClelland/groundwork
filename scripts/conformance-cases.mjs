@@ -336,7 +336,9 @@ async function proveListbox(page, scope) {
   return { ok, note: `active option "${a.text}" → ArrowDown → "${b.text}" (aria-selected ${b.sel}); Enter → palette ${closed ? 'closed (acted)' : 'still open'}` };
 }
 const MODAL = '.mantine-Modal-content[role=dialog], section[role=dialog].mantine-Modal-content, [role=dialog].mantine-Modal-content';
-const anyModal = '.mantine-Modal-content, .mantine-Drawer-content';
+// Mantine's modal and drawer before Gate B; a native <dialog> (gw-dialog) after (snowlands gw/overlays)
+const anyModal = '.mantine-Modal-content, .mantine-Drawer-content, gw-dialog > dialog[open]';
+const SL_DLG = ':is(.mantine-Modal-content, gw-dialog > dialog[open])';
 const snowlands = {
   async 'wishlist page: interactive elements and title tooltips'(t) {
     const ctx = await t.mkctx();
@@ -470,9 +472,9 @@ const snowlands = {
     const { page, cdp } = await t.open(ctx, SL + '/orders', { wait: 2500 });
     await page.keyboard.press('Control+k'); await page.waitForTimeout(700);
     if (!(await dialogOpen(page, anyModal))) { t.record('interactive', 'CommandPalette rows', NA(['IE-1'], 'palette did not open on Ctrl+K'), 'components/CommandPalette.tsx:332-357'); return; }
-    const pc = await scanClickables(page, cdp, { scope: '.mantine-Modal-content' });
-    const ax = await page.evaluate(() => { const i = document.querySelector('.mantine-Modal-content input'); return { label: i?.getAttribute('aria-label'), labelledby: i?.getAttribute('aria-labelledby'), role: i?.getAttribute('role'), ad: i?.getAttribute('aria-activedescendant') }; });
-    const proof = await proveListbox(page, '.mantine-Modal-content');
+    const pc = await scanClickables(page, cdp, { scope: SL_DLG });
+    const ax = await page.evaluate(sc => { const i = document.querySelector(sc + ' input'); return { label: i?.getAttribute('aria-label'), labelledby: i?.getAttribute('aria-labelledby'), role: i?.getAttribute('role'), ad: i?.getAttribute('aria-activedescendant') }; }, SL_DLG);
+    const proof = await proveListbox(page, SL_DLG);
     t.record('interactive', 'CommandPalette result rows', summarizeClickables(pc, 'command palette', { composite: proof }), 'components/CommandPalette.tsx:332-357');
     if (await dialogOpen(page, anyModal)) { await page.keyboard.press('Escape'); await page.waitForTimeout(400); }
     else { await page.goto(SL + '/orders'); await page.waitForTimeout(2500); }
@@ -583,10 +585,10 @@ const snowlands = {
     await row.hover(); await row.locator('button[aria-label="Card actions"]').click(); await page.waitForTimeout(400);
     await page.locator('[role=menuitem]', { hasText: 'Choose printing' }).click(); await page.waitForTimeout(900);
     if (!(await dialogOpen(page, anyModal))) { t.record('overlay', 'Select in PreferencesModal', NA(['TL-4', 'TL-7'], 'PreferencesModal did not open'), 'components/PreferencesModal.tsx:360'); return; }
-    const sel = page.locator('.mantine-Modal-content input.mantine-Select-input').nth(1);
+    const sel = page.locator(SL_DLG + ' input.mantine-Select-input').nth(1);
     const label = await sel.evaluate(i => i.closest('.mantine-InputWrapper-root')?.querySelector('label')?.textContent || i.getAttribute('aria-label'));
     await sel.click(); await page.waitForTimeout(400);
-    const hit = await page.evaluate(() => { const g = window.__gw; const o = g.all().filter(e => e.getAttribute('role') === 'option' && g.visible(e)); const last = o[o.length - 1]; if (!last) return null; const r = last.getBoundingClientRect(); const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { n: o.length, on: !!h && last.contains(h) || h === last, text: last.textContent.trim(), inModal: !!last.closest('.mantine-Modal-content') }; });
+    const hit = await page.evaluate(() => { const g = window.__gw; const o = g.all().filter(e => e.getAttribute('role') === 'option' && g.visible(e)); const last = o[o.length - 1]; if (!last) return null; const r = last.getBoundingClientRect(); const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { n: o.length, on: !!h && last.contains(h) || h === last, text: last.textContent.trim(), inModal: !!last.closest('.mantine-Modal-content, gw-dialog > dialog') }; });
     if (hit) await page.locator('[role=option]', { hasText: hit.text }).last().click(); await page.waitForTimeout(400);
     const val = await sel.inputValue(); const still = await dialogOpen(page, anyModal);
     t.record('overlay', `Select "${label}" in PreferencesModal`, { 'TL-4': [hit && hit.on && val === hit.text && still ? 'pass' : 'fail', hit ? `${hit.n} options, portalled ${hit.inModal ? 'inside' : 'outside'} the modal; last option topmost ${hit.on}; chose "${hit.text}" → value "${val}"; modal ${still ? 'stayed open' : 'closed'}` : 'dropdown did not open'] }, 'components/PreferencesModal.tsx:360');
