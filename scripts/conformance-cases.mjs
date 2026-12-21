@@ -339,6 +339,8 @@ const MODAL = '.mantine-Modal-content[role=dialog], section[role=dialog].mantine
 // Mantine's modal and drawer before Gate B; a native <dialog> (gw-dialog) after (snowlands gw/overlays)
 const anyModal = '.mantine-Modal-content, .mantine-Drawer-content, gw-dialog > dialog[open]';
 const SL_DLG = ':is(.mantine-Modal-content, gw-dialog > dialog[open])';
+// Mantine's popover before; gw-popover after (snowlands gw/overlays-grid)
+const SL_POP = '.mantine-Popover-dropdown, gw-popover:popover-open';
 const snowlands = {
   async 'wishlist page: interactive elements and title tooltips'(t) {
     const ctx = await t.mkctx();
@@ -384,8 +386,76 @@ const snowlands = {
   async 'store filter popover'(t) {
     const ctx = await t.mkctx();
     const { page, cdp } = await t.open(ctx, SL + '/', { wait: 2500 });
-    const R = await testMenu(page, cdp, { trigger: page.locator('button', { hasText: /All stores|of \d+ stores/ }).first(), label: 'Store filter', isMenu: false, contentSel: '.mantine-Popover-dropdown' });
+    const R = await testMenu(page, cdp, { trigger: page.locator('button', { hasText: /All stores|of \d+ stores/ }).first(), label: 'Store filter', isMenu: false, contentSel: SL_POP });
     t.record('overlay', 'Store filter (Mantine Popover)', R, 'shopping/filters/StoreFilterPopover.tsx:115');
+  },
+
+  // The price grid's second overlay family (snowlands gw/overlays-grid): a popover in a row, a pick-one filter, the
+  // phone filter sheet, the paste-a-list dialog, and the grid's shortcut keys behind a dialog. Each case matches the
+  // Mantine overlay and the gw one, so both sides of an adoption run the same rows.
+  async 'tag editor popover in a row'(t) {
+    const ctx = await t.mkctx();
+    const { page, cdp } = await t.open(ctx, SL + '/', { wait: 2500 });
+    const TAG = '[data-table-row] button:is([aria-label^="Tags"], [aria-label="Add tags"])';
+    const trig = page.locator(TAG).first();
+    const R = await testMenu(page, cdp, { trigger: trig, label: 'Tag editor', isMenu: false, contentSel: SL_POP });
+    t.record('overlay', 'Tag editor popover (row)', R, 'TagEditPopover.tsx:288; common/TagsCell.tsx:123');
+    // POP-11: Tab goes on from its last control to the control after the trigger and it stays open (no trap, no close
+    // on blur); Escape from there closes it with focus left in place. A click and keys inside it never select the row.
+    // a fresh page: testMenu's modes (320 px reflow, forced colours) leave the first one changed
+    { const { page } = await t.open(await t.mkctx(), SL + '/', { wait: 2500 }); const trig = page.locator(TAG).first();
+    const st = () => page.evaluate(sel => { const g = window.__gw; const pop = g.all().filter(e => e.matches(sel) && g.visible(e)).pop(); const a = g.deepActive(); return { open: !!pop, inPop: !!(pop && a && g.within(a, pop)), a: a ? g.desc(a).slice(0, 40) : 'none', sel: document.querySelectorAll('[data-table-row][aria-selected=true]').length }; }, SL_POP);
+    await page.mouse.move(1, 1); await trig.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(500);
+    const s0 = await st();
+    await page.keyboard.type('zz s'); await page.waitForTimeout(200);
+    await page.evaluate(sel => { const g = window.__gw; const pop = g.all().filter(e => e.matches(sel) && g.visible(e)).pop(); pop?.querySelector('input')?.click(); }, SL_POP);
+    await page.waitForTimeout(200); const s1 = await st();
+    let out = null, n = 0; for (; n < 30 && !out; n++) { await page.keyboard.press('Tab'); await page.waitForTimeout(60); const x = await st(); if (!x.inPop) out = x; }
+    let esc = null; if (out && out.open) { await page.keyboard.press('Escape'); await page.waitForTimeout(300); esc = await st(); }
+    const ok = s0.inPop && s1.sel === 0 && out && out.open && !/body/i.test(out.a) && esc && !esc.open && esc.a === out.a;
+    t.record('overlay', 'Tag editor popover (row)', { 'POP-11': [ok ? 'pass' : 'fail', `Enter → focus ${s0.inPop ? 'inside' : 'outside'}; typing "zz s" and a click inside → ${s1.sel} rows selected; Tab ×${n} → ${out ? out.a : 'never left (trapped)'}, popover ${out ? (out.open ? 'still open' : 'closed') : '-'}; Escape there → ${esc ? (esc.open ? 'open' : 'closed') + ', focus on ' + esc.a : '-'}`] }, 'TagEditPopover.tsx:288'); }
+  },
+
+  async 'pick-one filter (Orders)'(t) {
+    const ctx = await t.mkctx('desktop', { viewport: { width: 1440, height: 900 } });
+    const { page, cdp } = await t.open(ctx, SL + '/', { wait: 2500 });
+    const R = await testMenu(page, cdp, { trigger: page.getByRole('button', { name: 'Orders', exact: true }).first(), label: 'Orders filter', isMenu: true });
+    t.record('overlay', 'Orders filter (pick-one)', R, 'shopping/filters/FilterBar.tsx:80 (FilterButton)');
+  },
+
+  async 'phone filter sheet'(t) {
+    const ctx = await t.mkctx('touch');
+    const { page, cdp } = await t.open(ctx, SL + '/', { wait: 2500 });
+    const R = await testDialog(page, cdp, { open: openBy(page, page.getByRole('button', { name: 'Filters', exact: true }).first()), sel: anyModal, label: 'Filters sheet' });
+    t.record('overlay', 'Filters sheet (phone)', R, 'shopping/filters/MobileFilterSheet.tsx:102');
+  },
+
+  async 'paste-a-list dialog and the grid shortcuts behind it'(t) {
+    const ctx = await t.mkctx('desktop', { viewport: { width: 1440, height: 900 } });
+    const { page, cdp } = await t.open(ctx, SL + '/', { wait: 2500 });
+    const btn = page.getByRole('button', { name: 'Paste a list' }).first();
+    const R = await testDialog(page, cdp, { open: openBy(page, btn), sel: anyModal, label: 'Paste a list' });
+    t.record('overlay', 'Paste a list (BulkEdit)', R, 'BulkEditModal.tsx:329');
+    // DLG-2 for keys: with rows selected and the dialog open, the grid's shortcuts (s stars, Delete removes) must not
+    // act on the rows behind it
+    // a fresh page: testDialog's modes leave the first one changed
+    { const { page } = await t.open(await t.mkctx('desktop', { viewport: { width: 1440, height: 900 } }), SL + '/', { wait: 2500 }); const btn = page.getByRole('button', { name: 'Paste a list' }).first();
+    const rows = () => page.evaluate(() => document.querySelectorAll('[data-table-row]').length);
+    const n0 = await rows();
+    const r1 = page.locator('[data-table-row]').nth(1);
+    const pt = await r1.evaluate(row => { for (const td of row.querySelectorAll('td')) { const b = td.getBoundingClientRect(); if (b.right > innerWidth) continue; const x = b.left + b.width / 2, y = b.top + b.height / 2; if (document.elementFromPoint(x, y) === td) return [x, y]; } return null; });
+    if (pt) await page.mouse.click(pt[0], pt[1]); await page.waitForTimeout(300);
+    const selected = await page.evaluate(() => document.querySelectorAll('[data-table-row][aria-selected=true]').length);
+    // the shortcuts dialog (?): with a row selected the toolbar becomes the bulk bar, so Paste a list isn't there
+    void btn; await page.evaluate(() => document.activeElement?.blur()); await page.keyboard.press('?'); await page.waitForTimeout(800);
+    const up = await dialogOpen(page, anyModal);
+    const toasts = () => page.evaluate(() => [...document.querySelectorAll('.mantine-Notification-root')].map(e => e.textContent.trim().slice(0, 40)));
+    const before = await toasts();
+    await page.keyboard.press('s'); await page.waitForTimeout(500); await page.keyboard.press('Delete'); await page.waitForTimeout(700);
+    const after = (await toasts()).filter(x => !before.includes(x));
+    const n1 = await rows();
+    const ok = selected > 0 && up && !after.some(x => /^(Starred|Unstarred|Removed)/.test(x)) && n1 === n0;
+    t.record('overlay', 'Grid shortcuts behind a dialog', { 'DLG-2': [up && selected ? (ok ? 'pass' : 'fail') : 'n/a', `${selected} row selected; shortcuts dialog (?) ${up ? 'open' : 'did not open'}; s then Delete inside it → new toasts: ${after.length ? after.join(' | ') : 'none'}; rows ${n0} → ${n1}`] }, 'shopping/use-keyboard-shortcuts.tsx:96-108; ui/KeyboardHelpModal.tsx'); }
   },
 
   async 'tooltips: Mantine Tooltip on the store header and pinned-printings badge'(t) {
@@ -498,10 +568,13 @@ const snowlands = {
     // select a row (click its empty price area), open the shortcuts modal, press Delete: the Undo toast fires with the modal open
     // a row selects on a click on a plain cell (not its name, price link, or controls)
     const selectRow = async (r) => { const pt = await r.evaluate(row => { for (const td of row.querySelectorAll('td')) { const b = td.getBoundingClientRect(); if (b.right > innerWidth) continue; const x = b.left + b.width / 2, y = b.top + b.height / 2; if (document.elementFromPoint(x, y) === td) return [x, y]; } return null; }); if (pt) await page.mouse.click(pt[0], pt[1]); await page.waitForTimeout(300); };
+    // Delete, then ? within the toast's 5 s: the toast is up when the modal opens over it. (Delete pressed inside the
+    // modal used to raise it, but the grid's shortcuts must not act behind a dialog: DLG-2, 'Grid shortcuts behind a
+    // dialog', so this no longer depends on that.)
     await selectRow(row);
+    await page.keyboard.press('Delete'); await page.waitForTimeout(300);
     await page.evaluate(() => document.activeElement?.blur()); await page.keyboard.press('?'); await page.waitForTimeout(700);
     const modalUp = await dialogOpen(page, anyModal);
-    await page.keyboard.press('Delete'); await page.waitForTimeout(800);
     const info = await inspectToast(page, cdp, { textRe: /^Removed\b/ });
     if (!modalUp || !info) { t.record('overlay', 'Undo toast from a modal', NA(['TL-1', 'TL-2'], `modal up ${modalUp}; toast ${!!info}: could not raise the Undo toast with the modal open`), 'hooks/useWishlistApi.ts:138-238'); return; }
     let tab = false; for (let k = 0; k < 30 && !tab; k++) { await page.keyboard.press('Tab'); tab = await page.evaluate(() => window.__gw.within(window.__gw.deepActive(), window.__gw.toast)); }
@@ -510,7 +583,7 @@ const snowlands = {
     await page.waitForTimeout(600);
     const still = await dialogOpen(page, anyModal);
     const restored = await page.evaluate(l => [...document.querySelectorAll('[data-table-row] .card-name-link')].some(e => e.textContent.trim() === l), label);
-    t.record('overlay', 'Undo toast from the shortcuts modal', { 'TL-1': [info.onTop && clicked && tab && still ? 'pass' : 'fail', `on top ${info.onTop} (${info.topAt}); Undo clicked ${clicked}, row back ${restored}, modal ${still ? 'stayed open' : 'closed'}; Undo reached by Tab ${tab} (Mantine traps Tab in the modal)`] }, 'hooks/useWishlistApi.ts:138-238; common/UndoMessage.tsx; App.tsx:88');
+    t.record('overlay', 'Undo toast from the shortcuts modal', { 'TL-1': [info.onTop && clicked && tab && still ? 'pass' : 'fail', `toast raised just before the modal opened; on top ${info.onTop} (${info.topAt}); Undo clicked ${clicked}, row back ${restored}, modal ${still ? 'stayed open' : 'closed'}; Undo reached by Tab ${tab} (Mantine traps Tab in the modal)`] }, 'hooks/useWishlistApi.ts:138-238; common/UndoMessage.tsx; App.tsx:88');
     t.record('feedback', 'Mantine Notifications (Undo toast)', {
       'FB-1': [info.live && info.live.born === 'before' ? 'pass' : 'fail', `text in ${info.live ? info.live.desc : 'no live region'}${info.live && info.live.born !== 'before' ? ' (role=alert born with the message; the container has no live region)' : ''}`],
       'FB-2': [info.onTop && info.inView ? 'pass' : 'fail', `topmost at its centre ${info.onTop}; in view ${info.inView}`],
@@ -519,8 +592,9 @@ const snowlands = {
     if (still) { await page.keyboard.press('Escape'); await page.waitForTimeout(500); }
     const row2 = page.locator('[data-table-row]').nth(2);
     const label2 = (await row2.locator('.card-name-link').first().textContent().catch(() => '')).trim();
-    await selectRow(row2); await page.evaluate(() => document.activeElement?.blur());
-    await page.keyboard.press('?'); await page.waitForTimeout(600); await page.keyboard.press('Delete'); await page.waitForTimeout(600);
+    await selectRow(row2); await page.keyboard.press('Delete'); await page.waitForTimeout(300);
+    await page.evaluate(() => document.activeElement?.blur());
+    await page.keyboard.press('?'); await page.waitForTimeout(600);
     await page.keyboard.press('Escape'); await page.waitForTimeout(600);
     const closed = !(await dialogOpen(page, anyModal));
     let c2 = true; await page.locator('.mantine-Notifications-root button', { hasText: 'Undo' }).last().click({ timeout: 3000 }).catch(() => { c2 = false; });
@@ -542,7 +616,7 @@ const snowlands = {
     let reach = false, presses = 0; const t0 = Date.now(); await page.evaluate(() => { document.activeElement?.blur(); scrollTo(0, 0); });
     while (!reach && presses < 400 && Date.now() - t0 < 4500) { await page.keyboard.press('Tab'); presses++; reach = await page.evaluate(() => /Undo/.test(window.__gw.deepActive()?.textContent || '')); }
     const secs = ((Date.now() - t0) / 1000).toFixed(1);
-    const toastBox = await page.locator('.mantine-Notification-root').last().boundingBox();
+    const toastBox = await page.locator('.mantine-Notification-root').last().boundingBox({ timeout: 1500 }).catch(() => null);
     if (toastBox) await page.mouse.move(toastBox.x + 10, toastBox.y + 10);
     await page.waitForTimeout(6500);
     const lasted = !!(await inspectToast(page, cdp, { textRe: /^Removed\b/ }));
@@ -583,7 +657,7 @@ const snowlands = {
     const { page, cdp } = await t.open(ctx, SL + '/', { wait: 2500 });
     const row = page.locator('[data-table-row]').first();
     await row.hover(); await row.locator('button[aria-label="Card actions"]').click(); await page.waitForTimeout(400);
-    await page.locator('[role=menuitem]', { hasText: 'Choose printing' }).click(); await page.waitForTimeout(900);
+    await page.locator('[role=menuitem]:visible', { hasText: 'Choose printing' }).click(); await page.waitForTimeout(900);
     if (!(await dialogOpen(page, anyModal))) { t.record('overlay', 'Select in PreferencesModal', NA(['TL-4', 'TL-7'], 'PreferencesModal did not open'), 'components/PreferencesModal.tsx:360'); return; }
     const sel = page.locator(SL_DLG + ' input.mantine-Select-input').nth(1);
     const label = await sel.evaluate(i => i.closest('.mantine-InputWrapper-root')?.querySelector('label')?.textContent || i.getAttribute('aria-label'));
@@ -706,7 +780,7 @@ async function gateBArm(page, cdp, arm) {
   await remount();
   await page.locator('[data-gw=menu-trigger]').click({ timeout: 2000 }).catch(noteErr); await page.waitForTimeout(400);
   const gm2 = await geom('menu');
-  await page.locator('[role=menuitem]', { hasText: 'Choose printing' }).click({ timeout: 2000 }).catch(() => {}); await page.waitForTimeout(300);
+  await page.locator('[role=menuitem]:visible', { hasText: 'Choose printing' }).click({ timeout: 2000 }).catch(() => {}); await page.waitForTimeout(300);
   const m2 = await st();
   R.menuPointer = { ok: !!gm2 && gm2.hit === gm2.n && m2.item === 2 && m2.dlg, note: gm2 ? `${gm2.hit}/${gm2.n} items topmost; menu ${gm2.inDialog ? 'inside' : 'outside'} the dialog, ${gm2.gap}px from its trigger; clicked "Choose printing" → handler ran ${m2.item === 2}; dialog ${m2.dlg ? 'open' : 'closed'}` : 'menu did not open' };
   // Tab containment with the menu open
