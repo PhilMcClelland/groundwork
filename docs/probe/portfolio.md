@@ -22,8 +22,7 @@ The 97.6% at the top of the landing is the pixel-art scene: the body's backgroun
 
 ![Landing, normal and probe](img/portfolio-night-landing-0-pair.webp)
 ![Landing, unchanged pixels](img/portfolio-night-landing-0-mask.webp)
-![Flow, normal and probe](img/portfolio-paper-case-page-flow-1-pair.webp)
-![Flow, unchanged pixels: the light window chrome](img/portfolio-paper-case-page-flow-1-mask.webp)
+Flow (locked case page): its captures stay in `out/probe/img`, never committed. The finding: the light window chrome is unchanged pixels.
 ![Writing, normal and probe](img/portfolio-paper-writing-0-pair.webp)
 
 ## Findings
