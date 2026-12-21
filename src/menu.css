@@ -27,9 +27,12 @@
   /* motion is opt-in (--gw-menu-duration) and only a fade; none under reduced motion */
   @starting-style { gw-menu[popover]:popover-open { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { gw-menu[popover] { transition: none; } }
-  /* forced colours: shadows go, so the box keeps an edge, and the focused item gets an outline (a tint is flattened) */
+  /* forced colours: shadows go, so the box keeps an edge, and the highlighted item gets an outline (a tint is
+     flattened). The highlight is :focus-visible or the hovered item, never bare :focus: opening moves focus to the
+     first item, and after a click or a tap that focus isn't :focus-visible, so nothing is highlighted until an arrow
+     key or the pointer picks an item (docs/components/menu.md, Highlight). */
   @media (forced-colors: active) {
     gw-menu[popover] { border: 1px solid CanvasText; }
-    gw-menu [role^=menuitem]:focus { outline: 2px solid Highlight; outline-offset: -2px; }
+    gw-menu [role^=menuitem]:is(:focus-visible, :focus:hover) { outline: 2px solid Highlight; outline-offset: -2px; }
   }
 }

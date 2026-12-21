@@ -12,6 +12,9 @@
 //
 // - The trigger gets aria-haspopup="menu", aria-controls, and aria-expanded (kept in step). A click, Enter, or Space
 //   opens it with focus on the first item; ArrowDown opens on the first, ArrowUp on the last (POP-1, POP-3).
+// - Highlight only from the keyboard: the item highlight is styled on :is(:focus-visible, :focus:hover), never bare
+//   :focus. Browsers give script focus :focus-visible only when the last input was a key, so a menu opened by click
+//   or tap shows no highlight until an arrow key or hover, and one opened by keyboard shows it on the first item.
 // - In the menu: ArrowDown and ArrowUp move (wrapping), Home and End go to the ends, a printable key moves to the next
 //   item starting with it (typeahead). Tab closes it and lets focus go on from the trigger (POP-4).
 // - Escape closes it and puts focus back on the trigger, through the core's layer stack, so inside a dialog the menu
@@ -76,7 +79,8 @@ export class GwMenu extends GwElement {
       this.#wired = true;
       this.addEventListener('keydown', this.#onMenuKey);
       this.addEventListener('click', this.#onItemClick);
-      // hovering an item moves focus to it, as a menu does (focus follows the pointer, no ring: it isn't :focus-visible)
+      // hovering an item moves focus to it, as a menu does (focus follows the pointer; not :focus-visible, so it shows
+      // through :focus:hover and its highlight leaves with the pointer)
       this.addEventListener('pointermove', e => { const it = e.target.closest?.(ITEM); if (it && this.contains(it) && activeElement() !== it && this.items.includes(it)) it.focus({ preventScroll: true }); });
     }
     this.#fromFor();

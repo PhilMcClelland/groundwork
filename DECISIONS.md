@@ -172,6 +172,10 @@ Phil: "groundwork public, but just won't like to it publicly for now" (read: won
 - **Done 2026-12-21:** both images filtered out of all 78 commits (backup bundle kept locally); every commit rechecked for locked captures, secrets, and personal details (none); MIT LICENSE added; repo flipped to public. From now: no force pushes, history is public. Still not linked from anywhere public.
 - **Rule from now:** probe and bench captures of locked pages (Flow, App Platform) are never committed; `scripts/probe.mjs` must skip them.
 
+## 2026-12-21: a menu highlights its first item only when opened from the keyboard
+Phil (round 4, r4-menufocus), verbatim: "Only from the keyboard. A menu still moves focus to its first item on open, but the first item shows the highlight only when the menu was opened from the keyboard. Opened with a mouse or a tap, no item is highlighted until the user presses an arrow key or hovers."
+- **How:** gw-menu still focuses the first item on every open (APG). The highlight is styled on `:is(:focus-visible, :focus:hover)`, never bare `:focus` (`src/menu.css` forced colours; products' item styles, `docs/components/menu.md`, Highlight). Browsers give script focus `:focus-visible` only after a keystroke, so no modality tracking in the component: checked in Chrome, Firefox, and WebKit (Playwright builds of the last two). `:focus:hover`, not `:hover`, so only one item is ever lit.
+
 ## Open (Phil's)
 - **Public or private:** whether `groundwork` ever goes public.
 
