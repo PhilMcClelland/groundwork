@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><title>aria-modal div under a mostly clear full-page canvas (passes DLG-13: pixels decide)</title>
+<link rel=stylesheet href=paint.css>
+<main inert><h1>Page</h1><p>A full-viewport canvas (z-index 50, an effect layer) draws a few thin lines across a positioned-div modal (z-index 10). By paint order it is above the modal; by pixels it is clear over almost all of it.</p></main>
+<div class=scrim></div>
+<div class="box divmodal" role=dialog aria-modal=true aria-labelledby=h><h2 id=h>Div modal</h2><p>z-index 10.</p><button>Close</button></div>
+<canvas id=suspect style="left:0;top:0;width:100vw;height:100vh;z-index:50;background:none;pointer-events:none"></canvas>
+<script>
+const c = document.getElementById('suspect'); c.width = innerWidth; c.height = innerHeight;
+const x = c.getContext('2d'); x.strokeStyle = '#335'; x.lineWidth = 1;
+for (let i = 0; i < 40; i++) { const px = (i * 97) % innerWidth, py = (i * 53) % innerHeight; x.beginPath(); x.moveTo(px, py); x.lineTo(px - 4, py + 14); x.stroke(); }
+</script>

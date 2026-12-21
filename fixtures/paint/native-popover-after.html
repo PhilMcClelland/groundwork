@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><title>native modal, popover shown after it (passes DLG-13; the popover is on top, like a flight)</title>
+<link rel=stylesheet href=paint.css>
+<main><h1>Page</h1><p>A manual popover shown after showModal() is a later top-layer entry: it paints over the dialog, and it is inert.</p></main>
+<div id=suspect popover=manual aria-hidden=true></div>
+<dialog class=box aria-labelledby=h><h2 id=h>Native modal</h2><p>Opened with showModal().</p><button>Close</button></dialog>
+<script>document.querySelector('dialog').showModal(); document.getElementById('suspect').showPopover();</script>

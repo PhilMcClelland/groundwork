@@ -1,9 +1,9 @@
 // Per-product cases for scripts/conformance.mjs: which real surfaces to open, and how. Each case records results
 // against the contract ids with the source location of the instance (bench worktree paths, which match main).
-import { scanClickables, summarizeClickables, tabWalk, summarizeTabWalk, titleTooltips, titleNote, testDialog, testMenu, inspectToast, markLiveRegions, openBy, openByKey, hoverModes, testTooltip, startMotion, readMotion } from '../lib/conform.mjs';
+import { scanClickables, summarizeClickables, tabWalk, summarizeTabWalk, titleTooltips, titleNote, testDialog, testMenu, inspectToast, markLiveRegions, openBy, openByKey, hoverModes, testTooltip, startMotion, readMotion, paintOver, paintNote } from '../lib/conform.mjs';
 
 const NA = (ids, note) => Object.fromEntries(ids.map(id => [id, ['n/a', note]]));
-const DLG = ['DLG-1', 'DLG-2', 'DLG-3', 'DLG-4', 'DLG-5', 'DLG-6', 'DLG-7', 'DLG-8', 'DLG-9'];
+const DLG = ['DLG-1', 'DLG-2', 'DLG-3', 'DLG-4', 'DLG-5', 'DLG-6', 'DLG-7', 'DLG-8', 'DLG-9', 'DLG-13'];
 const POP = ['POP-1', 'POP-2', 'POP-3', 'POP-4', 'POP-5', 'POP-6', 'POP-7'];
 
 // Is the dialog (selector) still open?
@@ -196,23 +196,37 @@ const bookshelf = {
   },
 
   async 'cover flight over the dialog (TL-3)'(t) {
+    // Judged by paint (lib/conform.mjs paintOver), not by hit testing: on a native modal the clone is outside the
+    // dialog, so it is inert and elementFromPoint skips it even where it is drawn on top. The flight's animations are
+    // paused and set to 25%, 50%, and 75% of their length, so the samples don't depend on timing.
     const ctx = await t.mkctx('desktop', { reducedMotion: 'no-preference' });
-    const { page } = await t.open(ctx, BS + '/');
-    await page.evaluate(() => {
-      const g = window.__gw; g.flight = [];
-      const tick = () => {
-        const c = [...document.body.children].find(e => e.matches('div.fixed[aria-hidden=true]') && e.querySelector('img') && e.className.includes('pointer-events-none'));
-        const d = document.querySelector('[role=dialog][data-dialog-content], gw-dialog > dialog[open]');
-        if (c && d) { const r = c.getBoundingClientRect(); c.style.pointerEvents = 'auto'; const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); c.style.pointerEvents = ''; g.flight.push(!!h && (h === c || c.contains(h))); }
-        if (g.flight.length < 400) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
+    const { page, cdp } = await t.open(ctx, BS + '/');
     await page.locator('button[aria-label="Open The Count of Monte Cristo"]').click();
-    await page.waitForTimeout(1500);
-    const f = await page.evaluate(() => window.__gw.flight);
-    const on = f.filter(Boolean).length;
-    t.record('overlay', 'Cover flight (lib/coverFlight.js)', { 'TL-3': [f.length ? (on === f.length ? 'pass' : 'fail') : 'n/a', f.length ? `clone topmost at its centre in ${on}/${f.length} frames while the dialog was open (the clone against the dialog's layer: Bits paints by z-index, a native modal in the top layer)` : 'no flight frames seen with the dialog open'] }, 'lib/coverFlight.js:61');
+    const seen = await page.waitForFunction(() => {
+      const g = window.__gw;
+      const c = [...document.body.children].find(e => e.matches('div.fixed[aria-hidden=true]') && e.querySelector('img') && e.className.includes('pointer-events-none'));
+      const d = document.querySelector('[role=dialog][data-dialog-content], gw-dialog > dialog[open]');
+      if (!c || !d || !c.getAnimations().length) return false;
+      for (const a of c.getAnimations()) a.pause();
+      g.flightEl = c; g.dlg = d; return true;
+    }, null, { polling: 'raf', timeout: 4000 }).then(() => true).catch(() => false);
+    if (!seen) { t.record('overlay', 'Cover flight (lib/coverFlight.js)', NA(['TL-3'], 'no flight seen with the dialog open'), 'lib/coverFlight.js:61'); return; }
+    const samples = [];
+    for (const f of [0.25, 0.5, 0.75]) {
+      const at = await page.evaluate(async f => {
+        const g = window.__gw, c = g.flightEl;
+        for (const a of c.getAnimations()) a.currentTime = f * a.effect.getComputedTiming().endTime;
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const r = c.getBoundingClientRect(), d = g.dlg.getBoundingClientRect();
+        const ix = Math.max(0, Math.min(r.right, d.right) - Math.max(r.left, d.left)), iy = Math.max(0, Math.min(r.bottom, d.bottom) - Math.max(r.top, d.top));
+        return { over: Math.round(100 * ix * iy / (r.width * r.height)), top: c.matches(':popover-open') ? 'top layer' : 'z-index ' + getComputedStyle(c).zIndex };
+      }, f);
+      const po = await paintOver(page, cdp, { target: 'window.__gw.flightEl' });
+      samples.push({ f, ...at, ok: !!po && !po.covers.length, note: paintNote(po) });
+    }
+    await page.evaluate(() => { for (const a of window.__gw.flightEl.getAnimations()) a.play(); });
+    const on = samples.filter(s => s.ok).length;
+    t.record('overlay', 'Cover flight (lib/coverFlight.js)', { 'TL-3': [on === samples.length ? 'pass' : 'fail', `clone painted on top in ${on}/${samples.length} paused samples while the dialog was open (clone in the ${samples[0].top}; ${samples.map(s => `${s.f * 100}%: ${s.over}% of it over the dialog's box, ${s.ok ? 'on top' : s.note}`).join('; ')}). Paint order, not hit testing: outside a native modal the clone is inert, and a hit test skips it`] }, 'lib/coverFlight.js:61');
   },
 
   async 'edit form cover button (hover-only camera)'(t) {
@@ -252,7 +266,7 @@ const bookshelf = {
     const { page, cdp } = await t.open(ctx, BS + '/wishlist');
     const cands = await scanClickables(page, cdp, { scope: 'main' });
     t.record('interactive', 'Wishlist page (/wishlist)', summarizeClickables(cands, 'wishlist'), 'pages/Wishlist.svelte:39-57 (/api/wishlist routed: the stub answers {})');
-    const tile = page.locator('div[role=button]', { hasText: 'Wishlist book 1' }).first();
+    const tile = page.locator(':is(div[role=button], button)', { hasText: 'Wishlist book 1' }).first();
     if (!(await tile.count())) { t.record('interactive', 'Wishlist tile', NA(['IE-2'], 'no tile rendered'), 'pages/Wishlist.svelte:51'); return; }
     const sheetOpen = () => dialogOpen(page, '[role=dialog][data-dialog-content], gw-dialog > dialog[open]');
     await tile.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(600); const byEnter = await sheetOpen();

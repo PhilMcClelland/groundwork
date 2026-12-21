@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><title>aria-modal div, inert page element painting over it (fails DLG-13)</title>
+<link rel=stylesheet href=paint.css>
+<main inert><h1>Page</h1><p>The page is inert while a positioned-div modal is open, and a fixed element in it (z-index 50) paints over the modal (z-index 10). Hit testing skips it.</p><div id=suspect style="z-index:50"></div></main>
+<div class=scrim></div>
+<div class="box divmodal" role=dialog aria-modal=true aria-labelledby=h><h2 id=h>Div modal</h2><p>z-index 10.</p><button>Close</button></div>
+<script>scrollTo(0, 300);</script>

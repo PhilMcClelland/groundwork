@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T22:12:29.044Z",
+ "generated": "2026-12-21T15:55:49.525Z",
  "aggregation": "worst of instances: any fail → fail, else any pass → pass, else n/a",
  "outcomes": {
   "IE-1": {
@@ -122,6 +122,10 @@
    "title": "Reflows at 320 CSS px",
    "file": "overlay.md"
   },
+  "DLG-13": {
+   "title": "Nothing paints over it",
+   "file": "overlay.md"
+  },
   "POP-1": {
    "title": "Trigger states",
    "file": "overlay.md"
@@ -241,22 +245,22 @@
  },
  "runs": {
   "portfolio": {
-   "when": "2026-12-19T22:10:09.903Z",
-   "secs": 183,
+   "when": "2026-12-21T15:46:00.615Z",
+   "secs": 182,
    "errors": []
   },
   "snowlands": {
-   "when": "2026-12-19T22:06:25.777Z",
-   "secs": 249,
+   "when": "2026-12-21T15:42:58.206Z",
+   "secs": 261,
    "errors": []
   },
   "bookshelf": {
-   "when": "2026-12-19T22:02:11.855Z",
-   "secs": 138,
+   "when": "2026-12-21T15:49:35.797Z",
+   "secs": 136,
    "errors": []
   },
   "crittable": {
-   "when": "2026-12-19T21:59:21.433Z",
+   "when": "2026-12-21T15:31:10.342Z",
    "secs": 143,
    "errors": []
   }
@@ -1040,6 +1044,32 @@
     "fail": 0,
     "pass": 2,
     "na": 1
+   }
+  },
+  "DLG-13": {
+   "portfolio": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 2,
+    "na": 0
+   },
+   "snowlands": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 3,
+    "na": 0
+   },
+   "bookshelf": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 4,
+    "na": 0
+   },
+   "crittable": {
+    "result": "pass",
+    "fail": 0,
+    "pass": 1,
+    "na": 2
    }
   },
   "POP-1": {
@@ -2009,6 +2039,15 @@
    "product": "portfolio",
    "component": "overlay",
    "instance": "Lightbox (lightbox.js)",
+   "outcome": "DLG-13",
+   "result": "pass",
+   "note": "lightbox: nothing outside it paints over its box (dialog outside the top layer: paint order by z-index)",
+   "where": "lightbox.js:17-71; site.css:848-860"
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Lightbox (lightbox.js)",
    "outcome": "DLG-4",
    "result": "fail",
    "note": "lightbox: Tab reached body",
@@ -2065,7 +2104,7 @@
    "instance": "Lightbox (lightbox.js)",
    "outcome": "DLG-10",
    "result": "pass",
-   "note": "lightbox, reduced motion: opening 61 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing never shown",
+   "note": "lightbox, reduced motion: opening 60 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing never shown",
    "where": "lightbox.js:17-71; site.css:848-860"
   },
   {
@@ -2270,6 +2309,15 @@
    "product": "portfolio",
    "component": "overlay",
    "instance": "Lightbox on the landing (side projects)",
+   "outcome": "DLG-13",
+   "result": "pass",
+   "note": "landing lightbox: nothing outside it paints over its box (dialog outside the top layer: paint order by z-index)",
+   "where": "lightbox.js; site.css (LIGHTBOX)"
+  },
+  {
+   "product": "portfolio",
+   "component": "overlay",
+   "instance": "Lightbox on the landing (side projects)",
    "outcome": "DLG-4",
    "result": "fail",
    "note": "landing lightbox: Tab reached body",
@@ -2326,7 +2374,7 @@
    "instance": "Lightbox on the landing (side projects)",
    "outcome": "DLG-10",
    "result": "pass",
-   "note": "landing lightbox, reduced motion: opening 60 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing shown in one frame",
+   "note": "landing lightbox, reduced motion: opening 60 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing never shown",
    "where": "lightbox.js; site.css (LIGHTBOX)"
   },
   {
@@ -2551,7 +2599,7 @@
    "instance": "Email copy status (role=status)",
    "outcome": "FB-7",
    "result": "pass",
-   "note": "reduced motion: 51 frames: box moved 0 px, resized 0 px; opacity 0.110973 → 1",
+   "note": "reduced motion: 51 frames: box moved 0 px, resized 0 px; opacity 0.11104 → 1",
    "where": "index.html:167,277; site.js:199-215; site.css:361-364"
   },
   {
@@ -2704,7 +2752,7 @@
    "instance": "Wishlist page (/)",
    "outcome": "IE-1",
    "result": "fail",
-   "note": "wishlist: 76 non-native clickables (38 div, 19 tr, 19 span[role=button]), 57 not in Tab order (38 div, 19 tr): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between \"Sol Ring\" (react onClick); div#mantine-tretyoz1s-target \"Staples\" (react onClick)",
+   "note": "wishlist: 57 non-native clickables (19 tr, 19 span[role=button], 19 div), 38 not in Tab order (19 tr, 19 div): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div#mantine-s6p9y6gd7-target \"Staples\" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); composite widget by keyboard: no row of a grid is in the Tab order",
    "where": "pages/ShoppingPage.tsx, components/shopping/*"
   },
   {
@@ -2713,7 +2761,7 @@
    "instance": "Wishlist page (/)",
    "outcome": "IE-2",
    "result": "fail",
-   "note": "wishlist: 57/76 have no key handler (38 div, 19 tr): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between \"Sol Ring\" (react onClick); div#mantine-tretyoz1s-target \"Staples\" (react onClick)",
+   "note": "wishlist: 38/57 have no key handler (19 tr, 19 div): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div#mantine-s6p9y6gd7-target \"Staples\" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick)",
    "where": "pages/ShoppingPage.tsx, components/shopping/*"
   },
   {
@@ -2722,7 +2770,7 @@
    "instance": "Wishlist page (/)",
    "outcome": "IE-5",
    "result": "fail",
-   "note": "wishlist: 57/76 have no role (38 div, 19 tr): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div.flex.items-center.justify-between \"Sol Ring\" (react onClick); div#mantine-tretyoz1s-target \"Staples\" (react onClick)",
+   "note": "wishlist: 38/57 have no role (19 tr, 19 div): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); div#mantine-s6p9y6gd7-target \"Staples\" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick)",
    "where": "pages/ShoppingPage.tsx, components/shopping/*"
   },
   {
@@ -2785,7 +2833,7 @@
    "instance": "title= tooltips (wishlist)",
    "outcome": "HT-2",
    "result": "fail",
-   "note": "204 visible elements carry native title= text they don't show (120 distinct titles, digits folded): \"Sort by starred\", \"Sort by alerts\", \"Sort by ordered\", \"Sort by owned count\", \"[CMM] · TTG · #h\"",
+   "note": "188 visible elements carry native title= text they don't show (104 distinct titles, digits folded): \"Sort by starred\", \"Sort by alerts\", \"Sort by ordered\", \"Sort by owned count\", \"Owned\"",
    "where": "shopping/column-headers.tsx:19,40; cells/star-cell.tsx:49; cells/alert-cell.tsx:79"
   },
   {
@@ -2848,7 +2896,7 @@
    "instance": "Row actions menu (Mantine Menu)",
    "outcome": "POP-5",
    "result": "pass",
-   "note": "Card actions: closed after Escape; focus on button#mantine-z5gn67sn7-target.mantine-focus-auto.mantine-active.row-action-idle \"Card actions\"",
+   "note": "Card actions: closed after Escape; focus on button#mantine-p74q4ray9-target.mantine-focus-auto.mantine-active.row-action-idle \"Card actions\"",
    "where": "shopping/cells/card-name-cell.tsx:236"
   },
   {
@@ -2866,7 +2914,7 @@
    "instance": "Row actions menu (Mantine Menu)",
    "outcome": "POP-8",
    "result": "pass",
-   "note": "Card actions, reduced motion: 41 frames: box moved 0 px, resized 0 px; opacity 1 → 1",
+   "note": "Card actions, reduced motion: 37 frames: box moved 0 px, resized 0 px; opacity 1 → 1",
    "where": "shopping/cells/card-name-cell.tsx:236"
   },
   {
@@ -2929,7 +2977,7 @@
    "instance": "Account menu (Mantine Menu)",
    "outcome": "POP-5",
    "result": "pass",
-   "note": "Account menu: closed after Escape; focus on button#mantine-qsf1fbg5a-target.mantine-focus-auto.m_87cf2631.mantine-UnstyledButton-root \"Account menu\"",
+   "note": "Account menu: closed after Escape; focus on button#mantine-s2f9xm2rx-target.mantine-focus-auto.m_87cf2631.mantine-UnstyledButton-root \"Account menu\"",
    "where": "components/UserMenu.tsx:38"
   },
   {
@@ -2992,7 +3040,7 @@
    "instance": "Store filter (Mantine Popover)",
    "outcome": "POP-3",
    "result": "fail",
-   "note": "Store filter: opened by Enter/Space; focus on button#mantine-ggr5itnyh-target.mantine-focus-auto.mantine-active.m_77c9d27d \"All stores\"",
+   "note": "Store filter: opened by Enter/Space; focus on button#mantine-gkbx4sfgq-target.mantine-focus-auto.mantine-active.m_77c9d27d \"All stores\"",
    "where": "shopping/filters/StoreFilterPopover.tsx:115"
   },
   {
@@ -3010,7 +3058,7 @@
    "instance": "Store filter (Mantine Popover)",
    "outcome": "POP-5",
    "result": "fail",
-   "note": "Store filter: still open after Escape; focus on button#mantine-ggr5itnyh-target.mantine-focus-auto.mantine-active.m_77c9d27d \"All stores\"",
+   "note": "Store filter: still open after Escape; focus on button#mantine-gkbx4sfgq-target.mantine-focus-auto.mantine-active.m_77c9d27d \"All stores\"",
    "where": "shopping/filters/StoreFilterPopover.tsx:115"
   },
   {
@@ -3028,7 +3076,7 @@
    "instance": "Store filter (Mantine Popover)",
    "outcome": "POP-8",
    "result": "pass",
-   "note": "Store filter, reduced motion: 36 frames: box moved 0 px, resized 0 px; opacity 1 → 1",
+   "note": "Store filter, reduced motion: 34 frames: box moved 0 px, resized 0 px; opacity 1 → 1",
    "where": "shopping/filters/StoreFilterPopover.tsx:115"
   },
   {
@@ -3133,7 +3181,7 @@
   {
    "product": "snowlands",
    "component": "interactive",
-   "instance": "CardNameLink (span role=button, /bargains)",
+   "instance": "CardNameLink (/bargains)",
    "outcome": "IE-1",
    "result": "pass",
    "note": "\"Fierce Guardianship\": role=button, tabIndex 0",
@@ -3142,7 +3190,7 @@
   {
    "product": "snowlands",
    "component": "interactive",
-   "instance": "CardNameLink (span role=button, /bargains)",
+   "instance": "CardNameLink (/bargains)",
    "outcome": "IE-2",
    "result": "fail",
    "note": "click opens CardInfoPopup: true; Enter: false; Space: false",
@@ -3151,7 +3199,7 @@
   {
    "product": "snowlands",
    "component": "interactive",
-   "instance": "CardNameLink (span role=button, /bargains)",
+   "instance": "CardNameLink (/bargains)",
    "outcome": "IE-5",
    "result": "pass",
    "note": "role button; it opens a dialog in place, so button is right",
@@ -3182,6 +3230,15 @@
    "outcome": "DLG-3",
    "result": "pass",
    "note": "CardInfoPopup: focus after open on button.mantine-focus-auto.mantine-active.m_220c80f2",
+   "where": "common/CardInfoPopup.tsx:238"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CardInfoPopup (Mantine Modal)",
+   "outcome": "DLG-13",
+   "result": "pass",
+   "note": "CardInfoPopup: nothing outside it paints over its box (dialog outside the top layer: paint order by z-index)",
    "where": "common/CardInfoPopup.tsx:238"
   },
   {
@@ -3244,7 +3301,7 @@
    "instance": "CardInfoPopup (Mantine Modal)",
    "outcome": "DLG-10",
    "result": "fail",
-   "note": "CardInfoPopup, reduced motion: opening 51 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing 10 frames: box moved 36 px, resized 72 px; opacity 1 → 0; animates transform",
+   "note": "CardInfoPopup, reduced motion: opening 53 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing 9 frames: box moved 36 px, resized 72 px; opacity 1 → 0; animates transform",
    "where": "common/CardInfoPopup.tsx:238"
   },
   {
@@ -3271,7 +3328,7 @@
    "instance": "Bargains page (/bargains)",
    "outcome": "IE-1",
    "result": "fail",
-   "note": "bargains: 22 non-native clickables (11 tr, 11 span), 22 not in Tab order (11 tr, 11 span): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); span \"Fierce Guardianship\" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick)",
+   "note": "bargains: 22 non-native clickables (11 tr, 11 span), 22 not in Tab order (11 tr, 11 span): tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); span \"Fierce Guardianship\" (react onClick); tr.hover:bg-muted/50.data-[state=selected]:bg-muted.border-b (react onClick); composite widget by keyboard: no row of a grid is in the Tab order",
    "where": "pages/BargainHunterPage.tsx"
   },
   {
@@ -3317,6 +3374,15 @@
    "outcome": "DLG-3",
    "result": "pass",
    "note": "Keyboard shortcuts: focus after open on button.mantine-focus-auto.mantine-active.m_220c80f2",
+   "where": "components/ui/KeyboardHelpModal.tsx:66-130"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "KeyboardHelpModal (Mantine Modal)",
+   "outcome": "DLG-13",
+   "result": "pass",
+   "note": "Keyboard shortcuts: nothing outside it paints over its box (dialog outside the top layer: paint order by z-index)",
    "where": "components/ui/KeyboardHelpModal.tsx:66-130"
   },
   {
@@ -3379,7 +3445,7 @@
    "instance": "KeyboardHelpModal (Mantine Modal)",
    "outcome": "DLG-10",
    "result": "fail",
-   "note": "Keyboard shortcuts, reduced motion: opening 52 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing 10 frames: box moved 45 px, resized 72 px; opacity 1 → 0; animates transform",
+   "note": "Keyboard shortcuts, reduced motion: opening 52 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing 9 frames: box moved 45 px, resized 72 px; opacity 1 → 0; animates transform",
    "where": "components/ui/KeyboardHelpModal.tsx:66-130"
   },
   {
@@ -3406,7 +3472,7 @@
    "instance": "CommandPalette result rows",
    "outcome": "IE-1",
    "result": "fail",
-   "note": "command palette: 19 non-native clickables (19 div), 19 not in Tab order (19 div): div \"Atraxa Superfriendscommander\" (react onClick); div \"Urza cEDHcommander\" (react onClick); div \"Kogla and Yidaro: Two Dinosaur\" (react onClick)",
+   "note": "command palette: 19 non-native clickables (19 div), 19 not in Tab order (19 div): div \"Atraxa Superfriendscommander\" (react onClick); div \"Urza cEDHcommander\" (react onClick); div \"Kogla and Yidaro: Two Dinosaur\" (react onClick); composite widget by keyboard: focus is not on a combobox",
    "where": "components/CommandPalette.tsx:332-357"
   },
   {
@@ -3451,7 +3517,16 @@
    "instance": "CommandPalette (Mantine Modal)",
    "outcome": "DLG-3",
    "result": "pass",
-   "note": "Command palette: focus after open on input#mantine-zshefbu7q.m_8fb7ebe7.mantine-Input-input.mantine-TextInput-input",
+   "note": "Command palette: focus after open on input#mantine-5tiuewsvf.m_8fb7ebe7.mantine-Input-input.mantine-TextInput-input",
+   "where": "components/CommandPalette.tsx:191"
+  },
+  {
+   "product": "snowlands",
+   "component": "overlay",
+   "instance": "CommandPalette (Mantine Modal)",
+   "outcome": "DLG-13",
+   "result": "pass",
+   "note": "Command palette: nothing outside it paints over its box (dialog outside the top layer: paint order by z-index)",
    "where": "components/CommandPalette.tsx:191"
   },
   {
@@ -3514,7 +3589,7 @@
    "instance": "CommandPalette (Mantine Modal)",
    "outcome": "DLG-10",
    "result": "fail",
-   "note": "Command palette, reduced motion: opening 56 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing 5 frames: box moved 35 px, resized 62 px; opacity 1 → 0; animates transform",
+   "note": "Command palette, reduced motion: opening 56 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing 7 frames: box moved 35 px, resized 62 px; opacity 1 → 0; animates transform",
    "where": "components/CommandPalette.tsx:191"
   },
   {
@@ -3568,7 +3643,7 @@
    "instance": "Undo toast from the shortcuts modal",
    "outcome": "TL-1",
    "result": "fail",
-   "note": "on top true (span \"Removed Arcane SignetUndo\"); Undo clicked true, row back true, modal stayed open; Undo reached by Tab false (Mantine traps Tab in the modal)",
+   "note": "on top true (nothing outside it paints over its box); Undo clicked true, row back true, modal stayed open; Undo reached by Tab false (Mantine traps Tab in the modal)",
    "where": "hooks/useWishlistApi.ts:138-238; common/UndoMessage.tsx; App.tsx:88"
   },
   {
@@ -3658,7 +3733,7 @@
    "instance": "Toast over CardInfoPopup (zIndex 1000)",
    "outcome": "TL-1",
    "result": "fail",
-   "note": "toast on top false; topmost at its centre: div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root (fired via the app's @mantine/notifications instance)",
+   "note": "toast on top false; topmost at its centre: PAINTED OVER by div.mantine-Modal-overlay.m_9814e45f.mantine-Overlay-root (fired via the app's @mantine/notifications instance)",
    "where": "common/CardInfoPopup.tsx:238 (zIndex 1000) vs Notifications z 400"
   },
   {
@@ -3703,7 +3778,7 @@
    "instance": "Gate B fixture, arm \"body\" (default portal to <body>)",
    "outcome": "TL-7",
    "result": "fail",
-   "note": "selectEscape: dropdown open true; one Escape → dropdown closed, dialog closed | menuKeyboard: Enter opened true, focus in menu false, ArrowDown → button#mantine-r7goydzm6-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"; Escape → menu open, dialog closed, focus on body",
+   "note": "selectEscape: dropdown open true; one Escape → dropdown closed, dialog closed | menuKeyboard: Enter opened true, focus in menu false, ArrowDown → button#mantine-xwcgbzpd6-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"; Escape → menu open, dialog closed, focus on body",
    "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
   },
   {
@@ -3712,7 +3787,7 @@
    "instance": "Gate B fixture, arm \"body\" (default portal to <body>)",
    "outcome": "POP-3",
    "result": "fail",
-   "note": "menuOpen: Enter opened true, focus in menu false, ArrowDown → button#mantine-r7goydzm6-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"",
+   "note": "menuOpen: Enter opened true, focus in menu false, ArrowDown → button#mantine-xwcgbzpd6-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"",
    "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
   },
   {
@@ -3721,7 +3796,7 @@
    "instance": "Gate B fixture, arm \"body\" (default portal to <body>)",
    "outcome": "POP-5",
    "result": "fail",
-   "note": "menuKeyboard: Enter opened true, focus in menu false, ArrowDown → button#mantine-r7goydzm6-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"; Escape → menu open, dialog closed, focus on body",
+   "note": "menuKeyboard: Enter opened true, focus in menu false, ArrowDown → button#mantine-xwcgbzpd6-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"; Escape → menu open, dialog closed, focus on body",
    "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
   },
   {
@@ -3865,7 +3940,7 @@
    "instance": "Gate B fixture, arm \"target+visible+guard\" (as before, plus an Escape guard on the dialog)",
    "outcome": "TL-7",
    "result": "pass",
-   "note": "selectEscape: dropdown open true; one Escape → dropdown closed, dialog open; second Escape → dialog closed | menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"; Escape → menu closed, dialog open, focus on button#mantine-462eycjcr-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\" | two guarded Escapes, no user activation between: open true → Escape → dropdown closed, dialog open; open true → Escape → dropdown closed, dialog open",
+   "note": "selectEscape: dropdown open true; one Escape → dropdown closed, dialog open; second Escape → dialog closed | menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"; Escape → menu closed, dialog open, focus on button#mantine-qdgwg2zun-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\" | two guarded Escapes, no user activation between: open true → Escape → dropdown closed, dialog open; open true → Escape → dropdown closed, dialog open",
    "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
   },
   {
@@ -3883,7 +3958,7 @@
    "instance": "Gate B fixture, arm \"target+visible+guard\" (as before, plus an Escape guard on the dialog)",
    "outcome": "POP-5",
    "result": "pass",
-   "note": "menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"; Escape → menu closed, dialog open, focus on button#mantine-462eycjcr-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"",
+   "note": "menuKeyboard: Enter opened true, focus in menu true, ArrowDown → button#gw-item-1.mantine-focus-auto.m_99ac2aa1.mantine-Menu-item[role=menuitem] \"Refresh prices\"; Escape → menu closed, dialog open, focus on button#mantine-qdgwg2zun-target.mantine-focus-auto.mantine-active.m_77c9d27d \"Card actions\"",
    "where": "injected fixture; Mantine 7.17.8 Portal target (esm/components/Portal/Portal.mjs:26-34)"
   },
   {
@@ -4124,6 +4199,15 @@
    "product": "bookshelf",
    "component": "overlay",
    "instance": "Book dialog (BookDetailModal on ui/Dialog)",
+   "outcome": "DLG-13",
+   "result": "pass",
+   "note": "book dialog: nothing outside it paints over its box (dialog outside the top layer: paint order by z-index)",
+   "where": "components/BookDetailModal.svelte:233; ui/Dialog.svelte:25-40"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Book dialog (BookDetailModal on ui/Dialog)",
    "outcome": "DLG-4",
    "result": "pass",
    "note": "book dialog: 25 Tab + 25 Shift+Tab stayed inside",
@@ -4324,7 +4408,7 @@
    "instance": "BookAdminMenu (ui/Popover)",
    "outcome": "POP-8",
    "result": "fail",
-   "note": "More actions, reduced motion: 50 frames: box moved 495 px, resized 512 px; opacity 1 → 1",
+   "note": "More actions, reduced motion: 49 frames: box moved 495 px, resized 512 px; opacity 1 → 1",
    "where": "components/BookAdminMenu.svelte:175-291; ui/Popover.svelte:29-42"
   },
   {
@@ -4504,7 +4588,7 @@
    "instance": "Toaster (error toast, role=alert)",
    "outcome": "FB-2",
    "result": "pass",
-   "note": "topmost at its centre: true (p.text-sm.min-w-0.break-words \"Send failed: stub refused\"); in view true",
+   "note": "topmost at its centre: true (nothing outside it paints over its box); in view true",
    "where": "ui/Toaster.svelte:17-44; lib/toast.js"
   },
   {
@@ -4522,7 +4606,7 @@
    "instance": "Error toast from the book dialog",
    "outcome": "TL-1",
    "result": "pass",
-   "note": "readable: on top true over the open dialog; no action on the toast; clicking its Dismiss kept the dialog (Bits outside-click ignores it)",
+   "note": "readable: on top true over the open dialog; no action on the toast; clicking its Dismiss kept the dialog",
    "where": "BookDetailModal.svelte:153"
   },
   {
@@ -4549,7 +4633,7 @@
    "instance": "Toaster (error toast, role=alert)",
    "outcome": "FB-6",
    "result": "fail",
-   "note": "Dismiss message did not remove the toast by pointer; by keyboard it is unreachable while the dialog traps Tab (Escape closes the dialog, not the toast)",
+   "note": "Dismiss message did not remove the toast by pointer; by keyboard it is unreachable by Tab while the dialog holds focus",
    "where": "ui/Toaster.svelte"
   },
   {
@@ -4558,7 +4642,7 @@
    "instance": "Toast fired while the book dialog opens",
    "outcome": "TL-5",
    "result": "pass",
-   "note": "on top true (p.text-sm.min-w-0.break-words \"Conformance toast while openin\"); Dismiss clickable true; dialog stayed open after the click. Fired via /src/lib/toast.js in the page",
+   "note": "on top true (nothing outside it paints over its box); Dismiss clickable true; dialog stayed open after the click. Fired via /src/lib/toast.js in the page",
    "where": "lib/toast.js; ui/Toaster.svelte"
   },
   {
@@ -4585,7 +4669,7 @@
    "instance": "Cover flight (lib/coverFlight.js)",
    "outcome": "TL-3",
    "result": "pass",
-   "note": "clone topmost at its centre in 16/16 frames while the dialog was open (clone z-toast on <body>; Bits dialog is not in the top layer)",
+   "note": "clone painted on top in 3/3 paused samples while the dialog was open (clone in the z-index 60; 25%: 100% of it over the dialog's box, on top; 50%: 100% of it over the dialog's box, on top; 75%: 100% of it over the dialog's box, on top). Paint order, not hit testing: outside a native modal the clone is inert, and a hit test skips it",
    "where": "lib/coverFlight.js:61"
   },
   {
@@ -4631,6 +4715,15 @@
    "outcome": "DLG-3",
    "result": "pass",
    "note": "filter sheet: focus after open on button#bits-c7.text-muted.hover:text-body.p-1 \"Close\"",
+   "where": "components/FilterBottomSheet.svelte:12; ui/Sheet.svelte"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Filter sheet (ui/Sheet, bottom)",
+   "outcome": "DLG-13",
+   "result": "pass",
+   "note": "filter sheet: nothing outside it paints over its box (dialog outside the top layer: paint order by z-index)",
    "where": "components/FilterBottomSheet.svelte:12; ui/Sheet.svelte"
   },
   {
@@ -4739,6 +4832,15 @@
    "outcome": "DLG-3",
    "result": "pass",
    "note": "More drawer: focus after open on button#bits-c7.text-muted.hover:text-body.p-1 \"Close\"",
+   "where": "components/FilterDrawer.svelte:28; TabBar.svelte:35-45"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "More drawer (ui/Sheet, left)",
+   "outcome": "DLG-13",
+   "result": "pass",
+   "note": "More drawer: nothing outside it paints over its box (dialog outside the top layer: paint order by z-index)",
    "where": "components/FilterDrawer.svelte:28; TabBar.svelte:35-45"
   },
   {
@@ -4883,6 +4985,15 @@
    "outcome": "DLG-3",
    "result": "pass",
    "note": "wishlist sheet: focus after open on button.absolute.top-3.right-3 \"Close\"",
+   "where": "pages/Wishlist.svelte:80"
+  },
+  {
+   "product": "bookshelf",
+   "component": "overlay",
+   "instance": "Wishlist detail sheet (ui/Sheet)",
+   "outcome": "DLG-13",
+   "result": "pass",
+   "note": "wishlist sheet: nothing outside it paints over its box (dialog outside the top layer: paint order by z-index)",
    "where": "pages/Wishlist.svelte:80"
   },
   {
@@ -5125,7 +5236,7 @@
    "instance": "Thread card (opened from the list)",
    "outcome": "DLG-2",
    "result": "n/a",
-   "note": "thread card: non-modal by design (thread card: modal=false; 1/2 outside nodes inert/aria-hidden; behind-point hits: PAGE main.page \"Make your prototype crittable.\", PAGE footer.you \"FHCritting as Footnoted Heron\", PAGE main.page \"Make your prototype crittable.\")",
+   "note": "thread card: non-modal by design (thread card: modal=false; 1/2 outside nodes inert/aria-hidden; behind-point hits: PAGE main.page \"Make your prototype crittable.\", PAGE footer.you \"DMCritting as Doodling Moth\", PAGE main.page \"Make your prototype crittable.\")",
    "where": "pinwall.js:2111-2125, :1820-1842"
   },
   {
@@ -5135,6 +5246,15 @@
    "outcome": "DLG-3",
    "result": "pass",
    "note": "thread card: focus after open on textarea \"Write a reply\"",
+   "where": "pinwall.js:2111-2125, :1820-1842"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from the list)",
+   "outcome": "DLG-13",
+   "result": "n/a",
+   "note": "thread card: non-modal by design (thread card: PAINTED OVER by span.face (dialog outside the top layer: paint order by z-index))",
    "where": "pinwall.js:2111-2125, :1820-1842"
   },
   {
@@ -5197,7 +5317,7 @@
    "instance": "Thread card (opened from the list)",
    "outcome": "DLG-10",
    "result": "pass",
-   "note": "thread card, reduced motion: opening 61 frames: box moved 1 px, resized 0 px; opacity 1 → 1; closing never shown",
+   "note": "thread card, reduced motion: opening 60 frames: box moved 1 px, resized 0 px; opacity 1 → 1; closing never shown",
    "where": "pinwall.js:2111-2125, :1820-1842"
   },
   {
@@ -5233,7 +5353,7 @@
    "instance": "Thread card (opened from its pin)",
    "outcome": "DLG-2",
    "result": "n/a",
-   "note": "thread card from its pin: non-modal by design (thread card from its pin: modal=false; 1/2 outside nodes inert/aria-hidden; behind-point hits: PAGE main.page \"Make your prototype crittable.\", PAGE footer.you \"HMCritting as Highlighted Magp\", PAGE main.page \"Make your prototype crittable.\")",
+   "note": "thread card from its pin: non-modal by design (thread card from its pin: modal=false; 1/2 outside nodes inert/aria-hidden; behind-point hits: PAGE main.page \"Make your prototype crittable.\", PAGE footer.you \"CTCritting as Careful Tapir\", PAGE main.page \"Make your prototype crittable.\")",
    "where": "pinwall.js:2204-2236"
   },
   {
@@ -5243,6 +5363,15 @@
    "outcome": "DLG-3",
    "result": "pass",
    "note": "thread card from its pin: focus after open on textarea \"Write a reply\"",
+   "where": "pinwall.js:2204-2236"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Thread card (opened from its pin)",
+   "outcome": "DLG-13",
+   "result": "n/a",
+   "note": "thread card from its pin: non-modal by design (thread card from its pin: PAINTED OVER by span.face (dialog outside the top layer: paint order by z-index))",
    "where": "pinwall.js:2204-2236"
   },
   {
@@ -5305,7 +5434,7 @@
    "instance": "Thread card (opened from its pin)",
    "outcome": "DLG-10",
    "result": "pass",
-   "note": "thread card from its pin, reduced motion: opening 60 frames: box moved 1 px, resized 0 px; opacity 1 → 1; closing never shown",
+   "note": "thread card from its pin, reduced motion: opening 61 frames: box moved 1 px, resized 0 px; opacity 1 → 1; closing never shown",
    "where": "pinwall.js:2204-2236"
   },
   {
@@ -5351,6 +5480,15 @@
    "outcome": "DLG-3",
    "result": "pass",
    "note": "adrift note: focus after open on textarea \"Write a reply\"",
+   "where": "pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor)"
+  },
+  {
+   "product": "crittable",
+   "component": "overlay",
+   "instance": "Adrift note (thread card, modal)",
+   "outcome": "DLG-13",
+   "result": "pass",
+   "note": "adrift note: nothing outside it paints over its box (dialog outside the top layer: paint order by z-index)",
    "where": "pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor)"
   },
   {
@@ -5413,7 +5551,7 @@
    "instance": "Adrift note (thread card, modal)",
    "outcome": "DLG-10",
    "result": "pass",
-   "note": "adrift note, reduced motion: opening 61 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing never shown",
+   "note": "adrift note, reduced motion: opening 60 frames: box moved 0 px, resized 0 px; opacity 1 → 1; closing never shown",
    "where": "pinwall.js:2020-2036, :2507-2512 (seeded with a missing anchor)"
   },
   {
@@ -5494,7 +5632,7 @@
    "instance": "List \"More options\" menu",
    "outcome": "POP-8",
    "result": "pass",
-   "note": "List More options, reduced motion: 46 frames: box moved 0 px, resized 0 px; opacity 1 → 1",
+   "note": "List More options, reduced motion: 47 frames: box moved 0 px, resized 0 px; opacity 1 → 1",
    "where": "pinwall.js:2721-2751"
   },
   {
@@ -5575,7 +5713,7 @@
    "instance": "Note options menu (thread card)",
    "outcome": "POP-8",
    "result": "pass",
-   "note": "Note options, reduced motion: 47 frames: box moved 0 px, resized 0 px; opacity 1 → 1",
+   "note": "Note options, reduced motion: 46 frames: box moved 0 px, resized 0 px; opacity 1 → 1",
    "where": "pinwall.js:2100-2109, :2127"
   },
   {
@@ -5701,7 +5839,7 @@
    "instance": "Undo toast (Resolve)",
    "outcome": "FB-2",
    "result": "pass",
-   "note": "on top true (span \"Note 2 resolved\"); in view true",
+   "note": "on top true (nothing outside it paints over its box); in view true",
    "where": "pinwall.js:1847-1855, :1134"
   },
   {
@@ -5818,7 +5956,7 @@
    "instance": "Toast while a host dialog opens",
    "outcome": "TL-5",
    "result": "pass",
-   "note": "toast on top true (span \"Note 1 resolved\"); Undo clickable true",
+   "note": "toast on top true (nothing outside it paints over its box); Undo clickable true",
    "where": "pinwall.js:1095-1132"
   },
   {

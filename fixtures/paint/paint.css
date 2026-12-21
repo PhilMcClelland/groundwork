@@ -1,0 +1,10 @@
+/* Paint fixtures (scripts/paint-fixtures.mjs): a modal and a suspect that may or may not paint over it. */
+body { margin: 0; font: 16px/1.4 system-ui, sans-serif; height: 2400px; background: #f4f1ea; }
+main { padding: 24px; }
+.box { width: 360px; height: 240px; padding: 16px; background: #fff; border: 2px solid #333; box-sizing: border-box; }
+dialog.box { margin: auto; inset: 0; }
+dialog::backdrop { background: rgb(0 0 0 / .3); }
+.divmodal { position: fixed; left: calc(50% - 180px); top: calc(50% - 120px); z-index: 10; }
+.scrim { position: fixed; inset: 0; z-index: 9; background: rgb(0 0 0 / .3); }
+#suspect { position: fixed; inset: auto; left: calc(50% - 40px); top: calc(50% - 40px); width: 120px; height: 120px; margin: 0; padding: 0; border: 0; background: #2f6f55; }
+.wrap { position: fixed; inset: 0; z-index: 50; pointer-events: none; }

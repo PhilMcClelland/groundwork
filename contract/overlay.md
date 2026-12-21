@@ -4,7 +4,7 @@ Phase 1, component 2 (`docs/plan.md`, L2 and "L1: the top-layer policy"). Outcom
 
 A Sheet is a Dialog anchored to an edge, so the Dialog outcomes apply to it unchanged.
 
-Modal and non-modal: DLG-2, DLG-4, and DLG-8 apply to modal dialogs only. A non-modal dialog (one that deliberately leaves the page usable beside it, such as a note card next to the text it is about) is measured on DLG-1, DLG-3, DLG-5, DLG-6, DLG-7, and DLG-9, and is n/a for the others.
+Modal and non-modal: DLG-2, DLG-4, DLG-8, and DLG-13 apply to modal dialogs only. A non-modal dialog (one that deliberately leaves the page usable beside it, such as a note card next to the text it is about) is measured on DLG-1, DLG-3, DLG-5, DLG-6, DLG-7, and DLG-9, and is n/a for the others.
 
 ## Dialog and Sheet (DLG)
 
@@ -20,6 +20,7 @@ Modal and non-modal: DLG-2, DLG-4, and DLG-8 apply to modal dialogs only. A non-
 - **DLG-10 Reduced motion.** With `prefers-reduced-motion: reduce`, opening and closing the dialog doesn't slide, scale, or spin it (a fade is fine).
 - **DLG-11 Visible in forced colours.** In forced-colours mode, the dialog's edge is visible against the page (a border or an outline, since shadows and scrim tints are dropped; a dialog that fills the viewport needs none), and its close control is visible.
 - **DLG-12 Reflows at 320 CSS px.** At 320×256 CSS px (1280×1024 at 400% zoom), the dialog fits the viewport's width, its close control is in view, and all of its content can be reached by scrolling inside it, so nothing is clipped out of reach (WCAG 1.4.10).
+- **DLG-13 Nothing paints over it.** While a modal dialog is open, nothing outside it paints over its box, except the layers this contract puts above it: a later top-layer entry (a dialog, menu, popover, or tooltip shown after it), a toast (TL-1, TL-5), and a flight (TL-3). A page element with a high `z-index` can't paint over a native modal `<dialog>`, since the top layer beats every `z-index`; it can paint over a dialog built from a positioned `<div>`, and a stray one there (a sticky bar, a chat bubble, a pin layer) fails this. Judged by paint, not by hit testing (see "How on top is measured").
 
 ## Popover and Menu (POP)
 
@@ -39,8 +40,18 @@ From the plan's top-layer policy. Each is measured where the product has the sit
 
 - **TL-1 Toast over a dialog.** A toast fired from inside an open modal dialog is readable (visible and on top, FB-2). If it has an action, the action is reachable by pointer and by keyboard, and using it doesn't dismiss the dialog.
 - **TL-2 Undo outlives its dialog.** Where a product has Undo, Undo stays clickable after the dialog that fired it closes.
-- **TL-3 Flight lands on top.** An element animated across the page (a cover flight) is painted above any open dialog for its whole path.
+- **TL-3 Flight lands on top.** An element animated across the page (a cover flight) is painted above any open dialog for its whole path. Over a native modal `<dialog>` only a later top-layer entry can do that (a manual popover shown after the dialog, or a view transition); a fixed element with any `z-index` stays under it. Judged by paint: the flight is outside the modal, so it is inert and the hit test skips it.
 - **TL-4 Menu inside a modal.** A menu, popover, tooltip, or input dropdown opened inside a modal dialog is visible in full and clickable, and choosing from it doesn't close the dialog.
 - **TL-5 Toast while opening.** A toast fired while a dialog is still animating open lands correctly: on top, readable, and (if it has an action) clickable, once the dialog has finished opening.
 - **TL-6 Focus survives a move.** If a toast region (or an embed) moves between `<body>` and an open dialog, a focused control inside it keeps focus across the move.
 - **TL-7 Escape closes only the topmost.** With layers nested (a menu or tooltip inside a dialog, a dialog over a dialog), one Escape closes only the innermost layer, whichever library owns each; the next Escape closes the next one out.
+
+## How on top is measured
+
+Two questions that the runner keeps apart:
+- **Painted on top** (DLG-13, TL-3, and the "readable, on top" part of TL-1, TL-5, and FB-2) is read from Chrome's own paint order: `DOMSnapshot.captureSnapshot` with `includePaintOrder`, plus the top layer's order from `DOM.getTopLayerElements` (`paintOver` in `lib/conform.mjs`). Something paints over an element when its paint order is later, its box overlaps the element's box, and it draws something: text, an image or other replaced element, a background colour or image, a border, or a shadow, at an effective opacity above 0.02. An empty, transparent wrapper (a full-viewport toast container, a popover's `::backdrop`) does not count. A canvas, image, or svg with no background or border of its own may be clear where it overlaps (a full-page effect layer), and styles can't say, so for those pixels decide: the overlap is screenshotted with it shown and hidden, and it counts if hiding it changes at least 5% of the overlap's pixels.
+- **Takes the click** (TL-1 and TL-4 "clickable", POP-6 "not swallowed", DLG-2 "can't be reached by pointer") is hit testing (`elementFromPoint`, or a real click), because that is the question there.
+
+Hit testing can't answer the first: it skips `pointer-events: none` and inert content, and everything outside an open modal `<dialog>` is inert, including a popover shown above it. So a flight in the top layer reads as "not on top" to a hit test even though it is drawn there, and anything drawn over a modal from outside it is invisible to one.
+
+Known limits: the snapshot doesn't list `::view-transition` pseudo-elements, which paint above everything while a view transition runs, so a note says when one was running; a later top-layer entry's `::backdrop` isn't listed either (it is allowed anyway); `clip-path` and overflow clipping aren't subtracted from a box. Chrome only, like the rest of the runner.

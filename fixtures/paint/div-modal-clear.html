@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>aria-modal div, transparent wrapper and a live-region toast over it (passes DLG-13)</title>
+<link rel=stylesheet href=paint.css>
+<main inert><h1>Page</h1><p>A full-viewport transparent wrapper (z-index 50) paints nothing; a toast in a live region is above the modal on purpose (TL-1). The page is scrolled, so document and fixed coordinates differ.</p></main>
+<div class=wrap><span></span></div>
+<div class=scrim></div>
+<div class="box divmodal" role=dialog aria-modal=true aria-labelledby=h><h2 id=h>Div modal</h2><p>z-index 10.</p><button>Close</button></div>
+<div role=status style="position:fixed;z-index:60;left:calc(50% - 100px);top:calc(50% + 90px)"><p id=suspect style="position:static;width:200px;height:auto;padding:8px;background:#222;color:#fff">Saved</p></div>
+<script>scrollTo(0, 300);</script>

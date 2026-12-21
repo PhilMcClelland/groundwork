@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><title>native modal, z-index max element (passes DLG-13; the element is under it)</title>
+<link rel=stylesheet href=paint.css>
+<main><h1>Page</h1><p>A fixed element with z-index 2147483647 overlaps a native modal dialog. The top layer beats every z-index, so it paints under the dialog.</p></main>
+<div id=suspect style="z-index:2147483647"></div>
+<dialog class=box aria-labelledby=h><h2 id=h>Native modal</h2><p>Opened with showModal().</p><button>Close</button></dialog>
+<script>document.querySelector('dialog').showModal();</script>
