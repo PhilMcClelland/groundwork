@@ -110,6 +110,40 @@ Phil's calls, in his words, with what each one covers. Open decisions are listed
 - **Reaffirming D0 (same day):** "All else being equal, I'd like a shared component set but systems that differ by product in the other layers (semantics etc)". So when a product needs behaviour a shared component lacks, extend the shared component rather than fork it; a product keeps its own only with a stated reason in `adoption.json`.
 - **Converge now, cheaply:** one tool per job (Vite, Vitest, Playwright, one lint setup), one token format (DTCG), one guard set (router test, colour lint, contrast test).
 
+## 2026-12-21: review page answers (24 decisions)
+Asked on the Groundwork review page (https://claude.ai/artifact/XhV1Ew17rpauZffVbUjAnR), each card with a before/after and a recommendation. Phil's answers, verbatim:
+
+```
+p-tooltip: Change it (note what) — The link doesn't need a tooltip. It's just a link
+p-underline: Every source link
+p-wrap360: Keep the wrap
+p-email: Drop the tooltip
+p-flow: Keep
+b-focus: Keep new
+b-canon: Re-approve all
+b-bits: Drop it
+b-check: Add it
+b-native: Use that wording
+b-warn: Amber with dark text
+b-toasts: Approve
+b-faint: Approve
+s-pink: Approve
+s-fills: Approve with the ice hover fix
+s-oos: Accept
+s-keys: Approve
+s-btn: Accept plain buttons in the lint
+s-grid: Keep
+s-rows: Approve
+c-toggles: Approve with the saving cue
+c-hint: Approve and push
+c-highlight: Host page
+g-guards: Approve all
+```
+
+- **So:** each is applied on its existing branch or draft PR. "Approve" approves the change and its design; it is not the cutover word. Merging to a product's main (and deploying) still waits for Phil to say so, Snowlands and Bookshelf before the portfolio (2026-12-18 rule).
+- **c-hint "Approve and push":** push the Crittable branch to the public repo and open a PR; merging it is still his word.
+- **b-canon "Re-approve all":** the Bookshelf canonicals citing replaced components (book dialog, menus, toaster, sheet motion, cover flight) are re-approved by name, with these words on their Approved lines.
+
 ## Open (Phil's)
 - **Public or private:** whether `groundwork` ever goes public.
 
