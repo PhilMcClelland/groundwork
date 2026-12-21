@@ -148,9 +148,9 @@ Internal DS for Fern's dashboard. Agent resources: `DESIGN.md` rules, `COMPONENT
 Read for `gw-popover`, with Snowlands at `.gw-bench/snowlands-overlays` (branch gw/overlays, snowlands#1212) and Bookshelf main.
 
 **What the products put in popovers.**
-- Snowlands has 13 Mantine Popovers. Eight are non-modal panels holding several controls: TagEdit (a search box, tag checkboxes, Create, and "Manage all tags…"); BatchTag in BulkActionBar and MobileSelectionBar (the `t` key opens it); TrackerBulkBar's tag search; the price alert form (AlertPresets); StoreFilter (a sort Select plus store checkboxes); the tag-chip filter; and the tablet filters (Selects plus chips).
-- Four are menus or selects in disguise, because they hold one choice and close on picking it: FilterButton (×4: Orders, Starred, Owned, In stock), the mobile sort popover, Bracket (a Select inside a Popover), and Archetype (a MultiSelect inside a Popover). The last is a popover around one combobox, so it could be either.
-- The last is the UI Elements gallery's demo.
+- Snowlands has 13 Mantine Popovers. Nine are non-modal panels holding several controls, or a control that stays open while you work in it: TagEdit (a search box, tag checkboxes, Create, and "Manage all tags…"); BatchTag in BulkActionBar and MobileSelectionBar (the `t` key opens it); TrackerBulkBar's tag search; the price alert form (AlertPresets); StoreFilter (a sort Select plus store checkboxes); the tag-chip filter; the tablet filters (Selects plus chips); and Archetype (a MultiSelect that stays open while you pick several).
+- Three are menus or selects in disguise, because they hold one choice and close on picking it: FilterButton (one component, four instances: Orders, Starred, Owned, In stock), the mobile sort popover, and Bracket (a Select inside a Popover).
+- One is the UI Elements gallery's demo.
 - Bookshelf's `ui/Popover` (Bits UI) has three uses, and all three are menus: Download, admin More (with inline confirms), and Deals' add menu. books#104 already moves them to gw-menu. The portfolio has no popover; its lock field is inline on purpose.
 
 **Plan: price grid, Decks, and Collection as one family per surface (Gate B).** Each surface moves whole, on one branch, so no Mantine overlay is left to open over or under a gw one there. It needs gw-popover vendored (Groundwork 0.4.0), plus a product wrapper `ui/Popover.tsx` with Mantine's compound shape (Target, Dropdown), as `ui/Menu.tsx` has.

@@ -62,7 +62,9 @@ for (const [key, file, about] of PAGES) {
   try {
     const ctx = await mk(), tctx = await mk(true);
     const { page, cdp } = await open(ctx); const { page: tp } = await open(tctx);
-    const TAGS = ['gw-dialog', 'gw-tooltip', 'gw-menu', 'gw-toast-region', 'gw-popover'];
+    // gw-popover only where the page has it (the docs page's vendored copy predates it)
+    const hasPop = await page.locator('#pop-btn').count() > 0;
+    const TAGS = ['gw-dialog', 'gw-tooltip', 'gw-menu', 'gw-toast-region', ...(hasPop ? ['gw-popover'] : [])];
     const defined = await page.evaluate(t => t.map(x => !!customElements.get(x)), TAGS);
     if (!defined.every(Boolean)) throw new Error(`not defined: ${TAGS.filter((_, i) => !defined[i]).join(', ')}`);
     // the page's own controls
@@ -175,6 +177,7 @@ for (const [key, file, about] of PAGES) {
       rec('overlay', 'gw-menu on the page', { 'POP-10': [reflowOk(x) ? 'pass' : 'fail', reflowNote(x, 'gw-menu')] });
     }
     // ---- gw-popover on the page ---------------------------------------------------------------------------------------
+    if (hasPop) {
     await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(key === 'late' ? 2300 : 900);
     const pb = page.locator('#pop-btn'), PSEL = 'gw-popover:popover-open';
     const pst = () => page.evaluate(() => { const g = window.__gw; const p = g.all().find(e => e.matches('#pop')); const a = g.deepActive(); return { open: p.matches(':popover-open'), inPop: !!a && g.within(a, p), a: a ? a.id || g.desc(a) : 'none', store: !!g.all().find(e => e.matches('#pop-store:not([hidden])')), tip: !!g.all().find(e => e.matches('gw-tooltip[for=pop-hint]:popover-open')), dlg: !!g.all().find(e => e.matches('#dlg > dialog[open]')) }; });
@@ -237,6 +240,7 @@ for (const [key, file, about] of PAGES) {
       'TL-4': [inPop && inPop.ok && !inPop.inert && ck && k1.open && k1.dlg ? 'pass' : 'fail', inPop ? `${inPop.n} controls, each topmost at its centre: ${inPop.ok}; inert ${inPop.inert}; focus on #${inPop.focus}; ticking a box ${ck ? 'ticked it' : 'did nothing'}, popover ${k1.open ? 'open' : 'closed'}, dialog ${k1.dlg ? 'open' : 'closed'}` : 'popover did not open'],
       'TL-7': [k1.open && !k2.open && k2.dlg && k2.a === 'dlg-pop-btn' && !k3.dlg && !k4.open && k4.dlg ? 'pass' : 'fail', `Escape 1 → popover ${k2.open ? 'open' : 'closed'}, dialog ${k2.dlg ? 'open' : 'closed'}, focus on #${k2.a}; Escape 2 → dialog ${k3.dlg ? 'open' : 'closed'}; a press on the backdrop with the popover open → popover ${k4.open ? 'open' : 'closed'}, dialog ${k4.dlg ? 'open' : 'closed'}`],
     });
+    }
     }
     // ---- gw-toast-region on the page: FB-1, 2, 4, 5, 6 --------------------------------------------------------------
     await page.mouse.move(1, 1); await markLiveRegions(page);

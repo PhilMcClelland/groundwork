@@ -191,5 +191,5 @@ export class GwMenu extends GwElement {
 
   // Side and alignment from placement, flipped to the side with more room when the preferred one is short; the height
   // is capped to the room on the chosen side (--gw-menu-available-height), and x is kept in the viewport (core.js).
-  #place() { if (this.#trigger) placeAgainst(this, this.#trigger, this.getAttribute('placement') || 'bottom-start', 'menu'); }
+  #place() { const p = this.getAttribute('placement') || 'bottom-start'; if (this.#trigger) placeAgainst(this, this.#trigger, p.includes('-') ? p : `${p}-start`, 'menu'); }   // a bare side starts-aligns, as before
 }
