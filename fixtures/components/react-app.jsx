@@ -62,7 +62,7 @@ function App() {
             <gw-tooltip for="in-tip-btn" popover="manual">A tooltip inside the dialog</gw-tooltip>
             {Array.from({ length: 30 }, (_, i) => <p key={i}>Dialog content that scrolls inside the body.</p>)}
           </div>
-          <footer className="foot"><button type="button" id="menu-btn" ref={mb} aria-expanded={String(menu)} aria-controls="menu" aria-haspopup="menu" onClick={() => setMenu(m => !m)}>Choose</button> <button type="button" id="dlg-menu-btn">More</button> <button type="button" id="dlg-toast" onClick={() => toast('Sent from the dialog')}>Notify</button>
+          <footer className="foot"><button type="button" id="menu-btn" ref={mb} aria-controls={menu ? 'menu' : undefined} aria-haspopup="menu" onClick={() => setMenu(m => !m)}>Choose</button> <button type="button" id="dlg-menu-btn">More</button> <button type="button" id="dlg-toast" onClick={() => toast('Sent from the dialog')}>Notify</button>
             <gw-menu for="dlg-menu-btn" popover="manual" placement="top-start" aria-label="More" onClick={menuPicked}><button type="button" role="menuitem">Edit</button><button type="button" role="menuitem">Copy link</button><button type="button" role="menuitem">Delete</button></gw-menu></footer>
           <div id="menu" role="menu" aria-label="Choices" hidden={!menu} ref={menuEl}>
             {['First choice', 'Second choice', 'Third choice'].map(t => <button key={t} type="button" role="menuitem" onClick={() => choose(t)}>{t}</button>)}

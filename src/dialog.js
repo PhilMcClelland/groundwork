@@ -45,13 +45,16 @@ function unlockScroll() {
 }
 
 // An open layer inside the dialog that this library doesn't own: a popup trigger inside (aria-haspopup, or a
-// combobox) with aria-expanded="true" whose popup is showing (Mantine, Bits UI), or a showing popover that is not a
-// gw layer. A disclosure (aria-expanded without aria-haspopup: an expanded section) is not a layer and never holds
-// Escape (found in Bookshelf's filter sheet, where an open "All authors" list left Escape dead).
+// combobox) whose popup is showing (Mantine, Bits UI), or a showing popover that is not a gw layer. A trigger says
+// it is open with aria-expanded="true" (Bits UI), or only by pointing aria-controls at a popup that is showing
+// (Mantine's Select, MultiSelect, and Autocomplete set aria-controls while open and never aria-expanded: found in
+// Snowlands' printing picker, where one Escape closed the dropdown and the dialog together). A disclosure
+// (aria-expanded without aria-haspopup: an expanded section) is not a layer and never holds Escape (found in
+// Bookshelf's filter sheet, where an open "All authors" list left Escape dead).
 function innerLayerOpen(d) {
-  for (const t of d.querySelectorAll('[aria-expanded="true"]:is([aria-haspopup]:not([aria-haspopup="false"]), [role=combobox])')) {
+  for (const t of d.querySelectorAll(':is([aria-haspopup]:not([aria-haspopup="false"]), [role=combobox]):is([aria-expanded="true"], [aria-controls]):not([aria-expanded="false"])')) {
     const id = t.getAttribute('aria-controls'); const p = id && (t.getRootNode().getElementById?.(id) || document.getElementById(id));
-    if (!id || (p && p.checkVisibility?.())) return true;
+    if (p ? p.checkVisibility?.() : t.getAttribute('aria-expanded') === 'true') return true;
   }
   for (const p of d.querySelectorAll('[popover]')) if (p.matches(':popover-open') && !p.closest('[data-gw-layer]')) return true;
   return false;

@@ -29,7 +29,7 @@ const MARKUP = `
         <gw-tooltip for="in-tip-btn" popover="manual">A tooltip inside the dialog</gw-tooltip>
         ${'<p>Dialog content that scrolls inside the body.</p>'.repeat(30)}
       </div>
-      <footer class="foot"><button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-haspopup="menu">Choose</button> <button type="button" id="dlg-menu-btn">More</button> <button type="button" id="dlg-toast">Notify</button>
+      <footer class="foot"><button type="button" id="menu-btn" aria-haspopup="menu">Choose</button> <button type="button" id="dlg-menu-btn">More</button> <button type="button" id="dlg-toast">Notify</button>
         <gw-menu for="dlg-menu-btn" popover="manual" placement="top-start" aria-label="More"><button type="button" role="menuitem">Edit</button><button type="button" role="menuitem">Copy link</button><button type="button" role="menuitem">Delete</button></gw-menu></footer>
       <div id="menu" role="menu" aria-label="Choices" hidden><button type="button" role="menuitem">First choice</button><button type="button" role="menuitem">Second choice</button><button type="button" role="menuitem">Third choice</button></div>
     </dialog>
@@ -55,15 +55,16 @@ export function render(root, { label = '', defineAt = 0 } = {}) {
   const sheet = $('#sheet');
   $('#open-sheet').addEventListener('click', () => { sheet.open = true; });
   sheet.addEventListener('gw-toggle', e => { window.__gwSheetToggles = (window.__gwSheetToggles || []).concat(e.detail.reason); });
-  // a stand-in for another library's dropdown inside the dialog (Mantine's Portal target, Bits UI): absolutely
-  // positioned inside the dialog, opening below its last row so it overflows the dialog's box, with its own Escape
-  // handler on the document
+  // a stand-in for another library's dropdown inside the dialog (Mantine's Portal target): absolutely positioned
+  // inside the dialog, opening below its last row so it overflows the dialog's box, with its own Escape handler on
+  // the document. It says it is open as Mantine's Select does: aria-controls while open, and no aria-expanded.
+  const isOpen = () => mb.hasAttribute('aria-controls');
   const setMenu = on => {
-    mb.setAttribute('aria-expanded', String(on)); menu.hidden = !on;
+    if (on) mb.setAttribute('aria-controls', 'menu'); else mb.removeAttribute('aria-controls'); menu.hidden = !on;
     if (on) { const d = dlg.querySelector('dialog').getBoundingClientRect(), r = mb.getBoundingClientRect(); menu.style.setProperty('left', `${Math.round(r.left - d.left)}px`); menu.style.setProperty('top', `${Math.round(r.bottom - d.top + 4)}px`); menu.querySelector('[role=menuitem]').focus(); }
   };
-  mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && mb.getAttribute('aria-expanded') === 'true') { setMenu(false); mb.focus(); } });
+  mb.addEventListener('click', () => setMenu(!isOpen()));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { setMenu(false); mb.focus(); } });
   for (const it of menu.querySelectorAll('[role=menuitem]')) it.addEventListener('click', () => { setMenu(false); mb.focus(); window.__gwPicked = it.textContent; });
   // gw-menu activations, and toasts from the page and from inside the dialog
   for (const m of root.querySelectorAll('gw-menu')) m.addEventListener('click', e => { const it = e.target.closest('[role=menuitem]'); if (it) window.__gwMenuPicked = it.textContent; });

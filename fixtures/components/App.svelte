@@ -35,7 +35,7 @@
         <gw-tooltip for="in-tip-btn" popover="manual">A tooltip inside the dialog</gw-tooltip>
         {#each Array(30) as _}<p>Dialog content that scrolls inside the body.</p>{/each}
       </div>
-      <footer class="foot"><button type="button" id="menu-btn" bind:this={mb} aria-expanded={String(menu)} aria-controls="menu" aria-haspopup="menu" onclick={() => (menu = !menu)}>Choose</button> <button type="button" id="dlg-menu-btn">More</button> <button type="button" id="dlg-toast" onclick={() => toast('Sent from the dialog')}>Notify</button>
+      <footer class="foot"><button type="button" id="menu-btn" bind:this={mb} aria-controls={menu ? 'menu' : undefined} aria-haspopup="menu" onclick={() => (menu = !menu)}>Choose</button> <button type="button" id="dlg-menu-btn">More</button> <button type="button" id="dlg-toast" onclick={() => toast('Sent from the dialog')}>Notify</button>
         <gw-menu for="dlg-menu-btn" popover="manual" placement="top-start" aria-label="More" onclick={picked}><button type="button" role="menuitem">Edit</button><button type="button" role="menuitem">Copy link</button><button type="button" role="menuitem">Delete</button></gw-menu></footer>
       <div id="menu" role="menu" aria-label="Choices" hidden={!menu} bind:this={menuEl}>
         {#each ['First choice', 'Second choice', 'Third choice'] as t}<button type="button" role="menuitem" onclick={() => choose(t)}>{t}</button>{/each}
