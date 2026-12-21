@@ -165,6 +165,12 @@ r2-lint: Approve
 - **r2-agents, r2-lint:** guard/doc edits approved (Snowlands AGENTS.md controls line; Crittable colour-lint entry for the host-page highlight).
 - **r2-tog:** open: measure the spinner against the unread dot and centre it.
 
+## 2026-12-21: Groundwork goes public, unlinked for now
+Phil: "groundwork public, but just won't like to it publicly for now" (read: won't link to it publicly).
+- **So:** the repo will be public (MIT, D5), but nothing public links to it yet: the philmcclelland.com docs page describes Groundwork without a repo link until he says.
+- **Blocker found before flipping:** history holds `docs/probe/img/portfolio-paper-case-page-flow-1-{pair,mask}.webp`, a capture of the locked Flow case page. Locked captures never go public, so the visibility flip waits until those are removed from history (filter-repo + force-push, after running agents finish) or a clean public repo is cut. Phil's call which.
+- **Rule from now:** probe and bench captures of locked pages (Flow, App Platform) are never committed; `scripts/probe.mjs` must skip them.
+
 ## Open (Phil's)
 - **Public or private:** whether `groundwork` ever goes public.
 
