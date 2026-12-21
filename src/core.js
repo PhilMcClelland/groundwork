@@ -5,10 +5,10 @@
 // removes, or reorders children a framework owns. It sets only `data-gw-*` and the ARIA attributes its contract lists.
 // Hosts never take focus themselves; focus goes to the native controls inside them.
 
-export const VERSION = '0.3.0';
+export const VERSION = '0.4.0';
 
 // ── layer stack ─────────────────────────────────────────────────────────────────────────────────────────────────
-// Every open gw layer (Dialog, Tooltip; later Menu and Popover), in the order opened. One window-capture keydown
+// Every open gw layer (Dialog, Tooltip, Menu, Popover), in the order opened. One window-capture keydown
 // listener, installed by define(), offers Escape to the topmost layer first (TL-7: one Escape closes only the
 // innermost layer, whichever library owns it). A layer's escape(event) returns true when it took the key; it then
 // calls preventDefault(), which also cancels a native dialog's close request for that key. It returns HELD instead when
@@ -102,6 +102,53 @@ export function tabbables(root) {
     if (el.tagName === 'INPUT' && el.type === 'hidden') return false;
     return el.checkVisibility ? el.checkVisibility({ visibilityProperty: true }) : el.getClientRects().length > 0;
   });
+}
+
+// An open layer inside root that Groundwork doesn't own: a popup trigger inside (aria-haspopup, or a combobox) whose
+// popup is showing (Mantine, Bits UI), or a showing popover that is not itself a gw layer. A trigger says it is open
+// with aria-expanded="true" (Bits UI), or only by pointing aria-controls at a popup that is showing (Mantine's Select,
+// MultiSelect, and Autocomplete set aria-controls while open and never aria-expanded: found in Snowlands' printing
+// picker, where one Escape closed the dropdown and the dialog together). A disclosure (aria-expanded without
+// aria-haspopup: an expanded section) is not a layer and never holds Escape (found in Bookshelf's filter sheet, where an
+// open "All authors" list left Escape dead). gw-dialog and gw-popover hold Escape for one (HELD) so it closes first.
+// A foreign popover is skipped only when it is a gw layer itself, not when it sits inside one: a library's popover
+// inside a gw-popover still holds that gw-popover's Escape.
+export function innerLayerOpen(root) {
+  for (const t of root.querySelectorAll(':is([aria-haspopup]:not([aria-haspopup="false"]), [role=combobox]):is([aria-expanded="true"], [aria-controls]):not([aria-expanded="false"])')) {
+    const id = t.getAttribute('aria-controls'); const p = id && (t.getRootNode().getElementById?.(id) || document.getElementById(id));
+    if (p ? p.checkVisibility?.() : t.getAttribute('aria-expanded') === 'true') return true;
+  }
+  for (const p of root.querySelectorAll('[popover]')) if (p.matches(':popover-open') && !p.matches('[data-gw-layer]')) return true;
+  return false;
+}
+
+// Place a fixed-position layer against its trigger (gw-menu, gw-popover): side and alignment from `placement`
+// ('top' | 'bottom', then '-start' | '-end', or centred with neither), flipped to the other side when the preferred one
+// is short and the other has more room; its height capped to the room on the chosen side (--gw-<p>-available-height,
+// so it scrolls past that); x kept inside the viewport. Writes --gw-<p>-x and --gw-<p>-y and data-gw-side. Reads
+// --gw-<p>-offset (gap to the trigger) and --gw-<p>-viewport-margin. CSSOM only, so a strict style-src is fine.
+// Why not CSS anchor positioning (Chrome 159, tried for gw-popover): with position-try-fallbacks, a box taller than the
+// room on both sides at 320x256 was shifted over its own trigger by the default overflow alignment instead of taking a
+// height-capped fallback, which hides the trigger and fails reflow.
+export function placeAgainst(el, t, placement, p) {
+  const [side, align] = (placement || 'bottom-start').split('-');
+  const cs = getComputedStyle(el);
+  const off = parseFloat(cs.getPropertyValue(`--gw-${p}-offset`)) || 4, pad = parseFloat(cs.getPropertyValue(`--gw-${p}-viewport-margin`)) || 8;
+  const r = t.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = innerHeight;
+  el.style.removeProperty(`--gw-${p}-available-height`);
+  const w = el.offsetWidth, h = el.offsetHeight;
+  const above = r.top - off - pad, below = vh - r.bottom - off - pad;
+  let s = side === 'top' ? 'top' : 'bottom';
+  if (s === 'top' && h > above && below > above) s = 'bottom'; else if (s === 'bottom' && h > below && above > below) s = 'top';
+  const room = Math.max(0, s === 'top' ? above : below);
+  if (h > room) el.style.setProperty(`--gw-${p}-available-height`, `${Math.floor(room)}px`);
+  const hh = Math.min(h, room);
+  const y = s === 'top' ? r.top - off - hh : r.bottom + off;
+  let x = align === 'end' ? r.right - w : align === 'start' ? r.left : r.left + r.width / 2 - w / 2;
+  x = Math.min(Math.max(pad, x), Math.max(pad, vw - w - pad));
+  el.style.setProperty(`--gw-${p}-x`, `${Math.round(x)}px`);
+  el.style.setProperty(`--gw-${p}-y`, `${Math.round(y)}px`);
+  el.setAttribute('data-gw-side', s);
 }
 
 // Add or remove one id in an ID-list attribute (aria-describedby), leaving the product's own ids in place.

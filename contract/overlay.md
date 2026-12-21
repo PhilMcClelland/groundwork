@@ -24,15 +24,22 @@ Modal and non-modal: DLG-2, DLG-4, DLG-8, and DLG-13 apply to modal dialogs only
 
 ## Popover and Menu (POP)
 
+A popover that isn't a menu (a small form, filters, a picker with more than one control) is non-modal: the page beside it stays usable, so POP-4 and POP-7 (menu keys and items) are n/a for it, and POP-11 and POP-12 say where focus goes instead. A pick-one list that closes on choosing is a menu (`menuitemradio`), not a popover.
+
 - **POP-1 Trigger states.** The trigger is a button with `aria-expanded` that matches the open state, and `aria-controls` (or `aria-haspopup` for a menu) that points at the content.
 - **POP-2 Content role.** A menu of actions is `role="menu"` with `menuitem` (or `menuitemcheckbox`/`menuitemradio`) children; a popover that isn't a menu is a `dialog` or a labelled group, not a bare `div`.
-- **POP-3 Keyboard open.** Opening the trigger with Enter or Space opens the content and moves focus into it (the first item, for a menu).
+- **POP-3 Keyboard open.** Opening the trigger with Enter or Space opens the content and moves focus into it (the first item, for a menu; the first control, for a popover; content with no control in it may leave focus on the trigger, since it is the next thing in reading order).
 - **POP-4 Arrow keys.** In a menu, Up and Down move between items (wrapping or stopping at the ends), and Home and End go to the first and last. Tab leaves the menu and closes it.
 - **POP-5 Escape closes and returns.** Escape closes the content and returns focus to the trigger.
 - **POP-6 Outside click closes.** A click outside the content and trigger closes it, and the click isn't swallowed by an invisible layer.
 - **POP-7 Activation closes.** Choosing a menu item runs it and closes the menu; focus goes back to the trigger unless the item opens something else.
 - **POP-8 Reduced motion.** With `prefers-reduced-motion: reduce`, the content opens and closes without sliding, scaling, or spinning (a fade is fine).
 - **POP-9 Visible in forced colours.** In forced-colours mode, the content has a visible edge against the page, and the focused item is visibly marked (a background tint alone is flattened away).
+- **POP-10 Reflows at 320 CSS px.** At 320×256 CSS px (1280×1024 at 400% zoom), open content fits inside the viewport, doesn't push the page sideways, and every control in it can be reached by scrolling inside it (WCAG 1.4.10). A popover is often wider or taller than that viewport, so it has to cap itself to the room there instead of running off an edge where nothing can scroll to it.
+- **POP-11 Tab goes on from the trigger.** In a popover that isn't a menu, Tab and Shift+Tab move through its controls as if they sat right after the trigger: Tab from its last control goes to the control after the trigger, and Shift+Tab from its first goes back to the trigger. It is not a trap, and focus never jumps to the end of the page because the content lives in the top layer or at the end of `<body>`. When focus moves to anything outside the content and the trigger, the popover closes, so it never covers the control that now has focus (WCAG 2.4.3, 2.4.11).
+- **POP-12 Focus after a close.** When something inside a popover closes it (a close control, Save, a choice), focus goes to the trigger, not to `<body>`, so a keyboard user carries on from where they opened it. A click outside a popover closes it and leaves focus where the click put it, not pulled back to the trigger: the page beside a non-modal popover was usable all along (the non-modal half of DLG-7).
+- **POP-13 Layers inside a popover.** A dropdown, tooltip, menu, or popover opened from inside a popover is visible in full above it and usable (a popover that scrolls must not clip it), and a press inside that inner layer doesn't close the popover, even when another library renders the inner layer elsewhere in the page. One Escape closes the inner layer only (TL-7).
+- **POP-14 Handing off to a dialog.** When a control in a popover or menu opens a dialog ("Manage tags…") and the popover closes, closing that dialog returns focus to the popover's trigger, since the control that opened it is hidden now, and never to `<body>`.
 
 ## Top layer (TL): the seven outcomes
 

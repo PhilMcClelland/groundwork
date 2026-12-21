@@ -19,14 +19,15 @@
 //   - focus in: an [autofocus] control if the product marked one, otherwise the dialog itself, so a pointer open draws
 //     no focus ring on the first button.
 //   - focus held: Tab and Shift+Tab wrap inside (Chrome lets a modal dialog's Tab fall out to the document).
-//   - focus back: to the element that had focus when it opened, or `returnFocus` if that one is gone; never <body>.
+//   - focus back: to the element that had focus when it opened (or, if that was inside a gw popover or menu that has
+//     since closed, that layer's trigger), or `returnFocus` if that one is gone; never <body>.
 //   - scroll lock: the page behind doesn't scroll, set on <html> through CSSOM (so a strict style-src is fine) and put
 //     back on close; its scroll position is unchanged.
 //   - aria-labelledby from [data-gw-part=title] when the product didn't name the dialog itself.
 //   - Gate B fixes (docs/baseline/matrix.md): content may overflow the dialog instead of being clipped (anatomy CSS:
 //     overflow is visible on the surface and the body scrolls), and Escape closes an open inner menu or dropdown first,
 //     whichever library owns it, instead of the dialog.
-import { GwElement, openLayer, closeLayer, pressedAbove, activeElement, tabbables, ensureId, HELD } from './core.js';
+import { GwElement, openLayer, closeLayer, pressedAbove, activeElement, tabbables, ensureId, innerLayerOpen, HELD } from './core.js';
 
 const locks = { n: 0, saved: null };
 function lockScroll() {
@@ -44,21 +45,7 @@ function unlockScroll() {
   if (scrollX !== v.x || scrollY !== v.y) scrollTo(v.x, v.y);
 }
 
-// An open layer inside the dialog that this library doesn't own: a popup trigger inside (aria-haspopup, or a
-// combobox) whose popup is showing (Mantine, Bits UI), or a showing popover that is not a gw layer. A trigger says
-// it is open with aria-expanded="true" (Bits UI), or only by pointing aria-controls at a popup that is showing
-// (Mantine's Select, MultiSelect, and Autocomplete set aria-controls while open and never aria-expanded: found in
-// Snowlands' printing picker, where one Escape closed the dropdown and the dialog together). A disclosure
-// (aria-expanded without aria-haspopup: an expanded section) is not a layer and never holds Escape (found in
-// Bookshelf's filter sheet, where an open "All authors" list left Escape dead).
-function innerLayerOpen(d) {
-  for (const t of d.querySelectorAll(':is([aria-haspopup]:not([aria-haspopup="false"]), [role=combobox]):is([aria-expanded="true"], [aria-controls]):not([aria-expanded="false"])')) {
-    const id = t.getAttribute('aria-controls'); const p = id && (t.getRootNode().getElementById?.(id) || document.getElementById(id));
-    if (p ? p.checkVisibility?.() : t.getAttribute('aria-expanded') === 'true') return true;
-  }
-  for (const p of d.querySelectorAll('[popover]')) if (p.matches(':popover-open') && !p.closest('[data-gw-layer]')) return true;
-  return false;
-}
+// An open layer inside the dialog that Groundwork doesn't own holds Escape for it: core.js, innerLayerOpen.
 
 export class GwDialog extends GwElement {
   static tag = 'gw-dialog';
@@ -146,8 +133,12 @@ export class GwDialog extends GwElement {
     if (d && d.open && !already) d.close();
     unlockScroll();
     this.setAttribute('data-gw-state', 'closed');
-    // focus back: the opener if it's still in the page and focusable, else returnFocus; never <body>
-    const to = [this.#opener, this.returnFocus].find(el => el && el.isConnected && el !== document.body && typeof el.focus === 'function');
+    // focus back: the opener if it's still in the page and shown, else returnFocus; never <body>. An opener inside a gw
+    // popover or menu that closed when the dialog opened ("Manage tags…") is hidden now, and focus() on it does nothing:
+    // its layer's trigger stands in for it (POP-14).
+    const o = this.#opener, via = o?.closest?.('gw-popover, gw-menu')?.trigger || null;
+    const shown = el => el.checkVisibility ? el.checkVisibility() : el.getClientRects().length > 0;
+    const to = [o, via, this.returnFocus].find(el => el && el.isConnected && el !== document.body && typeof el.focus === 'function' && shown(el));
     this.#opener = null;
     if (to) to.focus({ preventScroll: true });
   }

@@ -8,6 +8,7 @@ import { GwDialog } from '../../src/dialog.js';
 import { GwTooltip } from '../../src/tooltip.js';
 import { GwMenu } from '../../src/menu.js';
 import { GwToastRegion } from '../../src/toast.js';
+import { GwPopover } from '../../src/popover.js';
 import { makeToaster } from './toaster.js';
 
 const MARKUP = `
@@ -20,6 +21,19 @@ const MARKUP = `
   <p><button type="button" id="open">Open dialog</button> <button type="button" id="open-sheet">Open sheet</button></p>
   <p><button type="button" id="page-menu-btn">Page actions</button> <button type="button" id="page-toast">Save</button></p>
   <gw-menu for="page-menu-btn" popover="manual" aria-label="Page actions"><button type="button" role="menuitem">Rename</button><button type="button" role="menuitem">Duplicate</button><button type="button" role="menuitem" data-gw-keep-open>Pin</button><button type="button" role="menuitem">Archive</button></gw-menu>
+  <p><button type="button" id="pop-btn">Price alert</button> <button type="button" id="after-pop">Next control</button></p>
+  <gw-popover id="pop" for="pop-btn" popover="manual" aria-label="Price alert">
+    <div data-gw-part="body">
+      <p class="pop-row"><label>Alert below <input type="text" id="pop-price" inputmode="decimal" value="2.50"></label></p>
+      <p class="pop-row"><label><input type="checkbox" id="pop-foil"> Foil only</label> <button type="button" id="pop-hint" aria-label="About foil">?</button></p>
+      <gw-tooltip for="pop-hint" popover="manual">Foil printings only</gw-tooltip>
+      <p class="pop-note">Alerts are checked once a day against the listed price at every store you follow. The alert fires once, then waits until the price goes back above it.</p>
+      <p class="pop-row"><button type="button" id="pop-manage">Manage alerts…</button></p>
+      <p class="pop-row"><button type="button" id="pop-store-btn" aria-haspopup="menu">Any store</button></p>
+    </div>
+    <footer class="pop-foot"><button type="button" id="pop-cancel" data-gw-part="close">Cancel</button> <button type="button" id="pop-save">Save</button></footer>
+    <div id="pop-store" role="menu" aria-label="Stores" hidden><button type="button" role="menuitem">Store one</button><button type="button" role="menuitem">Store two</button><button type="button" role="menuitem">Store three</button></div>
+  </gw-popover>
   <div class="tall">${'<p>Page text that makes the page scroll.</p>'.repeat(40)}</div>
   <gw-dialog id="dlg">
     <dialog data-gw-part="surface">
@@ -29,7 +43,8 @@ const MARKUP = `
         <gw-tooltip for="in-tip-btn" popover="manual">A tooltip inside the dialog</gw-tooltip>
         ${'<p>Dialog content that scrolls inside the body.</p>'.repeat(30)}
       </div>
-      <footer class="foot"><button type="button" id="menu-btn" aria-haspopup="menu">Choose</button> <button type="button" id="dlg-menu-btn">More</button> <button type="button" id="dlg-toast">Notify</button>
+      <footer class="foot"><button type="button" id="menu-btn" aria-haspopup="menu">Choose</button> <button type="button" id="dlg-menu-btn">More</button> <button type="button" id="dlg-toast">Notify</button> <button type="button" id="dlg-pop-btn">Filter</button>
+        <gw-popover for="dlg-pop-btn" popover="manual" placement="top-start" aria-label="Filter"><p class="pop-row"><label><input type="checkbox" id="dlg-pop-stock"> In stock</label></p><p class="pop-row"><label><input type="checkbox"> Foil</label></p><button type="button" data-gw-part="close">Done</button></gw-popover>
         <gw-menu for="dlg-menu-btn" popover="manual" placement="top-start" aria-label="More"><button type="button" role="menuitem">Edit</button><button type="button" role="menuitem">Copy link</button><button type="button" role="menuitem">Delete</button></gw-menu></footer>
       <div id="menu" role="menu" aria-label="Choices" hidden><button type="button" role="menuitem">First choice</button><button type="button" role="menuitem">Second choice</button><button type="button" role="menuitem">Third choice</button></div>
     </dialog>
@@ -68,12 +83,27 @@ export function render(root, { label = '', defineAt = 0 } = {}) {
   for (const it of menu.querySelectorAll('[role=menuitem]')) it.addEventListener('click', () => { setMenu(false); mb.focus(); window.__gwPicked = it.textContent; });
   // gw-menu activations, and toasts from the page and from inside the dialog
   for (const m of root.querySelectorAll('gw-menu')) m.addEventListener('click', e => { const it = e.target.closest('[role=menuitem]'); if (it) window.__gwMenuPicked = it.textContent; });
+  // gw-popover: the product closes it on Save; "Manage alerts…" opens the dialog (focus there closes the popover); a
+  // stand-in for another library's dropdown inside it (as Mantine's Select with withinPortal false): positioned in the
+  // popover, reaching past its box, aria-controls while open, its own document Escape handler
+  const pop = $('#pop'), sb = $('#pop-store-btn'), store = $('#pop-store');
+  pop.addEventListener('gw-toggle', e => { window.__gwPopToggles = (window.__gwPopToggles || []).concat(e.detail.reason); });
+  $('#pop-save').addEventListener('click', () => { window.__gwPopSaved = $('#pop-price').value; pop.open = false; });
+  $('#pop-manage').addEventListener('click', () => { state.open = true; apply(); pop.open = false; });
+  const storeOpen = () => sb.hasAttribute('aria-controls');
+  const setStore = on => {
+    if (on) sb.setAttribute('aria-controls', 'pop-store'); else sb.removeAttribute('aria-controls'); store.hidden = !on;
+    if (on) { const p = pop.getBoundingClientRect(), r = sb.getBoundingClientRect(); store.style.setProperty('left', `${Math.round(r.left - p.left)}px`); store.style.setProperty('top', `${Math.round(r.bottom - p.top + 4)}px`); store.querySelector('[role=menuitem]').focus(); }
+  };
+  sb.addEventListener('click', () => setStore(!storeOpen()));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && storeOpen()) { setStore(false); sb.focus(); } });
+  for (const it of store.querySelectorAll('[role=menuitem]')) it.addEventListener('click', () => { setStore(false); sb.focus(); window.__gwStorePicked = it.textContent; });
   const toast = makeToaster();
   $('#page-toast').addEventListener('click', () => toast('Saved'));
   $('#dlg-toast').addEventListener('click', () => toast('Sent from the dialog'));
   // late define: React/Svelte would set the property before the element is defined
-  const all = [GwDialog, GwTooltip, GwMenu, GwToastRegion];
-  if (defineAt) { dlg.open = false; sheet.open = false; setTimeout(() => define(all), defineAt); }
+  const all = [GwDialog, GwTooltip, GwMenu, GwToastRegion, GwPopover];
+  if (defineAt) { dlg.open = false; sheet.open = false; pop.open = false; setTimeout(() => define(all), defineAt); }
   else define(all);
   return { dlg };
 }

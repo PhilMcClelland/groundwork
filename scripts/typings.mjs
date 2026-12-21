@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const GW = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-export const COMPONENTS = [['src/dialog.js', 'GwDialog'], ['src/tooltip.js', 'GwTooltip'], ['src/menu.js', 'GwMenu'], ['src/toast.js', 'GwToastRegion']];
+export const COMPONENTS = [['src/dialog.js', 'GwDialog'], ['src/tooltip.js', 'GwTooltip'], ['src/menu.js', 'GwMenu'], ['src/toast.js', 'GwToastRegion'], ['src/popover.js', 'GwPopover']];
 
 export async function generate() {
   globalThis.HTMLElement ??= class {};   // the modules only declare classes at import; nothing touches the DOM

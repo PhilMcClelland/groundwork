@@ -12,7 +12,7 @@ A design system for four products (the portfolio, Snowlands, Bookshelf, Crittabl
 - `contract/`: shared role names (`roles.json`) and each product's mapping onto them (`map.<product>.json`).
 - `bin/gw.mjs`: the CLI (`gw tokens`, `gw map`, `gw contrast`, `gw roundtrip`, `gw check`).
 - `bench/`: the sandbox (local only, 127.0.0.1).
-- `src/`: the components, plain ES modules and CSS in `@layer gw`, no build (D3): `core.js`, `dialog.*`, `tooltip.*`. Docs in `docs/components/`; typings in `types/` (`node scripts/typings.mjs`, checked by `node --test`).
+- `src/`: the components, plain ES modules and CSS in `@layer gw`, no build (D3): `core.js`, `dialog.*`, `tooltip.*`, `menu.*`, `popover.*`, `toast.*`. Docs in `docs/components/`; typings in `types/` (`node scripts/typings.mjs`, checked by `node --test`).
 - `fixtures/components/`: the component fixtures (`node scripts/fixture-server.mjs 8882`, React/Svelte harness `node scripts/build-fixtures.mjs`), measured by `node scripts/conformance-components.mjs`.
 - `gw vendor <product> --root <worktree> [--audit]`: copies what `contract/adoption.json` says a product adopted into it, with a sha256 manifest and `check.mjs`.
 

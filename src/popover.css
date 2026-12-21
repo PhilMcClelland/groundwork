@@ -1,0 +1,37 @@
+/* gw-popover anatomy (src/popover.js). Reads only --gw-popover-* tokens; defaults are system colours and plain values,
+   so an unthemed popover is readable and looks like no product. A product binds them under :where([data-gw-root]). In
+   @layer gw: a product's own rules win. The content is the product's markup and styles. */
+@layer gw {
+  gw-popover[popover] {
+    box-sizing: border-box;
+    position: fixed;
+    inset: auto;
+    left: var(--gw-popover-x, 0);
+    top: var(--gw-popover-y, 0);
+    margin: 0;
+    width: var(--gw-popover-width, auto);
+    min-width: min(var(--gw-popover-min-width, 10rem), 100vw - 2 * var(--gw-popover-viewport-margin, 8px));
+    max-width: var(--gw-popover-max-width, min(24rem, 100vw - 16px));
+    /* capped to the room on its side (placeAgainst), never taller than the viewport; past that it scrolls (POP-10) */
+    max-height: var(--gw-popover-available-height, calc(100vh - 2 * var(--gw-popover-viewport-margin, 8px)));
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: var(--gw-popover-padding, 0.75rem);
+    border: var(--gw-popover-border, 1px solid CanvasText);
+    border-radius: var(--gw-popover-radius, 0);
+    background: var(--gw-popover-bg, Canvas);
+    color: var(--gw-popover-fg, CanvasText);
+    box-shadow: var(--gw-popover-shadow, none);
+    transition: opacity var(--gw-popover-duration, 0s), overlay var(--gw-popover-duration, 0s) allow-discrete, display var(--gw-popover-duration, 0s) allow-discrete;
+  }
+  /* with a body part, the body scrolls and the box doesn't clip: a dropdown inside (another library's, positioned in
+     the popover) can reach past its edge, as in gw-dialog (Gate B) */
+  gw-popover[popover]:has(> [data-gw-part=body]):popover-open { display: flex; flex-direction: column; overflow: visible; }
+  gw-popover > [data-gw-part=body] { overflow: auto; min-height: 0; flex: 1 1 auto; overscroll-behavior: contain; }
+  gw-popover[popover]:focus { outline: none; }
+  /* motion is opt-in (--gw-popover-duration) and only a fade; none under reduced motion (POP-8) */
+  @starting-style { gw-popover[popover]:popover-open { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { gw-popover[popover] { transition: none; } }
+  /* forced colours: shadows go, so the box keeps an edge (POP-9) */
+  @media (forced-colors: active) { gw-popover[popover] { border: 1px solid CanvasText; } }
+}

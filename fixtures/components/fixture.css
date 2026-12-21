@@ -17,3 +17,12 @@ button { min-height: 28px; min-width: 28px; }
 gw-menu [role=menuitem] { text-align: left; padding: 6px 10px; border: 0; background: none; font: inherit; color: inherit; }
 /* the sheet slides in on 200ms and out on 120ms (it only appears and disappears under reduced motion: DLG-10) */
 #sheet { --gw-dialog-duration: 200ms; --gw-dialog-exit-duration: 120ms; --gw-dialog-max-height: 100%; }
+/* gw-popover: the product's width and its own content styles; the stand-in dropdown inside it, as #menu in the dialog */
+:where([data-gw-root]) { --gw-popover-radius: 6px; }
+#pop { --gw-popover-width: 20rem; }
+.pop-row { margin: 0 0 0.5rem; }
+.pop-note { margin: 0 0 0.5rem; font-size: 0.875rem; }
+.pop-foot { display: flex; justify-content: flex-end; gap: 0.5rem; padding-top: 0.5rem; }
+#pop-store { position: absolute; z-index: 1; padding: 4px; border: 1px solid CanvasText; background: Canvas; display: flex; flex-direction: column; min-width: 10rem; }
+#pop-store[hidden] { display: none; }
+#pop-store [role=menuitem] { text-align: left; padding: 6px 10px; }

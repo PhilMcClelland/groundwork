@@ -72,12 +72,29 @@ export interface GwToastRegionElement extends HTMLElement {
   addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
 }
 
+/** Non-modal content on a button (a form, filters, a picker): focus moves in, Tab goes on after the trigger, Escape and an outside press close it; native popover in the top layer. */
+export interface GwPopoverElement extends HTMLElement {
+  /** Open state. Uncontrolled unless the product sets it; setting it to true moves focus in, false puts focus on the trigger if it was inside. */
+  open: boolean;
+  /** The trigger button. */
+  readonly trigger: HTMLElement | null;
+  /** Open it. 'auto' (default): focus to [autofocus] or the first control. */
+  show(focus?: 'auto' | 'none', reason?: string): void;
+  /** Close it; refocus puts focus on the trigger (it goes there anyway if it was inside). */
+  hide(reason?: string, refocus?: boolean): void;
+  addEventListener(type: 'gw-beforetoggle', listener: (event: CustomEvent<{ open: false; reason: string }>) => void, options?: boolean | AddEventListenerOptions): void;
+  addEventListener(type: 'gw-toggle', listener: (event: CustomEvent<{ open: boolean; reason: string }>) => void, options?: boolean | AddEventListenerOptions): void;
+  addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: GwPopoverElement, ev: HTMLElementEventMap[K]) => unknown, options?: boolean | AddEventListenerOptions): void;
+  addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+}
+
 declare global {
   interface HTMLElementTagNameMap {
     'gw-dialog': GwDialogElement;
     'gw-tooltip': GwTooltipElement;
     'gw-menu': GwMenuElement;
     'gw-toast-region': GwToastRegionElement;
+    'gw-popover': GwPopoverElement;
   }
 }
 

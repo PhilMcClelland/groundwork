@@ -26,7 +26,7 @@
 //   shown (no first-frame jump, POP-8), flipped to the side with room, kept in the viewport, its height capped to the
 //   room there (it scrolls past that), following the trigger while the page scrolls.
 // - Open is uncontrolled unless the product sets `open`; gw-toggle reports every change.
-import { GwElement, openLayer, closeLayer, ensureId, activeElement } from './core.js';
+import { GwElement, openLayer, closeLayer, ensureId, activeElement, placeAgainst } from './core.js';
 
 const ITEM = '[role=menuitem], [role=menuitemcheckbox], [role=menuitemradio]';
 
@@ -190,26 +190,6 @@ export class GwMenu extends GwElement {
   #follow = () => { if (this.#raf) return; this.#raf = requestAnimationFrame(() => { this.#raf = 0; if (this.#open) this.#place(); }); };
 
   // Side and alignment from placement, flipped to the side with more room when the preferred one is short; the height
-  // is capped to the room on the chosen side (--gw-menu-available-height), and x is kept in the viewport.
-  #place() {
-    const t = this.#trigger; if (!t) return;
-    const [side, align] = (this.getAttribute('placement') || 'bottom-start').split('-');
-    const cs = getComputedStyle(this);
-    const off = parseFloat(cs.getPropertyValue('--gw-menu-offset')) || 4, pad = parseFloat(cs.getPropertyValue('--gw-menu-viewport-margin')) || 8;
-    const r = t.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = innerHeight;
-    this.style.removeProperty('--gw-menu-available-height');
-    const w = this.offsetWidth, h = this.offsetHeight;
-    const above = r.top - off - pad, below = vh - r.bottom - off - pad;
-    let s = side === 'top' ? 'top' : 'bottom';
-    if (s === 'top' && h > above && below > above) s = 'bottom'; else if (s === 'bottom' && h > below && above > below) s = 'top';
-    const room = Math.max(0, s === 'top' ? above : below);
-    if (h > room) this.style.setProperty('--gw-menu-available-height', `${Math.floor(room)}px`);
-    const hh = Math.min(h, room);
-    const y = s === 'top' ? r.top - off - hh : r.bottom + off;
-    let x = align === 'end' ? r.right - w : r.left;
-    x = Math.min(Math.max(pad, x), Math.max(pad, vw - w - pad));
-    this.style.setProperty('--gw-menu-x', `${Math.round(x)}px`);
-    this.style.setProperty('--gw-menu-y', `${Math.round(y)}px`);
-    this.setAttribute('data-gw-side', s);
-  }
+  // is capped to the room on the chosen side (--gw-menu-available-height), and x is kept in the viewport (core.js).
+  #place() { if (this.#trigger) placeAgainst(this, this.#trigger, this.getAttribute('placement') || 'bottom-start', 'menu'); }
 }

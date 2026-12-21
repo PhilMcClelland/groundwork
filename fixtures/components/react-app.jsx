@@ -10,7 +10,8 @@ import { GwDialog } from '/src/dialog.js';
 import { GwTooltip } from '/src/tooltip.js';
 import { GwMenu } from '/src/menu.js';
 import { GwToastRegion } from '/src/toast.js';
-define([GwDialog, GwTooltip, GwMenu, GwToastRegion]);
+import { GwPopover } from '/src/popover.js';
+define([GwDialog, GwTooltip, GwMenu, GwToastRegion, GwPopover]);
 
 // toasts: a tiny store, rendered by React into a region created by script (src/toast.js: only it may move)
 let toasts = [], subs = new Set(), n = 0;
@@ -32,7 +33,19 @@ function App() {
   const [sheet, setSheet] = useState(false);
   const [menu, setMenu] = useState(false);
   const [picked, setPicked] = useState('');
-  const mb = useRef(null), menuEl = useRef(null), dlgEl = useRef(null);
+  const [pop, setPop] = useState(false);
+  const [store, setStore] = useState(false);
+  const mb = useRef(null), menuEl = useRef(null), dlgEl = useRef(null), popEl = useRef(null), sb = useRef(null), storeEl = useRef(null), price = useRef(null);
+  // the stand-in for another library's dropdown inside the popover (fixture.js says what it stands for)
+  useEffect(() => {
+    if (!store) return;
+    const p = popEl.current.getBoundingClientRect(), r = sb.current.getBoundingClientRect();
+    storeEl.current.style.setProperty('left', `${Math.round(r.left - p.left)}px`); storeEl.current.style.setProperty('top', `${Math.round(r.bottom - p.top + 4)}px`);
+    storeEl.current.querySelector('[role=menuitem]').focus();
+    const esc = e => { if (e.key === 'Escape') { setStore(false); sb.current.focus(); } };
+    document.addEventListener('keydown', esc); return () => document.removeEventListener('keydown', esc);
+  }, [store]);
+  const pickStore = t => { setStore(false); window.__gwStorePicked = t; sb.current.focus(); };
   useEffect(() => { window.__gwPicked = picked; }, [picked]);
   useEffect(() => {
     if (!menu) return;
@@ -53,6 +66,21 @@ function App() {
       <p><button type="button" id="open" onClick={() => setOpen(true)}>Open dialog</button> <button type="button" id="open-sheet" onClick={() => setSheet(true)}>Open sheet</button></p>
       <p><button type="button" id="page-menu-btn">Page actions</button> <button type="button" id="page-toast" onClick={() => toast('Saved')}>Save</button></p>
       <gw-menu for="page-menu-btn" popover="manual" aria-label="Page actions" onClick={menuPicked}><button type="button" role="menuitem">Rename</button><button type="button" role="menuitem">Duplicate</button><button type="button" role="menuitem" data-gw-keep-open="">Pin</button><button type="button" role="menuitem">Archive</button></gw-menu>
+      <p><button type="button" id="pop-btn">Price alert</button> <button type="button" id="after-pop">Next control</button></p>
+      <gw-popover id="pop" for="pop-btn" popover="manual" aria-label="Price alert" ref={popEl} open={pop} ongw-toggle={e => { setPop(e.detail.open); window.__gwPopToggles = (window.__gwPopToggles || []).concat(e.detail.reason); }}>
+        <div data-gw-part="body">
+          <p className="pop-row"><label>Alert below <input type="text" id="pop-price" inputMode="decimal" defaultValue="2.50" ref={price} /></label></p>
+          <p className="pop-row"><label><input type="checkbox" id="pop-foil" /> Foil only</label> <button type="button" id="pop-hint" aria-label="About foil">?</button></p>
+          <gw-tooltip for="pop-hint" popover="manual">Foil printings only</gw-tooltip>
+          <p className="pop-note">Alerts are checked once a day against the listed price at every store you follow. The alert fires once, then waits until the price goes back above it.</p>
+          <p className="pop-row"><button type="button" id="pop-manage" onClick={() => { setOpen(true); setPop(false); }}>Manage alerts…</button></p>
+          <p className="pop-row"><button type="button" id="pop-store-btn" aria-haspopup="menu" ref={sb} aria-controls={store ? 'pop-store' : undefined} onClick={() => setStore(x => !x)}>Any store</button></p>
+        </div>
+        <footer className="pop-foot"><button type="button" id="pop-cancel" data-gw-part="close">Cancel</button> <button type="button" id="pop-save" onClick={() => { window.__gwPopSaved = price.current.value; setPop(false); }}>Save</button></footer>
+        <div id="pop-store" role="menu" aria-label="Stores" hidden={!store} ref={storeEl}>
+          {['Store one', 'Store two', 'Store three'].map(t => <button key={t} type="button" role="menuitem" onClick={() => pickStore(t)}>{t}</button>)}
+        </div>
+      </gw-popover>
       <div className="tall">{Array.from({ length: 40 }, (_, i) => <p key={i}>Page text that makes the page scroll.</p>)}</div>
       <gw-dialog id="dlg" open={open} ongw-toggle={e => { setOpen(e.detail.open); window.__gwToggles = (window.__gwToggles || []).concat(e.detail.reason); }}>
         <dialog data-gw-part="surface" ref={dlgEl}>
@@ -62,7 +90,8 @@ function App() {
             <gw-tooltip for="in-tip-btn" popover="manual">A tooltip inside the dialog</gw-tooltip>
             {Array.from({ length: 30 }, (_, i) => <p key={i}>Dialog content that scrolls inside the body.</p>)}
           </div>
-          <footer className="foot"><button type="button" id="menu-btn" ref={mb} aria-controls={menu ? 'menu' : undefined} aria-haspopup="menu" onClick={() => setMenu(m => !m)}>Choose</button> <button type="button" id="dlg-menu-btn">More</button> <button type="button" id="dlg-toast" onClick={() => toast('Sent from the dialog')}>Notify</button>
+          <footer className="foot"><button type="button" id="menu-btn" ref={mb} aria-controls={menu ? 'menu' : undefined} aria-haspopup="menu" onClick={() => setMenu(m => !m)}>Choose</button> <button type="button" id="dlg-menu-btn">More</button> <button type="button" id="dlg-toast" onClick={() => toast('Sent from the dialog')}>Notify</button> <button type="button" id="dlg-pop-btn">Filter</button>
+            <gw-popover for="dlg-pop-btn" popover="manual" placement="top-start" aria-label="Filter"><p className="pop-row"><label><input type="checkbox" id="dlg-pop-stock" /> In stock</label></p><p className="pop-row"><label><input type="checkbox" /> Foil</label></p><button type="button" data-gw-part="close">Done</button></gw-popover>
             <gw-menu for="dlg-menu-btn" popover="manual" placement="top-start" aria-label="More" onClick={menuPicked}><button type="button" role="menuitem">Edit</button><button type="button" role="menuitem">Copy link</button><button type="button" role="menuitem">Delete</button></gw-menu></footer>
           <div id="menu" role="menu" aria-label="Choices" hidden={!menu} ref={menuEl}>
             {['First choice', 'Second choice', 'Third choice'].map(t => <button key={t} type="button" role="menuitem" onClick={() => choose(t)}>{t}</button>)}

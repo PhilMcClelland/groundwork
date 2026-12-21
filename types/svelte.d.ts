@@ -2,7 +2,7 @@
 // `node scripts/typings.mjs` rewrites it and `node scripts/typings.mjs --check` fails when it is stale.
 // Svelte 5 element types for the gw- elements. Svelte sets these as properties once define() has run.
 import type { HTMLAttributes } from 'svelte/elements';
-import type { GwDialogElement, GwTooltipElement, GwMenuElement, GwToastRegionElement } from './gw-elements';
+import type { GwDialogElement, GwTooltipElement, GwMenuElement, GwToastRegionElement, GwPopoverElement } from './gw-elements';
 
 declare module 'svelte/elements' {
   interface SvelteHTMLElements {
@@ -61,6 +61,18 @@ declare module 'svelte/elements' {
       'ongw-dismiss'?: (event: CustomEvent<{ id: string; reason: 'close-control' | 'escape' | 'timeout' | 'product' }>) => void;
       /** The pointer entered a toast or focus entered the region (held), or both left. Pause and resume timers. */
       'ongw-hold'?: (event: CustomEvent<{ held: boolean }>) => void;
+    };
+    'gw-popover': HTMLAttributes<GwPopoverElement> & {
+      /** The id of the trigger button, looked up in the same root. */
+      'for'?: string;
+      /** Side and alignment against the trigger (default 'bottom-start'; no -start or -end centres it); flips to the other side when there is more room there. 'manual': the product places it. */
+      'placement'?: 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'manual';
+      /** Open state. Uncontrolled unless the product sets it; setting it to true moves focus in, false puts focus on the trigger if it was inside. */
+      open?: boolean;
+      /** Before a close the person asked for (Escape, an outside press, focus leaving, the trigger, a close control), while it still shows. preventDefault() keeps it open. */
+      'ongw-beforetoggle'?: (event: CustomEvent<{ open: false; reason: string }>) => void;
+      /** After it opens or closes. reason: 'trigger', 'escape', 'outside', 'focus-out', 'close-control', 'product', 'disconnect'. */
+      'ongw-toggle'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
     };
   }
 }

@@ -4,6 +4,18 @@
 <script>
   import { toast } from './toasts.svelte.js';
   let open = $state(false), sheet = $state(false), menu = $state(false), mb, menuEl, dlgEl;
+  let pop = $state(false), store = $state(false), popEl, sb, storeEl, price;
+  // the stand-in for another library's dropdown inside the popover (fixture.js says what it stands for)
+  $effect(() => {
+    if (!store) return;
+    const p = popEl.getBoundingClientRect(), r = sb.getBoundingClientRect();
+    storeEl.style.setProperty('left', `${Math.round(r.left - p.left)}px`); storeEl.style.setProperty('top', `${Math.round(r.bottom - p.top + 4)}px`);
+    storeEl.querySelector('[role=menuitem]').focus();
+    const esc = e => { if (e.key === 'Escape') { store = false; sb.focus(); } };
+    document.addEventListener('keydown', esc); return () => document.removeEventListener('keydown', esc);
+  });
+  const pickStore = t => { store = false; window.__gwStorePicked = t; sb.focus(); };
+  const popToggled = e => { pop = e.detail.open; window.__gwPopToggles = (window.__gwPopToggles || []).concat(e.detail.reason); };
   const choose = t => { menu = false; window.__gwPicked = t; mb.focus(); };
   $effect(() => {
     if (!menu) return;
@@ -26,6 +38,21 @@
   <p><button type="button" id="open" onclick={() => (open = true)}>Open dialog</button> <button type="button" id="open-sheet" onclick={() => (sheet = true)}>Open sheet</button></p>
   <p><button type="button" id="page-menu-btn">Page actions</button> <button type="button" id="page-toast" onclick={() => toast('Saved')}>Save</button></p>
   <gw-menu for="page-menu-btn" popover="manual" aria-label="Page actions" onclick={picked}><button type="button" role="menuitem">Rename</button><button type="button" role="menuitem">Duplicate</button><button type="button" role="menuitem" data-gw-keep-open>Pin</button><button type="button" role="menuitem">Archive</button></gw-menu>
+  <p><button type="button" id="pop-btn">Price alert</button> <button type="button" id="after-pop">Next control</button></p>
+  <gw-popover id="pop" for="pop-btn" popover="manual" aria-label="Price alert" bind:this={popEl} open={pop} ongw-toggle={popToggled}>
+    <div data-gw-part="body">
+      <p class="pop-row"><label>Alert below <input type="text" id="pop-price" inputmode="decimal" value="2.50" bind:this={price}></label></p>
+      <p class="pop-row"><label><input type="checkbox" id="pop-foil"> Foil only</label> <button type="button" id="pop-hint" aria-label="About foil">?</button></p>
+      <gw-tooltip for="pop-hint" popover="manual">Foil printings only</gw-tooltip>
+      <p class="pop-note">Alerts are checked once a day against the listed price at every store you follow. The alert fires once, then waits until the price goes back above it.</p>
+      <p class="pop-row"><button type="button" id="pop-manage" onclick={() => { open = true; pop = false; }}>Manage alerts…</button></p>
+      <p class="pop-row"><button type="button" id="pop-store-btn" aria-haspopup="menu" bind:this={sb} aria-controls={store ? 'pop-store' : undefined} onclick={() => (store = !store)}>Any store</button></p>
+    </div>
+    <footer class="pop-foot"><button type="button" id="pop-cancel" data-gw-part="close">Cancel</button> <button type="button" id="pop-save" onclick={() => { window.__gwPopSaved = price.value; pop = false; }}>Save</button></footer>
+    <div id="pop-store" role="menu" aria-label="Stores" hidden={!store} bind:this={storeEl}>
+      {#each ['Store one', 'Store two', 'Store three'] as t}<button type="button" role="menuitem" onclick={() => pickStore(t)}>{t}</button>{/each}
+    </div>
+  </gw-popover>
   <div class="tall">{#each Array(40) as _}<p>Page text that makes the page scroll.</p>{/each}</div>
   <gw-dialog id="dlg" {open} ongw-toggle={toggled}>
     <dialog data-gw-part="surface" bind:this={dlgEl}>
@@ -35,7 +62,8 @@
         <gw-tooltip for="in-tip-btn" popover="manual">A tooltip inside the dialog</gw-tooltip>
         {#each Array(30) as _}<p>Dialog content that scrolls inside the body.</p>{/each}
       </div>
-      <footer class="foot"><button type="button" id="menu-btn" bind:this={mb} aria-controls={menu ? 'menu' : undefined} aria-haspopup="menu" onclick={() => (menu = !menu)}>Choose</button> <button type="button" id="dlg-menu-btn">More</button> <button type="button" id="dlg-toast" onclick={() => toast('Sent from the dialog')}>Notify</button>
+      <footer class="foot"><button type="button" id="menu-btn" bind:this={mb} aria-controls={menu ? 'menu' : undefined} aria-haspopup="menu" onclick={() => (menu = !menu)}>Choose</button> <button type="button" id="dlg-menu-btn">More</button> <button type="button" id="dlg-toast" onclick={() => toast('Sent from the dialog')}>Notify</button> <button type="button" id="dlg-pop-btn">Filter</button>
+        <gw-popover for="dlg-pop-btn" popover="manual" placement="top-start" aria-label="Filter"><p class="pop-row"><label><input type="checkbox" id="dlg-pop-stock"> In stock</label></p><p class="pop-row"><label><input type="checkbox"> Foil</label></p><button type="button" data-gw-part="close">Done</button></gw-popover>
         <gw-menu for="dlg-menu-btn" popover="manual" placement="top-start" aria-label="More" onclick={picked}><button type="button" role="menuitem">Edit</button><button type="button" role="menuitem">Copy link</button><button type="button" role="menuitem">Delete</button></gw-menu></footer>
       <div id="menu" role="menu" aria-label="Choices" hidden={!menu} bind:this={menuEl}>
         {#each ['First choice', 'Second choice', 'Third choice'] as t}<button type="button" role="menuitem" onclick={() => choose(t)}>{t}</button>{/each}
