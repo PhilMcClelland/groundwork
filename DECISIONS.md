@@ -169,6 +169,7 @@ r2-lint: Approve
 Phil: "groundwork public, but just won't like to it publicly for now" (read: won't link to it publicly).
 - **So:** the repo will be public (MIT, D5), but nothing public links to it yet: the philmcclelland.com docs page describes Groundwork without a repo link until he says.
 - **Blocker found before flipping:** history holds `docs/probe/img/portfolio-paper-case-page-flow-1-{pair,mask}.webp`, a capture of the locked Flow case page. Locked captures never go public, so the visibility flip waits until those are removed from history (filter-repo + force-push, after running agents finish) or a clean public repo is cut. Phil chose the history scrub ("1", 2026-12-21): filter-repo out the two images once the running agents finish, recheck all history, then flip to public.
+- **Done 2026-12-21:** both images filtered out of all 78 commits (backup bundle kept locally); every commit rechecked for locked captures, secrets, and personal details (none); MIT LICENSE added; repo flipped to public. From now: no force pushes, history is public. Still not linked from anywhere public.
 - **Rule from now:** probe and bench captures of locked pages (Flow, App Platform) are never committed; `scripts/probe.mjs` must skip them.
 
 ## Open (Phil's)
