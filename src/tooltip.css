@@ -39,6 +39,13 @@
   }
   gw-tooltip[data-gw-anchor=js][data-gw-side=top]::before { top: calc(100% + 1px - var(--gw-tooltip-arrow-size, 0px) / 2); transform: rotate(45deg); border-top-color: transparent; border-left-color: transparent; }
   gw-tooltip[data-gw-anchor=js][data-gw-side=bottom]::before { bottom: calc(100% + 1px - var(--gw-tooltip-arrow-size, 0px) / 2); transform: rotate(45deg); border-bottom-color: transparent; border-right-color: transparent; }
+  /* forced colours would paint the two transparent sides too, drawing the diamond's inner edges across the tooltip's
+     edge: keep the arrow out of forcing and give it the system colours the tooltip itself is forced to */
+  @media (forced-colors: active) {
+    gw-tooltip[data-gw-anchor=js][data-gw-side]::before { forced-color-adjust: none; background: Canvas; border-color: CanvasText; }
+    gw-tooltip[data-gw-anchor=js][data-gw-side=top]::before { border-top-color: transparent; border-left-color: transparent; }
+    gw-tooltip[data-gw-anchor=js][data-gw-side=bottom]::before { border-bottom-color: transparent; border-right-color: transparent; }
+  }
   /* the product draws it (presentation="product"): the element only keeps the state */
   gw-tooltip[presentation=product] { display: none; }
   @starting-style { gw-tooltip[popover]:popover-open { opacity: 0; } }
