@@ -187,13 +187,19 @@ for (const [key, file, about] of PAGES) {
     delete RP['POP-4']; delete RP['POP-7'];
     rec('overlay', 'gw-popover on the page', RP);
     await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(key === 'late' ? 2300 : 900);
-    // POP-11: Tab walks its controls and goes on to the control after the trigger, closing it; Shift+Tab goes back
+    // POP-11: Tab walks its controls and goes on to the control after the trigger, with no trap; it stays open until
+    // dismissed: Shift+Tab from there comes back into it, and Escape from there closes it with focus left where it is.
+    // Shift+Tab from its first control goes back to the trigger, still open
     await page.mouse.move(1, 1); await pb.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
     const t0 = await pst(); const walk = [t0.a]; let out = null;
     for (let k = 0; k < 14 && !out; k++) { await page.keyboard.press('Tab'); await page.waitForTimeout(60); const x = await pst(); walk.push(x.a); if (!x.inPop) out = x; }
+    let reIn = null, esc = null;
+    if (out) { await page.keyboard.press('Shift+Tab'); await page.waitForTimeout(80); reIn = await pst(); await page.keyboard.press('Tab'); await page.waitForTimeout(80); await page.keyboard.press('Escape'); await page.waitForTimeout(250); esc = await pst(); }
+    await popShut();
     await pb.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); await page.keyboard.press('Shift+Tab'); await page.waitForTimeout(100);
     const back = await pst(); await popShut();
-    rec('overlay', 'gw-popover on the page', { 'POP-11': [t0.a === 'pop-price' && out && out.a === 'after-pop' && !out.open && back.a === 'pop-btn' && back.open ? 'pass' : 'fail', `Enter on the trigger → focus on #${t0.a}; Tab walk ${walk.join(' → ')}; it is then ${out ? (out.open ? 'still open' : 'closed') : 'never left'}; Shift+Tab from its first control → #${back.a}, ${back.open ? 'still open' : 'closed'}`] });
+    const p11 = t0.a === 'pop-price' && out && out.a === 'after-pop' && out.open && reIn && reIn.inPop && reIn.a === 'pop-save' && esc && !esc.open && esc.a === 'after-pop' && back.a === 'pop-btn' && back.open;
+    rec('overlay', 'gw-popover on the page', { 'POP-11': [p11 ? 'pass' : 'fail', `Enter on the trigger → focus on #${t0.a}; Tab walk ${walk.join(' → ')}; it is then ${out ? (out.open ? 'still open' : 'closed') : 'never left (trapped)'}; Shift+Tab from there → #${reIn ? reIn.a : '-'}${reIn ? (reIn.inPop ? ' (back inside)' : ' (outside)') : ''}; Tab, then Escape there → ${esc ? (esc.open ? 'open' : 'closed') + ', focus on #' + esc.a : '-'}; Shift+Tab from its first control → #${back.a}, ${back.open ? 'still open' : 'closed'}`] });
     // POP-12: Save (the product closes it) and its close control put focus on the trigger; an outside click doesn't pull it back
     await pb.click(); await page.waitForTimeout(300); await page.locator('#pop-save').click(); await page.waitForTimeout(300); const c1 = await pst();
     await pb.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); await page.locator('#pop-cancel').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); const c2 = await pst();

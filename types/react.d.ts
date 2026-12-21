@@ -71,9 +71,9 @@ declare module 'react' {
         'placement'?: 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'manual';
         /** Open state. Uncontrolled unless the product sets it; setting it to true moves focus in, false puts focus on the trigger if it was inside. */
         open?: boolean;
-        /** Before a close the person asked for (Escape, an outside press, focus leaving, the trigger, a close control), while it still shows. preventDefault() keeps it open. */
+        /** Before a close the person asked for (Escape, an outside press, the trigger, a close control), while it still shows. preventDefault() keeps it open. */
         'ongw-beforetoggle'?: (event: CustomEvent<{ open: false; reason: string }>) => void;
-        /** After it opens or closes. reason: 'trigger', 'escape', 'outside', 'focus-out', 'close-control', 'product', 'disconnect'. */
+        /** After it opens or closes. reason: 'trigger', 'escape', 'outside', 'close-control', 'product', 'disconnect'. */
         'ongw-toggle'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
       };
     }

@@ -72,7 +72,7 @@ export interface GwToastRegionElement extends HTMLElement {
   addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
 }
 
-/** Non-modal content on a button (a form, filters, a picker): focus moves in, Tab goes on after the trigger, Escape and an outside press close it; native popover in the top layer. */
+/** Non-modal content on a button (a form, filters, a picker): focus moves in, Tab goes on after the trigger with no trap, and it stays open until Escape, an outside press, its close part, or the trigger closes it; native popover in the top layer. */
 export interface GwPopoverElement extends HTMLElement {
   /** Open state. Uncontrolled unless the product sets it; setting it to true moves focus in, false puts focus on the trigger if it was inside. */
   open: boolean;

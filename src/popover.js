@@ -15,9 +15,11 @@
 //   first control; content with no control leaves focus on the trigger (POP-3).
 // - Shown with showPopover({ source: trigger }), so the browser makes the content the next thing after the trigger in
 //   Tab order and reading order, wherever it sits in the DOM: Tab from its last control goes on to the control after the
-//   trigger, Shift+Tab from its first goes back to the trigger. Not a trap. When focus moves anywhere outside it and
-//   the trigger, it closes without moving focus, so it never covers the control that now has focus (POP-11).
-// - Escape closes it and puts focus on the trigger, through the core's layer stack, so inside a dialog it closes alone.
+//   trigger, Shift+Tab from its first goes back to the trigger. Not a trap, and focus leaving doesn't close it: it
+//   stays open until it is dismissed (Escape, an outside press, its close part, the trigger), and Escape works from
+//   anywhere, so the person can uncover the focused control without moving focus (POP-11; WCAG 2.4.11).
+// - Escape closes it, through the core's layer stack, so inside a dialog it closes alone. Focus goes to the trigger if
+//   it was inside; from outside (Tab went on past it), focus stays where it is.
 //   If a layer another library owns is open inside it (a Select's dropdown), it holds the key for that one (HELD), as
 //   gw-dialog does (POP-5, TL-7).
 // - A press outside it and the trigger closes it and leaves focus where the press put it (POP-6, POP-12). A press in a
@@ -40,7 +42,7 @@ export class GwPopover extends GwElement {
   static observedAttributes = ['for'];
   static meta = {
     tag: 'gw-popover',
-    summary: 'Non-modal content on a button (a form, filters, a picker): focus moves in, Tab goes on after the trigger, Escape and an outside press close it; native popover in the top layer.',
+    summary: 'Non-modal content on a button (a form, filters, a picker): focus moves in, Tab goes on after the trigger with no trap, and it stays open until Escape, an outside press, its close part, or the trigger closes it; native popover in the top layer.',
     attributes: {
       for: { type: 'string', doc: 'The id of the trigger button, looked up in the same root.' },
       placement: { type: "'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'manual'", doc: "Side and alignment against the trigger (default 'bottom-start'; no -start or -end centres it); flips to the other side when there is more room there. 'manual': the product places it." },
@@ -54,8 +56,8 @@ export class GwPopover extends GwElement {
       hide: { signature: '(reason?: string, refocus?: boolean) => void', doc: 'Close it; refocus puts focus on the trigger (it goes there anyway if it was inside).' },
     },
     events: {
-      'gw-beforetoggle': { detail: '{ open: false; reason: string }', doc: 'Before a close the person asked for (Escape, an outside press, focus leaving, the trigger, a close control), while it still shows. preventDefault() keeps it open.' },
-      'gw-toggle': { detail: '{ open: boolean; reason: string }', doc: "After it opens or closes. reason: 'trigger', 'escape', 'outside', 'focus-out', 'close-control', 'product', 'disconnect'." },
+      'gw-beforetoggle': { detail: '{ open: false; reason: string }', doc: 'Before a close the person asked for (Escape, an outside press, the trigger, a close control), while it still shows. preventDefault() keeps it open.' },
+      'gw-toggle': { detail: '{ open: boolean; reason: string }', doc: "After it opens or closes. reason: 'trigger', 'escape', 'outside', 'close-control', 'product', 'disconnect'." },
     },
     parts: { body: 'optional: the part that scrolls when its height is capped (the box then lets an inner dropdown overflow it)', title: 'optional: a heading that names it', close: 'optional: a control that closes it, with focus on the trigger' },
     tokens: {
@@ -65,7 +67,7 @@ export class GwPopover extends GwElement {
     },
   };
 
-  #open = false; #trigger = null; #layer = null; #wired = false; #raf = 0; #roots = [];
+  #open = false; #trigger = null; #layer = null; #wired = false; #raf = 0;
 
   get open() { return this.#open; }
   set open(v) { if (!this.isConnected) { this.#open = !!v; return; } if (!!v !== this.#open) v ? this.show('auto', 'product') : this.hide('product', false); }   // before connect (React, Svelte): acted on in connected()
@@ -112,7 +114,7 @@ export class GwPopover extends GwElement {
     if (ok) this.hide(reason, refocus);
   }
 
-  // a press or focus inside something opened from inside it: a later gw layer (a tooltip, a menu, a nested popover), or
+  // a press inside something opened from inside it: a later gw layer (a tooltip, a menu, a nested popover), or
   // a popup that a control inside it points at with aria-controls (another library's dropdown, wherever it sits)
   #nested(path) {
     const ls = openLayers(), i = ls.indexOf(this.#layer);
@@ -125,7 +127,6 @@ export class GwPopover extends GwElement {
   }
   #mine(path) { return path.includes(this) || (this.#trigger && path.includes(this.#trigger)) || this.#nested(path); }
   #outside = e => { if (this.#open && !this.#mine(e.composedPath())) this.#ask('outside', false); };
-  #focusOut = e => { if (this.#open && !this.#mine(e.composedPath())) this.#ask('focus-out', false); };
 
   show(focus = 'auto', reason = 'product') {
     if (this.#open || !this.isConnected) return;
@@ -146,14 +147,11 @@ export class GwPopover extends GwElement {
       if (!this.#open) return false;
       ev.preventDefault();   // a native dialog under it must not take this key as its close request
       if (innerLayerOpen(this)) return HELD;   // another library's dropdown inside closes first, by its own handler
-      ev.stopPropagation(); this.#ask('escape', true); return true;
+      // focus on the trigger only if it was inside (hide does that); from the page beside it, focus stays put
+      ev.stopPropagation(); this.#ask('escape', false); return true;
     } };
     openLayer(this.#layer);
     document.addEventListener('pointerdown', this.#outside, true);
-    // focusin on the document and on its own root: a move between two elements in one shadow root never reaches the
-    // document (the event's target and relatedTarget are both the host there)
-    this.#roots = [...new Set([document, this.getRootNode()])];
-    for (const r of this.#roots) r.addEventListener('focusin', this.#focusOut, true);
     this.#trigger?.setAttribute('aria-expanded', 'true');
     this.setAttribute('data-gw-state', 'open');
     if (focus === 'auto') { const to = this.querySelector('[autofocus]') || tabbables(this)[0]; if (to) to.focus({ preventScroll: true }); }
@@ -165,8 +163,6 @@ export class GwPopover extends GwElement {
     this.#open = false;
     const hadFocus = this.contains(activeElement());
     document.removeEventListener('pointerdown', this.#outside, true);
-    for (const r of this.#roots) r.removeEventListener('focusin', this.#focusOut, true);
-    this.#roots = [];
     if (this.#layer) { closeLayer(this.#layer); this.#layer = null; }
     if (this.matches(':popover-open')) this.hidePopover();
     removeEventListener('scroll', this.#follow, { capture: true }); removeEventListener('resize', this.#follow);

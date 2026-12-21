@@ -176,16 +176,32 @@ Phil: "groundwork public, but just won't like to it publicly for now" (read: won
 Phil (round 4, r4-menufocus), verbatim: "Only from the keyboard. A menu still moves focus to its first item on open, but the first item shows the highlight only when the menu was opened from the keyboard. Opened with a mouse or a tap, no item is highlighted until the user presses an arrow key or hovers."
 - **How:** gw-menu still focuses the first item on every open (APG). The highlight is styled on `:is(:focus-visible, :focus:hover)`, never bare `:focus` (`src/menu.css` forced colours; products' item styles, `docs/components/menu.md`, Highlight). Browsers give script focus `:focus-visible` only after a keystroke, so no modality tracking in the component: checked in Chrome, Firefox, and WebKit (Playwright builds of the last two). `:focus:hover`, not `:hover`, so only one item is ever lit.
 
+## 2026-12-21: round 6 answers (gw-popover)
+Phil, verbatim:
+
+```
+r6-pop: Approve
+r6-radios: Yes
+r6-blur: Leave it open: "Aren't you misinterpreting the rule? Like, wouldn't tabbing while focus is captured wrap back around until dismissed? Or what's actually the common pattern here?"
+r6-arrow: No arrow
+r6-narrow: Product chooses
+r6-plan: Go, price grid first
+r6-push: Push freely. You may push Groundwork's main, but never force-push, never commit private material, and never put the portfolio docs page's address in the repo.
+```
+
+- **r6-pop:** gw-popover is approved as built. Placement by script (`placeAgainst`), `popover="manual"`, and info-only content leaving focus on the trigger were part of the component he saw, not asked one by one, so they stand as built and can still change without touching a product.
+- **r6-blur, "Leave it open": a popover stays open when focus leaves it.** Focus-out close is removed. Tab still goes trigger → content → the control after the trigger (`showPopover({ source })`), with no trap. It closes on Escape, an outside press, its close part, or the trigger. Escape from the page beside it closes it and leaves focus where it is; from inside, focus goes to the trigger. POP-11 now says this ("Tab goes on from the trigger, and it stays open until dismissed").
+  - **His question, answered.** Yes, the earlier recommendation misread WCAG 2.4.11. Its understanding doc doesn't count content the user opened as obscuring a focused control when the user can dismiss it without moving focus, and Escape does that from anywhere. Tab wrapping around until dismissed is the *modal* pattern: it is what gw-dialog does (DLG-4), because the page behind a modal is off limits. A popover is non-modal, so the page beside it stays reachable and Tab goes on. That is the whole difference between the two. Common practice, checked locally: Mantine's Popover defaults to `trapFocus: false` and stays open on blur (`@mantine/core` Popover.mjs), and the native `popover` attribute's light dismiss closes on a press outside or Escape, never on focus moving.
+  - **Measured:** fixtures 88/88 on all six pages (shadow 87 + 1 n/a). Two negative controls fail POP-11 and nothing else: a Tab wrap inside the popover ("never left (trapped)"), and the old focus-out close put back ("it is then closed").
+  - **A product closing it on a hand-off:** a control that opens a dialog ("Manage tags…") sets `open = false` in its own handler; POP-14 still brings focus back to the trigger.
+- **r6-radios "Yes":** single-choice popovers (Snowlands' FilterButton ×4, the mobile sort, Bracket) become gw-menu with `menuitemradio` items.
+- **r6-arrow "No arrow":** gw-popover has no arrow. A product asking for one later can copy gw-tooltip's optional arrow.
+- **r6-narrow "Product chooses":** the component never switches to a sheet by itself. A product that wants a bottom sheet on phones uses gw-dialog `sheet` there (Snowlands keeps each surface's current choice).
+- **r6-plan:** the Snowlands price grid moves first, as one family (gw/overlays-grid, on #1212).
+- **r6-push:** Groundwork's main is pushed freely from now on. No force pushes, no private material, and never the portfolio docs page's address.
+
 ## Open (Phil's)
-- **Public or private:** whether `groundwork` ever goes public.
-- **gw-popover (2026-12-21), built on these recommendations; each can change without touching a product:**
-  - **Pick-one popovers become menus.** Snowlands' FilterButton ×4, the mobile sort, and Bracket hold one choice and close on picking it, so they move to gw-menu with `menuitemradio`. Arrow keys then move through the choices instead of Tab, and screen readers announce "menu". Recommendation: yes. It is the APG pattern for a pick-one on a button, and it keeps gw-popover for panels with several controls.
-  - **Focus leaving closes it.** Tabbing past the last control, or focusing anything outside it, closes the popover without moving focus. Mantine leaves it open. Recommendation: close (POP-11). A popover left open covers the control that now has focus (WCAG 2.4.11).
-  - **Placement by script, not CSS anchor positioning.** In Chrome 159, an anchored popover too tall for either side at 320×256 was shifted over its own trigger instead of taking a height-capped fallback. Recommendation: script, shared with gw-menu (`placeAgainst`). Revisit when anchor positioning can cap height to the larger side.
-  - **manual, not auto.** Escape and outside presses go through Groundwork's one layer stack, so Escape closes one layer at a time across libraries, and a press in a dropdown that another library renders elsewhere doesn't close it. Recommendation: manual. Native `auto` light-dismiss would close the popover on a press inside a portalled Select.
-  - **No arrow, for now.** Snowlands draws `withArrow` on 9 of its 13 Popovers. Recommendation: leave it out until a product asks. gw-tooltip's optional arrow can be copied if wanted.
-  - **Narrow screens stay a popover.** At 320 px it caps itself and scrolls (POP-10). Recommendation: a product that wants a bottom sheet on phones (Snowlands' MobileFilterSheet already is one) uses gw-dialog `sheet` there, chosen by the product, not switched by the component.
-  - **Info-only content leaves focus on the trigger.** Recommendation: keep. Nothing in the products is info-only today; the content is next in reading order.
+- None. (Public or private was settled on 2026-12-21: public, unlinked.)
 
 ## 2026-12-18: bench edits are an overlay, applied by name
 Edits live in `tokens/<product>.edits.json` as `{from, to}` keyed by set.name, never in the generated DTCG. Write-back re-reads the target checkout and refuses where the source no longer says `from`. Why: offsets recorded from a moving main checkout would splice into the wrong text, and a re-read would wipe tuning (advisor, 2026-12-18).
