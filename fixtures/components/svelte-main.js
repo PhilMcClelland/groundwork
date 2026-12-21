@@ -1,4 +1,5 @@
 import { mount } from 'svelte';
+import './adapter.js';   // before define(), as Snowlands registers its Escape adapter
 import { define } from '/src/core.js';
 import { GwDialog } from '/src/dialog.js';
 import { GwTooltip } from '/src/tooltip.js';

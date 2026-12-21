@@ -4,6 +4,7 @@
 // the gw modules stay external, so the page runs the real src/ files.
 import { useState, useRef, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
+import './adapter.js';   // before define(), as Snowlands registers its Escape adapter
 import { define } from '/src/core.js';
 import { GwDialog } from '/src/dialog.js';
 import { GwTooltip } from '/src/tooltip.js';
@@ -28,6 +29,7 @@ const menuPicked = e => { const it = e.target.closest('[role=menuitem]'); if (it
 
 function App() {
   const [open, setOpen] = useState(false);
+  const [sheet, setSheet] = useState(false);
   const [menu, setMenu] = useState(false);
   const [picked, setPicked] = useState('');
   const mb = useRef(null), menuEl = useRef(null), dlgEl = useRef(null);
@@ -48,7 +50,7 @@ function App() {
       <gw-tooltip for="cite" popover="manual">The source, described</gw-tooltip>
       <gw-tooltip for="icon" popover="manual">Settings for this page</gw-tooltip>
       <div className="intro">An introduction tall enough that the page is scrolled when the dialog opens.</div>
-      <p><button type="button" id="open" onClick={() => setOpen(true)}>Open dialog</button></p>
+      <p><button type="button" id="open" onClick={() => setOpen(true)}>Open dialog</button> <button type="button" id="open-sheet" onClick={() => setSheet(true)}>Open sheet</button></p>
       <p><button type="button" id="page-menu-btn">Page actions</button> <button type="button" id="page-toast" onClick={() => toast('Saved')}>Save</button></p>
       <gw-menu for="page-menu-btn" popover="manual" aria-label="Page actions" onClick={menuPicked}><button type="button" role="menuitem">Rename</button><button type="button" role="menuitem">Duplicate</button><button type="button" role="menuitem" data-gw-keep-open="">Pin</button><button type="button" role="menuitem">Archive</button></gw-menu>
       <div className="tall">{Array.from({ length: 40 }, (_, i) => <p key={i}>Page text that makes the page scroll.</p>)}</div>
@@ -65,6 +67,12 @@ function App() {
           <div id="menu" role="menu" aria-label="Choices" hidden={!menu} ref={menuEl}>
             {['First choice', 'Second choice', 'Third choice'].map(t => <button key={t} type="button" role="menuitem" onClick={() => choose(t)}>{t}</button>)}
           </div>
+        </dialog>
+      </gw-dialog>
+      <gw-dialog id="sheet" sheet="end" open={sheet} ongw-toggle={e => setSheet(e.detail.open)}>
+        <dialog data-gw-part="surface">
+          <header className="head"><h2 data-gw-part="title">Sheet title</h2><button type="button" data-gw-part="close" aria-label="Close">×</button></header>
+          <div data-gw-part="body"><p>A sheet against the end edge. <button type="button" id="sheet-action">Sheet action</button></p>{Array.from({ length: 30 }, (_, i) => <p key={i}>Sheet content that scrolls inside the body.</p>)}</div>
         </dialog>
       </gw-dialog>
     </main>

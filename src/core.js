@@ -5,13 +5,16 @@
 // removes, or reorders children a framework owns. It sets only `data-gw-*` and the ARIA attributes its contract lists.
 // Hosts never take focus themselves; focus goes to the native controls inside them.
 
-export const VERSION = '0.2.0';
+export const VERSION = '0.3.0';
 
 // ── layer stack ─────────────────────────────────────────────────────────────────────────────────────────────────
 // Every open gw layer (Dialog, Tooltip; later Menu and Popover), in the order opened. One window-capture keydown
 // listener, installed by define(), offers Escape to the topmost layer first (TL-7: one Escape closes only the
 // innermost layer, whichever library owns it). A layer's escape(event) returns true when it took the key; it then
-// calls preventDefault(), which also cancels a native dialog's close request for that key.
+// calls preventDefault(), which also cancels a native dialog's close request for that key. It returns HELD instead when
+// it kept the key from its own close for a layer inside it that another library owns (a Mantine or Bits UI dropdown
+// in a dialog): that library's own handler must still hear the key, so a product adapter that stops propagation for a
+// gw layer (Snowlands' Mantine adapter) stops it only on true, never on HELD. See took().
 const layers = [];
 let adapter = {};
 const watchers = new Set();
@@ -28,6 +31,10 @@ export function closeLayer(layer) {
   for (const w of watchers) w();
 }
 export const openLayers = () => layers.slice();
+// What a layer's escape() returns when it held the key for another library's inner layer (see above).
+export const HELD = 'held';
+// Whether an escape() result means a gw layer closed for the key, so nothing else should hear it.
+export const took = r => r === true;
 // Called after any layer opens or closes (the toast region follows the topmost modal with it). Returns an unwatch.
 export function watchLayers(fn) { watchers.add(fn); return () => watchers.delete(fn); }
 // The <dialog> of the topmost open modal gw layer (a layer that carries `surface`), or null.

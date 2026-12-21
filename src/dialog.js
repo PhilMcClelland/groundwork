@@ -1,5 +1,6 @@
-// <gw-dialog>: a modal dialog on the native <dialog> and showModal(). Contract: contract/overlay.md (DLG-1..12, TL-4,
-// TL-7). Docs: docs/components/dialog.md.
+// <gw-dialog>: a modal dialog on the native <dialog> and showModal(), or with sheet="start|end|top|bottom" a sheet (a
+// drawer: the same dialog against an edge, sliding from it; the motion is in dialog.css). Contract: contract/overlay.md
+// (DLG-1..13, TL-4, TL-7). Docs: docs/components/dialog.md.
 //
 //   <gw-dialog>
 //     <dialog data-gw-part="surface" aria-labelledby="t">             the product's own markup: the element never
@@ -25,7 +26,7 @@
 //   - Gate B fixes (docs/baseline/matrix.md): content may overflow the dialog instead of being clipped (anatomy CSS:
 //     overflow is visible on the surface and the body scrolls), and Escape closes an open inner menu or dropdown first,
 //     whichever library owns it, instead of the dialog.
-import { GwElement, openLayer, closeLayer, pressedAbove, activeElement, tabbables, ensureId } from './core.js';
+import { GwElement, openLayer, closeLayer, pressedAbove, activeElement, tabbables, ensureId, HELD } from './core.js';
 
 const locks = { n: 0, saved: null };
 function lockScroll() {
@@ -65,6 +66,7 @@ export class GwDialog extends GwElement {
     attributes: {
       open: { type: 'boolean', doc: 'Open state, as an attribute (removed when the person closes it). Prefer the property.' },
       'light-dismiss': { type: "'on' | 'off'", doc: "A click on the backdrop closes it (default 'on')." },
+      sheet: { type: "'start' | 'end' | 'top' | 'bottom'", doc: 'A sheet: the dialog against that edge, full length along it, sliding in from it (a drawer). Same behaviour as a dialog.' },
     },
     properties: {
       open: { type: 'boolean', doc: 'Open state, owned by the product. Settable before the element is connected.' },
@@ -77,7 +79,9 @@ export class GwDialog extends GwElement {
     tokens: {
       '--gw-dialog-bg': 'Canvas', '--gw-dialog-fg': 'CanvasText', '--gw-dialog-border': '1px solid CanvasText', '--gw-dialog-radius': '0',
       '--gw-dialog-shadow': 'none', '--gw-dialog-padding': '1rem', '--gw-dialog-width': 'min(40rem, 100% - 2rem)', '--gw-dialog-max-height': 'calc(100% - 2rem)',
-      '--gw-dialog-scrim': 'rgb(0 0 0 / 0.5)', '--gw-dialog-duration': '0s', '--gw-dialog-close-size': '2.75rem',
+      '--gw-dialog-scrim': 'rgb(0 0 0 / 0.5)', '--gw-dialog-scrim-filter': 'none', '--gw-dialog-duration': '0s', '--gw-dialog-exit-duration': 'var(--gw-dialog-duration)',
+      '--gw-dialog-easing': 'ease', '--gw-dialog-exit-easing': 'var(--gw-dialog-easing)', '--gw-dialog-scale': '1', '--gw-dialog-close-size': '2.75rem',
+      '--gw-sheet-size': 'min(24rem, 100%) across; 85% for top and bottom', '--gw-sheet-radius': '0',
     },
   };
 
@@ -148,7 +152,7 @@ export class GwDialog extends GwElement {
   #escape(e) {
     const d = this.surface; if (!d) return false;
     e.preventDefault();   // cancels the dialog's own close request for this key either way
-    if (innerLayerOpen(d)) return true;   // an inner menu or dropdown closes first, by its own handler (Gate B)
+    if (innerLayerOpen(d)) return HELD;   // an inner menu or dropdown closes first, by its own handler (Gate B)
     this.#set(false, 'escape', true);
     return true;
   }

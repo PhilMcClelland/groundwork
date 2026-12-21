@@ -56,6 +56,8 @@ for (const [key, file, about] of PAGES) {
     // Dialog
     const trig = page.locator('#open');
     rec('overlay', 'gw-dialog', await testDialog(page, cdp, { open: openBy(page, trig), sel: DSEL, label: 'gw-dialog' }));
+    // a sheet (sheet="end"): the same dialog against an edge, sliding in; DLG-10 asks that it doesn't slide under reduced motion
+    rec('overlay', 'gw-dialog sheet="end"', await testDialog(page, cdp, { open: openBy(page, page.locator('#open-sheet')), sel: 'gw-dialog[sheet] > dialog[open]', label: 'gw-dialog sheet' }));
     // product state follows: gw-toggle reasons seen, then reopen from product state
     const toggles = await page.evaluate(() => window.__gwToggles || []);
     // Gate B: an inner dropdown that overflows the dialog (TL-4) and takes the first Escape (TL-7)

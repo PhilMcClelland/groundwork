@@ -3,7 +3,7 @@
      scripts/build-fixtures.mjs (a test harness only; Groundwork itself has no build, D3). -->
 <script>
   import { toast } from './toasts.svelte.js';
-  let open = $state(false), menu = $state(false), mb, menuEl, dlgEl;
+  let open = $state(false), sheet = $state(false), menu = $state(false), mb, menuEl, dlgEl;
   const choose = t => { menu = false; window.__gwPicked = t; mb.focus(); };
   $effect(() => {
     if (!menu) return;
@@ -23,7 +23,7 @@
   <gw-tooltip for="cite" popover="manual">The source, described</gw-tooltip>
   <gw-tooltip for="icon" popover="manual">Settings for this page</gw-tooltip>
   <div class="intro">An introduction tall enough that the page is scrolled when the dialog opens.</div>
-  <p><button type="button" id="open" onclick={() => (open = true)}>Open dialog</button></p>
+  <p><button type="button" id="open" onclick={() => (open = true)}>Open dialog</button> <button type="button" id="open-sheet" onclick={() => (sheet = true)}>Open sheet</button></p>
   <p><button type="button" id="page-menu-btn">Page actions</button> <button type="button" id="page-toast" onclick={() => toast('Saved')}>Save</button></p>
   <gw-menu for="page-menu-btn" popover="manual" aria-label="Page actions" onclick={picked}><button type="button" role="menuitem">Rename</button><button type="button" role="menuitem">Duplicate</button><button type="button" role="menuitem" data-gw-keep-open>Pin</button><button type="button" role="menuitem">Archive</button></gw-menu>
   <div class="tall">{#each Array(40) as _}<p>Page text that makes the page scroll.</p>{/each}</div>
@@ -40,6 +40,12 @@
       <div id="menu" role="menu" aria-label="Choices" hidden={!menu} bind:this={menuEl}>
         {#each ['First choice', 'Second choice', 'Third choice'] as t}<button type="button" role="menuitem" onclick={() => choose(t)}>{t}</button>{/each}
       </div>
+    </dialog>
+  </gw-dialog>
+  <gw-dialog id="sheet" sheet="end" open={sheet} ongw-toggle={e => (sheet = e.detail.open)}>
+    <dialog data-gw-part="surface">
+      <header class="head"><h2 data-gw-part="title">Sheet title</h2><button type="button" data-gw-part="close" aria-label="Close">×</button></header>
+      <div data-gw-part="body"><p>A sheet against the end edge. <button type="button" id="sheet-action">Sheet action</button></p>{#each Array(30) as _}<p>Sheet content that scrolls inside the body.</p>{/each}</div>
     </dialog>
   </gw-dialog>
 </main>

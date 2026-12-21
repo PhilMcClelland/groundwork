@@ -1,7 +1,9 @@
-/* gw-dialog anatomy (src/dialog.js). Reads only --gw-dialog-* tokens; each default is a system colour or a plain
-   value, so an unthemed dialog is readable and looks like no product. A product binds the tokens from its own
+/* gw-dialog anatomy (src/dialog.js). Reads only --gw-dialog-* and --gw-sheet-* tokens; each default is a system colour
+   or a plain value, so an unthemed dialog is readable and looks like no product. A product binds the tokens from its own
    semantic tokens under :where([data-gw-root]) (docs/plan.md, L3). Everything is in @layer gw, so a product's own
-   rules win where it has any (a product without layers wins with every rule it writes). */
+   rules win where it has any (a product without layers wins with every rule it writes).
+   A sheet is the same dialog anchored to an edge (sheet="start|end|top|bottom"): it slides in from that edge instead
+   of fading, and only appears and disappears under reduced motion (contract/overlay.md: a Sheet is a Dialog, DLG-10). */
 @layer gw {
   gw-dialog { display: contents; }
   gw-dialog > dialog {
@@ -20,26 +22,70 @@
     overflow: visible;
     overscroll-behavior: contain;
     flex-direction: column;
-    transition: opacity var(--gw-dialog-duration, 0s), overlay var(--gw-dialog-duration, 0s) allow-discrete, display var(--gw-dialog-duration, 0s) allow-discrete;
+    /* motion is opt-in: nothing moves until a product sets --gw-dialog-duration. Entering and leaving can differ
+       (a product that leaves faster than it enters sets --gw-dialog-exit-duration): a transition takes the timing of
+       the state it is going to, so the closed state carries the exit timing. */
+    transition-property: opacity, scale, translate, overlay, display;
+    transition-duration: var(--gw-dialog-duration, 0s);
+    transition-timing-function: var(--gw-dialog-easing, ease);
+    transition-behavior: allow-discrete;
   }
   gw-dialog > dialog[open] { display: flex; }
   gw-dialog > dialog:focus { outline: none; }
   gw-dialog > dialog::backdrop {
     background: var(--gw-dialog-scrim, rgb(0 0 0 / 0.5));
-    transition: background-color var(--gw-dialog-duration, 0s), overlay var(--gw-dialog-duration, 0s) allow-discrete, display var(--gw-dialog-duration, 0s) allow-discrete;
+    backdrop-filter: var(--gw-dialog-scrim-filter, none);
+    transition-property: background-color, backdrop-filter, overlay, display;
+    transition-duration: var(--gw-dialog-duration, 0s);
+    transition-timing-function: var(--gw-dialog-easing, ease);
+    transition-behavior: allow-discrete;
   }
-  /* closing: fade out too (with a duration set, display and overlay keep it in the top layer until the fade ends) */
-  gw-dialog > dialog:not([open]) { opacity: 0; }
-  gw-dialog > dialog:not([open])::backdrop { background-color: transparent; }
+  /* closing: fade out too (with a duration set, display and overlay keep it in the top layer until the fade ends).
+     --gw-dialog-scale (default 1) is the size it grows from and shrinks back to, a product's "pop". */
+  gw-dialog > dialog:not([open]) {
+    opacity: 0;
+    scale: var(--gw-dialog-scale, 1);
+    transition-duration: var(--gw-dialog-exit-duration, var(--gw-dialog-duration, 0s));
+    transition-timing-function: var(--gw-dialog-exit-easing, var(--gw-dialog-easing, ease));
+  }
+  gw-dialog > dialog:not([open])::backdrop {
+    background-color: transparent;
+    backdrop-filter: none;
+    transition-duration: var(--gw-dialog-exit-duration, var(--gw-dialog-duration, 0s));
+  }
   gw-dialog [data-gw-part=body] { overflow: auto; min-height: 0; flex: 1 1 auto; overscroll-behavior: contain; }
   gw-dialog [data-gw-part=close] {
     min-width: var(--gw-dialog-close-size, 2.75rem);
     min-height: var(--gw-dialog-close-size, 2.75rem);
     cursor: pointer;
   }
-  /* motion is opt-in (a product sets --gw-dialog-duration) and only ever a fade; none at all under reduced motion */
-  @starting-style { gw-dialog > dialog[open] { opacity: 0; } gw-dialog > dialog[open]::backdrop { background-color: transparent; } }
-  @media (prefers-reduced-motion: reduce) { gw-dialog > dialog { transition: none; } }
+  /* sheets: the same dialog against an edge, full length on that edge, sliding from it. It stays opaque while it
+     slides out and takes no taps on the way (the dialog's fade is replaced by the slide). */
+  gw-dialog[sheet] > dialog {
+    margin: 0;
+    max-width: 100%;
+    border-radius: var(--gw-sheet-radius, 0);
+  }
+  gw-dialog:is([sheet=start], [sheet=end]) > dialog { inset-block: 0; height: 100%; max-height: 100%; width: var(--gw-sheet-size, min(24rem, 100%)); }
+  gw-dialog:is([sheet=top], [sheet=bottom]) > dialog { inset-inline: 0; width: 100%; height: auto; max-height: var(--gw-sheet-size, 85%); }
+  gw-dialog[sheet=start] > dialog { inset-inline: 0 auto; --gw-sheet-from: -100% 0; }
+  gw-dialog[sheet=end] > dialog { inset-inline: auto 0; --gw-sheet-from: 100% 0; }
+  gw-dialog[sheet=top] > dialog { inset-block: 0 auto; --gw-sheet-from: 0 -100%; }
+  gw-dialog[sheet=bottom] > dialog { inset-block: auto 0; --gw-sheet-from: 0 100%; }
+  gw-dialog:dir(rtl)[sheet=start] > dialog { --gw-sheet-from: 100% 0; }
+  gw-dialog:dir(rtl)[sheet=end] > dialog { --gw-sheet-from: -100% 0; }
+  gw-dialog[sheet] > dialog:not([open]) { opacity: 1; scale: none; translate: var(--gw-sheet-from); pointer-events: none; }
+  /* entering: from the closed look (a fade, or a pop for a product that sets --gw-dialog-scale; a slide for a sheet) */
+  @starting-style {
+    gw-dialog > dialog[open] { opacity: 0; scale: var(--gw-dialog-scale, 1); }
+    gw-dialog[sheet] > dialog[open] { opacity: 1; scale: none; translate: var(--gw-sheet-from); }
+    gw-dialog > dialog[open]::backdrop { background-color: transparent; backdrop-filter: none; }
+  }
+  /* reduced motion: nothing moves, scales, or fades; it is there, then gone (DLG-10) */
+  @media (prefers-reduced-motion: reduce) {
+    gw-dialog > dialog, gw-dialog > dialog::backdrop { transition: none; }
+    gw-dialog > dialog:not([open]), gw-dialog[sheet] > dialog:not([open]) { scale: none; translate: none; }
+  }
   /* forced colours: shadows and the scrim's tint are dropped, so the box keeps a real edge */
   @media (forced-colors: active) { gw-dialog > dialog { border: 1px solid CanvasText; } }
 }

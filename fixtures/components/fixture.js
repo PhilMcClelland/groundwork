@@ -2,6 +2,7 @@
 // or an open shadow root). Each fixture page imports this, so plain, shadow-root, strict-CSP, and late-define pages
 // carry the same markup and differ only in their environment.
 //   import { render } from './fixture.js'; render(root, { define: true | ms })
+import './adapter.js';   // before define(): the product's Escape adapter runs first, as Snowlands' does
 import { define } from '../../src/core.js';
 import { GwDialog } from '../../src/dialog.js';
 import { GwTooltip } from '../../src/tooltip.js';
@@ -16,7 +17,7 @@ const MARKUP = `
   <gw-tooltip for="cite" popover="manual">The source, described</gw-tooltip>
   <gw-tooltip for="icon" popover="manual">Settings for this page</gw-tooltip>
   <div class="intro">An introduction tall enough that the page is scrolled when the dialog opens.</div>
-  <p><button type="button" id="open">Open dialog</button></p>
+  <p><button type="button" id="open">Open dialog</button> <button type="button" id="open-sheet">Open sheet</button></p>
   <p><button type="button" id="page-menu-btn">Page actions</button> <button type="button" id="page-toast">Save</button></p>
   <gw-menu for="page-menu-btn" popover="manual" aria-label="Page actions"><button type="button" role="menuitem">Rename</button><button type="button" role="menuitem">Duplicate</button><button type="button" role="menuitem" data-gw-keep-open>Pin</button><button type="button" role="menuitem">Archive</button></gw-menu>
   <div class="tall">${'<p>Page text that makes the page scroll.</p>'.repeat(40)}</div>
@@ -33,6 +34,12 @@ const MARKUP = `
       <div id="menu" role="menu" aria-label="Choices" hidden><button type="button" role="menuitem">First choice</button><button type="button" role="menuitem">Second choice</button><button type="button" role="menuitem">Third choice</button></div>
     </dialog>
   </gw-dialog>
+  <gw-dialog id="sheet" sheet="end">
+    <dialog data-gw-part="surface">
+      <header class="head"><h2 data-gw-part="title">Sheet title</h2><button type="button" data-gw-part="close" aria-label="Close">×</button></header>
+      <div data-gw-part="body"><p>A sheet against the end edge. <button type="button" id="sheet-action">Sheet action</button></p>${'<p>Sheet content that scrolls inside the body.</p>'.repeat(30)}</div>
+    </dialog>
+  </gw-dialog>
 </main>`;
 
 export function render(root, { label = '', defineAt = 0 } = {}) {
@@ -45,6 +52,9 @@ export function render(root, { label = '', defineAt = 0 } = {}) {
   const apply = () => { dlg.open = state.open; };
   $('#open').addEventListener('click', () => { state.open = true; apply(); });
   dlg.addEventListener('gw-toggle', e => { state.open = e.detail.open; window.__gwToggles = (window.__gwToggles || []).concat(e.detail.reason); });
+  const sheet = $('#sheet');
+  $('#open-sheet').addEventListener('click', () => { sheet.open = true; });
+  sheet.addEventListener('gw-toggle', e => { window.__gwSheetToggles = (window.__gwSheetToggles || []).concat(e.detail.reason); });
   // a stand-in for another library's dropdown inside the dialog (Mantine's Portal target, Bits UI): absolutely
   // positioned inside the dialog, opening below its last row so it overflows the dialog's box, with its own Escape
   // handler on the document
@@ -62,7 +72,7 @@ export function render(root, { label = '', defineAt = 0 } = {}) {
   $('#dlg-toast').addEventListener('click', () => toast('Sent from the dialog'));
   // late define: React/Svelte would set the property before the element is defined
   const all = [GwDialog, GwTooltip, GwMenu, GwToastRegion];
-  if (defineAt) { dlg.open = false; setTimeout(() => define(all), defineAt); }
+  if (defineAt) { dlg.open = false; sheet.open = false; setTimeout(() => define(all), defineAt); }
   else define(all);
   return { dlg };
 }

@@ -11,6 +11,8 @@ declare module 'react' {
       'gw-dialog': DetailedHTMLProps<HTMLAttributes<GwDialogElement>, GwDialogElement> & {
         /** A click on the backdrop closes it (default 'on'). */
         'light-dismiss'?: 'on' | 'off';
+        /** A sheet: the dialog against that edge, full length along it, sliding in from it (a drawer). Same behaviour as a dialog. */
+        'sheet'?: 'start' | 'end' | 'top' | 'bottom';
         /** Open state, owned by the product. Settable before the element is connected. */
         open?: boolean;
         /** Where focus goes on close if the opener is gone. */
