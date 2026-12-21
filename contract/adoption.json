@@ -8,6 +8,17 @@
       "gw-tooltip": { "status": "adopted", "where": "Phil's speech lines (phil-look.js, presentation=product) and a.cite citations (gw.js)" }
     }
   },
+  "portfolio-docs": {
+    "$comment": "The Groundwork docs page on the portfolio: a page-local copy, apart from the site-wide adoption on gw/portfolio, so the page can ship before the portfolio's cutover. Only groundwork/index.html loads it.",
+    "branch": "groundwork-docs (portfolio-art-log; staging only, unlinked)",
+    "vendorDir": "portfolio-v3-local/groundwork/gw",
+    "components": {
+      "gw-dialog": { "status": "adopted", "where": "the docs page's live demos (groundwork/demo.js): a dialog holding a tooltip, a menu, and a toast trigger, and a sheet" },
+      "gw-tooltip": { "status": "adopted", "where": "the docs page's live demos" },
+      "gw-menu": { "status": "adopted", "where": "the docs page's live demos" },
+      "gw-toast-region": { "status": "adopted", "where": "the docs page's live demos" }
+    }
+  },
   "bookshelf": {
     "branch": "gw/adopt-dialog (draft PR, do not merge)",
     "vendorDir": "bookshelf/frontend/vendor/groundwork",

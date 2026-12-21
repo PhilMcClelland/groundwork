@@ -13,10 +13,17 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_CORE || '/Users/philmcclelland/.npm/_npx/314abffa6aaf2cd1/node_modules/playwright-core');
 
 const GW = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+// what is open: the menu, the dialog, a tooltip (the docs page's TL-7 check; the fixture block has its own st())
+const st0 = page => page.evaluate(() => ({ dlg: !!window.__gw.all().find(e => e.matches('gw-dialog > dialog[open]')), tip: !!window.__gw.all().find(e => e.matches('gw-tooltip:popover-open')) }));
 const BASE = process.env.GW_FIXTURES || 'http://127.0.0.1:8882/fixtures/components/';
 const IDS = contractIds(path.join(GW, 'contract'));
 const args = process.argv.slice(2), only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
-const PAGES = [['plain', 'plain.html', 'plain page'], ['shadow', 'shadow.html', 'inside an open shadow root'], ['csp', 'csp.html', 'strict Content-Security-Policy (no inline script or style, no style attributes)'], ['late', 'late.html', 'define() 1.5 s after the markup, properties set before it'], ['react', 'react.html', 'React 19 (createRoot), strict CSP'], ['svelte', 'svelte.html', 'Svelte 5 (mount), strict CSP']];
+// GW_DOCS=<url>: also the Groundwork docs page on the portfolio (portfolio-art-log groundwork/index.html, its own
+// vendored copy, gw vendor portfolio-docs), served built under the site's Content-Security-Policy. It carries the plain
+// fixture's controls by id, with no other library's dropdown (Gate B's stand-in is fixture-only), and the runner
+// watches its events itself, since the page sets no test hooks. Run it alone: --only docs
+const DOCS = process.env.GW_DOCS || '';
+const PAGES = [...(DOCS ? [['docs', DOCS, 'the Groundwork docs page on the portfolio, built, under the site\'s CSP']] : []), ['plain', 'plain.html', 'plain page'], ['shadow', 'shadow.html', 'inside an open shadow root'], ['csp', 'csp.html', 'strict Content-Security-Policy (no inline script or style, no style attributes)'], ['late', 'late.html', 'define() 1.5 s after the markup, properties set before it'], ['react', 'react.html', 'React 19 (createRoot), strict CSP'], ['svelte', 'svelte.html', 'Svelte 5 (mount), strict CSP']];
 const OUT = path.join(GW, 'out', 'components'); fs.mkdirSync(OUT, { recursive: true });
 const DSEL = 'gw-dialog > dialog[open]';
 
@@ -42,8 +49,15 @@ for (const [key, file, about] of PAGES) {
   if (only && key !== only) continue;
   const rows = [], errors = [];
   const rec = (component, instance, res) => { for (const [id, [result, note]] of Object.entries(res)) { if (!IDS[id]) throw new Error(`unknown outcome ${id}`); rows.push({ page: key, component, instance, outcome: id, result, note }); } };
-  const mk = async (touch = false) => { const ctx = await browser.newContext(touch ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : { viewport: { width: 1280, height: 800 } }); await ctx.addInitScript(PAGE_HELPERS); await ctx.addInitScript(() => { window.__csp = []; addEventListener('securitypolicyviolation', e => window.__csp.push(`${e.violatedDirective} ${e.blockedURI || ''} ${e.sourceFile || ''}:${e.lineNumber || ''}`)); }); return ctx; };
-  const open = async ctx => { const page = await ctx.newPage(); page.setDefaultTimeout(8000); page.on('pageerror', e => errors.push(`pageerror: ${e.message.slice(0, 200)}`)); page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errors.push(`console ${m.type()}: ${m.text().slice(0, 200)}`); }); const r = await page.goto(BASE + file, { waitUntil: 'load' }); if (!r || !r.ok()) throw new Error(`${file}: HTTP ${r && r.status()}`); await page.waitForTimeout(key === 'late' ? 2300 : 900); return { page, cdp: await ctx.newCDPSession(page) }; };
+  const mk = async (touch = false) => { const ctx = await browser.newContext(touch ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : { viewport: { width: 1280, height: 800 } }); await ctx.addInitScript(PAGE_HELPERS);
+    // the docs page has no test hooks: record what the fixture's product code records, from the events (capture, so a
+    // gw-toggle that doesn't bubble is seen too)
+    if (key === 'docs') await ctx.addInitScript(() => {
+      addEventListener('gw-toggle', e => { if (e.target.id === 'dlg') window.__gwToggles = (window.__gwToggles || []).concat(e.detail.reason); }, true);
+      addEventListener('click', e => { const it = e.target.closest?.('gw-menu [role=menuitem]'); if (it) window.__gwMenuPicked = it.textContent; }, true);
+      addEventListener('gw-dismiss', e => { window.__gwDismissed = (window.__gwDismissed || []).concat(e.detail.reason); }, true);
+    }); await ctx.addInitScript(() => { window.__csp = []; addEventListener('securitypolicyviolation', e => window.__csp.push(`${e.violatedDirective} ${e.blockedURI || ''} ${e.sourceFile || ''}:${e.lineNumber || ''}`)); }); return ctx; };
+  const open = async ctx => { const page = await ctx.newPage(); page.setDefaultTimeout(8000); page.on('pageerror', e => errors.push(`pageerror: ${e.message.slice(0, 200)}`)); page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errors.push(`console ${m.type()}: ${m.text().slice(0, 200)}`); }); const r = await page.goto(/^https?:/.test(file) ? file : BASE + file, { waitUntil: 'load' }); if (!r || !r.ok()) throw new Error(`${file}: HTTP ${r && r.status()}`); await page.waitForTimeout(key === 'late' ? 2300 : 900); return { page, cdp: await ctx.newCDPSession(page) }; };
   const t0 = Date.now();
   try {
     const ctx = await mk(), tctx = await mk(true);
@@ -60,14 +74,23 @@ for (const [key, file, about] of PAGES) {
     rec('overlay', 'gw-dialog sheet="end"', await testDialog(page, cdp, { open: openBy(page, page.locator('#open-sheet')), sel: 'gw-dialog[sheet] > dialog[open]', label: 'gw-dialog sheet' }));
     // product state follows: gw-toggle reasons seen, then reopen from product state
     const toggles = await page.evaluate(() => window.__gwToggles || []);
-    // Gate B: an inner dropdown that overflows the dialog (TL-4) and takes the first Escape (TL-7)
+    // Gate B: an inner dropdown that overflows the dialog (TL-4) and takes the first Escape (TL-7). The docs page has no
+    // other library's dropdown: there TL-4 and TL-7 come from the gw-menu inside the dialog (below) and the tooltip here
+    const st = () => page.evaluate(() => ({ menu: !!window.__gw.all().find(e => e.matches('#menu:not([hidden])')), dlg: !!window.__gw.all().find(e => e.matches('gw-dialog > dialog[open]')), tip: !!window.__gw.all().find(e => e.matches('gw-tooltip:popover-open')) }));
+    const foreign = await page.locator('#menu-btn').count() > 0;
+    if (!foreign) {
+      await page.mouse.move(1, 1); await trig.click(); await page.waitForTimeout(400);
+      await page.locator('#in-tip-btn').focus(); await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab'); await page.waitForTimeout(400);
+      const u0 = await st0(page); await page.keyboard.press('Escape'); await page.waitForTimeout(300); const u1 = await st0(page); await page.keyboard.press('Escape'); await page.waitForTimeout(400); const u2 = await st0(page);
+      rec('overlay', 'gw-dialog with a gw-tooltip', { 'TL-7': [u0.tip && u0.dlg && !u1.tip && u1.dlg && !u2.dlg ? 'pass' : 'fail', `gw-tooltip inside (shown ${u0.tip}): Escape 1 → tooltip ${u1.tip ? 'open' : 'closed'}, dialog ${u1.dlg ? 'open' : 'closed'}; Escape 2 → dialog ${u2.dlg ? 'open' : 'closed'}. gw-toggle reasons seen: ${[...new Set(toggles)].join(', ')}`] });
+      if (u2.dlg) { await page.keyboard.press('Escape'); await page.waitForTimeout(300); }
+    } else {
     await page.mouse.move(1, 1); await trig.click(); await page.waitForTimeout(400);
     await page.locator('#menu-btn').click(); await page.waitForTimeout(300);
     const menuInfo = await page.evaluate(() => { const g = window.__gw; const d = g.all().find(e => e.matches('gw-dialog > dialog[open]')); const items = g.all().filter(e => e.matches('#menu [role=menuitem]')); const db = d.getBoundingClientRect(); const last = items.at(-1), r = last.getBoundingClientRect(); let top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); while (top && top.shadowRoot) { const x = top.shadowRoot.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!x || x === top) break; top = x; } return { beyond: r.bottom > db.bottom, onTop: top === last, gap: Math.round(r.bottom - db.bottom) }; });
     await page.locator('#menu [role=menuitem]').last().click(); await page.waitForTimeout(300);
     const pick = await page.evaluate(() => [window.__gwPicked, !!window.__gw.all().find(e => e.matches('gw-dialog > dialog[open]'))]);
     await page.locator('#menu-btn').click(); await page.waitForTimeout(300);
-    const st = () => page.evaluate(() => ({ menu: !!window.__gw.all().find(e => e.matches('#menu:not([hidden])')), dlg: !!window.__gw.all().find(e => e.matches('gw-dialog > dialog[open]')), tip: !!window.__gw.all().find(e => e.matches('gw-tooltip:popover-open')) }));
     const s0 = await st(); await page.keyboard.press('Escape'); await page.waitForTimeout(300); const s1 = await st(); await page.keyboard.press('Escape'); await page.waitForTimeout(400); const s2 = await st();
     // a gw tooltip inside the dialog: Escape closes the tooltip, then the dialog
     await trig.click(); await page.waitForTimeout(400);
@@ -78,8 +101,9 @@ for (const [key, file, about] of PAGES) {
       'TL-7': [s0.menu && s0.dlg && !s1.menu && s1.dlg && !s2.dlg && u0.tip && u0.dlg && !u1.tip && u1.dlg && !u2.dlg ? 'pass' : 'fail', `dropdown (another library's document Escape handler): Escape 1 → dropdown ${s1.menu ? 'open' : 'closed'}, dialog ${s1.dlg ? 'open' : 'closed'}; Escape 2 → dialog ${s2.dlg ? 'open' : 'closed'}. gw-tooltip inside (shown ${u0.tip}): Escape 1 → tooltip ${u1.tip ? 'open' : 'closed'}, dialog ${u1.dlg ? 'open' : 'closed'}; Escape 2 → dialog ${u2.dlg ? 'open' : 'closed'}. gw-toggle reasons seen: ${[...new Set(toggles)].join(', ')}`],
     });
     if (s2.dlg || u2.dlg) { await page.keyboard.press('Escape'); await page.waitForTimeout(300); }
-    // Tooltip on a link in running text, and on an icon button
-    for (const [sel, label, nextId] of [['#cite', 'gw-tooltip on a link', 'icon'], ['#icon', 'gw-tooltip on an icon button', 'open']]) {
+    }
+    // Tooltip on a link in running text, and on an icon button (the docs page has the icon button only)
+    for (const [sel, label, nextId] of key === 'docs' ? [['#icon', 'gw-tooltip on an icon button', 'page-menu-btn']] : [['#cite', 'gw-tooltip on a link', 'icon'], ['#icon', 'gw-tooltip on an icon button', 'open']]) {
       // Tab order with the tooltip shown: from the trigger to the next control, not into other top-layer content
       // (fixtures/components/launcher.js puts a third-party launcher at the end of <body>)
       await page.mouse.move(1, 1); await page.keyboard.press('Shift'); await page.locator(sel).focus(); await page.waitForTimeout(200);
