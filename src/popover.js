@@ -42,7 +42,7 @@
 //   the trigger while the page scrolls (POP-10).
 // - Open is uncontrolled unless the product sets `open`; setting it to true moves focus in as a person's open does (a
 //   keyboard shortcut that opens it is the product's), and gw-toggle reports every change.
-import { GwElement, openLayer, closeLayer, openLayers, ensureId, activeElement, tabbables, innerLayerOpen, placeAgainst, HELD, closeOtherPanels, closeNestedPanels } from './core.js';
+import { GwElement, openLayer, closeLayer, openLayers, pressedPicker, ensureId, activeElement, tabbables, innerLayerOpen, holdForSelect, placeAgainst, HELD, closeOtherPanels, closeNestedPanels } from './core.js';
 
 export class GwPopover extends GwElement {
   static tag = 'gw-popover';
@@ -134,7 +134,8 @@ export class GwPopover extends GwElement {
     return false;
   }
   #mine(path) { return path.includes(this) || (this.#trigger && path.includes(this.#trigger)) || this.#nested(path); }
-  #outside = e => { if (this.#open && !this.#mine(e.composedPath())) this.#ask('outside', false); };
+  // a press while a native select's list inside is open closes only the list (core.js pressedPicker)
+  #outside = e => { if (this.#open && !this.#mine(e.composedPath()) && !pressedPicker(this.#layer)) this.#ask('outside', false); };
 
   show(focus = 'auto', reason = 'product') {
     if (this.#open || !this.isConnected) return;
@@ -154,6 +155,7 @@ export class GwPopover extends GwElement {
     }
     this.#layer = { host: this, press: true, panel: true, escape: ev => {
       if (!this.#open) return false;
+      if (holdForSelect(this, ev)) return HELD;   // a native select's list closes first, and only it (core.js)
       ev.preventDefault();   // a native dialog under it must not take this key as its close request
       if (innerLayerOpen(this)) return HELD;   // another library's dropdown inside closes first, by its own handler
       // focus on the trigger only if it was inside (hide does that); from the page beside it, focus stays put

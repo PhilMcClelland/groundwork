@@ -39,6 +39,17 @@ const MARKUP = `
   <gw-menu id="view-menu" for="view-btn" popover="manual" aria-label="View"><button type="button" role="menuitem">Compact</button><button type="button" role="menuitem">Comfortable</button><button type="button" role="menuitem" id="labels-btn" data-gw-keep-open>Labels…</button></gw-menu>
   <gw-popover id="labels" for="labels-btn" popover="manual" aria-label="Labels"><p class="pop-row"><label><input type="checkbox" id="labels-set" checked> Set code</label></p><button type="button" data-gw-part="close">Done</button></gw-popover>
   <div class="tall">${'<p>Page text that makes the page scroll.</p>'.repeat(40)}</div>
+  <section class="selects">
+    <p><label data-gw-part="select-label" for="page-sel">Orders</label><select id="page-sel" data-gw-part="select"><option value="all">Any order status</option><option value="not">Not ordered</option><option value="exact">Ordered exact printing</option><option value="other">Ordered a different printing</option></select></p>
+    <p><button type="button" id="sel-pop-btn">Stores</button> <button type="button" id="sel-dlg-btn">Filters</button></p>
+    <gw-popover id="sel-pop" for="sel-pop-btn" popover="manual" aria-label="Stores"><div data-gw-part="body"><p class="pop-row"><select id="pop-sel" data-gw-part="select" data-gw-size="sm" aria-label="Sort stores"><option value="name">Name</option><option value="price">Lowest price</option><option value="count">Most cards</option></select></p><p class="pop-row"><label><input type="checkbox" id="sel-pop-check"> Hide sold out</label></p></div></gw-popover>
+  </section>
+  <gw-dialog id="sel-dlg">
+    <dialog data-gw-part="surface">
+      <header class="head"><h2 data-gw-part="title">Filters</h2><button type="button" data-gw-part="close" aria-label="Close">×</button></header>
+      <div data-gw-part="body"><label data-gw-part="select-label" for="dlg-sel">Owned</label><select id="dlg-sel" data-gw-part="select"><option value="all">Any owned</option><option value="owned">Owned</option><option value="unowned">Not owned</option></select></div>
+    </dialog>
+  </gw-dialog>
   <gw-dialog id="dlg">
     <dialog data-gw-part="surface">
       <header class="head"><h2 data-gw-part="title">Dialog title</h2><button type="button" data-gw-part="close" aria-label="Close">×</button></header>
@@ -102,12 +113,16 @@ export function render(root, { label = '', defineAt = 0 } = {}) {
   sb.addEventListener('click', () => setStore(!storeOpen()));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && storeOpen()) { setStore(false); sb.focus(); } });
   for (const it of store.querySelectorAll('[role=menuitem]')) it.addEventListener('click', () => { setStore(false); sb.focus(); window.__gwStorePicked = it.textContent; });
+  // gw-select: native selects, CSS only. The product applies their value (change) and opens the select dialog
+  const selDlg = $('#sel-dlg');
+  $('#sel-dlg-btn').addEventListener('click', () => { selDlg.open = true; });
+  for (const sel of root.querySelectorAll('select')) sel.addEventListener('change', () => { window.__gwSelChanges = (window.__gwSelChanges || []).concat(`${sel.id}=${sel.value}`); });
   const toast = makeToaster();
   $('#page-toast').addEventListener('click', () => toast('Saved'));
   $('#dlg-toast').addEventListener('click', () => toast('Sent from the dialog'));
   // late define: React/Svelte would set the property before the element is defined
   const all = [GwDialog, GwTooltip, GwMenu, GwToastRegion, GwPopover];
-  if (defineAt) { dlg.open = false; sheet.open = false; pop.open = false; setTimeout(() => define(all), defineAt); }
+  if (defineAt) { dlg.open = false; sheet.open = false; pop.open = false; selDlg.open = false; setTimeout(() => define(all), defineAt); }
   else define(all);
   return { dlg };
 }

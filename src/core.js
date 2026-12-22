@@ -5,7 +5,7 @@
 // removes, or reorders children a framework owns. It sets only `data-gw-*` and the ARIA attributes its contract lists.
 // Hosts never take focus themselves; focus goes to the native controls inside them.
 
-export const VERSION = '0.6.0';
+export const VERSION = '0.7.0';
 
 // ── layer stack ─────────────────────────────────────────────────────────────────────────────────────────────────
 // Every open gw layer (Dialog, Tooltip, Menu, Popover), in the order opened. One window-capture keydown
@@ -42,9 +42,13 @@ export function topModal() { for (let i = layers.length - 1; i >= 0; i--) if (la
 // The layers open when the current press began (one window-capture pointerdown listener, ahead of every layer's own).
 // A layer marked `press` (a menu) closes on a press outside it; pressedAbove(layer) says such a layer sat above
 // `layer` then, so the same press must not also dismiss `layer` (a backdrop click under an open menu).
-let pressed = [];
-function onPointerdown() { pressed = layers.slice(); }
+// A native select's list counts as a layer above too: the press that closes an open list (the browser's light dismiss
+// of an in-page picker) doesn't also close the gw-dialog or gw-popover around it, as a press beside an OS-drawn list
+// only closes the list (pressedPicker; gw-select).
+let pressed = [], picked = new Set();
+function onPointerdown() { pressed = layers.slice(); picked = new Set(layers.filter(l => openSelect(l.host))); }
 export function pressedAbove(layer) { const i = pressed.indexOf(layer); return i >= 0 && pressed.slice(i + 1).some(l => l.press); }
+export function pressedPicker(layer) { return picked.has(layer); }
 function onKeydown(e) {
   if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented) return;
   for (let i = layers.length - 1; i >= 0; i--) if (layers[i].escape(e)) return;
@@ -152,6 +156,25 @@ export function tabbables(root) {
 // open "All authors" list left Escape dead). gw-dialog and gw-popover hold Escape for one (HELD) so it closes first.
 // A foreign popover is skipped only when it is a gw layer itself, not when it sits inside one: a library's popover
 // inside a gw-popover still holds that gw-popover's Escape.
+// A native <select> inside root with its picker showing (:open): a gw layer around it holds Escape (HELD) so only the
+// list closes (TL-7; gw-select, docs/components/select.md). gw-dialog and gw-popover call this first in escape().
+// - In-page picker (appearance: base-select, Chrome 135+, Safari 27): focus is on its options and the browser closes
+//   it as its close request. No preventDefault(), which would cancel that close request too and leave the list open
+//   (measured in Chrome 159 and WebKit: the dialog stayed, the list stayed).
+// - OS-drawn picker that still sends the key to the page (Firefox): the browser closes the list AND takes the key as a
+//   modal dialog's close request, so both went at once, even with a bare <dialog>. preventDefault() keeps the dialog,
+//   but also keeps the list; moving focus off the select and back closes it. A workaround: there is no API to close a
+//   picker (showPicker() only opens one). Chrome's OS-drawn picker never sends the key to the page.
+// A browser without :open has no in-page picker either (base-select came after it), so there it does nothing.
+function openSelect(root) {
+  try { return [...root.querySelectorAll('select')].find(x => x.matches(':open')) || null; } catch { return null; }
+}
+export function holdForSelect(root, e) {
+  const s = openSelect(root);
+  if (!s) return null;
+  if (getComputedStyle(s).appearance !== 'base-select') { e.preventDefault(); s.blur(); s.focus({ preventScroll: true }); }
+  return HELD;
+}
 export function innerLayerOpen(root) {
   for (const t of root.querySelectorAll(':is([aria-haspopup]:not([aria-haspopup="false"]), [role=combobox]):is([aria-expanded="true"], [aria-controls]):not([aria-expanded="false"])')) {
     const id = t.getAttribute('aria-controls'); const p = id && (t.getRootNode().getElementById?.(id) || document.getElementById(id));

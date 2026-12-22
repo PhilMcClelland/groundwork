@@ -28,3 +28,11 @@ gw-menu [role=menuitem]:focus-visible { outline-offset: -2px; }
 #pop-store { position: absolute; z-index: 1; padding: 4px; border: 1px solid CanvasText; background: Canvas; display: flex; flex-direction: column; min-width: 10rem; }
 #pop-store[hidden] { display: none; }
 #pop-store [role=menuitem] { text-align: left; padding: 6px 10px; }
+/* gw-select: the fixture's binding (on :root: a select sits on the page, outside any gw element) and layout */
+:root { --gw-select-radius: 4px; }
+.selects { display: flex; flex-direction: column; gap: 0.5rem; }
+.selects p { margin: 0; }
+#sel-dlg { --gw-dialog-max-height: 60vh; }
+/* gw-dialog's body scrolls, so it clips, and a select flush with its edge would lose its ring (IE-10): the product
+   leaves the ring's reach inside it, taken back by an equal negative margin so nothing moves (as Snowlands' bodies do) */
+#sel-dlg [data-gw-part=body] { padding: 4px; margin: -4px; }

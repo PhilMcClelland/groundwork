@@ -35,6 +35,9 @@ function App() {
   const [picked, setPicked] = useState('');
   const [pop, setPop] = useState(false);
   const [store, setStore] = useState(false);
+  // gw-select: native selects (CSS only), controlled, as a product holds them
+  const [pageSel, setPageSel] = useState('all'), [popSel, setPopSel] = useState('name'), [dlgSel, setDlgSel] = useState('all'), [selDlg, setSelDlg] = useState(false);
+  const selChange = set => e => { set(e.target.value); window.__gwSelChanges = (window.__gwSelChanges || []).concat(`${e.target.id}=${e.target.value}`); };
   const mb = useRef(null), menuEl = useRef(null), dlgEl = useRef(null), popEl = useRef(null), sb = useRef(null), storeEl = useRef(null), price = useRef(null);
   // the stand-in for another library's dropdown inside the popover (fixture.js says what it stands for)
   useEffect(() => {
@@ -86,6 +89,17 @@ function App() {
       <gw-menu id="view-menu" for="view-btn" popover="manual" aria-label="View"><button type="button" role="menuitem">Compact</button><button type="button" role="menuitem">Comfortable</button><button type="button" role="menuitem" id="labels-btn" data-gw-keep-open="">Labels…</button></gw-menu>
       <gw-popover id="labels" for="labels-btn" popover="manual" aria-label="Labels"><p className="pop-row"><label><input type="checkbox" id="labels-set" defaultChecked /> Set code</label></p><button type="button" data-gw-part="close">Done</button></gw-popover>
       <div className="tall">{Array.from({ length: 40 }, (_, i) => <p key={i}>Page text that makes the page scroll.</p>)}</div>
+      <section className="selects">
+        <p><label data-gw-part="select-label" htmlFor="page-sel">Orders</label><select id="page-sel" data-gw-part="select" value={pageSel} onChange={selChange(setPageSel)}><option value="all">Any order status</option><option value="not">Not ordered</option><option value="exact">Ordered exact printing</option><option value="other">Ordered a different printing</option></select></p>
+        <p><button type="button" id="sel-pop-btn">Stores</button> <button type="button" id="sel-dlg-btn" onClick={() => setSelDlg(true)}>Filters</button></p>
+        <gw-popover id="sel-pop" for="sel-pop-btn" popover="manual" aria-label="Stores"><div data-gw-part="body"><p className="pop-row"><select id="pop-sel" data-gw-part="select" data-gw-size="sm" aria-label="Sort stores" value={popSel} onChange={selChange(setPopSel)}><option value="name">Name</option><option value="price">Lowest price</option><option value="count">Most cards</option></select></p><p className="pop-row"><label><input type="checkbox" id="sel-pop-check" /> Hide sold out</label></p></div></gw-popover>
+      </section>
+      <gw-dialog id="sel-dlg" open={selDlg} ongw-toggle={e => setSelDlg(e.detail.open)}>
+        <dialog data-gw-part="surface">
+          <header className="head"><h2 data-gw-part="title">Filters</h2><button type="button" data-gw-part="close" aria-label="Close">×</button></header>
+          <div data-gw-part="body"><label data-gw-part="select-label" htmlFor="dlg-sel">Owned</label><select id="dlg-sel" data-gw-part="select" value={dlgSel} onChange={selChange(setDlgSel)}><option value="all">Any owned</option><option value="owned">Owned</option><option value="unowned">Not owned</option></select></div>
+        </dialog>
+      </gw-dialog>
       <gw-dialog id="dlg" open={open} ongw-toggle={e => { setOpen(e.detail.open); window.__gwToggles = (window.__gwToggles || []).concat(e.detail.reason); }}>
         <dialog data-gw-part="surface" ref={dlgEl}>
           <header className="head"><h2 data-gw-part="title">Dialog title</h2><button type="button" data-gw-part="close" aria-label="Close">×</button></header>

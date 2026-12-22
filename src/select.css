@@ -1,0 +1,153 @@
+/* gw-select anatomy: a native <select> with the field look, a chevron, two sizes, and a focus ring a product binds.
+   CSS only: the <select> does its own keyboard, form, and accessibility work. The one script it needs lives in the
+   layers around it (core.js holdForSelect: Escape with the list open closes only the list). Opt in with
+   data-gw-part="select" on the <select>; data-gw-size="sm" for the small size. Reads only --gw-select-* tokens;
+   defaults are system colours and plain values, so an unthemed select is readable and looks like no product. A select
+   usually sits on the page, outside any gw element, so a product binds the tokens on :root, not under
+   [data-gw-root]. In @layer gw: a product's own rules win.
+   Where the browser has customizable select (appearance: base-select; Chrome 135, Safari 27), the picker is drawn in
+   the page and themed from the same tokens. Everywhere else the browser draws the list itself, in the colours of the
+   select's color-scheme (inherited: set color-scheme on the product's root, or the list comes up light on a dark
+   theme). */
+@layer gw {
+  [data-gw-part=select] {
+    box-sizing: border-box;
+    appearance: none;
+    -webkit-appearance: none;
+    min-width: 0;
+    max-width: 100%;
+    height: var(--gw-select-height, 2.25rem);
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--gw-select-padding-x, 0.75rem) calc(var(--gw-select-padding-x, 0.75rem) + var(--gw-select-chevron-room, 1.25rem));
+    border: var(--gw-select-border, 1px solid CanvasText);
+    border-radius: var(--gw-select-radius, 0);
+    background-color: var(--gw-select-bg, Canvas);
+    color: var(--gw-select-fg, CanvasText);
+    font: inherit;
+    font-size: var(--gw-select-font-size, inherit);
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+    /* the chevron, drawn with two gradients in currentColor: no image, so a strict img-src is fine, and it follows the
+       text colour into forced colours */
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-size: var(--gw-select-chevron-size, 5px) var(--gw-select-chevron-size, 5px);
+    background-repeat: no-repeat;
+    background-position:
+      right calc(var(--gw-select-padding-x, 0.75rem) + var(--gw-select-chevron-size, 5px)) center,
+      right var(--gw-select-padding-x, 0.75rem) center;
+  }
+  [data-gw-part=select][data-gw-size=sm] {
+    height: var(--gw-select-height-sm, 1.875rem);
+    padding-inline: var(--gw-select-padding-x-sm, 0.5rem) calc(var(--gw-select-padding-x-sm, 0.5rem) + var(--gw-select-chevron-room, 1.25rem));
+    font-size: var(--gw-select-font-size-sm, var(--gw-select-font-size, inherit));
+    background-position:
+      right calc(var(--gw-select-padding-x-sm, 0.5rem) + var(--gw-select-chevron-size, 5px)) center,
+      right var(--gw-select-padding-x-sm, 0.5rem) center;
+  }
+  /* the ring the product draws everywhere else, bound through tokens (Snowlands: 2px --ring at 2px, its --ring-reach).
+     Its reach past the box is width + offset: a container that clips (a scrolling body) leaves that much room (IE-10) */
+  [data-gw-part=select]:focus-visible {
+    outline: var(--gw-select-ring, 2px solid Highlight);
+    outline-offset: var(--gw-select-ring-offset, 2px);
+  }
+  [data-gw-part=select]:hover:not(:disabled) { background-color: var(--gw-select-bg-hover, var(--gw-select-bg, Canvas)); }
+  [data-gw-part=select]:disabled { opacity: var(--gw-select-disabled-opacity, 0.6); cursor: not-allowed; }
+  /* iOS zooms the page on focus when a control's text is under 16px: on a touch screen the text is at least 16px */
+  @media (pointer: coarse) {
+    [data-gw-part=select], [data-gw-part=select][data-gw-size=sm] {
+      font-size: max(var(--gw-select-touch-font-size, 16px), var(--gw-select-font-size, 1em));
+    }
+  }
+  /* a label beside or above it, as a product writes it: <label for> + the select */
+  [data-gw-part=select-label] {
+    display: block;
+    margin-block-end: var(--gw-select-label-gap, 0.25rem);
+    font-size: var(--gw-select-label-font-size, inherit);
+    font-weight: var(--gw-select-label-weight, 500);
+    color: var(--gw-select-label-fg, inherit);
+  }
+
+  /* customizable select: the picker is drawn in the page, in the top layer, so it is themed from the tokens. Only
+     where the browser has it; elsewhere the rules above stand and the OS draws the list */
+  @supports (appearance: base-select) {
+    [data-gw-part=select], [data-gw-part=select]::picker(select) { appearance: base-select; }
+    [data-gw-part=select] {
+      background-image: none;
+      align-items: center;
+      padding-inline-end: var(--gw-select-padding-x, 0.75rem);
+    }
+    [data-gw-part=select][data-gw-size=sm] { padding-inline-end: var(--gw-select-padding-x-sm, 0.5rem); }
+    [data-gw-part=select]::picker-icon {
+      content: '';
+      width: var(--gw-select-chevron-size, 5px);
+      height: var(--gw-select-chevron-size, 5px);
+      margin-inline-start: auto;
+      padding-inline-start: 0.5em;
+      background-image:
+        linear-gradient(45deg, transparent 50%, currentColor 50%),
+        linear-gradient(135deg, currentColor 50%, transparent 50%);
+      background-size: 50% 100%;
+      background-position: left center, right center;
+      background-repeat: no-repeat;
+      background-origin: content-box;
+      box-sizing: content-box;
+      transition: rotate var(--gw-select-duration, 0s);
+    }
+    [data-gw-part=select]:open::picker-icon { rotate: 180deg; }
+    [data-gw-part=select]::picker(select) {
+      box-sizing: border-box;
+      min-width: anchor-size(width);
+      margin-block: var(--gw-select-offset, 4px);
+      padding: var(--gw-select-picker-padding, 4px);
+      border: var(--gw-select-picker-border, var(--gw-select-border, 1px solid CanvasText));
+      border-radius: var(--gw-select-picker-radius, var(--gw-select-radius, 0));
+      background: var(--gw-select-picker-bg, var(--gw-select-bg, Canvas));
+      color: var(--gw-select-picker-fg, var(--gw-select-fg, CanvasText));
+      box-shadow: var(--gw-select-picker-shadow, none);
+      overscroll-behavior: contain;
+    }
+    [data-gw-part=select] option {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+      min-height: var(--gw-select-option-height, 2rem);
+      padding: var(--gw-select-option-padding, 0.25rem 0.75rem 0.25rem 0.5rem);
+      border-radius: var(--gw-select-option-radius, 0);
+      font-size: var(--gw-select-font-size, inherit);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    /* the picker moves focus onto the options: the row the keyboard or pointer is on gets the fill. Drawn inset, as
+       menu rows' are, because the picker clips at its edge (IE-10) */
+    [data-gw-part=select] option:is(:hover, :focus-visible) {
+      background: var(--gw-select-option-bg-hover, Highlight);
+      color: var(--gw-select-option-fg-hover, HighlightText);
+    }
+    [data-gw-part=select] option:focus-visible { outline: var(--gw-select-option-ring, none); outline-offset: -2px; }
+    [data-gw-part=select] option:checked { font-weight: var(--gw-select-option-checked-weight, 600); }
+    [data-gw-part=select] option::checkmark { order: -1; width: 1em; content: var(--gw-select-checkmark, '\2713'); }
+    [data-gw-part=select] option:not(:checked)::checkmark { visibility: hidden; }
+    [data-gw-part=select] option:disabled { opacity: var(--gw-select-disabled-opacity, 0.6); cursor: not-allowed; }
+    @starting-style { [data-gw-part=select]:open::picker(select) { opacity: 0; } }
+    [data-gw-part=select]::picker(select) {
+      transition: opacity var(--gw-select-duration, 0s), overlay var(--gw-select-duration, 0s) allow-discrete, display var(--gw-select-duration, 0s) allow-discrete;
+    }
+    [data-gw-part=select]:not(:open)::picker(select) { opacity: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      [data-gw-part=select]::picker(select), [data-gw-part=select]::picker-icon { transition: none; }
+    }
+    @media (forced-colors: active) {
+      [data-gw-part=select]::picker(select) { border: 1px solid CanvasText; }
+      [data-gw-part=select] option:is(:hover, :focus-visible) { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+    }
+  }
+  /* forced colours: the box keeps an edge, and the chevron (currentColor) follows the text */
+  @media (forced-colors: active) {
+    [data-gw-part=select] { border: 1px solid ButtonText; }
+  }
+}
