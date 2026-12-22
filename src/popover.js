@@ -22,8 +22,8 @@
 //   browser's popover="auto" does. Nested means HTML's popover-ancestor rule: an open popover that contains this one,
 //   or contains its trigger, through shadow hosts, and that one's own ancestors in turn. So a popover opened from
 //   inside another keeps its parent open, and Tab on to the next toolbar button and Enter swaps panels instead of
-//   stacking them. Closing one closes the popovers nested in it. Not cancelable (gw-beforetoggle doesn't fire), as
-//   auto popovers' light dismiss isn't.
+//   stacking them. Closing one closes the popovers nested in it, with its reason. Neither is cancelable (no
+//   gw-beforetoggle for the popovers closed this way), as auto popovers' light dismiss isn't.
 // - Escape closes it, through the core's layer stack, so inside a dialog it closes alone. Focus goes to the trigger if
 //   it was inside; from outside (Tab went on past it), focus stays where it is.
 //   If a layer another library owns is open inside it (a Select's dropdown), it holds the key for that one (HELD), as
