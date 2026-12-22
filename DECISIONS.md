@@ -200,8 +200,14 @@ r6-push: Push freely. You may push Groundwork's main, but never force-push, neve
 - **r6-plan:** the Snowlands price grid moves first, as one family (gw/overlays-grid, on #1212).
 - **r6-push:** Groundwork's main is pushed freely from now on. No force pushes, no private material, and never the portfolio docs page's address.
 
+## 2026-12-21: round 8, one popover at a time (r8-one)
+Phil, verbatim: "Yes" (r8-one).
+- **Asked:** opening a gw-popover closes any other open gw-popover, except one it is nested in. The reason given: it is what the browser's own `popover="auto"` does, and since gw-popover now stays open when Tab leaves it (r6-blur), a keyboard user could Tab to the next toolbar button and stack a second panel over the first. Menus already behave this way (they close on Tab).
+- **How (POP-15):** in gw-popover, since it uses `popover="manual"`. Nested is HTML's popover-ancestor rule: an open popover that contains the new one, or contains its trigger, in the flat tree (through shadow hosts), and that one's ancestors in turn. A child kept inside its parent and a child rendered elsewhere whose trigger sits inside the parent both count. Closing a popover closes the ones nested in it. The others close with gw-toggle reason `'other'` and no gw-beforetoggle, since native light dismiss can't be refused either (no product listens for gw-beforetoggle on a popover today; Snowlands uses it on dialogs only). Core 0.5.0.
+- **Not covered:** a gw-menu opened while a gw-popover is open, or the reverse. Neither closes the other; see Open.
+
 ## Open (Phil's)
-- None. (Public or private was settled on 2026-12-21: public, unlinked.)
+- **Menus and popovers together (from r8-one).** With a gw-popover open, Tab on to a menu button and Enter opens the menu over the popover; a gw-popover opened from a menu item leaves nothing to close (the menu closed on choosing). Native `popover="auto"` would close the popover in the first case too. Should opening a gw-menu close an open gw-popover that it isn't inside (the same rule, one family)? Not built: r8-one named gw-popover only.
 
 ## 2026-12-18: bench edits are an overlay, applied by name
 Edits live in `tokens/<product>.edits.json` as `{from, to}` keyed by set.name, never in the generated DTCG. Write-back re-reads the target checkout and refuses where the source no longer says `from`. Why: offsets recorded from a moving main checkout would splice into the wrong text, and a re-read would wipe tuning (advisor, 2026-12-18).

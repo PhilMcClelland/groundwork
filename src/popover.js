@@ -1,5 +1,5 @@
 // <gw-popover>: non-modal content on a button (a small form, filters, a picker with more than one control, an info
-// panel), on the native popover attribute. Contract: contract/overlay.md (POP-1..3, 5, 6, 8..14, TL-4, TL-7).
+// panel), on the native popover attribute. Contract: contract/overlay.md (POP-1..3, 5, 6, 8..15, TL-4, TL-7).
 // Docs: docs/components/popover.md. Not for a list of actions or a single choice: that is gw-menu (menuitemradio for a
 // pick-one); not for text on hover: that is gw-tooltip; not for content that must block the page: that is gw-dialog.
 //
@@ -18,6 +18,12 @@
 //   trigger, Shift+Tab from its first goes back to the trigger. Not a trap, and focus leaving doesn't close it: it
 //   stays open until it is dismissed (Escape, an outside press, its close part, the trigger), and Escape works from
 //   anywhere, so the person can uncover the focused control without moving focus (POP-11; WCAG 2.4.11).
+// - One at a time (POP-15): opening it closes every other open gw-popover except those it is nested in, as the
+//   browser's popover="auto" does. Nested means HTML's popover-ancestor rule: an open popover that contains this one,
+//   or contains its trigger, through shadow hosts, and that one's own ancestors in turn. So a popover opened from
+//   inside another keeps its parent open, and Tab on to the next toolbar button and Enter swaps panels instead of
+//   stacking them. Closing one closes the popovers nested in it. Not cancelable (gw-beforetoggle doesn't fire), as
+//   auto popovers' light dismiss isn't.
 // - Escape closes it, through the core's layer stack, so inside a dialog it closes alone. Focus goes to the trigger if
 //   it was inside; from outside (Tab went on past it), focus stays where it is.
 //   If a layer another library owns is open inside it (a Select's dropdown), it holds the key for that one (HELD), as
@@ -36,6 +42,16 @@
 // - Open is uncontrolled unless the product sets `open`; setting it to true moves focus in as a person's open does (a
 //   keyboard shortcut that opens it is the product's), and gw-toggle reports every change.
 import { GwElement, openLayer, closeLayer, openLayers, ensureId, activeElement, tabbables, innerLayerOpen, placeAgainst, HELD } from './core.js';
+
+// One at a time (POP-15). Nesting is HTML's popover-ancestor rule, the one popover="auto" uses ("topmost popover
+// ancestor"): a popover is nested in an open one that contains it or its trigger (its invoker), in the flat tree. Both
+// halves, because each catches a case the other misses: a child kept as a DOM descendant of its parent (inside a modal
+// <dialog> it must be, TL-4), and a child a framework renders elsewhere whose trigger sits inside the parent. The
+// boring standard choice over anything cleverer (open order, an explicit parent attribute): it is what the platform
+// already does for popover="auto", so a product moving between the two sees the same behaviour.
+const flatParent = n => n.assignedSlot || (n.parentNode instanceof ShadowRoot ? n.parentNode.host : n.parentNode);
+const within = (n, p) => { for (; n; n = flatParent(n)) if (n === p) return true; return false; };
+const openPopovers = () => openLayers().map(l => l.host).filter(h => h instanceof GwPopover);
 
 export class GwPopover extends GwElement {
   static tag = 'gw-popover';
@@ -57,7 +73,7 @@ export class GwPopover extends GwElement {
     },
     events: {
       'gw-beforetoggle': { detail: '{ open: false; reason: string }', doc: 'Before a close the person asked for (Escape, an outside press, the trigger, a close control), while it still shows. preventDefault() keeps it open.' },
-      'gw-toggle': { detail: '{ open: boolean; reason: string }', doc: "After it opens or closes. reason: 'trigger', 'escape', 'outside', 'close-control', 'product', 'disconnect'." },
+      'gw-toggle': { detail: '{ open: boolean; reason: string }', doc: "After it opens or closes. reason: 'trigger', 'escape', 'outside', 'close-control', 'product', 'disconnect', 'other' (another gw-popover opened that isn't nested in it)." },
     },
     parts: { body: 'optional: the part that scrolls when its height is capped (the box then lets an inner dropdown overflow it)', title: 'optional: a heading that names it', close: 'optional: a control that closes it, with focus on the trigger' },
     tokens: {
@@ -128,8 +144,21 @@ export class GwPopover extends GwElement {
   #mine(path) { return path.includes(this) || (this.#trigger && path.includes(this.#trigger)) || this.#nested(path); }
   #outside = e => { if (this.#open && !this.#mine(e.composedPath())) this.#ask('outside', false); };
 
+  // the open gw-popovers this one is nested in (see flatParent above), and theirs in turn
+  #ancestors(open) {
+    const out = new Set(), todo = [this];
+    while (todo.length) {
+      const x = todo.pop();
+      for (const p of open) if (p !== this && !out.has(p) && (within(flatParent(x), p) || (x.trigger && within(x.trigger, p)))) { out.add(p); todo.push(p); }
+    }
+    return out;
+  }
+
   show(focus = 'auto', reason = 'product') {
     if (this.#open || !this.isConnected) return;
+    // close the others first (topmost first), so their "focus was inside" refocus can't land after ours
+    const open = openPopovers(), keep = this.#ancestors(open);
+    for (const p of open.reverse()) if (p !== this && !keep.has(p)) p.hide('other', false);
     this.#open = true;
     if (!this.matches(':popover-open')) {
       // the trigger as the popover's source: Tab order and reading order go from the trigger into it and on from it
@@ -160,6 +189,9 @@ export class GwPopover extends GwElement {
 
   hide(reason = 'product', refocus = false) {
     if (!this.#open) return;
+    // the popovers nested in this one close with it, innermost first (as hiding an auto popover hides those above it)
+    const open = openPopovers();
+    for (const p of open.reverse()) if (p !== this && p.#ancestors(open).has(this)) p.hide(reason, false);
     this.#open = false;
     const hadFocus = this.contains(activeElement());
     document.removeEventListener('pointerdown', this.#outside, true);

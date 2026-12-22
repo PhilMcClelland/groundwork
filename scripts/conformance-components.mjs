@@ -225,6 +225,24 @@ for (const [key, file, about] of PAGES) {
     const h0 = await pst(); await page.keyboard.press('Escape'); await page.waitForTimeout(450); const h1 = await pst();
     await popShut();
     rec('overlay', 'gw-popover with gw-dialog', { 'POP-14': [h0.dlg && !h0.open && !h1.dlg && h1.a === 'pop-btn' ? 'pass' : 'fail', `"Manage alerts…" → dialog ${h0.dlg ? 'open' : 'closed'}, popover ${h0.open ? 'open' : 'closed'}; Escape → dialog ${h1.dlg ? 'open' : 'closed'}, focus on #${h1.a}`] });
+    // POP-15: one at a time, all by keyboard. Tab on from the open popover to the next toolbar button (#pop2-btn) and
+    // Enter: the first closes, the second opens with focus in it. A popover opened from inside it (#pop-sub) keeps it
+    // open; Escape closes the inner one, then it. With the inner one open, opening #pop2 closes both
+    {
+      const o = () => page.evaluate(() => { const g = window.__gw; const f = id => g.all().find(e => e.id === id); const a = g.deepActive(); return { pop: f('pop').matches(':popover-open'), sub: f('pop-sub').matches(':popover-open'), two: f('pop2').matches(':popover-open'), a: a ? a.id || g.desc(a) : 'none', in2: !!a && g.within(a, f('pop2')), inSub: !!a && g.within(a, f('pop-sub')) }; });
+      const shut = async () => { for (let k = 0; k < 4; k++) { const x = await o(); if (!x.pop && !x.sub && !x.two) return; await page.keyboard.press('Escape'); await page.waitForTimeout(200); } };
+      const tabTo = async id => { for (let k = 0; k < 20 && (await page.evaluate(() => window.__gw.deepActive()?.id)) !== id; k++) { await page.keyboard.press('Tab'); await page.waitForTimeout(50); } };
+      await popShut(); await page.mouse.move(1, 1);
+      await pb.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); await tabTo('pop2-btn');
+      const a0 = await o(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); const a1 = await o(); await shut();
+      await pb.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); await page.locator('#pop-sub-btn').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+      const n0 = await o(); await page.keyboard.press('Escape'); await page.waitForTimeout(250); const n1 = await o(); await page.keyboard.press('Escape'); await page.waitForTimeout(250); const n2 = await o(); await shut();
+      await pb.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); await page.locator('#pop-sub-btn').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); await tabTo('pop2-btn');
+      const s0 = await o(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); const s1 = await o(); await shut();
+      const st = x => [x.pop && 'pop', x.sub && 'pop-sub', x.two && 'pop2'].filter(Boolean).join('+') || 'none';
+      const ok = a0.pop && a0.a === 'pop2-btn' && !a1.pop && a1.two && a1.in2 && n0.pop && n0.sub && n0.inSub && n1.pop && !n1.sub && n1.a === 'pop-sub-btn' && !n2.pop && n2.a === 'pop-btn' && s0.pop && s0.sub && s0.a === 'pop2-btn' && !s1.pop && !s1.sub && s1.two;
+      rec('overlay', 'gw-popover beside and inside another', { 'POP-15': [ok ? 'pass' : 'fail', `Tab on to #pop2-btn with #pop open (open: ${st(a0)}, focus #${a0.a}), Enter → open: ${st(a1)}, focus ${a1.in2 ? 'inside #pop2' : 'on #' + a1.a}; #pop-sub from inside #pop → open: ${st(n0)}; Escape → open: ${st(n1)}, focus on #${n1.a}; Escape → open: ${st(n2)}, focus on #${n2.a}; with #pop-sub open, Tab on to #pop2-btn (open: ${st(s0)}) and Enter → open: ${st(s1)}`] });
+    }
     // POP-10: at 320×256, opened from a trigger in the middle of the viewport
     {
       const x = await atReflow(page, async () => { await page.mouse.move(1, 1); await pb.evaluate(el => el.scrollIntoView({ block: 'center' })); await pb.click(); await page.waitForTimeout(300); const r = await reach(PSEL, ['pop-price', 'pop-foil', 'pop-manage', 'pop-store-btn', 'pop-cancel', 'pop-save']); await popShut(); return r; });

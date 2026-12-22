@@ -21,7 +21,7 @@ const MARKUP = `
   <p><button type="button" id="open">Open dialog</button> <button type="button" id="open-sheet">Open sheet</button></p>
   <p><button type="button" id="page-menu-btn">Page actions</button> <button type="button" id="page-toast">Save</button></p>
   <gw-menu for="page-menu-btn" popover="manual" aria-label="Page actions"><button type="button" role="menuitem">Rename</button><button type="button" role="menuitem">Duplicate</button><button type="button" role="menuitem" data-gw-keep-open>Pin</button><button type="button" role="menuitem">Archive</button></gw-menu>
-  <p><button type="button" id="pop-btn">Price alert</button> <button type="button" id="after-pop">Next control</button></p>
+  <p><button type="button" id="pop-btn">Price alert</button> <button type="button" id="after-pop">Next control</button> <button type="button" id="pop2-btn">Columns</button></p>
   <gw-popover id="pop" for="pop-btn" popover="manual" aria-label="Price alert">
     <div data-gw-part="body">
       <p class="pop-row"><label>Alert below <input type="text" id="pop-price" inputmode="decimal" value="2.50"></label></p>
@@ -29,11 +29,13 @@ const MARKUP = `
       <gw-tooltip for="pop-hint" popover="manual">Foil printings only</gw-tooltip>
       <p class="pop-note">Alerts are checked once a day against the listed price at every store you follow. The alert fires once, then waits until the price goes back above it.</p>
       <p class="pop-row"><button type="button" id="pop-manage">Manage alerts…</button></p>
+      <p class="pop-row"><button type="button" id="pop-sub-btn">Hide stores</button><gw-popover id="pop-sub" for="pop-sub-btn" popover="manual" aria-label="Hide stores"><label><input type="checkbox" id="pop-sub-sold"> Sold out</label> <button type="button" data-gw-part="close">Done</button></gw-popover></p>
       <p class="pop-row"><button type="button" id="pop-store-btn" aria-haspopup="menu">Any store</button></p>
     </div>
     <footer class="pop-foot"><button type="button" id="pop-cancel" data-gw-part="close">Cancel</button> <button type="button" id="pop-save">Save</button></footer>
     <div id="pop-store" role="menu" aria-label="Stores" hidden><button type="button" role="menuitem">Store one</button><button type="button" role="menuitem">Store two</button><button type="button" role="menuitem">Store three</button></div>
   </gw-popover>
+  <gw-popover id="pop2" for="pop2-btn" popover="manual" aria-label="Columns"><p class="pop-row"><label><input type="checkbox" id="pop2-price" checked> Price</label></p><p class="pop-row"><label><input type="checkbox"> Store</label></p><button type="button" data-gw-part="close">Done</button></gw-popover>
   <div class="tall">${'<p>Page text that makes the page scroll.</p>'.repeat(40)}</div>
   <gw-dialog id="dlg">
     <dialog data-gw-part="surface">

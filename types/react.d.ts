@@ -73,7 +73,7 @@ declare module 'react' {
         open?: boolean;
         /** Before a close the person asked for (Escape, an outside press, the trigger, a close control), while it still shows. preventDefault() keeps it open. */
         'ongw-beforetoggle'?: (event: CustomEvent<{ open: false; reason: string }>) => void;
-        /** After it opens or closes. reason: 'trigger', 'escape', 'outside', 'close-control', 'product', 'disconnect'. */
+        /** After it opens or closes. reason: 'trigger', 'escape', 'outside', 'close-control', 'product', 'disconnect', 'other' (another gw-popover opened that isn't nested in it). */
         'ongw-toggle'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
       };
     }
