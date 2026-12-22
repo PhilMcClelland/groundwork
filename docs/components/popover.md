@@ -47,7 +47,7 @@ The content is the product's markup: the element never creates, moves, or remove
 - **Handing off to a dialog.** If a control inside it opens a gw-dialog ("Manage tags…"), the product closes the popover in the same handler (`open = false`), as a menu closes on choosing; focus leaving alone no longer closes it. When the dialog closes, focus goes to the popover's trigger, because the control that opened the dialog is hidden by then (POP-14; gw-dialog does this for gw-menu too).
 
 ## Inner dropdowns and scrolling
-A popover in the top layer paints above everything outside it, so a dropdown that another library portals to `<body>`, or to a dialog, is drawn under it. Render inner dropdowns inside the popover: for example, Mantine's `comboboxProps={{ withinPortal: false }}`, which Snowlands' store filter already uses. Wrap the part that should scroll in `data-gw-part="body"`. The box then lets an inner dropdown reach past its edge, as gw-dialog does, and the body scrolls when the popover is capped. Without a body part, the whole box scrolls.
+A popover in the top layer paints above everything outside it, so a dropdown that another library portals to `<body>`, or to a dialog, is drawn under it. Render inner dropdowns inside the popover: for example, Mantine's `comboboxProps={{ withinPortal: false }}`, which Snowlands' store filter already uses. Wrap the part that should scroll in `data-gw-part="body"`. The box then lets an inner dropdown reach past its edge, as gw-dialog does, and the body scrolls when the popover is capped. Without a body part, the whole box scrolls. A part that scrolls clips, focus rings included (IE-10), so the body gets `--gw-popover-ring-room` (4px) of padding inside, taken back from the box's padding by an equal negative margin: a control flush with the body's edge keeps its whole ring and nothing moves. Without a body part, the box's own padding is the room. A product control that sits flush against some other clipping edge of its own draws its ring inset (a negative `outline-offset`).
 
 ## Placement
 Placement is done by script, as gw-menu's is (core's `placeAgainst`), in the same frame it opens, so nothing jumps in its first frame (POP-8). `placement` takes `top` or `bottom`, with `-start` or `-end` for alignment, or neither to centre it on the trigger. The default is `bottom-start`. It flips to the other side when its own side is short and the other has more room, and caps its height to the room on that side (`--gw-popover-available-height`), scrolling past that. It stays inside the viewport and follows the trigger while the page scrolls. At 320×256 it fits and every control can be reached (POP-10). `placement="manual"` leaves placing to the product.
@@ -69,6 +69,7 @@ Bind them from the product's own semantic tokens under `:where([data-gw-root])` 
 | `--gw-popover-offset` | `4px` (gap to the trigger) |
 | `--gw-popover-viewport-margin` | `8px` (kept clear at the viewport's edges) |
 | `--gw-popover-duration` | `0s` (motion is opt-in, and only a fade; none under reduced motion) |
+| `--gw-popover-ring-room` | `4px` (room inside the body part for its controls' focus rings, taken from the box's padding, so keep `--gw-popover-padding` at least this; set it to your ring's width plus offset) |
 
 In forced colours the box keeps a 1px `CanvasText` border (POP-9). The controls' look is the product's.
 

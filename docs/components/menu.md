@@ -51,6 +51,12 @@ Use `:focus:hover`, not `:hover`. Hovering an item focuses it, so the two always
 .menu-item:is(:focus-visible, :focus:hover) { background: var(--menu-item-hover); }
 ```
 
+A product that draws a focus ring on items, not a fill, draws it inset (`outline-offset` at minus its width): items run edge to edge in a box that scrolls, so a ring outside the item is cut at its sides (IE-10; Phil, 2026-12-21: "inset or similar").
+
+```css
+.menu-item:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+```
+
 ## Inline confirms inside a menu
 Children of `role=menu` are items, groups, and separators. An inline confirm is a `role="group"` of items, labelled by its question; the item that opens it carries `data-gw-keep-open`. When the product swaps the item for the group, the focused element is gone, so the product moves focus to the confirm item (IC-3), and the question is announced from a live region or the confirm item's description (IC-4). Escape closes the whole menu (backing out).
 

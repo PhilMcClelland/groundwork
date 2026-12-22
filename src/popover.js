@@ -80,6 +80,7 @@ export class GwPopover extends GwElement {
       '--gw-popover-bg': 'Canvas', '--gw-popover-fg': 'CanvasText', '--gw-popover-border': '1px solid CanvasText', '--gw-popover-radius': '0',
       '--gw-popover-shadow': 'none', '--gw-popover-padding': '0.75rem', '--gw-popover-width': 'auto', '--gw-popover-min-width': '10rem',
       '--gw-popover-max-width': 'min(24rem, 100vw - 16px)', '--gw-popover-offset': '4px', '--gw-popover-viewport-margin': '8px', '--gw-popover-duration': '0s',
+      '--gw-popover-ring-room': '4px',
     },
   };
 

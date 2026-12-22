@@ -15,6 +15,8 @@ button { min-height: 28px; min-width: 28px; }
 .toast { display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.25rem 0.25rem 0.75rem; border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
 .toast p { margin: 0; }
 gw-menu [role=menuitem] { text-align: left; padding: 6px 10px; border: 0; background: none; font: inherit; color: inherit; }
+/* items run edge to edge in a box that scrolls: their ring is drawn inset, or the box cuts its sides (IE-10) */
+gw-menu [role=menuitem]:focus-visible { outline-offset: -2px; }
 /* the sheet slides in on 200ms and out on 120ms (it only appears and disappears under reduced motion: DLG-10) */
 #sheet { --gw-dialog-duration: 200ms; --gw-dialog-exit-duration: 120ms; --gw-dialog-max-height: 100%; }
 /* gw-popover: the product's width and its own content styles; the stand-in dropdown inside it, as #menu in the dialog */

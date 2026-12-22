@@ -27,7 +27,12 @@
   /* with a body part, the body scrolls and the box doesn't clip: a dropdown inside (another library's, positioned in
      the popover) can reach past its edge, as in gw-dialog (Gate B) */
   gw-popover[popover]:has(> [data-gw-part=body]):popover-open { display: flex; flex-direction: column; overflow: visible; }
-  gw-popover > [data-gw-part=body] { overflow: auto; min-height: 0; flex: 1 1 auto; overscroll-behavior: contain; }
+  /* the body scrolls, so it clips: room inside it for its controls' focus rings, taken back from the box's padding with
+     an equal negative margin so nothing moves (IE-10: a control flush with the body's edge kept only part of its ring) */
+  gw-popover > [data-gw-part=body] {
+    overflow: auto; min-height: 0; flex: 1 1 auto; overscroll-behavior: contain;
+    padding: var(--gw-popover-ring-room, 4px); margin: calc(-1 * var(--gw-popover-ring-room, 4px));
+  }
   gw-popover[popover]:focus { outline: none; }
   /* motion is opt-in (--gw-popover-duration) and only a fade; none under reduced motion (POP-8) */
   @starting-style { gw-popover[popover]:popover-open { opacity: 0; } }
