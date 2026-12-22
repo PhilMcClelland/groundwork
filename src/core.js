@@ -5,7 +5,7 @@
 // removes, or reorders children a framework owns. It sets only `data-gw-*` and the ARIA attributes its contract lists.
 // Hosts never take focus themselves; focus goes to the native controls inside them.
 
-export const VERSION = '0.5.0';
+export const VERSION = '0.6.0';
 
 // ── layer stack ─────────────────────────────────────────────────────────────────────────────────────────────────
 // Every open gw layer (Dialog, Tooltip, Menu, Popover), in the order opened. One window-capture keydown
@@ -48,6 +48,45 @@ export function pressedAbove(layer) { const i = pressed.indexOf(layer); return i
 function onKeydown(e) {
   if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented) return;
   for (let i = layers.length - 1; i >= 0; i--) if (layers[i].escape(e)) return;
+}
+
+// ── one panel at a time (POP-15, POP-16) ────────────────────────────────────────────────────────────────────────
+// gw-menu and gw-popover are one family: to a person both are a panel off a button, so one rule holds across them
+// (Phil, r9-menupop). Opening one closes every other open one, menu or popover, except those it is nested in; closing
+// one closes those nested in it. It lives here, once, and both components call it, so the rule can't drift between
+// two copies. A layer joins the family with `panel: true` (like `press` and `surface`), not by class, since core
+// can't import the components. It follows from one rule that a programmatic open of one menu closes another menu too.
+// Nesting is HTML's popover-ancestor rule, the one popover="auto" uses ("topmost popover ancestor"): a panel is nested
+// in an open one that contains it or its trigger (its invoker), in the flat tree, and in that one's ancestors in turn.
+// Both halves, because each catches a case the other misses: a child kept as a DOM descendant of its parent (inside a
+// modal <dialog> it must be, TL-4), and a child a framework renders elsewhere whose trigger sits inside the parent.
+// The boring standard choice over anything cleverer (open order, an explicit parent attribute): it is what the
+// platform already does for popover="auto", so a product moving between the two sees the same behaviour.
+// A panel host has a `trigger` getter and hide(reason, refocus).
+const flatParent = n => n.assignedSlot || (n.parentNode instanceof ShadowRoot ? n.parentNode.host : n.parentNode);
+const within = (n, p) => { for (; n; n = flatParent(n)) if (n === p) return true; return false; };
+const openPanels = () => layers.filter(l => l.panel).map(l => l.host);
+// the open panels `host` is nested in, and theirs in turn
+function panelAncestors(host, open) {
+  const out = new Set(), todo = [host];
+  while (todo.length) {
+    const x = todo.pop();
+    for (const p of open) if (p !== host && !out.has(p) && (within(flatParent(x), p) || (x.trigger && within(x.trigger, p)))) { out.add(p); todo.push(p); }
+  }
+  return out;
+}
+// Before `host` opens: close the other open panels it isn't nested in, topmost first, with reason 'other' (not
+// cancelable, as auto popovers' light dismiss isn't). Call it before anything opens or moves focus, so a closing
+// panel's "focus was inside" refocus can't land after the new panel's own.
+export function closeOtherPanels(host) {
+  const open = openPanels(), keep = panelAncestors(host, open);
+  for (const p of open.reverse()) if (p !== host && !keep.has(p)) p.hide('other', false);
+}
+// Before `host` closes: close the open panels nested in it, innermost first, with the same reason (as hiding an auto
+// popover hides those above it).
+export function closeNestedPanels(host, reason) {
+  const open = openPanels();
+  for (const p of open.reverse()) if (p !== host && panelAncestors(p, open).has(host)) p.hide(reason, false);
 }
 
 // ── define ──────────────────────────────────────────────────────────────────────────────────────────────────────

@@ -1,5 +1,5 @@
 // <gw-menu>: a menu of actions on a button (WAI-ARIA APG menu button pattern) on the native popover attribute.
-// Contract: contract/overlay.md (POP-1..9, TL-4, TL-7). Docs: docs/components/menu.md.
+// Contract: contract/overlay.md (POP-1..9, POP-16, TL-4, TL-7). Docs: docs/components/menu.md.
 //
 //   <button type="button" id="more">More</button>                  the product's own trigger
 //   <gw-menu for="more" popover="manual" placement="top-end">      role=menu is added; the items are the product's
@@ -25,8 +25,12 @@
 //   portal), so it is above the dialog and not inert (TL-4). Placed by script against the trigger in the frame it is
 //   shown (no first-frame jump, POP-8), flipped to the side with room, kept in the viewport, its height capped to the
 //   room there (it scrolls past that), following the trigger while the page scrolls.
+// - One at a time with gw-popover (POP-16): opening it closes any open gw-popover or other gw-menu it isn't nested in,
+//   and opening a gw-popover closes it, unless one is opened from inside the other (core.js, closeOtherPanels: one
+//   rule shared with gw-popover, so the two can't drift). Closing it closes the popovers and menus nested in it, so a
+//   popover opened from an item needs data-gw-keep-open on that item, or choosing it closes the menu and the popover.
 // - Open is uncontrolled unless the product sets `open`; gw-toggle reports every change.
-import { GwElement, openLayer, closeLayer, ensureId, activeElement, placeAgainst } from './core.js';
+import { GwElement, openLayer, closeLayer, openLayers, ensureId, activeElement, placeAgainst, closeOtherPanels, closeNestedPanels } from './core.js';
 
 const ITEM = '[role=menuitem], [role=menuitemcheckbox], [role=menuitemradio]';
 
@@ -49,7 +53,7 @@ export class GwMenu extends GwElement {
       show: { signature: "(focus?: 'first' | 'last' | 'none', reason?: string) => void", doc: 'Open it.' },
       hide: { signature: '(reason?: string, refocus?: boolean) => void', doc: 'Close it; refocus puts focus back on the trigger.' },
     },
-    events: { 'gw-toggle': { detail: '{ open: boolean; reason: string }', doc: "After it opens or closes. reason: 'trigger', 'key', 'escape', 'outside', 'tab', 'item', 'product', 'disconnect'." } },
+    events: { 'gw-toggle': { detail: '{ open: boolean; reason: string }', doc: "After it opens or closes. reason: 'trigger', 'key', 'escape', 'outside', 'tab', 'item', 'product', 'disconnect', 'other' (a gw-popover or gw-menu opened that isn't nested in it)." } },
     parts: {},
     tokens: {
       '--gw-menu-bg': 'Canvas', '--gw-menu-fg': 'CanvasText', '--gw-menu-border': '1px solid CanvasText', '--gw-menu-radius': '0',
@@ -150,18 +154,23 @@ export class GwMenu extends GwElement {
     if (!this.#open) return;
     const path = e.composedPath();
     if (path.includes(this) || (this.#trigger && path.includes(this.#trigger))) return;
+    // a press in a gw layer opened after it (a popover opened from a keep-open item, rendered outside it) is not
+    // outside: gw-popover's own rule (POP-13)
+    const ls = openLayers(), i = ls.indexOf(this.#layer);
+    if (i >= 0 && ls.slice(i + 1).some(l => path.includes(l.host))) return;
     this.hide('outside', false);
   };
 
   show(focus = 'first', reason = 'product') {
     if (this.#open || !this.isConnected) return;
+    closeOtherPanels(this);   // one at a time, across gw-menu and gw-popover (POP-16; core.js)
     this.#open = true;
     if (!this.matches(':popover-open')) this.showPopover();
     if (this.getAttribute('placement') !== 'manual') {
       this.#place();
       addEventListener('scroll', this.#follow, { capture: true, passive: true }); addEventListener('resize', this.#follow, { passive: true });
     }
-    this.#layer = { host: this, press: true, escape: ev => { if (!this.#open) return false; ev.preventDefault(); ev.stopPropagation(); this.hide('escape', true); return true; } };
+    this.#layer = { host: this, press: true, panel: true, escape: ev => { if (!this.#open) return false; ev.preventDefault(); ev.stopPropagation(); this.hide('escape', true); return true; } };
     openLayer(this.#layer);
     document.addEventListener('pointerdown', this.#outside, true);   // only while open: a long list may hold many closed menus
     this.#trigger?.setAttribute('aria-expanded', 'true');
@@ -174,6 +183,7 @@ export class GwMenu extends GwElement {
 
   hide(reason = 'product', refocus = false) {
     if (!this.#open) return;
+    closeNestedPanels(this, reason);   // the popovers and menus nested in this one close with it (core.js)
     this.#open = false;
     const hadFocus = this.contains(activeElement());
     document.removeEventListener('pointerdown', this.#outside, true);

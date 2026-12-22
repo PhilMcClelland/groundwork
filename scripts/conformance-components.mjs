@@ -245,6 +245,39 @@ for (const [key, file, about] of PAGES) {
       const ok = a0.pop && a0.a === 'pop2-btn' && !a1.pop && a1.two && a1.in2 && n0.pop && n0.sub && n0.inSub && n1.pop && !n1.sub && n1.a === 'pop-sub-btn' && !n2.pop && n2.a === 'pop-btn' && s0.pop && s0.sub && s0.a === 'pop2-btn' && !s1.pop && !s1.sub && s1.two;
       rec('overlay', 'gw-popover beside and inside another', { 'IE-10': summarizeRings([...twoRings, ...subRings], 'the second popover and the nested one, controls inside'), 'POP-15': [ok ? 'pass' : 'fail', `Tab on to #pop2-btn with #pop open (open: ${st(a0)}, focus #${a0.a}), Enter → open: ${st(a1)}, focus ${a1.in2 ? 'inside #pop2' : 'on #' + a1.a}; #pop-sub from inside #pop → open: ${st(n0)}; Escape → open: ${st(n1)}, focus on #${n1.a}; Escape → open: ${st(n2)}, focus on #${n2.a}; with #pop-sub open, Tab on to #pop2-btn (open: ${st(s0)}) and Enter → open: ${st(s1)}`] });
     }
+    // POP-16: one at a time across gw-menu and gw-popover. (a) With #pop open, Tab on to the menu button #view-btn and
+    // Enter: the menu opens with focus on its first item and #pop closes. (b) With #view-menu open and focus in it, the
+    // product opens #pop2 (open = true, as a keyboard shortcut would; a click or Tab elsewhere already closes a menu,
+    // POP-4 and POP-6, so only a product open shows the rule): the menu closes, focus is in #pop2. (c) Nested: #sort-menu
+    // from inside #pop2 keeps #pop2 open; Escape closes the menu (focus on #sort-btn), then #pop2. (d) The reverse:
+    // #labels from the keep-open "Labels…" item, rendered outside the menu, keeps #view-menu open, and so does a press
+    // inside #labels; Escape closes #labels (focus on #labels-btn), then the menu (focus on #view-btn)
+    {
+      const o = () => page.evaluate(() => { const g = window.__gw; const f = id => g.all().find(e => e.id === id); const a = g.deepActive(); const on = id => f(id).matches(':popover-open'); return { pop: on('pop'), two: on('pop2'), view: on('view-menu'), sort: on('sort-menu'), labels: on('labels'), a: a ? a.id || g.desc(a) : 'none', inView: !!a && g.within(a, f('view-menu')), in2: !!a && g.within(a, f('pop2')), inSort: !!a && g.within(a, f('sort-menu')), inLabels: !!a && g.within(a, f('labels')), reasons: window.__gwPanelReasons || [] }; });
+      await page.evaluate(() => { const g = window.__gw; window.__gwPanelReasons = []; for (const id of ['pop', 'view-menu']) g.all().find(e => e.id === id).addEventListener('gw-toggle', e => { if (!e.detail.open) window.__gwPanelReasons.push(`${id}:${e.detail.reason}`); }); });
+      const st = x => ['pop', 'two', 'view', 'sort', 'labels'].filter(k => x[k]).map(k => ({ pop: 'pop', two: 'pop2', view: 'view-menu', sort: 'sort-menu', labels: 'labels' })[k]).join('+') || 'none';
+      const shut = async () => { for (let k = 0; k < 5; k++) { if (st(await o()) === 'none') return; await page.keyboard.press('Escape'); await page.waitForTimeout(200); } };
+      const tabTo = async id => { for (let k = 0; k < 20 && (await page.evaluate(() => window.__gw.deepActive()?.id)) !== id; k++) { await page.keyboard.press('Tab'); await page.waitForTimeout(50); } };
+      const esc = async () => { await page.keyboard.press('Escape'); await page.waitForTimeout(250); return o(); };
+      await popShut(); await shut(); await page.mouse.move(1, 1);
+      // (a)
+      await pb.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); await tabTo('view-btn');
+      const a0 = await o(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); const a1 = await o(); const viewRings = await ringSweep(page, '#view-menu');
+      // (b)
+      await page.evaluate(() => { window.__gw.all().find(e => e.id === 'pop2').open = true; }); await page.waitForTimeout(300); const b1 = await o(); await shut();
+      // (c)
+      await page.locator('#pop2-btn').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); await page.locator('#sort-btn').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+      const c0 = await o(); const sortRings = await ringSweep(page, '#sort-menu'); const c1 = await esc(); const c2 = await esc(); await shut();
+      // (d)
+      await page.locator('#view-btn').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); await page.locator('#labels-btn').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+      const d0 = await o(); const labelRings = await ringSweep(page, '#labels');
+      await page.locator('#labels-set').click(); await page.waitForTimeout(250); const d1 = await o(); const d2 = await esc(); const d3 = await esc(); await shut(); await page.mouse.move(1, 1);
+      const ok = a0.pop && a0.a === 'view-btn' && !a1.pop && a1.view && a1.inView && a1.reasons.includes('pop:other')
+        && !b1.view && b1.two && b1.in2 && b1.reasons.includes('view-menu:other')
+        && c0.two && c0.sort && c0.inSort && c1.two && !c1.sort && c1.a === 'sort-btn' && !c2.two && c2.a === 'pop2-btn'
+        && d0.view && d0.labels && d0.inLabels && d1.view && d1.labels && d2.view && !d2.labels && d2.a === 'labels-btn' && !d3.view && d3.a === 'view-btn';
+      rec('overlay', 'gw-menu and gw-popover together', { 'IE-10': summarizeRings([...viewRings, ...sortRings, ...labelRings], 'the toolbar menu, the menu inside a popover, and the popover from a menu item, controls inside'), 'POP-16': [ok ? 'pass' : 'fail', `with #pop open, Tab on to #view-btn (open: ${st(a0)}, focus #${a0.a}), Enter → open: ${st(a1)}, focus ${a1.inView ? 'inside #view-menu' : 'on #' + a1.a}; the product opens #pop2 → open: ${st(b1)}, focus ${b1.in2 ? 'inside #pop2' : 'on #' + b1.a}; closes seen: ${b1.reasons.join(', ') || 'none'}; #sort-menu from inside #pop2 → open: ${st(c0)}; Escape → open: ${st(c1)}, focus on #${c1.a}; Escape → open: ${st(c2)}, focus on #${c2.a}; #labels from the keep-open item → open: ${st(d0)}; a press inside it → open: ${st(d1)}; Escape → open: ${st(d2)}, focus on #${d2.a}; Escape → open: ${st(d3)}, focus on #${d3.a}`] });
+    }
     // POP-10: at 320×256, opened from a trigger in the middle of the viewport
     {
       const x = await atReflow(page, async () => { await page.mouse.move(1, 1); await pb.evaluate(el => el.scrollIntoView({ block: 'center' })); await pb.click(); await page.waitForTimeout(300); const r = await reach(PSEL, ['pop-price', 'pop-foil', 'pop-manage', 'pop-store-btn', 'pop-cancel', 'pop-save']); await popShut(); return r; });

@@ -66,7 +66,7 @@ function App() {
       <p><button type="button" id="open" onClick={() => setOpen(true)}>Open dialog</button> <button type="button" id="open-sheet" onClick={() => setSheet(true)}>Open sheet</button></p>
       <p><button type="button" id="page-menu-btn">Page actions</button> <button type="button" id="page-toast" onClick={() => toast('Saved')}>Save</button></p>
       <gw-menu for="page-menu-btn" popover="manual" aria-label="Page actions" onClick={menuPicked}><button type="button" role="menuitem">Rename</button><button type="button" role="menuitem">Duplicate</button><button type="button" role="menuitem" data-gw-keep-open="">Pin</button><button type="button" role="menuitem">Archive</button></gw-menu>
-      <p><button type="button" id="pop-btn">Price alert</button> <button type="button" id="after-pop">Next control</button> <button type="button" id="pop2-btn">Columns</button></p>
+      <p><button type="button" id="pop-btn">Price alert</button> <button type="button" id="after-pop">Next control</button> <button type="button" id="pop2-btn">Columns</button> <button type="button" id="view-btn">View</button></p>
       <gw-popover id="pop" for="pop-btn" popover="manual" aria-label="Price alert" ref={popEl} open={pop} ongw-toggle={e => { setPop(e.detail.open); window.__gwPopToggles = (window.__gwPopToggles || []).concat(e.detail.reason); }}>
         <div data-gw-part="body">
           <p className="pop-row"><label>Alert below <input type="text" id="pop-price" inputMode="decimal" defaultValue="2.50" ref={price} /></label></p>
@@ -82,7 +82,9 @@ function App() {
           {['Store one', 'Store two', 'Store three'].map(t => <button key={t} type="button" role="menuitem" onClick={() => pickStore(t)}>{t}</button>)}
         </div>
       </gw-popover>
-      <gw-popover id="pop2" for="pop2-btn" popover="manual" aria-label="Columns"><p className="pop-row"><label><input type="checkbox" id="pop2-price" defaultChecked /> Price</label></p><p className="pop-row"><label><input type="checkbox" /> Store</label></p><button type="button" data-gw-part="close">Done</button></gw-popover>
+      <gw-popover id="pop2" for="pop2-btn" popover="manual" aria-label="Columns"><p className="pop-row"><label><input type="checkbox" id="pop2-price" defaultChecked /> Price</label></p><p className="pop-row"><label><input type="checkbox" /> Store</label></p><p className="pop-row"><button type="button" id="sort-btn">Sort by</button></p><gw-menu id="sort-menu" for="sort-btn" popover="manual" aria-label="Sort by"><button type="button" role="menuitem">Name</button><button type="button" role="menuitem">Price</button></gw-menu><button type="button" data-gw-part="close">Done</button></gw-popover>
+      <gw-menu id="view-menu" for="view-btn" popover="manual" aria-label="View"><button type="button" role="menuitem">Compact</button><button type="button" role="menuitem">Comfortable</button><button type="button" role="menuitem" id="labels-btn" data-gw-keep-open="">Labels…</button></gw-menu>
+      <gw-popover id="labels" for="labels-btn" popover="manual" aria-label="Labels"><p className="pop-row"><label><input type="checkbox" id="labels-set" defaultChecked /> Set code</label></p><button type="button" data-gw-part="close">Done</button></gw-popover>
       <div className="tall">{Array.from({ length: 40 }, (_, i) => <p key={i}>Page text that makes the page scroll.</p>)}</div>
       <gw-dialog id="dlg" open={open} ongw-toggle={e => { setOpen(e.detail.open); window.__gwToggles = (window.__gwToggles || []).concat(e.detail.reason); }}>
         <dialog data-gw-part="surface" ref={dlgEl}>

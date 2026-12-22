@@ -38,7 +38,7 @@
   <p><button type="button" id="open" onclick={() => (open = true)}>Open dialog</button> <button type="button" id="open-sheet" onclick={() => (sheet = true)}>Open sheet</button></p>
   <p><button type="button" id="page-menu-btn">Page actions</button> <button type="button" id="page-toast" onclick={() => toast('Saved')}>Save</button></p>
   <gw-menu for="page-menu-btn" popover="manual" aria-label="Page actions" onclick={picked}><button type="button" role="menuitem">Rename</button><button type="button" role="menuitem">Duplicate</button><button type="button" role="menuitem" data-gw-keep-open>Pin</button><button type="button" role="menuitem">Archive</button></gw-menu>
-  <p><button type="button" id="pop-btn">Price alert</button> <button type="button" id="after-pop">Next control</button> <button type="button" id="pop2-btn">Columns</button></p>
+  <p><button type="button" id="pop-btn">Price alert</button> <button type="button" id="after-pop">Next control</button> <button type="button" id="pop2-btn">Columns</button> <button type="button" id="view-btn">View</button></p>
   <gw-popover id="pop" for="pop-btn" popover="manual" aria-label="Price alert" bind:this={popEl} open={pop} ongw-toggle={popToggled}>
     <div data-gw-part="body">
       <p class="pop-row"><label>Alert below <input type="text" id="pop-price" inputmode="decimal" value="2.50" bind:this={price}></label></p>
@@ -54,7 +54,9 @@
       {#each ['Store one', 'Store two', 'Store three'] as t}<button type="button" role="menuitem" onclick={() => pickStore(t)}>{t}</button>{/each}
     </div>
   </gw-popover>
-  <gw-popover id="pop2" for="pop2-btn" popover="manual" aria-label="Columns"><p class="pop-row"><label><input type="checkbox" id="pop2-price" checked> Price</label></p><p class="pop-row"><label><input type="checkbox"> Store</label></p><button type="button" data-gw-part="close">Done</button></gw-popover>
+  <gw-popover id="pop2" for="pop2-btn" popover="manual" aria-label="Columns"><p class="pop-row"><label><input type="checkbox" id="pop2-price" checked> Price</label></p><p class="pop-row"><label><input type="checkbox"> Store</label></p><p class="pop-row"><button type="button" id="sort-btn">Sort by</button></p><gw-menu id="sort-menu" for="sort-btn" popover="manual" aria-label="Sort by"><button type="button" role="menuitem">Name</button><button type="button" role="menuitem">Price</button></gw-menu><button type="button" data-gw-part="close">Done</button></gw-popover>
+  <gw-menu id="view-menu" for="view-btn" popover="manual" aria-label="View"><button type="button" role="menuitem">Compact</button><button type="button" role="menuitem">Comfortable</button><button type="button" role="menuitem" id="labels-btn" data-gw-keep-open>Labels…</button></gw-menu>
+  <gw-popover id="labels" for="labels-btn" popover="manual" aria-label="Labels"><p class="pop-row"><label><input type="checkbox" id="labels-set" checked> Set code</label></p><button type="button" data-gw-part="close">Done</button></gw-popover>
   <div class="tall">{#each Array(40) as _}<p>Page text that makes the page scroll.</p>{/each}</div>
   <gw-dialog id="dlg" {open} ongw-toggle={toggled}>
     <dialog data-gw-part="surface" bind:this={dlgEl}>
