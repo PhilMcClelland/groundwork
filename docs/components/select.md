@@ -70,8 +70,8 @@ In forced colours the box keeps a `ButtonText` edge, the chevron follows the tex
 
 - Component fixtures (all six pages, Chrome 159): a select in a gw-dialog, in a gw-popover, and on the page, each run twice, with the in-page list and with `select.css`'s `@supports` block switched off. TL-7, TL-4, POP-13, and IE-10 pass with the in-page list; with the OS list, IE-10 passes and TL-7 is n/a because headless Chrome doesn't keep its OS list open.
 - `scripts/select-engines.mjs`: TL-7 in a dialog and in a popover passes in Chrome (in-page list), WebKit 27.2 (in-page list), and Firefox 158 (OS list, opened with Alt+ArrowDown); POP-13 and TL-4 by pointer pass in Chrome and WebKit. A click in headless Firefox doesn't leave its list open, so the pointer cases aren't measured there.
-- Not measured: Chrome's OS list (headed only). Chrome draws it outside the page, so the page doesn't see its keys.
-- Placement: Chrome flips the in-page list above the box when the room below is short, down to 320×256, and keeps it inside the viewport at 390 px wide against either edge. WebKit 27.2 (a preview) at 320×256, with the room above and below both short, laid the list over its own box. That's the browser's default placement; Groundwork sets no placement of its own for the list.
+- Not measured: Chrome's OS list (headless Chrome doesn't keep it open; it needs a headed run). If Chrome sends Escape to the page while it is open, the Firefox path above applies.
+- Placement: Chrome flips the in-page list above the box when the room below is short, down to 320×256, and keeps it inside the viewport at 390 px wide against either edge. WebKit 27.2 (a preview) laid a long list (15 options) over its own box when it didn't fit below: at 320×256, and at 1440×900 with the box mid-screen. That's the browser's default placement; Groundwork sets no placement of its own for the list. Short lists (Snowlands' first slice has at most four options) open below.
 
 ## Floor
 

@@ -79,23 +79,24 @@
     [data-gw-part=select] {
       background-image: none;
       align-items: center;
+      column-gap: 0.5em;
       padding-inline-end: var(--gw-select-padding-x, 0.75rem);
     }
     [data-gw-part=select][data-gw-size=sm] { padding-inline-end: var(--gw-select-padding-x-sm, 0.5rem); }
     [data-gw-part=select]::picker-icon {
+      /* the same chevron as the closed fallback's: two halves, each chevron-size square. No padding on it, so it
+         turns in place when the list opens; the select's gap keeps it clear of the text */
       content: '';
-      width: var(--gw-select-chevron-size, 5px);
+      flex: none;
+      width: calc(2 * var(--gw-select-chevron-size, 5px));
       height: var(--gw-select-chevron-size, 5px);
       margin-inline-start: auto;
-      padding-inline-start: 0.5em;
       background-image:
         linear-gradient(45deg, transparent 50%, currentColor 50%),
         linear-gradient(135deg, currentColor 50%, transparent 50%);
       background-size: 50% 100%;
       background-position: left center, right center;
       background-repeat: no-repeat;
-      background-origin: content-box;
-      box-sizing: content-box;
       transition: rotate var(--gw-select-duration, 0s);
     }
     [data-gw-part=select]:open::picker-icon { rotate: 180deg; }
@@ -118,7 +119,8 @@
       min-height: var(--gw-select-option-height, 2rem);
       padding: var(--gw-select-option-padding, 0.25rem 0.75rem 0.25rem 0.5rem);
       border-radius: var(--gw-select-option-radius, 0);
-      font-size: var(--gw-select-font-size, inherit);
+      /* the box's own size (its sm size, and at least 16px on a touch screen) */
+      font-size: inherit;
       white-space: nowrap;
       cursor: pointer;
     }

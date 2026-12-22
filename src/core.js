@@ -5,7 +5,7 @@
 // removes, or reorders children a framework owns. It sets only `data-gw-*` and the ARIA attributes its contract lists.
 // Hosts never take focus themselves; focus goes to the native controls inside them.
 
-export const VERSION = '0.7.0';
+export const VERSION = '0.7.1';
 
 // ── layer stack ─────────────────────────────────────────────────────────────────────────────────────────────────
 // Every open gw layer (Dialog, Tooltip, Menu, Popover), in the order opened. One window-capture keydown
@@ -164,7 +164,7 @@ export function tabbables(root) {
 // - OS-drawn picker that still sends the key to the page (Firefox): the browser closes the list AND takes the key as a
 //   modal dialog's close request, so both went at once, even with a bare <dialog>. preventDefault() keeps the dialog,
 //   but also keeps the list; moving focus off the select and back closes it. A workaround: there is no API to close a
-//   picker (showPicker() only opens one). Chrome's OS-drawn picker never sends the key to the page.
+//   picker (showPicker() only opens one). Chrome's OS-drawn picker: not measured (headless Chrome doesn't keep it open).
 // A browser without :open has no in-page picker either (base-select came after it), so there it does nothing.
 function openSelect(root) {
   try { return [...root.querySelectorAll('select')].find(x => x.matches(':open')) || null; } catch { return null; }
