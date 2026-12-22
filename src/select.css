@@ -30,24 +30,20 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     cursor: pointer;
-    /* the chevron, drawn with two gradients in currentColor: no image, so a strict img-src is fine, and it follows the
-       text colour into forced colours */
-    background-image:
-      linear-gradient(45deg, transparent 50%, currentColor 50%),
-      linear-gradient(135deg, currentColor 50%, transparent 50%);
-    background-size: var(--gw-select-chevron-size, 5px) var(--gw-select-chevron-size, 5px);
+    /* the chevron: by default a triangle drawn with one gradient in currentColor (no image, so a strict img-src is
+       fine, and it follows the text colour into forced colours). A product swaps the shape with
+       --gw-select-chevron-image (one image) at --gw-select-chevron-width × -height, or sets it to none and draws its own
+       icon over the end of the box (pointer-events: none), in the room --gw-select-chevron-room keeps */
+    background-image: var(--gw-select-chevron-image, conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0));
+    background-size: var(--gw-select-chevron-width, calc(2 * var(--gw-select-chevron-size, 5px))) var(--gw-select-chevron-height, var(--gw-select-chevron-size, 5px));
     background-repeat: no-repeat;
-    background-position:
-      right calc(var(--gw-select-padding-x, 0.75rem) + var(--gw-select-chevron-size, 5px)) center,
-      right var(--gw-select-padding-x, 0.75rem) center;
+    background-position: right var(--gw-select-padding-x, 0.75rem) center;
   }
   [data-gw-part=select][data-gw-size=sm] {
     height: var(--gw-select-height-sm, 1.875rem);
     padding-inline: var(--gw-select-padding-x-sm, 0.5rem) calc(var(--gw-select-padding-x-sm, 0.5rem) + var(--gw-select-chevron-room, 1.25rem));
     font-size: var(--gw-select-font-size-sm, var(--gw-select-font-size, inherit));
-    background-position:
-      right calc(var(--gw-select-padding-x-sm, 0.5rem) + var(--gw-select-chevron-size, 5px)) center,
-      right var(--gw-select-padding-x-sm, 0.5rem) center;
+    background-position: right var(--gw-select-padding-x-sm, 0.5rem) center;
   }
   /* the ring the product draws everywhere else, bound through tokens (Snowlands: 2px --ring at 2px, its --ring-reach).
      Its reach past the box is width + offset: a container that clips (a scrolling body) leaves that much room (IE-10) */
@@ -83,23 +79,38 @@
       padding-inline-end: var(--gw-select-padding-x, 0.75rem);
     }
     [data-gw-part=select][data-gw-size=sm] { padding-inline-end: var(--gw-select-padding-x-sm, 0.5rem); }
+    /* the shown value. The browser's own button keeps the chosen label at full width, so a long one runs under the
+       chevron and past the box. A product that may have one gives the select a first-child <button> (customizable
+       select's way to style it) holding the chosen label in [data-gw-part=select-value]: it fills the box and the
+       label ends in an ellipsis. Browsers without base-select don't render the button */
+    [data-gw-part=select] > button {
+      all: unset;
+      display: flex;
+      align-items: center;
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    [data-gw-part=select-value] {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     [data-gw-part=select]::picker-icon {
-      /* the same chevron as the closed fallback's: two halves, each chevron-size square. No padding on it, so it
-         turns in place when the list opens; the select's gap keeps it clear of the text */
+      /* the same chevron as the closed fallback's, from the same tokens. No padding on it, so it turns in place when
+         the list opens (--gw-select-chevron-open-rotate: 0deg for a glyph that doesn't turn, such as up-down arrows);
+         the select's gap keeps it clear of the text. With the image none, the box still keeps the icon's room */
       content: '';
       flex: none;
-      width: calc(2 * var(--gw-select-chevron-size, 5px));
-      height: var(--gw-select-chevron-size, 5px);
+      width: var(--gw-select-chevron-width, calc(2 * var(--gw-select-chevron-size, 5px)));
+      height: var(--gw-select-chevron-height, var(--gw-select-chevron-size, 5px));
       margin-inline-start: auto;
-      background-image:
-        linear-gradient(45deg, transparent 50%, currentColor 50%),
-        linear-gradient(135deg, currentColor 50%, transparent 50%);
-      background-size: 50% 100%;
-      background-position: left center, right center;
+      background-image: var(--gw-select-chevron-image, conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0));
+      background-size: 100% 100%;
       background-repeat: no-repeat;
       transition: rotate var(--gw-select-duration, 0s);
     }
-    [data-gw-part=select]:open::picker-icon { rotate: 180deg; }
+    [data-gw-part=select]:open::picker-icon { rotate: var(--gw-select-chevron-open-rotate, 180deg); }
     [data-gw-part=select]::picker(select) {
       box-sizing: border-box;
       min-width: anchor-size(width);

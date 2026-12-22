@@ -28,11 +28,12 @@ A native `<select>` for one choice from a short fixed list: a filter, a sort ord
 - `data-gw-part="select"` opts the `<select>` in. `data-gw-size="sm"` is the small size; there is no size attribute for the default.
 - Name it with a `<label for>` (`data-gw-part="select-label"` gives it the label look), or with `aria-label` when the box has no visible label.
 - "All" or "Any" is an option, the first one, not an empty value with a clear button. A native select has no clear control, and an explicit first option is one the keyboard can reach.
+- A label that may be longer than the box: where the browser draws the list in the page (base-select), its own button keeps the chosen label at full width, so the text runs under the chevron and past the box. Give the select a first-child `<button type="button" aria-hidden="true" tabindex="-1"><span data-gw-part="select-value">…the chosen label…</span></button>`. That is customizable select's own way to style the shown value: the button fills the box, and the label ends in an ellipsis. Keep the span's text in step with the value. `<selectedcontent>` mirrors the label for you where the framework supports it; React 19.3 doesn't. Browsers without base-select don't render the button. It is hidden from assistive tech, which reads the chosen option, as before. Measured in Chrome 159, WebKit 27.2, and Firefox 158: focus stays on the select, Space opens the list, and the button isn't rendered in Firefox.
 - A value that isn't one of the options: a controlled select (React) shows the first option while the product's state holds something else. Add an option for the current value, or a disabled placeholder option, so the box never claims a choice that isn't made.
 
 ## What it does
 
-- **Field look.** The box, a chevron drawn in `currentColor` with two gradients (no image, so a strict `img-src` is fine, and the chevron follows the text into forced colours), and padding that keeps text clear of the chevron, with an ellipsis past that.
+- **Field look.** The box, a chevron drawn in `currentColor` with one gradient (no image, so a strict `img-src` is fine, and the chevron follows the text into forced colours), and padding that keeps text clear of the chevron, with an ellipsis past that.
 - **The list, two ways.**
   - Where the browser has customizable select (`appearance: base-select`: Chrome 135 and later, Safari 27), the list is drawn in the page, in the top layer, and themed from the same tokens: the picker box, rows, a row's fill under the pointer or the keyboard, a check on the chosen row. It sits above any gw-dialog or gw-popover it was opened from, and flips above the box when there's no room below.
   - Everywhere else (Firefox; older Chrome and Safari) the browser draws the list itself. It takes its colours from the select's `color-scheme`, which is inherited: a dark product sets `color-scheme: dark` on its root, or the list comes up light on a dark page.
@@ -54,6 +55,9 @@ Bind them on `:root`: a select usually sits on the page, outside any gw element,
 | `--gw-select-height-sm` / `--gw-select-padding-x-sm` / `--gw-select-font-size-sm` | `1.875rem` / `0.5rem` / the default size's |
 | `--gw-select-touch-font-size` | `16px` (the least on a coarse pointer) |
 | `--gw-select-chevron-size` / `--gw-select-chevron-room` | `5px` / `1.25rem` (kept clear of text) |
+| `--gw-select-chevron-image` | the triangle. One image for the chevron's shape. In a fixed colour, it doesn't follow forced colours. Or `none`, when the product draws its own icon over the end of the box (`pointer-events: none`). |
+| `--gw-select-chevron-width` / `--gw-select-chevron-height` | `2 × chevron-size` / `chevron-size` (the image's box; with `none`, the room the in-page box keeps for the product's icon) |
+| `--gw-select-chevron-open-rotate` | `180deg` (the in-page chevron's turn when open; `0deg` for a glyph that doesn't turn, such as up-down arrows) |
 | `--gw-select-ring` / `--gw-select-ring-offset` | `2px solid Highlight` / `2px` |
 | `--gw-select-disabled-opacity` | `0.6` |
 | `--gw-select-label-gap` / `-label-font-size` / `-label-weight` / `-label-fg` | `0.25rem` / inherited / `500` / inherited |
