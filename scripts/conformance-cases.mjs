@@ -659,6 +659,28 @@ const snowlands = {
     await row.hover(); await row.locator('button[aria-label="Card actions"]').click(); await page.waitForTimeout(400);
     await page.locator('[role=menuitem]:visible', { hasText: 'Choose printing' }).click(); await page.waitForTimeout(900);
     if (!(await dialogOpen(page, anyModal))) { t.record('overlay', 'Select in PreferencesModal', NA(['TL-4', 'TL-7'], 'PreferencesModal did not open'), 'components/PreferencesModal.tsx:360'); return; }
+    // a native select (gw-select, through Snowlands' ui/Select) where there is one: Condition moved on 2026-12-22
+    const nat = page.locator(SL_DLG + ' select[data-gw-part=select]').first();
+    if (await nat.count()) {
+      const label = await nat.evaluate(s => s.labels?.[0]?.textContent || s.getAttribute('aria-label'));
+      const base = await nat.evaluate(s => getComputedStyle(s).appearance === 'base-select');
+      const isOpen = () => nat.evaluate(s => { try { return s.matches(':open'); } catch { return false; } });
+      if (!base) { t.record('overlay', `Select "${label}" in PreferencesModal`, NA(['TL-4', 'TL-7'], 'native select without base-select: the OS draws the list, which headless Chrome does not keep open (Groundwork fixtures cover the OS list)'), 'components/PreferencesModal.tsx'); return; }
+      await nat.click(); await page.waitForTimeout(400);
+      const o = await nat.evaluate(s => { const opts = [...s.options].filter(x => !x.hidden && !x.disabled); const last = opts[opts.length - 1]; const r = last.getBoundingClientRect(); const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { n: opts.length, text: last.textContent.trim(), value: last.value, on: !!h && (h === last || last.contains(h)), x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+      const opened = await isOpen();
+      await page.mouse.click(o.x, o.y); await page.waitForTimeout(400);
+      const val = await nat.inputValue(); const still = await dialogOpen(page, anyModal);
+      t.record('overlay', `Select "${label}" in PreferencesModal`, { 'TL-4': [opened && o.on && val === o.value && still ? 'pass' : 'fail', `native select (base-select): list open ${opened}; ${o.n} options; last option topmost ${o.on}; chose "${o.text}" → value "${val}"; modal ${still ? 'stayed open' : 'closed'}`] }, 'components/PreferencesModal.tsx');
+      await nat.click(); await page.waitForTimeout(400);
+      const open1 = await isOpen();
+      await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+      const lb = await isOpen(); const m1 = await dialogOpen(page, anyModal);
+      await page.keyboard.press('Escape'); await page.waitForTimeout(500);
+      const m2 = await dialogOpen(page, anyModal);
+      t.record('overlay', `Select "${label}" in PreferencesModal`, { 'TL-7': [open1 && !lb && m1 && !m2 ? 'pass' : 'fail', `native select: list open ${open1}; Escape 1: list ${lb ? 'open' : 'closed'}, modal ${m1 ? 'open' : 'closed'}; Escape 2: modal ${m2 ? 'open' : 'closed'}`] }, 'components/PreferencesModal.tsx');
+      return;
+    }
     const sel = page.locator(SL_DLG + ' input.mantine-Select-input').nth(1);
     const label = await sel.evaluate(i => i.closest('.mantine-InputWrapper-root')?.querySelector('label')?.textContent || i.getAttribute('aria-label'));
     await sel.click(); await page.waitForTimeout(400);
