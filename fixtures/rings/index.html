@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>gw fixture: focus rings (IE-10 self-test)</title>
+<link rel="stylesheet" href="rings.css">
+<script type="module" src="rings.js"></script></head>
+<body>
+<!-- Each case is a button with data-expect: pass (its focus ring is drawn in full) or fail (a clipping box or the
+     viewport cuts it). scripts/ring-fixtures.mjs focuses each from the keyboard and checks __gw.ringOf against it. -->
+<main>
+  <h1>Focus ring clipping</h1>
+  <div class="box clip"><button type="button" data-expect="fail" class="flush">Outline outside, flush with a clipping footer</button></div>
+  <div class="box clip"><button type="button" data-expect="pass" class="flush inset">Inset outline, flush with a clipping footer</button></div>
+  <div class="box clip"><button type="button" data-expect="fail" class="flush shadow">Box-shadow ring, flush with a clipping footer</button></div>
+  <div class="box clip"><button type="button" data-expect="pass" class="flush shadow-inset">Inset box-shadow ring, flush</button></div>
+  <div class="box clip padded"><button type="button" data-expect="pass">Outline outside, room around it</button></div>
+  <div class="box scroller"><button type="button" data-expect="fail" class="flush">First in a scroller with no padding</button><p class="tall">Content that scrolls.</p><button type="button" data-expect="fail" class="flush">Last in a scroller with no padding</button></div>
+  <div class="box scroller padded"><button type="button" data-expect="pass">First in a padded scroller</button><p class="tall">Content that scrolls.</p><button type="button" data-expect="pass">Last in a padded scroller</button></div>
+  <div class="box clip static-clip"><div class="cb"><span class="escape"><button type="button" data-expect="pass">Absolutely positioned past a static clipper</button></span></div></div>
+  <div class="box clip"><div class="wrap"><input type="text" aria-label="Wrapped input" data-expect="fail" class="bare"></div></div>
+  <div class="box clip"><button type="button" data-expect="fail" class="flush" id="pop-btn">Opens a popover</button><div id="pop" popover="manual"><button type="button" data-expect="pass">Top-layer child of a clipped box, padded</button></div></div>
+  <div class="box clip"><div class="hscroll"><span class="wide"></span><button type="button" data-expect="pass">Scrolled to, in a clipping box</button></div></div>
+  <div class="box clip"><div class="hscroll flushend"><span class="wide"></span><button type="button" data-expect="fail">Flush with a scroller's end</button></div></div>
+  <div class="box clippath"><button type="button" data-expect="fail" class="flush">Under a clip-path</button></div>
+  <button type="button" data-expect="fail" class="edge">At the viewport's left edge</button>
+  <button type="button" data-expect="pass" class="plain">No clipper at all</button>
+  <div class="box clip"><button type="button" data-expect="n/a" class="noring">Focus shown by a background only</button></div>
+</main>
+</body></html>

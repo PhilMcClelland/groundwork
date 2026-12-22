@@ -14,6 +14,7 @@ A design system for four products (the portfolio, Snowlands, Bookshelf, Crittabl
 - `bench/`: the sandbox (local only, 127.0.0.1).
 - `src/`: the components, plain ES modules and CSS in `@layer gw`, no build (D3): `core.js`, `dialog.*`, `tooltip.*`, `menu.*`, `popover.*`, `toast.*`. Docs in `docs/components/`; typings in `types/` (`node scripts/typings.mjs`, checked by `node --test`).
 - `fixtures/components/`: the component fixtures (`node scripts/fixture-server.mjs 8882`, React/Svelte harness `node scripts/build-fixtures.mjs`), measured by `node scripts/conformance-components.mjs`.
+- `fixtures/paint/` and `fixtures/rings/`: self-tests for the runner's own measurements (what paints over a modal, DLG-13; whether a focus ring is clipped, IE-10): `node scripts/paint-fixtures.mjs`, `node scripts/ring-fixtures.mjs`.
 - `gw vendor <product> --root <worktree> [--audit]`: copies what `contract/adoption.json` says a product adopted into it, with a sha256 manifest and `check.mjs`.
 
 No dependencies beyond Node 22. Nothing here deploys anything.

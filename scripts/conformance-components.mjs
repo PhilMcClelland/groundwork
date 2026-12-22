@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { PAGE_HELPERS, contractIds, testDialog, testTooltip, testMenu, inspectToast, markLiveRegions, hoverModes, tabWalk, summarizeTabWalk, openBy, atReflow } from '../lib/conform.mjs';
+import { PAGE_HELPERS, contractIds, testDialog, testTooltip, testMenu, inspectToast, markLiveRegions, hoverModes, tabWalk, summarizeTabWalk, openBy, atReflow, ringSweep, summarizeRings } from '../lib/conform.mjs';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_CORE || '/Users/philmcclelland/.npm/_npx/314abffa6aaf2cd1/node_modules/playwright-core');
 
@@ -141,6 +141,7 @@ for (const [key, file, about] of PAGES) {
     const dm = page.locator('#dlg-menu-btn');
     await dm.click(); await page.waitForTimeout(300);
     const inMenu = await page.evaluate(() => { const g = window.__gw; const m = g.all().find(e => e.matches('gw-menu:popover-open')); if (!m) return null; const it = [...m.querySelectorAll('[role=menuitem]')]; const ok = it.every(el => { const r = el.getBoundingClientRect(); let h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); while (h && h.shadowRoot) { const x = h.shadowRoot.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!x || x === h) break; h = x; } return h === el; }); const a = g.deepActive(); return { ok, n: it.length, focus: a && a.textContent, inert: !!m.closest('[inert]') }; });
+    const dmRings = await ringSweep(page, 'gw-menu:popover-open');
     await page.locator('gw-menu:popover-open [role=menuitem]').last().click(); await page.waitForTimeout(300);
     const after = await page.evaluate(() => ({ picked: window.__gwMenuPicked, dlg: !!window.__gw.all().find(e => e.matches('gw-dialog > dialog[open]')), a: window.__gw.deepActive()?.id }));
     // one press, one layer: a press on the backdrop with the menu open closes the menu and leaves the dialog
@@ -156,6 +157,7 @@ for (const [key, file, about] of PAGES) {
     const e2 = await st();
     rec('overlay', 'gw-menu inside gw-dialog', {
       'TL-4': [inMenu && inMenu.ok && !inMenu.inert && after.picked === 'Delete' && after.dlg ? 'pass' : 'fail', inMenu ? `${inMenu.n} items, each topmost at its centre: ${inMenu.ok}; focus on "${inMenu.focus}"; choosing "${after.picked}" ${after.dlg ? 'kept the dialog open' : 'closed the dialog'}, focus on #${after.a}` : 'menu did not open'],
+      'IE-10': summarizeRings(dmRings, 'gw-menu inside gw-dialog, items'),
       'TL-7': [mo && m0.dlg && !e1.menu && e1.dlg && e1.a === 'dlg-menu-btn' && !e2.dlg && !bp.menu && bp.dlg ? 'pass' : 'fail', `Escape 1 → menu ${e1.menu ? 'open' : 'closed'}, dialog ${e1.dlg ? 'open' : 'closed'}, focus on #${e1.a}; Escape 2 → dialog ${e2.dlg ? 'open' : 'closed'}; a press on the backdrop with the menu open → menu ${bp.menu ? 'open' : 'closed'}, dialog ${bp.dlg ? 'open' : 'closed'}`],
     });
     if (e2.dlg) { await page.keyboard.press('Escape'); await page.waitForTimeout(300); }
@@ -234,14 +236,14 @@ for (const [key, file, about] of PAGES) {
       const tabTo = async id => { for (let k = 0; k < 20 && (await page.evaluate(() => window.__gw.deepActive()?.id)) !== id; k++) { await page.keyboard.press('Tab'); await page.waitForTimeout(50); } };
       await popShut(); await page.mouse.move(1, 1);
       await pb.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); await tabTo('pop2-btn');
-      const a0 = await o(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); const a1 = await o(); await shut();
+      const a0 = await o(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); const a1 = await o(); const twoRings = await ringSweep(page, '#pop2'); await shut();
       await pb.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); await page.locator('#pop-sub-btn').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
-      const n0 = await o(); await page.keyboard.press('Escape'); await page.waitForTimeout(250); const n1 = await o(); await page.keyboard.press('Escape'); await page.waitForTimeout(250); const n2 = await o(); await shut();
+      const n0 = await o(); const subRings = await ringSweep(page, '#pop-sub'); await page.keyboard.press('Escape'); await page.waitForTimeout(250); const n1 = await o(); await page.keyboard.press('Escape'); await page.waitForTimeout(250); const n2 = await o(); await shut();
       await pb.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); await page.locator('#pop-sub-btn').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); await tabTo('pop2-btn');
       const s0 = await o(); await page.keyboard.press('Enter'); await page.waitForTimeout(300); const s1 = await o(); await shut();
       const st = x => [x.pop && 'pop', x.sub && 'pop-sub', x.two && 'pop2'].filter(Boolean).join('+') || 'none';
       const ok = a0.pop && a0.a === 'pop2-btn' && !a1.pop && a1.two && a1.in2 && n0.pop && n0.sub && n0.inSub && n1.pop && !n1.sub && n1.a === 'pop-sub-btn' && !n2.pop && n2.a === 'pop-btn' && s0.pop && s0.sub && s0.a === 'pop2-btn' && !s1.pop && !s1.sub && s1.two;
-      rec('overlay', 'gw-popover beside and inside another', { 'POP-15': [ok ? 'pass' : 'fail', `Tab on to #pop2-btn with #pop open (open: ${st(a0)}, focus #${a0.a}), Enter → open: ${st(a1)}, focus ${a1.in2 ? 'inside #pop2' : 'on #' + a1.a}; #pop-sub from inside #pop → open: ${st(n0)}; Escape → open: ${st(n1)}, focus on #${n1.a}; Escape → open: ${st(n2)}, focus on #${n2.a}; with #pop-sub open, Tab on to #pop2-btn (open: ${st(s0)}) and Enter → open: ${st(s1)}`] });
+      rec('overlay', 'gw-popover beside and inside another', { 'IE-10': summarizeRings([...twoRings, ...subRings], 'the second popover and the nested one, controls inside'), 'POP-15': [ok ? 'pass' : 'fail', `Tab on to #pop2-btn with #pop open (open: ${st(a0)}, focus #${a0.a}), Enter → open: ${st(a1)}, focus ${a1.in2 ? 'inside #pop2' : 'on #' + a1.a}; #pop-sub from inside #pop → open: ${st(n0)}; Escape → open: ${st(n1)}, focus on #${n1.a}; Escape → open: ${st(n2)}, focus on #${n2.a}; with #pop-sub open, Tab on to #pop2-btn (open: ${st(s0)}) and Enter → open: ${st(s1)}`] });
     }
     // POP-10: at 320×256, opened from a trigger in the middle of the viewport
     {
@@ -254,6 +256,7 @@ for (const [key, file, about] of PAGES) {
     await page.mouse.move(1, 1); await trig.click(); await page.waitForTimeout(400);
     const dpb = page.locator('#dlg-pop-btn'); await dpb.click(); await page.waitForTimeout(300);
     const inPop = await page.evaluate(() => { const g = window.__gw; const p = g.all().find(e => e.matches('gw-popover[for=dlg-pop-btn]:popover-open')); if (!p) return null; const cs = g.all(p).filter(e => e.matches('input, button')); const ok = cs.every(el => { const r = el.getBoundingClientRect(); let h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); while (h && h.shadowRoot) { const x = h.shadowRoot.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!x || x === h) break; h = x; } return h === el || el.contains(h) || h?.control === el || (h?.tagName === 'LABEL' && h.contains(el)); }); const a = g.deepActive(); return { ok, n: cs.length, focus: a && (a.id || g.desc(a)), inert: !!p.closest('[inert]') }; });
+    const dpRings = await ringSweep(page, 'gw-popover[for=dlg-pop-btn]:popover-open');
     await page.locator('#dlg-pop-stock').click(); await page.waitForTimeout(200);
     const ck = await page.evaluate(() => window.__gw.all().find(e => e.id === 'dlg-pop-stock').checked); const k1 = await dps();
     await page.keyboard.press('Escape'); await page.waitForTimeout(300); const k2 = await dps(); await page.keyboard.press('Escape'); await page.waitForTimeout(400); const k3 = await dps();
@@ -262,6 +265,7 @@ for (const [key, file, about] of PAGES) {
     if (k4.dlg) { await page.keyboard.press('Escape'); await page.waitForTimeout(400); }
     rec('overlay', 'gw-popover inside gw-dialog', {
       'TL-4': [inPop && inPop.ok && !inPop.inert && ck && k1.open && k1.dlg ? 'pass' : 'fail', inPop ? `${inPop.n} controls, each topmost at its centre: ${inPop.ok}; inert ${inPop.inert}; focus on #${inPop.focus}; ticking a box ${ck ? 'ticked it' : 'did nothing'}, popover ${k1.open ? 'open' : 'closed'}, dialog ${k1.dlg ? 'open' : 'closed'}` : 'popover did not open'],
+      'IE-10': summarizeRings(dpRings, 'gw-popover inside gw-dialog, controls inside'),
       'TL-7': [k1.open && !k2.open && k2.dlg && k2.a === 'dlg-pop-btn' && !k3.dlg && !k4.open && k4.dlg ? 'pass' : 'fail', `Escape 1 → popover ${k2.open ? 'open' : 'closed'}, dialog ${k2.dlg ? 'open' : 'closed'}, focus on #${k2.a}; Escape 2 → dialog ${k3.dlg ? 'open' : 'closed'}; a press on the backdrop with the popover open → popover ${k4.open ? 'open' : 'closed'}, dialog ${k4.dlg ? 'open' : 'closed'}`],
     });
     }
@@ -287,6 +291,7 @@ for (const [key, file, about] of PAGES) {
       // keyboard: Tab reaches its close control; Escape inside dismisses it and puts focus back where it came from
       await pt.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(300);
       let reached = false; for (let k = 0; k < 12 && !reached; k++) { await page.keyboard.press('Tab'); reached = await page.evaluate(() => !!window.__gw.deepActive()?.closest?.('[data-gw-toast]')); }
+      FB['IE-10'] = summarizeRings(await ringSweep(page, '[data-gw-toast]'), 'gw-toast-region, controls in the toast');
       await page.keyboard.press('Escape'); await page.waitForTimeout(300);
       const esc = await page.evaluate(() => ({ left: window.__gw.all().some(e => e.matches('[data-gw-toast]')), a: window.__gw.desc(window.__gw.deepActive()), why: (window.__gwDismissed || []).at(-1) }));
       await pt.click(); await page.waitForTimeout(300);

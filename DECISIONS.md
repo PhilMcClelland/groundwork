@@ -206,6 +206,10 @@ Phil, verbatim: "Yes" (r8-one).
 - **How (POP-15):** in gw-popover, since it uses `popover="manual"`. Nested is HTML's popover-ancestor rule: an open popover that contains the new one, or contains its trigger, in the flat tree (through shadow hosts), and that one's ancestors in turn. A child kept inside its parent and a child rendered elsewhere whose trigger sits inside the parent both count. Closing a popover closes the ones nested in it. The others close with gw-toggle reason `'other'` and no gw-beforetoggle, since native light dismiss can't be refused either (no product listens for gw-beforetoggle on a popover today; Snowlands uses it on dialogs only). Core 0.5.0.
 - **Not covered:** a gw-menu opened while a gw-popover is open, or the reverse. Neither closes the other; see Open.
 
+## 2026-12-21: focus rings are never clipped (IE-10)
+Phil, verbatim, holding a Snowlands PR whose popover footer showed only the top edge of the "Manage all tags…" button's ring: "The clipped focus rings are bad. They need to accommodate the controls presentation - inset or similar".
+- **So:** IE-10 in `contract/interactive.md`, measured by the conformance runner on every Tab stop it reaches and every control inside each open dialog, menu, and popover it opens, products and fixtures alike. The fix for a control flush with a clipping edge is an inset ring (negative `outline-offset`) or room around it, in whichever CSS draws the ring.
+
 ## Open (Phil's)
 - **Menus and popovers together (from r8-one).** With a gw-popover open, Tab on to a menu button and Enter opens the menu over the popover; a gw-popover opened from a menu item leaves nothing to close (the menu closed on choosing). Native `popover="auto"` would close the popover in the first case too. Should opening a gw-menu close an open gw-popover that it isn't inside (the same rule, one family)? Not built: r8-one named gw-popover only.
 

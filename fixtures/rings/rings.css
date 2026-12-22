@@ -1,0 +1,33 @@
+/* IE-10 self-test cases (fixtures/rings/index.html). The ring is a 2px outline at offset 2px unless a case says
+   otherwise, the look the component fixtures use. */
+:root { font: 16px/1.5 system-ui, sans-serif; }
+main { padding: 24px; display: grid; gap: 16px; justify-items: start; }
+button, input { font: inherit; min-height: 28px; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+.box { border: 1px solid CanvasText; width: 22rem; }
+.clip { overflow: hidden; }
+.padded { padding: 8px; }
+.flush { display: block; width: 100%; margin: 0; }
+.inset:focus-visible { outline-offset: -2px; }
+.shadow:focus-visible { outline: none; box-shadow: 0 0 0 3px Highlight; }
+.shadow-inset:focus-visible { outline: none; box-shadow: inset 0 0 0 3px Highlight; }
+.scroller { overflow: auto; height: 120px; }
+.tall { height: 200px; margin: 0; }
+/* the clipper is static, its containing block is the positioned .static-clip's parent: the button escapes it */
+.static-clip { overflow: hidden; height: 40px; }
+main { position: relative; }
+.escape { position: absolute; left: 30rem; }
+/* a ring drawn on the wrapper with :focus-within, the wrapper flush with the clipping box */
+.wrap { border: 1px solid CanvasText; }
+.wrap:focus-within { outline: 2px solid Highlight; outline-offset: 2px; }
+.bare:focus-visible { outline: none; }
+.bare { display: block; width: 100%; box-sizing: border-box; border: 0; }
+#pop { margin: 0; inset: auto; left: 30rem; top: 10px; padding: 8px; position: fixed; }
+.clippath { clip-path: inset(0); }
+.edge { margin-left: -32px; }   /* main's 24px padding and the body's 8px margin */
+.noring:focus-visible { outline: none; background: Highlight; color: HighlightText; }
+/* a sideways scroller inside a clipping box: a control past its view but inside its range can be scrolled to, ring whole */
+.hscroll { overflow-x: auto; white-space: nowrap; padding: 6px; }
+.hscroll.flushend { padding: 6px 0; }
+.wide { display: inline-block; width: 30rem; }
