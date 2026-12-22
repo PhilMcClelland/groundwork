@@ -34,7 +34,7 @@
        fine, and it follows the text colour into forced colours). A product swaps the shape with
        --gw-select-chevron-image (one image) at --gw-select-chevron-width × -height, or sets it to none and draws its own
        icon over the end of the box (pointer-events: none), in the room --gw-select-chevron-room keeps */
-    background-image: var(--gw-select-chevron-image, conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0));
+    background-image: var(--gw-select-chevron-image, conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0)); /* ai-tell: ok the chevron: a still triangle, no motion */
     background-size: var(--gw-select-chevron-width, calc(2 * var(--gw-select-chevron-size, 5px))) var(--gw-select-chevron-height, var(--gw-select-chevron-size, 5px));
     background-repeat: no-repeat;
     background-position: right var(--gw-select-padding-x, 0.75rem) center;
@@ -105,7 +105,7 @@
       width: var(--gw-select-chevron-width, calc(2 * var(--gw-select-chevron-size, 5px)));
       height: var(--gw-select-chevron-height, var(--gw-select-chevron-size, 5px));
       margin-inline-start: auto;
-      background-image: var(--gw-select-chevron-image, conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0));
+      background-image: var(--gw-select-chevron-image, conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0)); /* ai-tell: ok the chevron: a still triangle, no motion */
       background-size: 100% 100%;
       background-repeat: no-repeat;
       transition: rotate var(--gw-select-duration, 0s);
