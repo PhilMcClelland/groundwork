@@ -108,7 +108,7 @@ export interface GwComboboxElement extends HTMLElement {
   announce(text: string): void;
   addEventListener(type: 'gw-pick', listener: (event: CustomEvent<{ value: string; label: string }>) => void, options?: boolean | AddEventListenerOptions): void;
   addEventListener(type: 'gw-remove', listener: (event: CustomEvent<{ value: string; label: string }>) => void, options?: boolean | AddEventListenerOptions): void;
-  addEventListener(type: 'gw-leave', listener: (event: CustomEvent<{}>) => void, options?: boolean | AddEventListenerOptions): void;
+  addEventListener(type: 'gw-leave', listener: (event: CustomEvent<Record<string, never>>) => void, options?: boolean | AddEventListenerOptions): void;
   addEventListener(type: 'gw-toggle', listener: (event: CustomEvent<{ open: boolean; reason: string }>) => void, options?: boolean | AddEventListenerOptions): void;
   addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: GwComboboxElement, ev: HTMLElementEventMap[K]) => unknown, options?: boolean | AddEventListenerOptions): void;
   addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;

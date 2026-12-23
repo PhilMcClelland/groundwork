@@ -83,7 +83,7 @@ export class GwCombobox extends GwElement {
     events: {
       'gw-pick': { detail: '{ value: string; label: string }', doc: 'An option was chosen. The product applies it.' },
       'gw-remove': { detail: '{ value: string; label: string }', doc: 'Backspace in an empty input: remove the last chip (pick several).' },
-      'gw-leave': { detail: '{}', doc: 'Focus left the combobox (pick one): put back the chosen label, or empty the input.' },
+      'gw-leave': { detail: 'Record<string, never>', doc: 'Focus left the combobox (pick one): put back the chosen label, or empty the input.' },
       'gw-toggle': { detail: '{ open: boolean; reason: string }', doc: "After the list opens or closes. reason: 'type', 'key', 'click', 'focus', 'pick', 'escape', 'outside', 'tab', 'leave', 'product', 'disconnect'." },
     },
     parts: {

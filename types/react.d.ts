@@ -100,7 +100,7 @@ declare module 'react' {
         /** Backspace in an empty input: remove the last chip (pick several). */
         'ongw-remove'?: (event: CustomEvent<{ value: string; label: string }>) => void;
         /** Focus left the combobox (pick one): put back the chosen label, or empty the input. */
-        'ongw-leave'?: (event: CustomEvent<{}>) => void;
+        'ongw-leave'?: (event: CustomEvent<Record<string, never>>) => void;
         /** After the list opens or closes. reason: 'type', 'key', 'click', 'focus', 'pick', 'escape', 'outside', 'tab', 'leave', 'product', 'disconnect'. */
         'ongw-toggle'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
       };
