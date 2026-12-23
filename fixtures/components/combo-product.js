@@ -51,7 +51,7 @@ export function product(host, { kind, items, max = 0, empty = 'No matches', asyn
   host.addEventListener('gw-remove', e => { log(`${id}:remove`, e.detail.value); remove(e.detail.value); });
   host.addEventListener('gw-leave', () => { log(`${id}:leave`, input.value); input.value = chosen ? labelOf(chosen) : ''; query = input.value; render(); });
   host.addEventListener('gw-toggle', e => log(`${id}:toggle`, `${e.detail.open ? 'open' : 'closed'}:${e.detail.reason}`));
-  if (kind === 'free') input.addEventListener('keydown', e => { if (e.key === 'Enter' && !input.getAttribute('aria-activedescendant')) { e.preventDefault(); log(`${id}:search`, input.value); } });
+  if (kind === 'free') input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.defaultPrevented) { e.preventDefault(); log(`${id}:search`, input.value); } });
   render();
 }
 

@@ -114,7 +114,9 @@ export class GwCombobox extends GwElement {
     this.upgradeProperty('open');
     if (!this.#wired) {
       this.#wired = true;
-      this.addEventListener('keydown', this.#onKey);
+      // capture: the element hears a key before any product listener (on the input, or React's and Svelte's at the
+      // root), so an Enter that picks is already defaultPrevented when the product's own Enter handler runs (CB-4)
+      this.addEventListener('keydown', this.#onKey, true);
       this.addEventListener('input', this.#onInput);
       this.addEventListener('focusin', this.#onFocusIn);
       this.addEventListener('focusout', this.#onFocusOut);

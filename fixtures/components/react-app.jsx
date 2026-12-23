@@ -42,7 +42,7 @@ function Combo({ id, label, listLabel, kind, items, max = 0, empty = 'No matches
       <div data-gw-part="field" className="cb-field">
         {kind === 'several' && chosen.map(v => <span key={v} className="chip" data-gw-chip="" data-value={v}>{labelOf(v)} <button type="button" aria-label={`Remove ${labelOf(v)}`} onClick={() => { remove(v); host.current.announce(`${labelOf(v)} removed`); document.getElementById(`${id}-in`).focus(); cbLog(`${id}:chip-remove`, v); }}>×</button></span>)}
         <input id={`${id}-in`} type="text" value={query} onChange={e => setQuery(e.target.value)}
-          onKeyDown={kind === 'free' ? e => { if (e.key === 'Enter' && !e.currentTarget.getAttribute('aria-activedescendant')) { e.preventDefault(); cbLog(`${id}:search`, e.currentTarget.value); } } : undefined} />
+          onKeyDown={kind === 'free' ? e => { if (e.key === 'Enter' && !e.defaultPrevented) { e.preventDefault(); cbLog(`${id}:search`, e.currentTarget.value); } } : undefined} />
       </div>
       <div role="listbox" aria-label={listLabel} popover="manual" className="cb-list">
         {shown.map(x => <div key={x} role="option" id={`${id}-o-${slug(x)}`} data-value={slug(x)} aria-selected={String(isSel(slug(x)))} aria-disabled={kind === 'several' && max && chosen.length >= max && !isSel(slug(x)) ? 'true' : undefined}>{x}</div>)}

@@ -20,7 +20,7 @@
   };
   const remove = v => { chosen = chosen.filter(x => x !== v); };
   const leave = () => { log(`${id}:leave`, query); query = chosen ? labelOf(chosen) : ''; };
-  const search = e => { if (kind === 'free' && e.key === 'Enter' && !input.getAttribute('aria-activedescendant')) { e.preventDefault(); log(`${id}:search`, input.value); } };
+  const search = e => { if (kind === 'free' && e.key === 'Enter' && !e.defaultPrevented) { e.preventDefault(); log(`${id}:search`, input.value); } };
 </script>
 
 <gw-combobox {id} bind:this={host} multiple={multiple || undefined} free-text={freeText || undefined} open-on-focus={openOnFocus || undefined} max={max || undefined}
