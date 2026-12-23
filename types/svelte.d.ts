@@ -2,7 +2,7 @@
 // `node scripts/typings.mjs` rewrites it and `node scripts/typings.mjs --check` fails when it is stale.
 // Svelte 5 element types for the gw- elements. Svelte sets these as properties once define() has run.
 import type { HTMLAttributes } from 'svelte/elements';
-import type { GwDialogElement, GwTooltipElement, GwMenuElement, GwToastRegionElement, GwPopoverElement } from './gw-elements';
+import type { GwDialogElement, GwTooltipElement, GwMenuElement, GwToastRegionElement, GwPopoverElement, GwComboboxElement } from './gw-elements';
 
 declare module 'svelte/elements' {
   interface SvelteHTMLElements {
@@ -72,6 +72,34 @@ declare module 'svelte/elements' {
       /** Before a close the person asked for (Escape, an outside press, the trigger, a close control), while it still shows. preventDefault() keeps it open. */
       'ongw-beforetoggle'?: (event: CustomEvent<{ open: false; reason: string }>) => void;
       /** After it opens or closes. reason: 'trigger', 'escape', 'outside', 'close-control', 'product', 'disconnect', 'other' (a gw-popover or gw-menu opened that isn't nested in it). */
+      'ongw-toggle'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
+    };
+    'gw-combobox': HTMLAttributes<GwComboboxElement> & {
+      /** Pick several: a pick leaves the list open, chips are [data-gw-chip] with data-value, Backspace in an empty input asks to remove the last. */
+      'multiple'?: boolean;
+      /** What is typed is the value; options are suggestions. No option is active until an arrow key moves to one, so Enter stays the product's. */
+      'free-text'?: boolean;
+      /** Open the list when the input takes focus (default: only on typing, a click, or an arrow key). */
+      'open-on-focus'?: boolean;
+      /** Pick several: reaching this many chips is announced (the product marks the rest aria-disabled). */
+      'max'?: number | string;
+      /** Announcement for n results (default '{n} results'; '{n}' is replaced). */
+      'results-text'?: string;
+      /** Announcement for one result (default '1 result'). */
+      'one-result-text'?: string;
+      /** Announcement after a chip is removed (default '{label} removed'). */
+      'removed-text'?: string;
+      /** Announcement when max is reached (default 'Maximum of {max} chosen'). */
+      'max-text'?: string;
+      /** Whether the list is open. */
+      open?: boolean;
+      /** An option was chosen. The product applies it. */
+      'ongw-pick'?: (event: CustomEvent<{ value: string; label: string }>) => void;
+      /** Backspace in an empty input: remove the last chip (pick several). */
+      'ongw-remove'?: (event: CustomEvent<{ value: string; label: string }>) => void;
+      /** Focus left the combobox (pick one): put back the chosen label, or empty the input. */
+      'ongw-leave'?: (event: CustomEvent<{}>) => void;
+      /** After the list opens or closes. reason: 'type', 'key', 'click', 'focus', 'pick', 'escape', 'outside', 'tab', 'leave', 'product', 'disconnect'. */
       'ongw-toggle'?: (event: CustomEvent<{ open: boolean; reason: string }>) => void;
     };
   }

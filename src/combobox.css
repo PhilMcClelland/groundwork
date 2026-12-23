@@ -1,0 +1,48 @@
+/* gw-combobox anatomy (src/combobox.js). Reads only --gw-combobox-* tokens. The defaults are system colours and plain
+   values, so an unthemed list is readable and looks like no product. A product binds them under :where([data-gw-root]).
+   The rules are in @layer gw, so a product's own rules win. The input, chips, and options are the product's markup and
+   styles. This only places the list and marks the active option. */
+@layer gw {
+  gw-combobox { display: block; }
+  gw-combobox [role=listbox][popover] {
+    box-sizing: border-box;
+    position: fixed;
+    inset: auto;
+    left: var(--gw-combobox-x, 0);
+    top: var(--gw-combobox-y, 0);
+    margin: 0;
+    min-width: var(--gw-combobox-anchor-width, 12rem);
+    max-width: calc(100vw - 2 * var(--gw-combobox-viewport-margin, 8px));
+    max-height: min(var(--gw-combobox-max-height, 20rem), var(--gw-combobox-available-height, 100vh));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--gw-combobox-padding, 0.25rem 0);
+    border: var(--gw-combobox-border, 1px solid CanvasText);
+    border-radius: var(--gw-combobox-radius, 0);
+    background: var(--gw-combobox-bg, Canvas);
+    color: var(--gw-combobox-fg, CanvasText);
+    box-shadow: var(--gw-combobox-shadow, none);
+    transition: opacity var(--gw-combobox-duration, 0s), overlay var(--gw-combobox-duration, 0s) allow-discrete, display var(--gw-combobox-duration, 0s) allow-discrete;
+  }
+  gw-combobox [role=option] { cursor: default; }
+  /* the active option: a fill, plus an inset outline so it isn't marked by colour alone (CB-2) */
+  gw-combobox [role=option][data-gw-active] {
+    background: var(--gw-combobox-active-bg, Highlight);
+    color: var(--gw-combobox-active-fg, HighlightText);
+    outline: 1px solid currentColor;
+    outline-offset: -1px;
+  }
+  gw-combobox [role=option][aria-disabled=true] { opacity: 0.55; }
+  gw-combobox [data-gw-part=status] {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  /* motion is opt-in (--gw-combobox-duration) and only a fade. There is none under reduced motion (CB-12) */
+  @starting-style { gw-combobox [role=listbox][popover]:popover-open { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { gw-combobox [role=listbox][popover] { transition: none; } }
+  /* forced colours: the list keeps an edge, and the active and chosen options use System colours (CB-12) */
+  @media (forced-colors: active) {
+    gw-combobox [role=listbox][popover] { border: 1px solid CanvasText; }
+    gw-combobox [role=option][data-gw-active] { background: Highlight; color: HighlightText; forced-color-adjust: none; outline: 2px solid CanvasText; outline-offset: -2px; }
+    gw-combobox [role=option][aria-selected=true]:not([data-gw-active]) { outline: 1px dashed CanvasText; outline-offset: -2px; }
+  }
+}

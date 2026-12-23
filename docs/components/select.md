@@ -7,8 +7,8 @@ A native `<select>` for one choice from a short fixed list: a filter, a sort ord
 | What it is | Use |
 |---|---|
 | One value from a short fixed list, which stays chosen and shows in the box (Orders: Any, Not ordered, Ordered exact printing) | `gw-select` |
-| A list the person types to search, or a long one (sets, cards, archetypes) | a combobox (not in Groundwork yet; Snowlands keeps Mantine's searchable Select) |
-| Several values at once | a multi-select or checkboxes (not in Groundwork yet) |
+| A list the person types to search, or a long one (sets, cards, archetypes) | `gw-combobox` (`docs/components/combobox.md`) |
+| Several values at once | `gw-combobox multiple`, or checkboxes |
 | An action that runs on picking, with nothing left chosen ("Add another printing", where the box resets to empty) | a `gw-menu`. A native select fires `change` on each arrow step on Windows and in Firefox when it is closed, so arrowing past an action would run it |
 | A pick-one on a word button in a toolbar, that closes on picking | a `gw-menu` with `menuitemradio` items |
 

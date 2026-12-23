@@ -88,6 +88,32 @@ export interface GwPopoverElement extends HTMLElement {
   addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
 }
 
+/** Type to filter, then pick one or several, or free text with suggestions (APG editable combobox, listbox popup): focus stays in the input, aria-activedescendant, Escape closes only the list. */
+export interface GwComboboxElement extends HTMLElement {
+  /** Whether the list is open. */
+  open: boolean;
+  /** The text box. */
+  readonly input: HTMLInputElement | null;
+  /** The [role=listbox] element. */
+  readonly list: HTMLElement | null;
+  /** The rendered options, in order. */
+  readonly options: HTMLElement[];
+  /** The active option, or null. */
+  readonly active: HTMLElement | null;
+  /** Open the list. */
+  show(active?: 'chosen' | 'first' | 'last' | 'none', reason?: string): void;
+  /** Close the list. */
+  hide(reason?: string): void;
+  /** Say something through the status part (a removal by a chip's own button, for example). */
+  announce(text: string): void;
+  addEventListener(type: 'gw-pick', listener: (event: CustomEvent<{ value: string; label: string }>) => void, options?: boolean | AddEventListenerOptions): void;
+  addEventListener(type: 'gw-remove', listener: (event: CustomEvent<{ value: string; label: string }>) => void, options?: boolean | AddEventListenerOptions): void;
+  addEventListener(type: 'gw-leave', listener: (event: CustomEvent<{}>) => void, options?: boolean | AddEventListenerOptions): void;
+  addEventListener(type: 'gw-toggle', listener: (event: CustomEvent<{ open: boolean; reason: string }>) => void, options?: boolean | AddEventListenerOptions): void;
+  addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: GwComboboxElement, ev: HTMLElementEventMap[K]) => unknown, options?: boolean | AddEventListenerOptions): void;
+  addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+}
+
 declare global {
   interface HTMLElementTagNameMap {
     'gw-dialog': GwDialogElement;
@@ -95,6 +121,7 @@ declare global {
     'gw-menu': GwMenuElement;
     'gw-toast-region': GwToastRegionElement;
     'gw-popover': GwPopoverElement;
+    'gw-combobox': GwComboboxElement;
   }
 }
 

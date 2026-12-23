@@ -3,6 +3,10 @@
      scripts/build-fixtures.mjs (a test harness only; Groundwork itself has no build, D3). -->
 <script>
   import { toast } from './toasts.svelte.js';
+  import Combo from './Combo.svelte';
+  import { SETS, ARCH, CARDS } from './combo-product.js';
+  let cbDlg = $state(false);
+  const cbSubmit = e => { e.preventDefault(); window.__gwCbSubmits = (window.__gwCbSubmits || 0) + 1; };
   let open = $state(false), sheet = $state(false), menu = $state(false), mb, menuEl, dlgEl;
   let pop = $state(false), store = $state(false), popEl, sb, storeEl, price;
   // gw-select: native selects (CSS only), bound, as a product holds them
@@ -66,7 +70,22 @@
   <p><button type="button" id="sel-pop-btn">Stores</button> <button type="button" id="sel-dlg-btn" onclick={() => (selDlg = true)}>Filters</button></p>
   <gw-popover id="sel-pop" for="sel-pop-btn" popover="manual" aria-label="Stores"><div data-gw-part="body"><p class="pop-row"><select id="pop-sel" data-gw-part="select" data-gw-size="sm" aria-label="Sort stores" bind:value={popSel} onchange={selChange}><option value="name">Name</option><option value="price">Lowest price</option><option value="count">Most cards</option></select></p><p class="pop-row"><label><input type="checkbox" id="sel-pop-check"> Hide sold out</label></p></div></gw-popover>
 </section>
-<gw-dialog id="sel-dlg" open={selDlg} ongw-toggle={e => (selDlg = e.detail.open)}>
+<section class="combos">
+    <form id="cb-form" onsubmit={cbSubmit}>
+      <Combo id="cb-set" label="Set" listLabel="Sets" kind="one" items={SETS} empty="No matching sets" />
+      <Combo id="cb-arch" label="Archetypes" listLabel="Archetypes" kind="several" items={ARCH} max={3} multiple />
+      <Combo id="cb-card" label="Card search" listLabel="Cards" kind="free" items={CARDS} delay={120} empty="No cards found" freeText />
+      <p><button type="button" id="cb-after">After the comboboxes</button> <button type="button" id="cb-dlg-btn" onclick={() => (cbDlg = true)}>Pick a set</button> <button type="button" id="cb-pop-btn">Archetypes…</button> <button type="submit" id="cb-submit">Apply</button></p>
+    </form>
+    <gw-popover id="cb-pop" for="cb-pop-btn" popover="manual" aria-label="Archetypes"><div data-gw-part="body"><Combo id="cb-parch" label="Archetypes" listLabel="Archetypes" kind="several" items={ARCH} multiple openOnFocus /></div><button type="button" data-gw-part="close">Done</button></gw-popover>
+  </section>
+  <gw-dialog id="cb-dlg" open={cbDlg} ongw-toggle={e => (cbDlg = e.detail.open)}>
+    <dialog data-gw-part="surface">
+      <header class="head"><h2 data-gw-part="title">Pick a set</h2><button type="button" data-gw-part="close" aria-label="Close">×</button></header>
+      <div data-gw-part="body"><Combo id="cb-dset" label="Set" listLabel="Sets" kind="one" items={SETS} empty="No matching sets" /></div>
+    </dialog>
+  </gw-dialog>
+  <gw-dialog id="sel-dlg" open={selDlg} ongw-toggle={e => (selDlg = e.detail.open)}>
   <dialog data-gw-part="surface">
     <header class="head"><h2 data-gw-part="title">Filters</h2><button type="button" data-gw-part="close" aria-label="Close">×</button></header>
     <div data-gw-part="body"><label data-gw-part="select-label" for="dlg-sel">Owned</label><select id="dlg-sel" data-gw-part="select" bind:value={dlgSel} onchange={selChange}><option value="all">Any owned</option><option value="owned">Owned</option><option value="unowned">Not owned</option></select></div>

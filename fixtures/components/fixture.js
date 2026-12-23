@@ -9,7 +9,9 @@ import { GwTooltip } from '../../src/tooltip.js';
 import { GwMenu } from '../../src/menu.js';
 import { GwToastRegion } from '../../src/toast.js';
 import { GwPopover } from '../../src/popover.js';
+import { GwCombobox } from '../../src/combobox.js';
 import { makeToaster } from './toaster.js';
+import { product, comboMarkup, SETS, ARCH, CARDS } from './combo-product.js';
 
 const MARKUP = `
 <main>
@@ -44,6 +46,21 @@ const MARKUP = `
     <p><button type="button" id="sel-pop-btn">Stores</button> <button type="button" id="sel-dlg-btn">Filters</button></p>
     <gw-popover id="sel-pop" for="sel-pop-btn" popover="manual" aria-label="Stores"><div data-gw-part="body"><p class="pop-row"><select id="pop-sel" data-gw-part="select" data-gw-size="sm" aria-label="Sort stores"><option value="name">Name</option><option value="price">Lowest price</option><option value="count">Most cards</option></select></p><p class="pop-row"><label><input type="checkbox" id="sel-pop-check"> Hide sold out</label></p></div></gw-popover>
   </section>
+  <section class="combos">
+    <form id="cb-form">
+      ${comboMarkup('cb-set', { label: 'Set', listLabel: 'Sets' })}
+      ${comboMarkup('cb-arch', { label: 'Archetypes', listLabel: 'Archetypes', attrs: 'multiple max="3"' })}
+      ${comboMarkup('cb-card', { label: 'Card search', listLabel: 'Cards', attrs: 'free-text' })}
+      <p><button type="button" id="cb-after">After the comboboxes</button> <button type="button" id="cb-dlg-btn">Pick a set</button> <button type="button" id="cb-pop-btn">Archetypes…</button> <button type="submit" id="cb-submit">Apply</button></p>
+    </form>
+    <gw-popover id="cb-pop" for="cb-pop-btn" popover="manual" aria-label="Archetypes"><div data-gw-part="body">${comboMarkup('cb-parch', { label: 'Archetypes', listLabel: 'Archetypes', attrs: 'multiple open-on-focus' })}</div><button type="button" data-gw-part="close">Done</button></gw-popover>
+  </section>
+  <gw-dialog id="cb-dlg">
+    <dialog data-gw-part="surface">
+      <header class="head"><h2 data-gw-part="title">Pick a set</h2><button type="button" data-gw-part="close" aria-label="Close">×</button></header>
+      <div data-gw-part="body">${comboMarkup('cb-dset', { label: 'Set', listLabel: 'Sets' })}</div>
+    </dialog>
+  </gw-dialog>
   <gw-dialog id="sel-dlg">
     <dialog data-gw-part="surface">
       <header class="head"><h2 data-gw-part="title">Filters</h2><button type="button" data-gw-part="close" aria-label="Close">×</button></header>
@@ -117,12 +134,21 @@ export function render(root, { label = '', defineAt = 0 } = {}) {
   const selDlg = $('#sel-dlg');
   $('#sel-dlg-btn').addEventListener('click', () => { selDlg.open = true; });
   for (const sel of root.querySelectorAll('select')) sel.addEventListener('change', () => { window.__gwSelChanges = (window.__gwSelChanges || []).concat(`${sel.id}=${sel.value}`); });
+  // gw-combobox: the product filters, renders options and chips, and applies the events (combo-product.js)
+  product($('#cb-set'), { kind: 'one', items: SETS, empty: 'No matching sets' });
+  product($('#cb-arch'), { kind: 'several', items: ARCH, max: 3 });
+  product($('#cb-card'), { kind: 'free', items: CARDS, async: 120, empty: 'No cards found' });
+  product($('#cb-parch'), { kind: 'several', items: ARCH });
+  product($('#cb-dset'), { kind: 'one', items: SETS, empty: 'No matching sets' });
+  $('#cb-form').addEventListener('submit', e => { e.preventDefault(); window.__gwCbSubmits = (window.__gwCbSubmits || 0) + 1; });
+  const cbDlg = $('#cb-dlg');
+  $('#cb-dlg-btn').addEventListener('click', () => { cbDlg.open = true; });
   const toast = makeToaster();
   $('#page-toast').addEventListener('click', () => toast('Saved'));
   $('#dlg-toast').addEventListener('click', () => toast('Sent from the dialog'));
   // late define: React/Svelte would set the property before the element is defined
-  const all = [GwDialog, GwTooltip, GwMenu, GwToastRegion, GwPopover];
-  if (defineAt) { dlg.open = false; sheet.open = false; pop.open = false; selDlg.open = false; setTimeout(() => define(all), defineAt); }
+  const all = [GwDialog, GwTooltip, GwMenu, GwToastRegion, GwPopover, GwCombobox];
+  if (defineAt) { dlg.open = false; sheet.open = false; pop.open = false; selDlg.open = false; cbDlg.open = false; setTimeout(() => define(all), defineAt); }
   else define(all);
   return { dlg };
 }

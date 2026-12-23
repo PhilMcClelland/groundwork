@@ -11,7 +11,47 @@ import { GwTooltip } from '/src/tooltip.js';
 import { GwMenu } from '/src/menu.js';
 import { GwToastRegion } from '/src/toast.js';
 import { GwPopover } from '/src/popover.js';
-define([GwDialog, GwTooltip, GwMenu, GwToastRegion, GwPopover]);
+import { GwCombobox } from '/src/combobox.js';
+import { SETS, ARCH, CARDS, slug, match } from './combo-product.js';
+define([GwDialog, GwTooltip, GwMenu, GwToastRegion, GwPopover, GwCombobox]);
+
+// gw-combobox as a React product holds it: a controlled input, options and chips rendered from state, the events applied
+// (combo-product.js does the same in plain DOM). kind: 'one' | 'several' | 'free'
+const cbLog = (k, v) => { const c = window.__gwCb ||= {}; (c[k] ||= []).push(v); };
+function Combo({ id, label, listLabel, kind, items, max = 0, empty = 'No matches', delay = 0, ...attrs }) {
+  const [query, setQuery] = useState(''), [chosen, setChosen] = useState(kind === 'several' ? [] : null), [shown, setShown] = useState(kind === 'free' ? [] : items);
+  const host = useRef(null);
+  const labelOf = v => items.find(x => slug(x) === v) || '';
+  useEffect(() => {
+    const q = kind === 'one' && chosen && query === labelOf(chosen) ? '' : query;
+    const r = kind === 'free' ? (query.trim() ? match(items, query) : []) : match(items, q);
+    if (!delay) { setShown(r); return; }
+    const t = setTimeout(() => setShown(r), delay); return () => clearTimeout(t);
+  }, [query, chosen]);
+  const pick = e => {
+    cbLog(`${id}:pick`, e.detail.value);
+    if (kind === 'several') { setChosen(c => c.includes(e.detail.value) ? c : [...c, e.detail.value]); setQuery(''); }
+    else { setChosen(e.detail.value); setQuery(e.detail.label); }
+  };
+  const remove = v => setChosen(c => c.filter(x => x !== v));
+  const isSel = v => kind === 'several' ? chosen.includes(v) : chosen === v;
+  return (
+    <gw-combobox id={id} ref={host} {...attrs} max={max || undefined} ongw-pick={pick} ongw-remove={e => { cbLog(`${id}:remove`, e.detail.value); remove(e.detail.value); }}
+      ongw-leave={() => { cbLog(`${id}:leave`, query); setQuery(chosen ? labelOf(chosen) : ''); }} ongw-toggle={e => cbLog(`${id}:toggle`, `${e.detail.open ? 'open' : 'closed'}:${e.detail.reason}`)}>
+      <label htmlFor={`${id}-in`}>{label}</label>
+      <div data-gw-part="field" className="cb-field">
+        {kind === 'several' && chosen.map(v => <span key={v} className="chip" data-gw-chip="" data-value={v}>{labelOf(v)} <button type="button" aria-label={`Remove ${labelOf(v)}`} onClick={() => { remove(v); host.current.announce(`${labelOf(v)} removed`); document.getElementById(`${id}-in`).focus(); cbLog(`${id}:chip-remove`, v); }}>×</button></span>)}
+        <input id={`${id}-in`} type="text" value={query} onChange={e => setQuery(e.target.value)}
+          onKeyDown={kind === 'free' ? e => { if (e.key === 'Enter' && !e.currentTarget.getAttribute('aria-activedescendant')) { e.preventDefault(); cbLog(`${id}:search`, e.currentTarget.value); } } : undefined} />
+      </div>
+      <div role="listbox" aria-label={listLabel} popover="manual" className="cb-list">
+        {shown.map(x => <div key={x} role="option" id={`${id}-o-${slug(x)}`} data-value={slug(x)} aria-selected={String(isSel(slug(x)))} aria-disabled={kind === 'several' && max && chosen.length >= max && !isSel(slug(x)) ? 'true' : undefined}>{x}</div>)}
+        {!shown.length && (kind !== 'free' || query.trim()) && <p data-gw-part="empty">{empty}</p>}
+      </div>
+      <div data-gw-part="status" role="status"></div>
+    </gw-combobox>
+  );
+}
 
 // toasts: a tiny store, rendered by React into a region created by script (src/toast.js: only it may move)
 let toasts = [], subs = new Set(), n = 0;
@@ -36,6 +76,7 @@ function App() {
   const [pop, setPop] = useState(false);
   const [store, setStore] = useState(false);
   // gw-select: native selects (CSS only), controlled, as a product holds them
+  const [cbDlg, setCbDlg] = useState(false);
   const [pageSel, setPageSel] = useState('all'), [popSel, setPopSel] = useState('name'), [dlgSel, setDlgSel] = useState('all'), [selDlg, setSelDlg] = useState(false);
   const selChange = set => e => { set(e.target.value); window.__gwSelChanges = (window.__gwSelChanges || []).concat(`${e.target.id}=${e.target.value}`); };
   const mb = useRef(null), menuEl = useRef(null), dlgEl = useRef(null), popEl = useRef(null), sb = useRef(null), storeEl = useRef(null), price = useRef(null);
@@ -94,6 +135,21 @@ function App() {
         <p><button type="button" id="sel-pop-btn">Stores</button> <button type="button" id="sel-dlg-btn" onClick={() => setSelDlg(true)}>Filters</button></p>
         <gw-popover id="sel-pop" for="sel-pop-btn" popover="manual" aria-label="Stores"><div data-gw-part="body"><p className="pop-row"><select id="pop-sel" data-gw-part="select" data-gw-size="sm" aria-label="Sort stores" value={popSel} onChange={selChange(setPopSel)}><option value="name">Name</option><option value="price">Lowest price</option><option value="count">Most cards</option></select></p><p className="pop-row"><label><input type="checkbox" id="sel-pop-check" /> Hide sold out</label></p></div></gw-popover>
       </section>
+      <section className="combos">
+        <form id="cb-form" onSubmit={e => { e.preventDefault(); window.__gwCbSubmits = (window.__gwCbSubmits || 0) + 1; }}>
+          <Combo id="cb-set" label="Set" listLabel="Sets" kind="one" items={SETS} empty="No matching sets" />
+          <Combo id="cb-arch" label="Archetypes" listLabel="Archetypes" kind="several" items={ARCH} max={3} multiple="" />
+          <Combo id="cb-card" label="Card search" listLabel="Cards" kind="free" items={CARDS} delay={120} empty="No cards found" free-text="" />
+          <p><button type="button" id="cb-after">After the comboboxes</button> <button type="button" id="cb-dlg-btn" onClick={() => setCbDlg(true)}>Pick a set</button> <button type="button" id="cb-pop-btn">Archetypes…</button> <button type="submit" id="cb-submit">Apply</button></p>
+        </form>
+        <gw-popover id="cb-pop" for="cb-pop-btn" popover="manual" aria-label="Archetypes"><div data-gw-part="body"><Combo id="cb-parch" label="Archetypes" listLabel="Archetypes" kind="several" items={ARCH} multiple="" open-on-focus="" /></div><button type="button" data-gw-part="close">Done</button></gw-popover>
+      </section>
+      <gw-dialog id="cb-dlg" open={cbDlg} ongw-toggle={e => setCbDlg(e.detail.open)}>
+        <dialog data-gw-part="surface">
+          <header className="head"><h2 data-gw-part="title">Pick a set</h2><button type="button" data-gw-part="close" aria-label="Close">×</button></header>
+          <div data-gw-part="body"><Combo id="cb-dset" label="Set" listLabel="Sets" kind="one" items={SETS} empty="No matching sets" /></div>
+        </dialog>
+      </gw-dialog>
       <gw-dialog id="sel-dlg" open={selDlg} ongw-toggle={e => setSelDlg(e.detail.open)}>
         <dialog data-gw-part="surface">
           <header className="head"><h2 data-gw-part="title">Filters</h2><button type="button" data-gw-part="close" aria-label="Close">×</button></header>

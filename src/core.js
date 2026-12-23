@@ -5,7 +5,7 @@
 // removes, or reorders children a framework owns. It sets only `data-gw-*` and the ARIA attributes its contract lists.
 // Hosts never take focus themselves; focus goes to the native controls inside them.
 
-export const VERSION = '0.8.1';
+export const VERSION = '0.9.0';
 
 // ── layer stack ─────────────────────────────────────────────────────────────────────────────────────────────────
 // Every open gw layer (Dialog, Tooltip, Menu, Popover), in the order opened. One window-capture keydown
@@ -45,8 +45,10 @@ export function topModal() { for (let i = layers.length - 1; i >= 0; i--) if (la
 // A native select's list counts as a layer above too: the press that closes an open list (the browser's light dismiss
 // of an in-page picker) doesn't also close the gw-dialog or gw-popover around it, as a press beside an OS-drawn list
 // only closes the list (pressedPicker; gw-select).
+// A gw-combobox's open list (a layer marked `list`) counts the same way for every layer under it: the press that closes
+// the list closes nothing else, as with a select's list (CB-7, CB-10).
 let pressed = [], picked = new Set();
-function onPointerdown() { pressed = layers.slice(); picked = new Set(layers.filter(l => openSelect(l.host))); }
+function onPointerdown() { pressed = layers.slice(); picked = new Set(layers.filter((l, i) => openSelect(l.host) || layers.slice(i + 1).some(u => u.list))); }
 export function pressedAbove(layer) { const i = pressed.indexOf(layer); return i >= 0 && pressed.slice(i + 1).some(l => l.press); }
 export function pressedPicker(layer) { return picked.has(layer); }
 function onKeydown(e) {
@@ -192,7 +194,8 @@ export function innerLayerOpen(root) {
 // Why not CSS anchor positioning (Chrome 159, tried for gw-popover): with position-try-fallbacks, a box taller than the
 // room on both sides at 320x256 was shifted over its own trigger by the default overflow alignment instead of taking a
 // height-capped fallback, which hides the trigger and fails reflow.
-export function placeAgainst(el, t, placement, p) {
+// opts.keepSide: keep the side asked for even when it is short (gw-combobox keeps the side it opened on while open).
+export function placeAgainst(el, t, placement, p, opts = {}) {
   const [side, align] = (placement || 'bottom-start').split('-');
   const cs = getComputedStyle(el);
   const off = parseFloat(cs.getPropertyValue(`--gw-${p}-offset`)) || 4, pad = parseFloat(cs.getPropertyValue(`--gw-${p}-viewport-margin`)) || 8;
@@ -201,7 +204,7 @@ export function placeAgainst(el, t, placement, p) {
   const w = el.offsetWidth, h = el.offsetHeight;
   const above = r.top - off - pad, below = vh - r.bottom - off - pad;
   let s = side === 'top' ? 'top' : 'bottom';
-  if (s === 'top' && h > above && below > above) s = 'bottom'; else if (s === 'bottom' && h > below && above > below) s = 'top';
+  if (!opts.keepSide) { if (s === 'top' && h > above && below > above) s = 'bottom'; else if (s === 'bottom' && h > below && above > below) s = 'top'; }
   const room = Math.max(0, s === 'top' ? above : below);
   if (h > room) el.style.setProperty(`--gw-${p}-available-height`, `${Math.floor(room)}px`);
   const hh = Math.min(h, room);
