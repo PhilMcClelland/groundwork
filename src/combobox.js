@@ -247,7 +247,8 @@ export class GwCombobox extends GwElement {
   #focusFromPick = false;
   #onFocusIn = e => {
     if (e.target !== this.#input || this.#focusFromPick) { this.#focusFromPick = false; return; }
-    if (this.hasAttribute('open-on-focus') && !this.#open) this.show('chosen', 'focus');
+    // no option active: focus alone isn't a choice, so a stray Enter picks nothing (CB-3); an arrow key or typing sets one
+    if (this.hasAttribute('open-on-focus') && !this.#open) this.show('none', 'focus');
   };
   #onFocusOut = e => {
     const to = e.relatedTarget;

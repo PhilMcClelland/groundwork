@@ -18,7 +18,7 @@ A short list with no typing is a select (gw-select), and a list of actions is a 
   - ArrowUp opens it on the last option.
   - Alt+ArrowDown opens it with no option active.
   - Typing a character opens it, unless the product opens it only on request.
-  - Opening on focus is the product's choice (off by default). Text editing keys (Home, End, and arrow keys across the text) keep their native behaviour.
+  - Opening on focus is the product's choice (off by default), and it opens with no option active: focus alone isn't a choice, so a stray Enter picks nothing. Text editing keys (Home, End, and arrow keys across the text) keep their native behaviour.
 - **CB-4 Enter picks only an active option.** With the list open and an option active, Enter picks it and doesn't submit the form around it. With no option active, Enter does nothing to the list. In a free-text combobox it is the product's key.
 - **CB-5 Typing filters, and the count is said.** As the person types, the options shown change. The active option resets to the first match, or to none in free text. The number of results is announced politely after typing pauses. When nothing matches, "no matches" is said and shown as text in the list, not as an option. Keys pressed while an input method is composing never move or pick.
 - **CB-6 Escape, one layer at a time.** With the list open, Escape closes only the list and focus stays in the text box. With the list closed, Escape is left to the layer around the combobox (a dialog or a popover closes, TL-7).
