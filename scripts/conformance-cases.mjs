@@ -340,7 +340,8 @@ const MODAL = '.mantine-Modal-content[role=dialog], section[role=dialog].mantine
 const anyModal = '.mantine-Modal-content, .mantine-Drawer-content, gw-dialog > dialog[open]';
 const SL_DLG = ':is(.mantine-Modal-content, gw-dialog > dialog[open])';
 // Mantine's popover before; gw-popover after (snowlands gw/overlays-grid)
-const SL_POP = '.mantine-Popover-dropdown, gw-popover:popover-open';
+// not a Mantine input's own list inside a gw-popover (its Combobox is a Mantine Popover too): that is the popover's content, not it
+const SL_POP = '.mantine-Popover-dropdown:not(gw-popover *), gw-popover:popover-open';
 const snowlands = {
   async 'wishlist page: interactive elements and title tooltips'(t) {
     const ctx = await t.mkctx();
@@ -456,6 +457,87 @@ const snowlands = {
     const n1 = await rows();
     const ok = selected > 0 && up && !after.some(x => /^(Starred|Unstarred|Removed)/.test(x)) && n1 === n0;
     t.record('overlay', 'Grid shortcuts behind a dialog', { 'DLG-2': [up && selected ? (ok ? 'pass' : 'fail') : 'n/a', `${selected} row selected; shortcuts dialog (?) ${up ? 'open' : 'did not open'}; s then Delete inside it → new toasts: ${after.length ? after.join(' | ') : 'none'}; rows ${n0} → ${n1}`] }, 'shopping/use-keyboard-shortcuts.tsx:96-108; ui/KeyboardHelpModal.tsx'); }
+  },
+
+  // Decks and Collection, each as one family (snowlands gw/decks-collection). Mantine and gw selectors both match, so
+  // main and the branch run the same rows.
+  async 'deck card menu'(t) {
+    const ctx = await t.mkctx('desktop', { viewport: { width: 1440, height: 900 } });
+    const { page, cdp } = await t.open(ctx, SL + '/decks', { wait: 2500 });
+    const R = await testMenu(page, cdp, { trigger: page.getByRole('button', { name: 'Deck options menu' }).first(), label: 'Deck options', isMenu: true });
+    t.record('overlay', 'Deck card menu (Decks)', R, 'decks/DeckCard.tsx:209');
+    // choosing an item from the keyboard must not also open the deck (the menu sits on a clickable tile)
+    { const { page } = await t.open(await t.mkctx('desktop', { viewport: { width: 1440, height: 900 } }), SL + '/decks', { wait: 2500 });
+    const trig = page.getByRole('button', { name: 'Deck options menu' }).first();
+    await trig.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(400);
+    const item = page.getByRole('menuitem', { name: 'Copy mainboard' });
+    const had = await item.count();
+    if (had) { await item.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(800); }
+    const path = new URL(page.url()).pathname;
+    t.record('overlay', 'Deck card menu (Decks)', { 'POP-6': [had ? (path === '/decks' ? 'pass' : 'fail') : 'n/a', `Enter on "Copy mainboard" → page ${path}`] }, 'decks/DeckCard.tsx:209'); }
+  },
+
+  async 'sim analysis dialog and swaps over it'(t) {
+    // the dialog opens from a badge on a clickable deck tile: a press on its backdrop must not reach the tile (on main
+    // the Mantine Modal sat inside the tile, and React bubbled the overlay's click to it, which opened the deck)
+    { const { page } = await t.open(await t.mkctx('desktop', { viewport: { width: 1440, height: 900 } }), SL + '/decks', { wait: 2500 });
+    await page.getByText(/^sim: 2 open$/i).first().click(); await page.waitForTimeout(800);
+    const up = await dialogOpen(page, anyModal);
+    await page.mouse.click(6, 6); await page.waitForTimeout(1000);
+    const path = new URL(page.url()).pathname;
+    t.record('overlay', 'Sim analysis (Decks)', { 'DLG-2': [up ? (path === '/decks' ? 'pass' : 'fail') : 'n/a', `opened ${up}; a press on the backdrop → page ${path}`] }, 'decks/SimAnalysis.tsx:218; decks/DeckCard.tsx'); }
+    const ctx = await t.mkctx('desktop', { viewport: { width: 1440, height: 900 } });
+    const { page, cdp } = await t.open(ctx, SL + '/decks', { wait: 2500 });
+    // the badge is a button on the branch (the opener DLG-7 returns to), text in a Mantine Badge on main
+    const badge = page.getByRole('button', { name: /^sim: 2 open$/i }).or(page.getByText(/^sim: 2 open$/i)).first();
+    const R = await testDialog(page, cdp, { open: openBy(page, badge), sel: anyModal, label: 'Sim analysis' });
+    t.record('overlay', 'Sim analysis (Decks)', R, 'decks/SimAnalysis.tsx:218');
+    // TL-7: a dialog over a dialog; one Escape closes only the top one
+    { const { page } = await t.open(await t.mkctx('desktop', { viewport: { width: 1440, height: 900 } }), SL + '/decks', { wait: 2500 });
+    const n = () => page.evaluate(sel => window.__gw.all().filter(e => e.matches(sel) && window.__gw.visible(e)).length, anyModal);
+    await page.getByText(/^sim: 2 open$/i).first().click(); await page.waitForTimeout(700);
+    await page.getByRole('button', { name: 'Review swaps' }).click(); await page.waitForTimeout(900);
+    const n0 = await n(); await page.keyboard.press('Escape'); await page.waitForTimeout(500); const n1 = await n();
+    const err = await page.evaluate(() => !!document.body.textContent.match(/Something went wrong/));
+    t.record('overlay', 'Sim analysis (Decks)', { 'TL-7': [n0 === 2 && n1 === 1 && !err ? 'pass' : 'fail', `swaps over the analysis: ${n0} dialogs open; Escape → ${n1}${err ? '; the page crashed' : ''}`] }, 'decks/SimAnalysis.tsx:174; decks/SimSwapsModal.tsx:27'); }
+  },
+
+  async 'deck view: archetype popover and bracket pick-one'(t) {
+    const ctx = await t.mkctx('desktop', { viewport: { width: 1440, height: 900 } });
+    const { page, cdp } = await t.open(ctx, SL + '/decks/stubAtraxa01', { wait: 2500 });
+    const R = await testMenu(page, cdp, { trigger: page.getByRole('button', { name: 'Counters', exact: true }).or(page.getByText('Counters', { exact: true })).first(), label: 'Archetype', isMenu: false, contentSel: SL_POP });
+    t.record('overlay', 'Archetype popover (deck view)', R, 'deck-view/DeckViewHeader.tsx:146');
+    { const { page, cdp } = await t.open(await t.mkctx('desktop', { viewport: { width: 1440, height: 900 } }), SL + '/decks/stubAtraxa01', { wait: 2500 });
+    const R = await testMenu(page, cdp, { trigger: page.getByRole('button', { name: /^Bracket \d$/ }).or(page.getByText(/^Bracket \d$/)).first(), label: 'Bracket', isMenu: true });
+    t.record('overlay', 'Bracket pick-one (deck view)', R, 'deck-view/DeckViewHeader.tsx:185'); }
+  },
+
+  async 'collection: upload, add tracker, and delete tracker dialogs'(t) {
+    const mk = () => t.mkctx('desktop', { viewport: { width: 1440, height: 900 } });
+    { const { page, cdp } = await t.open(await mk(), SL + '/collection', { wait: 2500 });
+    const R = await testDialog(page, cdp, { open: openBy(page, page.getByRole('button', { name: 'Upload CSV' }).first()), sel: anyModal, label: 'Upload CSV' });
+    t.record('overlay', 'Upload CSV (Collection)', R, 'CollectionPage.tsx:567'); }
+    { const { page, cdp } = await t.open(await mk(), SL + '/collection', { wait: 2500 });
+    const R = await testDialog(page, cdp, { open: openBy(page, page.getByText('Add tracker', { exact: true }).first()), sel: anyModal, label: 'Add tracker' });
+    t.record('overlay', 'Add tracker (Collection)', R, 'collection/AddTrackerModal.tsx:172'); }
+    { const { page, cdp } = await t.open(await mk(), SL + '/collection', { wait: 2500 });
+    await page.getByRole('tab', { name: 'Aetherdrift' }).click(); await page.waitForTimeout(1500);
+    const R = await testDialog(page, cdp, { open: openBy(page, page.getByRole('button', { name: 'Delete tracker' }).first()), sel: anyModal, label: 'Delete tracker' });
+    t.record('overlay', 'Delete tracker confirm (Collection)', R, 'collection/TrackerView.tsx:233'); }
+  },
+
+  async 'tracker: card menu and tag popover'(t) {
+    const mk = () => t.mkctx('desktop', { viewport: { width: 1440, height: 900 } });
+    { const { page, cdp } = await t.open(await mk(), SL + '/collection', { wait: 2500 });
+    await page.getByRole('tab', { name: 'Aetherdrift' }).click(); await page.waitForTimeout(1500);
+    const R = await testMenu(page, cdp, { trigger: page.getByRole('button', { name: /^More actions for/ }).first(), label: 'Tracker card menu', isMenu: true });
+    t.record('overlay', 'Tracker card menu (Collection)', R, 'collection/TrackerSpoilerGrid.tsx:405'); }
+    { const { page, cdp } = await t.open(await mk(), SL + '/collection', { wait: 2500 });
+    await page.getByRole('tab', { name: 'Aetherdrift' }).click(); await page.waitForTimeout(1500);
+    await page.getByRole('button', { name: /^Select$/ }).click(); await page.waitForTimeout(300);
+    await page.getByRole('button', { name: /Select all shown/ }).click(); await page.waitForTimeout(300);
+    const R = await testMenu(page, cdp, { trigger: page.getByRole('button', { name: 'Tag', exact: true }), label: 'Tracker tag', isMenu: false, contentSel: SL_POP });
+    t.record('overlay', 'Tracker tag popover (Collection)', R, 'collection/TrackerBulkBar.tsx:87'); }
   },
 
   async 'tooltips: Mantine Tooltip on the store header and pinned-printings badge'(t) {
