@@ -66,6 +66,7 @@ export class GwCombobox extends GwElement {
       'results-text': { type: 'string', doc: "Announcement for n results (default '{n} results'; '{n}' is replaced)." },
       'one-result-text': { type: 'string', doc: "Announcement for one result (default '1 result')." },
       'removed-text': { type: 'string', doc: "Announcement after a chip is removed (default '{label} removed')." },
+      'placement': { type: "'top' | 'bottom'", doc: "The side the list opens on when both have room (default 'bottom'); it takes the other if this one has none, and keeps the side it opened on while open." },
       'max-text': { type: 'string', doc: "Announcement when max is reached (default 'Maximum of {max} chosen')." },
     },
     properties: {
@@ -344,7 +345,9 @@ export class GwCombobox extends GwElement {
     const l = this.#list, a = this.#anchor();
     if (!l || !a || !l.matches(':popover-open')) return;
     l.style.setProperty('--gw-combobox-anchor-width', `${Math.round(a.getBoundingClientRect().width)}px`);
-    placeAgainst(l, a, `${this.#side || 'bottom'}-start`, 'combobox', { keepSide: !!this.#side });
+    // the side it opened on while open; else the preferred side (placement="top" for a field low on the screen, such as
+    // a phone's bottom bar, where the on-screen keyboard covers what is below), and the other one if that has no room
+    placeAgainst(l, a, `${this.#side || (this.getAttribute('placement') === 'top' ? 'top' : 'bottom')}-start`, 'combobox', { keepSide: !!this.#side });
     this.#side = l.getAttribute('data-gw-side');
   }
 }

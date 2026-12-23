@@ -57,6 +57,7 @@ A chip's own remove button is the product's. After removing, call `combobox.anno
 - `max="n"`: with `multiple`, reaching n chips is announced. The product marks the remaining options `aria-disabled="true"`.
 - `free-text`: what is typed is the value. No option is active until an arrow key moves to one, so Enter belongs to the product, for example to go to a search page. The product's Enter handler skips an event that is `defaultPrevented`: that Enter picked an option. The element handles keys in the capture phase, so this holds wherever the product listens (on the input, or React's and Svelte's root). Don't test `aria-activedescendant` instead: the pick has already cleared it by the time a root listener runs. The product calls `preventDefault()` on its own Enter if the input is in a form.
 - `open-on-focus`: open the list as soon as the input takes focus. Use it when picking from the list is the only reason to be in the field, as with Snowlands' archetype popover (round 13, "Keep it open"). Off by default, because a field you Tab through shouldn't open a list in your way.
+- `placement="top"`: open above the field when there is room there, else below (default: below, else above). For a field low on the screen, such as a phone's bottom bar, where the on-screen keyboard covers what is below. The list keeps the side it opened on while it is open either way.
 - `results-text`, `one-result-text`, `removed-text`, `max-text`: the announcement wording, with `{n}`, `{label}`, and `{max}` replaced. Defaults: "{n} results", "1 result", "{label} removed", and "Maximum of {max} chosen". "No matches" is the empty part's own text.
 
 ### Keys
@@ -85,7 +86,7 @@ The list is `popover="manual"`, kept a DOM descendant of the element (no portal)
 
 ### Placement
 
-The list lines up with `[data-gw-part=field]` (the chips and input together), or with the input if there is none. Its minimum width is that box's width. It opens on the side with room, and keeps that side while open even as typing changes its height. Its height is capped to the room there, and it scrolls past that.
+The list lines up with `[data-gw-part=field]` (the chips and input together), or with the input if there is none. Its minimum width is that box's width. It opens below (or above, with `placement="top"`) when there is room, else on the other side, and keeps that side while open even as typing changes its height. Its height is capped to the room there, and it scrolls past that.
 
 ## Tokens
 

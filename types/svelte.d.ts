@@ -89,6 +89,8 @@ declare module 'svelte/elements' {
       'one-result-text'?: string;
       /** Announcement after a chip is removed (default '{label} removed'). */
       'removed-text'?: string;
+      /** The side the list opens on when both have room (default 'bottom'); it takes the other if this one has none, and keeps the side it opened on while open. */
+      'placement'?: 'top' | 'bottom';
       /** Announcement when max is reached (default 'Maximum of {max} chosen'). */
       'max-text'?: string;
       /** Whether the list is open. */
