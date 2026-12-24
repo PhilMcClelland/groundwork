@@ -6,6 +6,8 @@
   import Combo from './Combo.svelte';
   import { SETS, ARCH, CARDS } from './combo-product.js';
   let cbDlg = $state(false);
+  // text fields: the price field's value and error belong to the app; the clear button empties it and refocuses
+  let maxPrice = $state('abc'), priceEl; const priceBad = $derived(maxPrice !== '' && !/^\d+(\.\d{1,2})?$/.test(maxPrice));
   const cbSubmit = e => { e.preventDefault(); window.__gwCbSubmits = (window.__gwCbSubmits || 0) + 1; };
   // choice controls (CSS only): "All stores" is tri-state; a press ignored while busy puts mixed back on the element,
   // since the browser has already cleared it and Svelte sees no state change (CH-5)
@@ -87,6 +89,13 @@
       <label data-gw-part="choice"><input type="radio" name="cond" value="mp" id="rd-mp" data-gw-part="radio"><span data-gw-part="choice-text"><span data-gw-part="choice-label">Moderately played</span></span></label></fieldset>
     <div role="radiogroup" aria-label="View" id="seg-view" data-gw-part="segmented"><label data-gw-part="segment"><input type="radio" name="view" value="cards" data-gw-part="segment-input" checked><span>Cards</span></label><label data-gw-part="segment"><input type="radio" name="view" value="list" data-gw-part="segment-input"><span>List</span></label><label data-gw-part="segment"><input type="radio" name="view" value="grid" data-gw-part="segment-input" disabled><span>Grid</span></label><label data-gw-part="segment"><input type="radio" name="view" value="table" data-gw-part="segment-input"><span>Table</span></label></div>
     <div role="radiogroup" aria-label="Side" id="seg-side" data-gw-part="segmented" data-gw-size="xs" data-gw-full><label data-gw-part="segment"><input type="radio" name="side" value="front" data-gw-part="segment-input"><span>Front</span></label><label data-gw-part="segment"><input type="radio" name="side" value="back" data-gw-part="segment-input" checked><span>Back</span></label></div>
+</section>
+<section class="textfields">
+    <div data-gw-part="textfield" data-gw-size="xs"><div data-gw-part="textfield-control"><span data-gw-part="textfield-start" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5"/></svg></span><input id="tf-search" data-gw-part="textfield-input" type="search" aria-label="Search cards" placeholder="Search cards"></div></div>
+    <div data-gw-part="textfield"><label data-gw-part="textfield-label" for="tf-name">Tracker name</label><span data-gw-part="textfield-description" id="tf-name-d">Up to 60 letters</span><div data-gw-part="textfield-control"><input id="tf-name" data-gw-part="textfield-input" aria-describedby="tf-name-d" maxlength="60" placeholder="e.g. Kamigawa: Neon Dynasty"></div></div>
+    <div data-gw-part="textfield" data-gw-size="md"><label data-gw-part="textfield-label" for="tf-price">Max price</label><div data-gw-part="textfield-control"><span data-gw-part="textfield-start" aria-hidden="true">$</span><input id="tf-price" bind:this={priceEl} data-gw-part="textfield-input" inputmode="decimal" bind:value={maxPrice} aria-invalid={priceBad || undefined} aria-describedby={priceBad ? 'tf-price-e' : undefined}><span data-gw-part="textfield-end"><button type="button" id="tf-price-clear" aria-label="Clear max price" onclick={() => { maxPrice = ''; priceEl.focus(); }}>×</button></span></div>{#if priceBad}<span data-gw-part="textfield-error" id="tf-price-e">Enter a number, like 4.50</span>{/if}</div>
+    <div data-gw-part="textfield"><label data-gw-part="textfield-label" for="tf-off">Moxfield link</label><div data-gw-part="textfield-control"><input id="tf-off" data-gw-part="textfield-input" disabled value="moxfield.com/decks/abc"></div></div>
+    <div data-gw-part="textfield"><label data-gw-part="textfield-label" for="tf-notes">Notes</label><div data-gw-part="textfield-control"><textarea id="tf-notes" data-gw-part="textfield-input" rows="2" data-gw-max-rows="4" placeholder="Anything to remember"></textarea></div></div>
 </section>
 <section class="combos">
     <form id="cb-form" onsubmit={cbSubmit}>

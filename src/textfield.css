@@ -1,0 +1,171 @@
+/* Text fields: a native <input> or <textarea> with a label, a description, an error, and a frame that can hold an icon
+   or a control at either end. CSS only, like the choice controls: the input already does typing, selection, the form
+   value, autofill, and what a screen reader hears. Contract: contract/textfield.md (TF-1..8).
+
+   Anatomy (every part but the input is optional):
+     <div data-gw-part="textfield" data-gw-size="xs|sm|md">
+       <label data-gw-part="textfield-label" for="f">Name</label>
+       <span data-gw-part="textfield-description" id="f-d">…</span>
+       <div data-gw-part="textfield-control">
+         <span data-gw-part="textfield-start" aria-hidden="true">(icon)</span>
+         <input data-gw-part="textfield-input" id="f" aria-describedby="f-d f-e" aria-invalid="true">
+         <span data-gw-part="textfield-end">(icon, or a button)</span>
+       </div>
+       <span data-gw-part="textfield-error" id="f-e">…</span>
+     </div>
+   A <textarea data-gw-part="textfield-input" rows="2" data-gw-max-rows="6"> grows with its text from its rows (1 to 10)
+   up to data-gw-max-rows (1 to 12), then scrolls (field-sizing: content). The default size is sm.
+
+   The input fills the whole frame, and the start and end slots sit over its padding, letting presses through: a press
+   on an icon lands on the input, so it focuses the field with no script (TF-2). A button or link in a slot takes its
+   own presses. Reads only --gw-textfield-* tokens; the defaults are system colours, so an unthemed field is readable and
+   looks like no product. Fields usually sit on the page, so bind the tokens on :root. In @layer gw: a product's own
+   rules win. */
+@layer gw {
+  [data-gw-part=textfield] {
+    --gw-textfield-h: var(--gw-textfield-height-sm, 2.25rem);
+    --gw-textfield-px: var(--gw-textfield-padding-x-sm, 0.75rem);
+    --gw-textfield-fs: var(--gw-textfield-font-size-sm, inherit);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gw-textfield-gap, 0.25rem);
+    min-width: 0;
+  }
+  [data-gw-part=textfield][data-gw-size=xs] { --gw-textfield-h: var(--gw-textfield-height-xs, 1.875rem); --gw-textfield-px: var(--gw-textfield-padding-x-xs, 0.625rem); --gw-textfield-fs: var(--gw-textfield-font-size-xs, var(--gw-textfield-font-size-sm, inherit)); }
+  [data-gw-part=textfield][data-gw-size=md] { --gw-textfield-h: var(--gw-textfield-height-md, 2.625rem); --gw-textfield-px: var(--gw-textfield-padding-x-md, 0.875rem); --gw-textfield-fs: var(--gw-textfield-font-size-md, var(--gw-textfield-font-size-sm, inherit)); }
+
+  [data-gw-part=textfield-label] {
+    width: fit-content;
+    color: var(--gw-textfield-label-fg, inherit);
+    font-size: var(--gw-textfield-label-font-size, inherit);
+    font-weight: var(--gw-textfield-label-weight, inherit);
+  }
+  [data-gw-part=textfield-description] {
+    color: var(--gw-textfield-description-fg, inherit);
+    font-size: var(--gw-textfield-description-font-size, 0.875em);
+    line-height: 1.4;
+  }
+  [data-gw-part=textfield-error] {
+    color: var(--gw-textfield-error-fg, inherit);
+    font-size: var(--gw-textfield-error-font-size, 0.875em);
+    line-height: 1.4;
+  }
+
+  /* ---- the frame: the input fills it; the slots sit over its padding ---------------------------------------------- */
+  [data-gw-part=textfield-control] {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    color: var(--gw-textfield-fg, FieldText);
+    font-size: var(--gw-textfield-fs);
+  }
+  [data-gw-part=textfield-input] {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    height: var(--gw-textfield-h);
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--gw-textfield-px);
+    border: var(--gw-textfield-border, 1px solid FieldText);
+    border-radius: var(--gw-textfield-radius, 0);
+    background-color: var(--gw-textfield-bg, Field);
+    color: var(--gw-textfield-fg, FieldText);
+    font: inherit;
+    font-size: var(--gw-textfield-fs);
+    line-height: 1.25;
+    transition: border-color var(--gw-textfield-duration, 0s), box-shadow var(--gw-textfield-duration, 0s);
+  }
+  [data-gw-part=textfield-input]::placeholder { color: var(--gw-textfield-placeholder-fg, GrayText); opacity: 1; }
+  /* a text field shows focus whenever it has it (a press puts the caret there, so the person needs to see where it is):
+     :focus, not :focus-visible. The outline is what forced colours keep; a product that draws focus with a shadow sets
+     the ring to a transparent outline, which forced colours turn visible (TF-3, TF-7). */
+  [data-gw-part=textfield-input]:focus {
+    outline: var(--gw-textfield-ring, 2px solid Highlight);
+    outline-offset: var(--gw-textfield-ring-offset, 0px);
+    border: var(--gw-textfield-focus-border, var(--gw-textfield-border, 1px solid FieldText));
+    box-shadow: var(--gw-textfield-focus-shadow, none);
+  }
+  [data-gw-part=textfield-input][aria-invalid=true] { border: var(--gw-textfield-invalid-border, 2px solid LinkText); }
+  [data-gw-part=textfield-input]:disabled {
+    background-color: var(--gw-textfield-disabled-bg, var(--gw-textfield-bg, Field));
+    color: var(--gw-textfield-disabled-fg, GrayText);
+    opacity: var(--gw-textfield-disabled-opacity, 1);
+    cursor: not-allowed;
+  }
+  [data-gw-part=textfield-input]:read-only:not(:disabled) { background-color: var(--gw-textfield-readonly-bg, var(--gw-textfield-bg, Field)); }
+
+  /* slots: over the input's padding, presses pass through to the input unless they land on a control */
+  :is([data-gw-part=textfield-start], [data-gw-part=textfield-end]) {
+    position: absolute;
+    inset-block: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--gw-textfield-slot-width, var(--gw-textfield-h));
+    color: var(--gw-textfield-slot-fg, inherit);
+    pointer-events: none;
+  }
+  [data-gw-part=textfield-start] { inset-inline-start: 0; }
+  [data-gw-part=textfield-end] { inset-inline-end: 0; }
+  :is([data-gw-part=textfield-start], [data-gw-part=textfield-end]) :is(button, a[href], [tabindex], input, select) { pointer-events: auto; }
+  [data-gw-part=textfield-control]:has(> [data-gw-part=textfield-start]) > [data-gw-part=textfield-input] { padding-inline-start: var(--gw-textfield-slot-width, var(--gw-textfield-h)); }
+  [data-gw-part=textfield-control]:has(> [data-gw-part=textfield-end]) > [data-gw-part=textfield-input] { padding-inline-end: var(--gw-textfield-slot-width, var(--gw-textfield-h)); }
+  [data-gw-part=textfield-control]:has(> [data-gw-part=textfield-input]:disabled) > :is([data-gw-part=textfield-start], [data-gw-part=textfield-end]) { opacity: var(--gw-textfield-disabled-opacity, 1); }
+
+  /* ---- a textarea grows with its text (TF-5) ------------------------------------------------------------------------ */
+  textarea[data-gw-part=textfield-input] {
+    --gw-textfield-py: var(--gw-textfield-padding-y, calc((var(--gw-textfield-h) - 1lh) / 2 - 1px));
+    height: auto;
+    padding-block: var(--gw-textfield-py);
+    line-height: var(--gw-textfield-textarea-line-height, 1.55);
+    field-sizing: content;
+    min-height: calc(var(--gw-textfield-rows, 1) * 1lh + 2 * var(--gw-textfield-py) + 2px);
+    max-height: calc(var(--gw-textfield-max-rows, 1000) * 1lh + 2 * var(--gw-textfield-py) + 2px);
+    overflow-y: auto;
+    resize: var(--gw-textfield-resize, none);
+  }
+  /* the minimum is the textarea's own rows attribute, the maximum data-gw-max-rows: attributes, so a strict CSP that
+     blocks inline style attributes still sizes it (the custom properties also work, set from a stylesheet or script) */
+  textarea[data-gw-part=textfield-input][rows="1"] { --gw-textfield-rows: 1; }
+  textarea[data-gw-part=textfield-input][rows="2"] { --gw-textfield-rows: 2; }
+  textarea[data-gw-part=textfield-input][rows="3"] { --gw-textfield-rows: 3; }
+  textarea[data-gw-part=textfield-input][rows="4"] { --gw-textfield-rows: 4; }
+  textarea[data-gw-part=textfield-input][rows="5"] { --gw-textfield-rows: 5; }
+  textarea[data-gw-part=textfield-input][rows="6"] { --gw-textfield-rows: 6; }
+  textarea[data-gw-part=textfield-input][rows="7"] { --gw-textfield-rows: 7; }
+  textarea[data-gw-part=textfield-input][rows="8"] { --gw-textfield-rows: 8; }
+  textarea[data-gw-part=textfield-input][rows="9"] { --gw-textfield-rows: 9; }
+  textarea[data-gw-part=textfield-input][rows="10"] { --gw-textfield-rows: 10; }
+  textarea[data-gw-part=textfield-input][data-gw-max-rows="1"] { --gw-textfield-max-rows: 1; }
+  textarea[data-gw-part=textfield-input][data-gw-max-rows="2"] { --gw-textfield-max-rows: 2; }
+  textarea[data-gw-part=textfield-input][data-gw-max-rows="3"] { --gw-textfield-max-rows: 3; }
+  textarea[data-gw-part=textfield-input][data-gw-max-rows="4"] { --gw-textfield-max-rows: 4; }
+  textarea[data-gw-part=textfield-input][data-gw-max-rows="5"] { --gw-textfield-max-rows: 5; }
+  textarea[data-gw-part=textfield-input][data-gw-max-rows="6"] { --gw-textfield-max-rows: 6; }
+  textarea[data-gw-part=textfield-input][data-gw-max-rows="7"] { --gw-textfield-max-rows: 7; }
+  textarea[data-gw-part=textfield-input][data-gw-max-rows="8"] { --gw-textfield-max-rows: 8; }
+  textarea[data-gw-part=textfield-input][data-gw-max-rows="9"] { --gw-textfield-max-rows: 9; }
+  textarea[data-gw-part=textfield-input][data-gw-max-rows="10"] { --gw-textfield-max-rows: 10; }
+  textarea[data-gw-part=textfield-input][data-gw-max-rows="11"] { --gw-textfield-max-rows: 11; }
+  textarea[data-gw-part=textfield-input][data-gw-max-rows="12"] { --gw-textfield-max-rows: 12; }
+  textarea[data-gw-part=textfield-input] ~ :is([data-gw-part=textfield-start], [data-gw-part=textfield-end]),
+  [data-gw-part=textfield-control]:has(> textarea) > :is([data-gw-part=textfield-start], [data-gw-part=textfield-end]) { inset-block: 0 auto; height: var(--gw-textfield-h); }
+
+  /* ---- touch: text at 16px or more, so iOS doesn't zoom the page when the field takes focus (TF-6) ----------------- */
+  @media (pointer: coarse) {
+    [data-gw-part=textfield-input] { font-size: max(var(--gw-textfield-touch-font-size, 16px), var(--gw-textfield-fs, 1em)); }
+  }
+
+  /* ---- forced colours (TF-7): the system's field colours and its focus outline -------------------------------------- */
+  @media (forced-colors: active) {
+    [data-gw-part=textfield-input] { border: 1px solid FieldText; }
+    [data-gw-part=textfield-input]:focus { outline: 2px solid Highlight; }
+    [data-gw-part=textfield-input][aria-invalid=true] { border-width: 2px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-gw-part=textfield-input] { transition: none; }
+  }
+}

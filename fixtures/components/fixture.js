@@ -60,6 +60,13 @@ const MARKUP = `
     <div role="radiogroup" aria-label="View" id="seg-view" data-gw-part="segmented"><label data-gw-part="segment"><input type="radio" name="view" value="cards" data-gw-part="segment-input" checked><span>Cards</span></label><label data-gw-part="segment"><input type="radio" name="view" value="list" data-gw-part="segment-input"><span>List</span></label><label data-gw-part="segment"><input type="radio" name="view" value="grid" data-gw-part="segment-input" disabled><span>Grid</span></label><label data-gw-part="segment"><input type="radio" name="view" value="table" data-gw-part="segment-input"><span>Table</span></label></div>
     <div role="radiogroup" aria-label="Side" id="seg-side" data-gw-part="segmented" data-gw-size="xs" data-gw-full><label data-gw-part="segment"><input type="radio" name="side" value="front" data-gw-part="segment-input"><span>Front</span></label><label data-gw-part="segment"><input type="radio" name="side" value="back" data-gw-part="segment-input" checked><span>Back</span></label></div>
   </section>
+  <section class="textfields">
+    <div data-gw-part="textfield" data-gw-size="xs"><div data-gw-part="textfield-control"><span data-gw-part="textfield-start" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5"/></svg></span><input id="tf-search" data-gw-part="textfield-input" type="search" aria-label="Search cards" placeholder="Search cards"></div></div>
+    <div data-gw-part="textfield"><label data-gw-part="textfield-label" for="tf-name">Tracker name</label><span data-gw-part="textfield-description" id="tf-name-d">Up to 60 letters</span><div data-gw-part="textfield-control"><input id="tf-name" data-gw-part="textfield-input" aria-describedby="tf-name-d" maxlength="60" placeholder="e.g. Kamigawa: Neon Dynasty"></div></div>
+    <div data-gw-part="textfield" data-gw-size="md"><label data-gw-part="textfield-label" for="tf-price">Max price</label><div data-gw-part="textfield-control"><span data-gw-part="textfield-start" aria-hidden="true">$</span><input id="tf-price" data-gw-part="textfield-input" inputmode="decimal" value="abc" aria-invalid="true" aria-describedby="tf-price-e"><span data-gw-part="textfield-end"><button type="button" id="tf-price-clear" aria-label="Clear max price">×</button></span></div><span data-gw-part="textfield-error" id="tf-price-e">Enter a number, like 4.50</span></div>
+    <div data-gw-part="textfield"><label data-gw-part="textfield-label" for="tf-off">Moxfield link</label><div data-gw-part="textfield-control"><input id="tf-off" data-gw-part="textfield-input" disabled value="moxfield.com/decks/abc"></div></div>
+    <div data-gw-part="textfield"><label data-gw-part="textfield-label" for="tf-notes">Notes</label><div data-gw-part="textfield-control"><textarea id="tf-notes" data-gw-part="textfield-input" rows="2" data-gw-max-rows="4" placeholder="Anything to remember"></textarea></div></div>
+  </section>
   <section class="combos">
     <form id="cb-form">
       ${comboMarkup('cb-set', { label: 'Set', listLabel: 'Sets' })}
@@ -154,6 +161,8 @@ export function render(root, { label = '', defineAt = 0 } = {}) {
   // mixed back, as Snowlands' tracker bulk bar does: the browser has already cleared it and ticked the box (CH-5)
   const chAll = $('#ch-all'); let allState = 'mixed'; const showAll = () => { chAll.checked = allState === 'on'; chAll.indeterminate = allState === 'mixed'; }; showAll();
   chAll.addEventListener('change', () => { if (!window.__gwChBusy) allState = allState === 'on' ? 'off' : 'on'; showAll(); window.__gwChAll = (window.__gwChAll || []).concat(allState); });
+  // text fields (CSS only): the clear button empties the price field, drops its error, and puts focus back in it
+  $('#tf-price-clear').addEventListener('click', () => { const i = $('#tf-price'); i.value = ''; i.removeAttribute('aria-invalid'); i.focus(); });
   for (const i of root.querySelectorAll('.choices input')) i.addEventListener('change', () => { window.__gwCh = (window.__gwCh || []).concat(`${i.id || i.name + '=' + i.value}:${i.checked}`); });
   // gw-combobox: the product filters, renders options and chips, and applies the events (combo-product.js)
   product($('#cb-set'), { kind: 'one', items: SETS, empty: 'No matching sets' });

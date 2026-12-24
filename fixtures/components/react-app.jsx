@@ -18,6 +18,21 @@ define([GwDialog, GwTooltip, GwMenu, GwToastRegion, GwPopover, GwCombobox]);
 // gw-combobox as a React product holds it: a controlled input, options and chips rendered from state, the events applied
 // (combo-product.js does the same in plain DOM). kind: 'one' | 'several' | 'free'
 const cbLog = (k, v) => { const c = window.__gwCb ||= {}; (c[k] ||= []).push(v); };
+// text fields (CSS only): React owns the price field's value and its error; the clear button empties it and puts focus back
+function TextFields() {
+  const [price, setPrice] = useState('abc'); const priceEl = useRef(null);
+  const bad = price !== '' && !/^\d+(\.\d{1,2})?$/.test(price);
+  return (
+    <section className="textfields">
+      <div data-gw-part="textfield" data-gw-size="xs"><div data-gw-part="textfield-control"><span data-gw-part="textfield-start" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M11 11l3 3" stroke="currentColor" strokeWidth="1.5" /></svg></span><input id="tf-search" data-gw-part="textfield-input" type="search" aria-label="Search cards" placeholder="Search cards" /></div></div>
+      <div data-gw-part="textfield"><label data-gw-part="textfield-label" htmlFor="tf-name">Tracker name</label><span data-gw-part="textfield-description" id="tf-name-d">Up to 60 letters</span><div data-gw-part="textfield-control"><input id="tf-name" data-gw-part="textfield-input" aria-describedby="tf-name-d" maxLength={60} placeholder="e.g. Kamigawa: Neon Dynasty" /></div></div>
+      <div data-gw-part="textfield" data-gw-size="md"><label data-gw-part="textfield-label" htmlFor="tf-price">Max price</label><div data-gw-part="textfield-control"><span data-gw-part="textfield-start" aria-hidden="true">$</span><input id="tf-price" ref={priceEl} data-gw-part="textfield-input" inputMode="decimal" value={price} onChange={e => setPrice(e.target.value)} aria-invalid={bad || undefined} aria-describedby={bad ? 'tf-price-e' : undefined} /><span data-gw-part="textfield-end"><button type="button" id="tf-price-clear" aria-label="Clear max price" onClick={() => { setPrice(''); priceEl.current.focus(); }}>×</button></span></div>{bad && <span data-gw-part="textfield-error" id="tf-price-e">Enter a number, like 4.50</span>}</div>
+      <div data-gw-part="textfield"><label data-gw-part="textfield-label" htmlFor="tf-off">Moxfield link</label><div data-gw-part="textfield-control"><input id="tf-off" data-gw-part="textfield-input" disabled defaultValue="moxfield.com/decks/abc" /></div></div>
+      <div data-gw-part="textfield"><label data-gw-part="textfield-label" htmlFor="tf-notes">Notes</label><div data-gw-part="textfield-control"><textarea id="tf-notes" data-gw-part="textfield-input" rows={2} data-gw-max-rows="4" placeholder="Anything to remember" /></div></div>
+    </section>
+  );
+}
+
 function Combo({ id, label, listLabel, kind, items, max = 0, empty = 'No matches', delay = 0, ...attrs }) {
   const [query, setQuery] = useState(''), [chosen, setChosen] = useState(kind === 'several' ? [] : null), [shown, setShown] = useState(kind === 'free' ? [] : items);
   const host = useRef(null);
@@ -154,6 +169,7 @@ function App() {
           <div role="radiogroup" aria-label="View" id="seg-view" data-gw-part="segmented"><label data-gw-part="segment"><input type="radio" name="view" value="cards" data-gw-part="segment-input" defaultChecked /><span>Cards</span></label><label data-gw-part="segment"><input type="radio" name="view" value="list" data-gw-part="segment-input" /><span>List</span></label><label data-gw-part="segment"><input type="radio" name="view" value="grid" data-gw-part="segment-input" disabled /><span>Grid</span></label><label data-gw-part="segment"><input type="radio" name="view" value="table" data-gw-part="segment-input" /><span>Table</span></label></div>
           <div role="radiogroup" aria-label="Side" id="seg-side" data-gw-part="segmented" data-gw-size="xs" data-gw-full=""><label data-gw-part="segment"><input type="radio" name="side" value="front" data-gw-part="segment-input" /><span>Front</span></label><label data-gw-part="segment"><input type="radio" name="side" value="back" data-gw-part="segment-input" defaultChecked /><span>Back</span></label></div>
         </section>
+        <TextFields />
             <section className="combos">
         <form id="cb-form" onSubmit={e => { e.preventDefault(); window.__gwCbSubmits = (window.__gwCbSubmits || 0) + 1; }}>
           <Combo id="cb-set" label="Set" listLabel="Sets" kind="one" items={SETS} empty="No matching sets" />

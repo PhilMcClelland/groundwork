@@ -54,3 +54,9 @@ gw-menu [role=menuitem]:focus-visible { outline-offset: -2px; }
 .choices p { margin: 0; display: flex; gap: 1.5rem; }
 .radios { display: flex; flex-direction: column; gap: 0.25rem; border: 0; padding: 0; margin: 0; }
 #seg-side { width: 16rem; }
+/* text fields: the product's theme, light, with its own ring */
+:root { --gw-textfield-border: 1px solid #6b6b6b; --gw-textfield-radius: 4px; --gw-textfield-bg: #fff; --gw-textfield-fg: #1a1a1a; --gw-textfield-placeholder-fg: #6b6b6b;
+  --gw-textfield-ring: 2px solid #1f5fbf; --gw-textfield-ring-offset: 1px; --gw-textfield-invalid-border: 2px solid #b3261e; --gw-textfield-error-fg: #b3261e;
+  --gw-textfield-description-fg: #555; --gw-textfield-disabled-bg: #f0f0f0; --gw-textfield-disabled-fg: #6b6b6b; --gw-textfield-label-weight: 600; --gw-textfield-slot-fg: #555; }
+.textfields { display: flex; flex-direction: column; gap: 0.75rem; max-width: 22rem; margin-block: 1rem; }
+.textfields [data-gw-part=textfield-end] button { min-width: 24px; min-height: 24px; border: 0; background: none; font: inherit; cursor: pointer; }
