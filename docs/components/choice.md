@@ -29,9 +29,9 @@ Native `<input>`s for on/off and one-of-a-few choices. Groundwork ships their lo
 </label>
 
 <label data-gw-part="choice" data-gw-size="md">
-  <input type="checkbox" data-gw-part="checkbox" aria-describedby="mail-d">
+  <input type="checkbox" data-gw-part="checkbox" aria-labelledby="mail-l" aria-describedby="mail-d">
   <span data-gw-part="choice-text">
-    <span data-gw-part="choice-label">Email me price drops</span>
+    <span data-gw-part="choice-label" id="mail-l">Email me price drops</span>
     <span data-gw-part="choice-description" id="mail-d">Once a day</span>
   </span>
 </label>
@@ -45,7 +45,7 @@ Native `<input>`s for on/off and one-of-a-few choices. Groundwork ships their lo
 - `data-gw-part` on the input opts it in: `checkbox`, `radio`, `switch` (a checkbox with `role="switch"`), or `segment-input` (a radio inside a `segment` label).
 - Sizes: `data-gw-size="xs"`, `"sm"` (the default; no attribute needed), or `"md"`, on the `choice` label or the `segmented` bar.
 - The `<label>` around the input is the target: a press on its text works as a press on the box. Keep the text in the label, so the target is the box and its words together (CH-3). A control with no visible label takes `aria-label`, and then its box alone is the target: give it room (24 px from its neighbours) or the `md` size.
-- Text that explains a control goes in `choice-description` and is tied to the input with `aria-describedby`.
+- Text that explains a control goes in `choice-description` and is tied to the input with `aria-describedby`. The `<label>` wraps it too, so name the input with `aria-labelledby` on `choice-label`; without it the description is read twice, once as part of the name.
 - **Mixed** is a DOM property (`input.indeterminate`), not an attribute, and a press clears it before `change` fires. A product that keeps it mixed (a save that's still busy, a set that's still partial) sets it again after every `change`, including when its own state didn't change. React and Svelte won't do that for you: set it in a layout effect that runs on every render, and force a render when a press is ignored. The fixtures' "All stores" does it in all three.
 - **Segmented control:** the radio is stretched over its label, so the whole choice is the target and the ring goes around it. Give each bar its own `name` (one per row in a table). The arrow keys move and choose, as for any group of radios; a disabled choice is skipped. The bar takes its choices' content widths; `data-gw-full` makes it fill its container with equal shares. Keep the text short: it ends in an ellipsis rather than wrapping.
 - A control in a row or a tile that acts on press stops the press reaching the row (`stopPropagation` on the label's click), as any control in a row does.
