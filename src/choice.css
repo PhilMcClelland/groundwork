@@ -35,6 +35,14 @@
   [data-gw-part=choice][data-gw-size=xs] { --gw-choice-size: var(--gw-choice-size-xs, 1rem); --gw-choice-text-size: var(--gw-choice-font-size-xs, var(--gw-choice-font-size-sm, inherit)); }
   [data-gw-part=choice][data-gw-size=md] { --gw-choice-size: var(--gw-choice-size-md, 1.5rem); --gw-choice-text-size: var(--gw-choice-font-size-md, var(--gw-choice-font-size-sm, inherit)); }
   [data-gw-part=choice-text] { display: inline-flex; flex-direction: column; min-width: 0; }
+  /* Centre the letters on the control, not the line box. A line box is centred on the control, but most fonts have more
+     room above the capitals than below the baseline, so the letters sat high (1.5px with Archivo at 13px). Trimming the
+     label to cap height and baseline, then adding back half of what's left above and below, puts the capitals' middle on
+     the control's middle in any font, and keeps every line exactly 1lh tall, so nothing moves. Browsers without text-box
+     (Firefox for now) keep the line-box centring. */
+  @supports (text-box: trim-both cap alphabetic) {
+    [data-gw-part=choice-label] { text-box: trim-both cap alphabetic; margin-block: calc((1lh - 1cap) / 2); }
+  }
   [data-gw-part=choice-description] {
     margin-top: var(--gw-choice-description-gap, 0.25rem);
     color: var(--gw-choice-description-fg, inherit);
