@@ -34,14 +34,21 @@
   }
   [data-gw-part=choice][data-gw-size=xs] { --gw-choice-size: var(--gw-choice-size-xs, 1rem); --gw-choice-text-size: var(--gw-choice-font-size-xs, var(--gw-choice-font-size-sm, inherit)); }
   [data-gw-part=choice][data-gw-size=md] { --gw-choice-size: var(--gw-choice-size-md, 1.5rem); --gw-choice-text-size: var(--gw-choice-font-size-md, var(--gw-choice-font-size-sm, inherit)); }
-  [data-gw-part=choice-text] { display: inline-flex; flex-direction: column; min-width: 0; }
+  /* align-self: baseline makes the label's baseline its text's first line (not the bottom of the box), so text beside a
+     control, such as a count in the same row, can sit on the label's baseline. It's the only baseline item here, so it
+     doesn't move. */
+  [data-gw-part=choice-text] { display: inline-flex; flex-direction: column; min-width: 0; align-self: baseline; }
   /* Centre the letters on the control, not the line box. A line box is centred on the control, but most fonts have more
      room above the capitals than below the baseline, so the letters sat high (1.5px with Archivo at 13px). Trimming the
      label to cap height and baseline, then adding back half of what's left above and below, puts the capitals' middle on
-     the control's middle in any font, and keeps every line exactly 1lh tall, so nothing moves. Browsers without text-box
-     (Firefox for now) keep the line-box centring. */
+     the control's middle in any font, and keeps every line exactly 1lh tall, so nothing moves.
+     Only for a label that is text: a plain-text label, or one the product marks data-gw-trim because it holds only inline
+     text (a <p>, a <span> that isn't flex or grid). The trim can't reach text inside a flex row, a badge, or a box with
+     overflow hidden (truncated text), and there the margins alone would add about 11px and push the row down, so those
+     keep line-box centring. A browser without text-box keeps line-box centring too (Chrome 159, Firefox 158, and
+     WebKit 27.2 all have it). */
   @supports (text-box: trim-both cap alphabetic) {
-    [data-gw-part=choice-label] { text-box: trim-both cap alphabetic; margin-block: calc((1lh - 1cap) / 2); }
+    [data-gw-part=choice-label]:where(:not(:has(*)), [data-gw-trim]) { text-box: trim-both cap alphabetic; margin-block: calc((1lh - 1cap) / 2); }
   }
   [data-gw-part=choice-description] {
     margin-top: var(--gw-choice-description-gap, 0.25rem);

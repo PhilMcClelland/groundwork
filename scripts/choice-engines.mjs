@@ -36,10 +36,25 @@ for (const [name, launch] of engines) {
   const tickOff = await lightIn(page, '#ch-foil'); const spaced = await page.locator('#ch-foil').evaluate(i => i.checked);
   await page.locator('#seg-view input[value=cards]').focus(); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(100);
   const seg = await page.evaluate(() => document.querySelector('#seg-view input:checked')?.value);
+  // label shapes: each label is exactly as tall as its box (one line), whatever it holds. The cap-height trim reaches only
+  // inline text, so a label holding a row, a badge, or truncated text must not get the trim's margins (0.10.1 grew a
+  // flex-row label by 8.7px); a text label is trimmed and keeps its height
+  const shapes = await page.evaluate(() => {
+    const S = { text: 'Show foils', marked: ['<span>Chimera Gaming <small>(Chimera)</small></span>', true], row: '<span style="display:flex;gap:6px;align-items:center"><i style="width:12px;height:12px;background:currentColor"></i>Alice</span>', badge: '<span style="display:inline-flex;height:14px;padding:0 6px;overflow:hidden;font-size:11px;line-height:14px">Badge</span>', truncated: '<span style="display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;width:80px">A truncated long label</span>' };
+    const first = document.querySelector('#ch-foil').closest('label'); const out = {};
+    for (const [k, v] of Object.entries(S)) {
+      const [html, mark] = Array.isArray(v) ? v : [v, false];
+      const c = first.cloneNode(true); c.querySelector('input').id = 'shape-' + k; const L = c.querySelector('[data-gw-part=choice-label]');
+      L.removeAttribute('id'); if (mark) L.setAttribute('data-gw-trim', ''); L.innerHTML = html; first.parentElement.append(c);
+      out[k] = +(c.getBoundingClientRect().height - c.querySelector('input').getBoundingClientRect().height).toFixed(2); c.remove();
+    }
+    return out;
+  });
+  const shapesOk = Object.values(shapes).every(d => Math.abs(d) < 0.5);
   // the mark sits in a filled box, so "light pixels" in an unchecked white box are the box itself: compare on and off
-  const ok = tickOn.n > 4 && dash.n > 4 && dot.n > 2 && !spaced && seg === 'list' && thumbOn.x > 0.5 && (thumbOff.x === null || thumbOff.x < 0.6) && tickOff.n !== tickOn.n;
-  rows.push({ engine: name, version: b.version(), result: ok ? 'pass' : 'fail', tick: tickOn, tickOff, dash, dot, dotOff, thumbOn, thumbOff, spaceUnticked: !spaced, arrow: seg, errors });
-  console.log(`${name} ${b.version()}: ${ok ? 'pass' : 'FAIL'} — tick ${tickOn.n}px (off: ${tickOff.n}), dash ${dash.n}px, dot ${dot.n}px, switch thumb at ${thumbOn.x} on / ${thumbOff.x} off, Space unticked ${!spaced}, ArrowRight → ${seg}${errors.length ? ', errors: ' + errors.join('; ') : ''}`);
+  const ok = shapesOk && tickOn.n > 4 && dash.n > 4 && dot.n > 2 && !spaced && seg === 'list' && thumbOn.x > 0.5 && (thumbOff.x === null || thumbOff.x < 0.6) && tickOff.n !== tickOn.n;
+  rows.push({ engine: name, version: b.version(), result: ok ? 'pass' : 'fail', tick: tickOn, tickOff, dash, dot, dotOff, thumbOn, thumbOff, spaceUnticked: !spaced, arrow: seg, labelHeightOverBox: shapes, errors });
+  console.log(`${name} ${b.version()}: ${ok ? 'pass' : 'FAIL'} — tick ${tickOn.n}px (off: ${tickOff.n}), dash ${dash.n}px, dot ${dot.n}px, switch thumb at ${thumbOn.x} on / ${thumbOff.x} off, Space unticked ${!spaced}, ArrowRight → ${seg}, label taller than box by ${Object.entries(shapes).map(([k, d]) => `${k} ${d}`).join(', ')}${errors.length ? ', errors: ' + errors.join('; ') : ''}`);
   await b.close();
 }
 fs.mkdirSync(path.join(GW, 'out', 'components'), { recursive: true });
