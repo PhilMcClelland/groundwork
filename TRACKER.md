@@ -4,7 +4,7 @@ Read this first when resuming. It is updated after every step. The plan is in `d
 
 ## Rules while working
 - **Products: never commit in a main checkout.** Work in `git worktree add` from a fresh branch off main.
-- **Snowlands and Bookshelf:** push the branch or open a PR, but never merge. Merging deploys.
+- **Snowlands and Bookshelf:** they ship as we go (Phil, 2026-12-22: "Bookshelf and snowlands can ship as we go"). Merging deploys, so merge only what Phil has approved in a review round ("Ship it") or a fix inside work he approved; anything new waits as a draft PR with its round.
 - **Crittable (public repo):** local branch only. Pushing needs Phil's OK.
 - **skills-public (public repo):** no changes without Phil's OK.
 - **Guard code is Phil's call:** new lints, test changes, and rewrites of AGENTS.md or CLAUDE.md. Open them as PRs and flag them.
