@@ -1,0 +1,252 @@
+/* Choice controls: checkbox, radio, switch, and segmented control (contract/choice.md). CSS only: each is a native
+   <input> that does its own keyboard, form, and accessibility work, drawn here with appearance: none. The input itself
+   is the box, the circle, or the track, so focus, the ring, and the press land on the real element. The tick, the dot,
+   and the thumb are its ::before (drawn with borders and a fill, no image, so a strict img-src is fine). Reads only
+   --gw-choice-*, --gw-switch-*, and --gw-segmented-* tokens; the defaults are system colours and plain values, so an
+   unthemed control is readable and looks like no product. Controls usually sit on the page, so a product binds the
+   tokens on :root. In @layer gw: a product's own rules win.
+
+   Anatomy (docs/components/choice.md):
+     <label data-gw-part="choice" data-gw-size="xs|sm|md">
+       <input type="checkbox" data-gw-part="checkbox">        or type="radio" data-gw-part="radio",
+                                                              or type="checkbox" role="switch" data-gw-part="switch"
+       <span data-gw-part="choice-text"><span data-gw-part="choice-label">Label</span>
+         <span data-gw-part="choice-description" id="…">More about it</span></span>
+     </label>
+     <div role="radiogroup" aria-label="…" data-gw-part="segmented" data-gw-size="xs|sm|md" [data-gw-full]>
+       <label data-gw-part="segment"><input type="radio" name="…" data-gw-part="segment-input"><span>Cards</span></label>
+     </div>
+   The default size is sm. */
+@layer gw {
+  /* ---- the label: box and text side by side; the whole label is the target ---------------------------------------- */
+  [data-gw-part=choice] {
+    --gw-choice-size: var(--gw-choice-size-sm, 1.25rem);
+    --gw-choice-text-size: var(--gw-choice-font-size-sm, inherit);
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--gw-choice-gap, 0.75rem);
+    min-width: 0;
+    color: var(--gw-choice-fg, inherit);
+    font-size: var(--gw-choice-text-size);
+    line-height: var(--gw-choice-size);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [data-gw-part=choice][data-gw-size=xs] { --gw-choice-size: var(--gw-choice-size-xs, 1rem); --gw-choice-text-size: var(--gw-choice-font-size-xs, var(--gw-choice-font-size-sm, inherit)); }
+  [data-gw-part=choice][data-gw-size=md] { --gw-choice-size: var(--gw-choice-size-md, 1.5rem); --gw-choice-text-size: var(--gw-choice-font-size-md, var(--gw-choice-font-size-sm, inherit)); }
+  [data-gw-part=choice-text] { display: inline-flex; flex-direction: column; min-width: 0; }
+  [data-gw-part=choice-description] {
+    margin-top: var(--gw-choice-description-gap, 0.25rem);
+    color: var(--gw-choice-description-fg, inherit);
+    font-size: var(--gw-choice-description-font-size, 0.875em);
+    line-height: 1.4;
+  }
+  [data-gw-part=choice]:has(> input:disabled) { cursor: not-allowed; color: var(--gw-choice-disabled-fg, var(--gw-choice-fg, inherit)); }
+
+  /* ---- the box, the circle, and the track ---------------------------------------------------------------------------- */
+  :is([data-gw-part=checkbox], [data-gw-part=radio], [data-gw-part=switch]) {
+    box-sizing: border-box;
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex: none;
+    display: inline-grid;
+    place-content: center;
+    width: var(--gw-choice-size, 1.25rem);
+    height: var(--gw-choice-size, 1.25rem);
+    margin: 0;
+    padding: 0;
+    border: var(--gw-choice-border, 1px solid CanvasText);
+    border-radius: var(--gw-choice-radius, 0);
+    background-color: var(--gw-choice-bg, Canvas);
+    color: var(--gw-choice-mark, Canvas);
+    font: inherit;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: background-color var(--gw-choice-duration, 0s), border-color var(--gw-choice-duration, 0s);
+  }
+  [data-gw-part=radio] { border-radius: 50%; }
+  :is([data-gw-part=checkbox], [data-gw-part=radio]):is(:checked, :indeterminate) {
+    border: var(--gw-choice-checked-border, var(--gw-choice-border, 1px solid CanvasText));
+    background-color: var(--gw-choice-checked-bg, CanvasText);
+  }
+  :is([data-gw-part=checkbox], [data-gw-part=radio], [data-gw-part=switch]):disabled {
+    background-color: var(--gw-choice-disabled-bg, var(--gw-choice-bg, Canvas));
+    border-color: var(--gw-choice-disabled-border-color, GrayText);
+    color: var(--gw-choice-disabled-mark, GrayText);
+    cursor: not-allowed;
+  }
+  /* the tick: an L of two borders turned 45°, in currentColor (--gw-choice-mark) */
+  :is([data-gw-part=checkbox], [data-gw-part=radio])::before {
+    content: "";
+    box-sizing: border-box;
+    width: calc(var(--gw-choice-size, 1.25rem) * 0.5);
+    height: calc(var(--gw-choice-size, 1.25rem) * 0.28);
+    border: 0 solid currentColor;
+    border-width: 0 0 var(--gw-choice-mark-width, 2px) var(--gw-choice-mark-width, 2px);
+    transform: translateY(-20%) rotate(-45deg);
+    opacity: 0;
+    transition: opacity var(--gw-choice-duration, 0s);
+  }
+  [data-gw-part=checkbox]:checked::before { opacity: 1; }
+  /* mixed: a dash */
+  [data-gw-part=checkbox]:indeterminate::before {
+    height: 0;
+    border-width: 0 0 var(--gw-choice-mark-width, 2px) 0;
+    transform: none;
+    opacity: 1;
+  }
+  /* the dot */
+  [data-gw-part=radio]::before {
+    width: var(--gw-choice-dot, 40%);
+    height: var(--gw-choice-dot, 40%);
+    min-width: 4px;
+    min-height: 4px;
+    border: 0;
+    border-radius: 50%;
+    background-color: currentColor;
+    transform: none;
+  }
+  [data-gw-part=radio]:checked::before { opacity: 1; }
+
+  /* ---- the switch: a track with a thumb that moves to the end when on ------------------------------------------------- */
+  [data-gw-part=switch] {
+    --gw-switch-w: var(--gw-switch-width-sm, 2.375rem);
+    --gw-switch-h: var(--gw-switch-height-sm, 1.25rem);
+    --gw-switch-t: var(--gw-switch-thumb-sm, 0.875rem);
+    --gw-switch-i: var(--gw-switch-inset-sm, 2px);
+    display: block;
+    width: var(--gw-switch-w);
+    height: var(--gw-switch-h);
+    border: var(--gw-switch-border, var(--gw-choice-border, 1px solid CanvasText));
+    border-radius: var(--gw-switch-radius, 999px);
+    background-color: var(--gw-switch-bg, var(--gw-choice-bg, Canvas));
+  }
+  [data-gw-size=xs] > [data-gw-part=switch], [data-gw-part=switch][data-gw-size=xs] {
+    --gw-switch-w: var(--gw-switch-width-xs, 2rem); --gw-switch-h: var(--gw-switch-height-xs, 1rem);
+    --gw-switch-t: var(--gw-switch-thumb-xs, 0.75rem); --gw-switch-i: var(--gw-switch-inset-xs, 1px);
+  }
+  [data-gw-size=md] > [data-gw-part=switch], [data-gw-part=switch][data-gw-size=md] {
+    --gw-switch-w: var(--gw-switch-width-md, 2.875rem); --gw-switch-h: var(--gw-switch-height-md, 1.5rem);
+    --gw-switch-t: var(--gw-switch-thumb-md, 1.125rem); --gw-switch-i: var(--gw-switch-inset-md, 2px);
+  }
+  /* the label's line is the track's height, so the text sits centred on it */
+  [data-gw-part=choice]:has(> [data-gw-part=switch]) { line-height: var(--gw-switch-line, 1.25rem); }
+  [data-gw-part=choice][data-gw-size=xs]:has(> [data-gw-part=switch]) { line-height: var(--gw-switch-line-xs, 1rem); }
+  [data-gw-part=choice][data-gw-size=md]:has(> [data-gw-part=switch]) { line-height: var(--gw-switch-line-md, 1.5rem); }
+  [data-gw-part=switch]:checked {
+    border: var(--gw-switch-checked-border, var(--gw-switch-border, var(--gw-choice-border, 1px solid CanvasText)));
+    background-color: var(--gw-switch-checked-bg, var(--gw-choice-checked-bg, CanvasText));
+  }
+  [data-gw-part=switch]::before {
+    content: "";
+    box-sizing: border-box;
+    position: absolute;
+    top: 50%;
+    inset-inline-start: var(--gw-switch-i);
+    width: var(--gw-switch-t);
+    height: var(--gw-switch-t);
+    border: var(--gw-switch-thumb-border, 1px solid CanvasText);
+    border-radius: var(--gw-switch-radius, 999px);
+    background-color: var(--gw-switch-thumb-bg, Canvas);
+    transform: translateY(-50%);
+    transition: inset-inline-start var(--gw-switch-duration, 0s);
+  }
+  [data-gw-part=switch]:checked::before {
+    inset-inline-start: calc(100% - var(--gw-switch-t) - var(--gw-switch-i));
+    border: var(--gw-switch-thumb-checked-border, var(--gw-switch-thumb-border, 1px solid Canvas));
+  }
+  [data-gw-part=switch]:disabled::before {
+    background-color: var(--gw-switch-thumb-disabled-bg, var(--gw-switch-thumb-bg, Canvas));
+    border-color: var(--gw-switch-thumb-disabled-border-color, GrayText);
+  }
+
+  /* ---- the ring the product draws everywhere else, on the input (CH-6) ----------------------------------------------- */
+  :is([data-gw-part=checkbox], [data-gw-part=radio], [data-gw-part=switch], [data-gw-part=segment-input]):focus { outline: none; }
+  :is([data-gw-part=checkbox], [data-gw-part=radio], [data-gw-part=switch]):focus-visible {
+    outline: var(--gw-choice-ring, 2px solid Highlight);
+    outline-offset: var(--gw-choice-ring-offset, 2px);
+  }
+
+  /* ---- segmented control: a bar of radios; the input is stretched over its label, so it is the target and the ring
+     goes around the whole choice ---------------------------------------------------------------------------------------- */
+  [data-gw-part=segmented] {
+    --gw-segment-pad: var(--gw-segment-padding-sm, 0.3125rem 0.625rem);
+    --gw-segment-text: var(--gw-segment-font-size-sm, inherit);
+    box-sizing: border-box;
+    display: inline-flex;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: var(--gw-segmented-padding, 4px);
+    border: var(--gw-segmented-border, 1px solid CanvasText);
+    border-radius: var(--gw-segmented-radius, 0);
+    background-color: var(--gw-segmented-bg, Canvas);
+    vertical-align: middle;
+  }
+  /* full width: the choices share the bar equally */
+  [data-gw-part=segmented][data-gw-full] { display: flex; }
+  [data-gw-part=segmented][data-gw-full] > [data-gw-part=segment] { flex-basis: 0; }
+  [data-gw-part=segmented][data-gw-size=xs] { --gw-segment-pad: var(--gw-segment-padding-xs, 0.1875rem 0.375rem); --gw-segment-text: var(--gw-segment-font-size-xs, var(--gw-segment-font-size-sm, inherit)); }
+  [data-gw-part=segmented][data-gw-size=md] { --gw-segment-pad: var(--gw-segment-padding-md, 0.4375rem 0.875rem); --gw-segment-text: var(--gw-segment-font-size-md, var(--gw-segment-font-size-sm, inherit)); }
+  [data-gw-part=segment] {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: block;
+    padding: var(--gw-segment-pad);
+    border-radius: var(--gw-segment-radius, var(--gw-segmented-radius, 0));
+    color: var(--gw-segment-fg, CanvasText);
+    font-size: var(--gw-segment-text);
+    font-weight: var(--gw-segment-weight, 500);
+    line-height: var(--gw-segment-line-height, 1.55);
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--gw-segmented-duration, 0s), background-color var(--gw-segmented-duration, 0s);
+  }
+  /* the text ends in an ellipsis; the label itself doesn't clip, so the ring around it shows */
+  [data-gw-part=segment] > :not(input) { display: block; overflow: hidden; text-overflow: ellipsis; }
+  [data-gw-part=segment]:has(> :checked) {
+    background-color: var(--gw-segment-checked-bg, Highlight);
+    color: var(--gw-segment-checked-fg, HighlightText);
+    font-weight: var(--gw-segment-checked-weight, var(--gw-segment-weight, 500));
+  }
+  @media (hover: hover) {
+    [data-gw-part=segment]:hover:not(:has(> :checked, > :disabled)) { color: var(--gw-segment-fg-hover, var(--gw-segment-fg, CanvasText)); }
+  }
+  [data-gw-part=segment]:has(> :disabled) { color: var(--gw-segment-disabled-fg, GrayText); cursor: not-allowed; }
+  [data-gw-part=segment-input] {
+    appearance: none;
+    -webkit-appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    cursor: inherit;
+  }
+  [data-gw-part=segment-input]:focus-visible {
+    outline: var(--gw-segment-ring, var(--gw-choice-ring, 2px solid Highlight));
+    outline-offset: var(--gw-segment-ring-offset, 0px);
+  }
+
+  /* ---- forced colours (CH-7): the browser's own controls, and the chosen segment in the highlight colours -------------- */
+  @media (forced-colors: active) {
+    :is([data-gw-part=checkbox], [data-gw-part=radio], [data-gw-part=switch]) { appearance: auto; -webkit-appearance: auto; }
+    :is([data-gw-part=checkbox], [data-gw-part=radio], [data-gw-part=switch])::before { display: none; }
+    [data-gw-part=switch] { width: auto; height: auto; }
+    [data-gw-part=segment]:has(> :checked) { forced-color-adjust: none; background-color: Highlight; color: HighlightText; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is([data-gw-part=checkbox], [data-gw-part=radio], [data-gw-part=switch], [data-gw-part=segment]),
+    :is([data-gw-part=checkbox], [data-gw-part=radio], [data-gw-part=switch])::before { transition: none; }
+  }
+}

@@ -3,5 +3,5 @@
 import { render } from './fixture.js';
 const host = document.querySelector('fixture-host');
 const root = host.attachShadow({ mode: 'open' });
-for (const href of ['../../src/dialog.css', '../../src/tooltip.css', '../../src/menu.css', '../../src/toast.css', '../../src/popover.css', '../../src/select.css', '../../src/combobox.css', 'fixture.css']) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL(href, import.meta.url).href; root.append(l); }
+for (const href of ['../../src/dialog.css', '../../src/tooltip.css', '../../src/menu.css', '../../src/toast.css', '../../src/popover.css', '../../src/select.css', '../../src/combobox.css', '../../src/choice.css', 'fixture.css']) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL(href, import.meta.url).href; root.append(l); }
 render(root, { label: 'shadow root' });

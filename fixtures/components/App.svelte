@@ -7,6 +7,10 @@
   import { SETS, ARCH, CARDS } from './combo-product.js';
   let cbDlg = $state(false);
   const cbSubmit = e => { e.preventDefault(); window.__gwCbSubmits = (window.__gwCbSubmits || 0) + 1; };
+  // choice controls (CSS only): "All stores" is tri-state; a press ignored while busy puts mixed back on the element,
+  // since the browser has already cleared it and Svelte sees no state change (CH-5)
+  let allState = $state('mixed'), allEl;
+  const allChange = () => { const next = window.__gwChBusy ? allState : allState === 'on' ? 'off' : 'on'; allState = next; allEl.checked = next === 'on'; allEl.indeterminate = next === 'mixed'; window.__gwChAll = (window.__gwChAll || []).concat(next); };
   let open = $state(false), sheet = $state(false), menu = $state(false), mb, menuEl, dlgEl;
   let pop = $state(false), store = $state(false), popEl, sb, storeEl, price;
   // gw-select: native selects (CSS only), bound, as a product holds them
@@ -69,6 +73,20 @@
   <p><label data-gw-part="select-label" for="page-sel">Orders</label><select id="page-sel" data-gw-part="select" bind:value={pageSel} onchange={selChange}><option value="all">Any order status</option><option value="not">Not ordered</option><option value="exact">Ordered exact printing</option><option value="other">Ordered a different printing</option></select></p>
   <p><button type="button" id="sel-pop-btn">Stores</button> <button type="button" id="sel-dlg-btn" onclick={() => (selDlg = true)}>Filters</button></p>
   <gw-popover id="sel-pop" for="sel-pop-btn" popover="manual" aria-label="Stores"><div data-gw-part="body"><p class="pop-row"><select id="pop-sel" data-gw-part="select" data-gw-size="sm" aria-label="Sort stores" bind:value={popSel} onchange={selChange}><option value="name">Name</option><option value="price">Lowest price</option><option value="count">Most cards</option></select></p><p class="pop-row"><label><input type="checkbox" id="sel-pop-check"> Hide sold out</label></p></div></gw-popover>
+</section>
+<section class="choices">
+    <p><label data-gw-part="choice"><input type="checkbox" id="ch-foil" data-gw-part="checkbox" checked><span data-gw-part="choice-text"><span data-gw-part="choice-label">Show foils</span></span></label></p>
+    <p><label data-gw-part="choice"><input type="checkbox" id="ch-all" data-gw-part="checkbox" bind:this={allEl} checked={allState === 'on'} indeterminate={allState === 'mixed'} onchange={allChange}><span data-gw-part="choice-text"><span data-gw-part="choice-label">All stores</span></span></label></p>
+    <p><label data-gw-part="choice" data-gw-size="md"><input type="checkbox" id="ch-mail" data-gw-part="checkbox" aria-describedby="ch-mail-d"><span data-gw-part="choice-text"><span data-gw-part="choice-label">Email me price drops</span><span data-gw-part="choice-description" id="ch-mail-d">Once a day, only for cards on your wishlist</span></span></label></p>
+    <p><label data-gw-part="choice"><input type="checkbox" id="ch-off" data-gw-part="checkbox" checked disabled><span data-gw-part="choice-text"><span data-gw-part="choice-label">Track prices (always on)</span></span></label></p>
+    <p><label data-gw-part="choice" data-gw-size="xs"><input type="checkbox" role="switch" id="sw-owned" data-gw-part="switch" checked><span data-gw-part="choice-text"><span data-gw-part="choice-label">Hide owned</span></span></label>
+      <label data-gw-part="choice" data-gw-size="md"><input type="checkbox" role="switch" id="sw-compact" data-gw-part="switch"><span data-gw-part="choice-text"><span data-gw-part="choice-label">Compact rows</span></span></label></p>
+    <fieldset class="radios"><legend>Condition</legend>
+      <label data-gw-part="choice"><input type="radio" name="cond" value="nm" id="rd-nm" data-gw-part="radio"><span data-gw-part="choice-text"><span data-gw-part="choice-label">Near mint</span></span></label>
+      <label data-gw-part="choice"><input type="radio" name="cond" value="lp" id="rd-lp" data-gw-part="radio" checked><span data-gw-part="choice-text"><span data-gw-part="choice-label">Lightly played</span></span></label>
+      <label data-gw-part="choice"><input type="radio" name="cond" value="mp" id="rd-mp" data-gw-part="radio"><span data-gw-part="choice-text"><span data-gw-part="choice-label">Moderately played</span></span></label></fieldset>
+    <div role="radiogroup" aria-label="View" id="seg-view" data-gw-part="segmented"><label data-gw-part="segment"><input type="radio" name="view" value="cards" data-gw-part="segment-input" checked><span>Cards</span></label><label data-gw-part="segment"><input type="radio" name="view" value="list" data-gw-part="segment-input"><span>List</span></label><label data-gw-part="segment"><input type="radio" name="view" value="grid" data-gw-part="segment-input" disabled><span>Grid</span></label><label data-gw-part="segment"><input type="radio" name="view" value="table" data-gw-part="segment-input"><span>Table</span></label></div>
+    <div role="radiogroup" aria-label="Side" id="seg-side" data-gw-part="segmented" data-gw-size="xs" data-gw-full><label data-gw-part="segment"><input type="radio" name="side" value="front" data-gw-part="segment-input"><span>Front</span></label><label data-gw-part="segment"><input type="radio" name="side" value="back" data-gw-part="segment-input" checked><span>Back</span></label></div>
 </section>
 <section class="combos">
     <form id="cb-form" onsubmit={cbSubmit}>

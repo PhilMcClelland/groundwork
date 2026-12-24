@@ -46,6 +46,20 @@ const MARKUP = `
     <p><button type="button" id="sel-pop-btn">Stores</button> <button type="button" id="sel-dlg-btn">Filters</button></p>
     <gw-popover id="sel-pop" for="sel-pop-btn" popover="manual" aria-label="Stores"><div data-gw-part="body"><p class="pop-row"><select id="pop-sel" data-gw-part="select" data-gw-size="sm" aria-label="Sort stores"><option value="name">Name</option><option value="price">Lowest price</option><option value="count">Most cards</option></select></p><p class="pop-row"><label><input type="checkbox" id="sel-pop-check"> Hide sold out</label></p></div></gw-popover>
   </section>
+  <section class="choices">
+    <p><label data-gw-part="choice"><input type="checkbox" id="ch-foil" data-gw-part="checkbox" checked><span data-gw-part="choice-text"><span data-gw-part="choice-label">Show foils</span></span></label></p>
+    <p><label data-gw-part="choice"><input type="checkbox" id="ch-all" data-gw-part="checkbox"><span data-gw-part="choice-text"><span data-gw-part="choice-label">All stores</span></span></label></p>
+    <p><label data-gw-part="choice" data-gw-size="md"><input type="checkbox" id="ch-mail" data-gw-part="checkbox" aria-describedby="ch-mail-d"><span data-gw-part="choice-text"><span data-gw-part="choice-label">Email me price drops</span><span data-gw-part="choice-description" id="ch-mail-d">Once a day, only for cards on your wishlist</span></span></label></p>
+    <p><label data-gw-part="choice"><input type="checkbox" id="ch-off" data-gw-part="checkbox" checked disabled><span data-gw-part="choice-text"><span data-gw-part="choice-label">Track prices (always on)</span></span></label></p>
+    <p><label data-gw-part="choice" data-gw-size="xs"><input type="checkbox" role="switch" id="sw-owned" data-gw-part="switch" checked><span data-gw-part="choice-text"><span data-gw-part="choice-label">Hide owned</span></span></label>
+      <label data-gw-part="choice" data-gw-size="md"><input type="checkbox" role="switch" id="sw-compact" data-gw-part="switch"><span data-gw-part="choice-text"><span data-gw-part="choice-label">Compact rows</span></span></label></p>
+    <fieldset class="radios"><legend>Condition</legend>
+      <label data-gw-part="choice"><input type="radio" name="cond" value="nm" id="rd-nm" data-gw-part="radio"><span data-gw-part="choice-text"><span data-gw-part="choice-label">Near mint</span></span></label>
+      <label data-gw-part="choice"><input type="radio" name="cond" value="lp" id="rd-lp" data-gw-part="radio" checked><span data-gw-part="choice-text"><span data-gw-part="choice-label">Lightly played</span></span></label>
+      <label data-gw-part="choice"><input type="radio" name="cond" value="mp" id="rd-mp" data-gw-part="radio"><span data-gw-part="choice-text"><span data-gw-part="choice-label">Moderately played</span></span></label></fieldset>
+    <div role="radiogroup" aria-label="View" id="seg-view" data-gw-part="segmented"><label data-gw-part="segment"><input type="radio" name="view" value="cards" data-gw-part="segment-input" checked><span>Cards</span></label><label data-gw-part="segment"><input type="radio" name="view" value="list" data-gw-part="segment-input"><span>List</span></label><label data-gw-part="segment"><input type="radio" name="view" value="grid" data-gw-part="segment-input" disabled><span>Grid</span></label><label data-gw-part="segment"><input type="radio" name="view" value="table" data-gw-part="segment-input"><span>Table</span></label></div>
+    <div role="radiogroup" aria-label="Side" id="seg-side" data-gw-part="segmented" data-gw-size="xs" data-gw-full><label data-gw-part="segment"><input type="radio" name="side" value="front" data-gw-part="segment-input"><span>Front</span></label><label data-gw-part="segment"><input type="radio" name="side" value="back" data-gw-part="segment-input" checked><span>Back</span></label></div>
+  </section>
   <section class="combos">
     <form id="cb-form">
       ${comboMarkup('cb-set', { label: 'Set', listLabel: 'Sets' })}
@@ -134,6 +148,13 @@ export function render(root, { label = '', defineAt = 0 } = {}) {
   const selDlg = $('#sel-dlg');
   $('#sel-dlg-btn').addEventListener('click', () => { selDlg.open = true; });
   for (const sel of root.querySelectorAll('select')) sel.addEventListener('change', () => { window.__gwSelChanges = (window.__gwSelChanges || []).concat(`${sel.id}=${sel.value}`); });
+  // choice controls (CSS only): the product sets mixed (a DOM property, cleared by a click) and keeps it while the
+  // set is partial; a press on "All stores" turns every store on or off, as Snowlands' store filter does
+  // (mixed → all on → all off → all on). While a save is busy (window.__gwChBusy) the product ignores the press and puts
+  // mixed back, as Snowlands' tracker bulk bar does: the browser has already cleared it and ticked the box (CH-5)
+  const chAll = $('#ch-all'); let allState = 'mixed'; const showAll = () => { chAll.checked = allState === 'on'; chAll.indeterminate = allState === 'mixed'; }; showAll();
+  chAll.addEventListener('change', () => { if (!window.__gwChBusy) allState = allState === 'on' ? 'off' : 'on'; showAll(); window.__gwChAll = (window.__gwChAll || []).concat(allState); });
+  for (const i of root.querySelectorAll('.choices input')) i.addEventListener('change', () => { window.__gwCh = (window.__gwCh || []).concat(`${i.id || i.name + '=' + i.value}:${i.checked}`); });
   // gw-combobox: the product filters, renders options and chips, and applies the events (combo-product.js)
   product($('#cb-set'), { kind: 'one', items: SETS, empty: 'No matching sets' });
   product($('#cb-arch'), { kind: 'several', items: ARCH, max: 3 });

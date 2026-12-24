@@ -2,7 +2,7 @@
 // sets `open` as a property and listens to gw-toggle through `ongw-toggle` (React 19 custom-element events).
 // Bundled for the page by scripts/build-fixtures.mjs (a test harness only; Groundwork itself has no build, D3);
 // the gw modules stay external, so the page runs the real src/ files.
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect, useReducer } from 'react';
 import { createRoot } from 'react-dom/client';
 import './adapter.js';   // before define(), as Snowlands registers its Escape adapter
 import { define } from '/src/core.js';
@@ -79,6 +79,11 @@ function App() {
   const [cbDlg, setCbDlg] = useState(false);
   const [pageSel, setPageSel] = useState('all'), [popSel, setPopSel] = useState('name'), [dlgSel, setDlgSel] = useState('all'), [selDlg, setSelDlg] = useState(false);
   const selChange = set => e => { set(e.target.value); window.__gwSelChanges = (window.__gwSelChanges || []).concat(`${e.target.id}=${e.target.value}`); };
+  // choice controls (CSS only): "All stores" is tri-state. mixed is a DOM property React doesn't hold, and a click clears
+  // it, so it is set again after every render, and a press ignored while busy forces a render to put it back (CH-5)
+  const [allState, setAllState] = useState('mixed'), [, bump] = useReducer(x => x + 1, 0), allEl = useRef(null);
+  useLayoutEffect(() => { allEl.current.indeterminate = allState === 'mixed'; });
+  const allChange = () => { const next = window.__gwChBusy ? allState : allState === 'on' ? 'off' : 'on'; if (next === allState) bump(); else setAllState(next); window.__gwChAll = (window.__gwChAll || []).concat(next); };
   const mb = useRef(null), menuEl = useRef(null), dlgEl = useRef(null), popEl = useRef(null), sb = useRef(null), storeEl = useRef(null), price = useRef(null);
   // the stand-in for another library's dropdown inside the popover (fixture.js says what it stands for)
   useEffect(() => {
@@ -135,7 +140,21 @@ function App() {
         <p><button type="button" id="sel-pop-btn">Stores</button> <button type="button" id="sel-dlg-btn" onClick={() => setSelDlg(true)}>Filters</button></p>
         <gw-popover id="sel-pop" for="sel-pop-btn" popover="manual" aria-label="Stores"><div data-gw-part="body"><p className="pop-row"><select id="pop-sel" data-gw-part="select" data-gw-size="sm" aria-label="Sort stores" value={popSel} onChange={selChange(setPopSel)}><option value="name">Name</option><option value="price">Lowest price</option><option value="count">Most cards</option></select></p><p className="pop-row"><label><input type="checkbox" id="sel-pop-check" /> Hide sold out</label></p></div></gw-popover>
       </section>
-      <section className="combos">
+      <section className="choices">
+          <p><label data-gw-part="choice"><input type="checkbox" id="ch-foil" data-gw-part="checkbox" defaultChecked /><span data-gw-part="choice-text"><span data-gw-part="choice-label">Show foils</span></span></label></p>
+          <p><label data-gw-part="choice"><input type="checkbox" id="ch-all" data-gw-part="checkbox" ref={allEl} checked={allState === 'on'} onChange={allChange} /><span data-gw-part="choice-text"><span data-gw-part="choice-label">All stores</span></span></label></p>
+          <p><label data-gw-part="choice" data-gw-size="md"><input type="checkbox" id="ch-mail" data-gw-part="checkbox" aria-describedby="ch-mail-d" /><span data-gw-part="choice-text"><span data-gw-part="choice-label">Email me price drops</span><span data-gw-part="choice-description" id="ch-mail-d">Once a day, only for cards on your wishlist</span></span></label></p>
+          <p><label data-gw-part="choice"><input type="checkbox" id="ch-off" data-gw-part="checkbox" defaultChecked disabled /><span data-gw-part="choice-text"><span data-gw-part="choice-label">Track prices (always on)</span></span></label></p>
+          <p><label data-gw-part="choice" data-gw-size="xs"><input type="checkbox" role="switch" id="sw-owned" data-gw-part="switch" defaultChecked /><span data-gw-part="choice-text"><span data-gw-part="choice-label">Hide owned</span></span></label>
+            <label data-gw-part="choice" data-gw-size="md"><input type="checkbox" role="switch" id="sw-compact" data-gw-part="switch" /><span data-gw-part="choice-text"><span data-gw-part="choice-label">Compact rows</span></span></label></p>
+          <fieldset className="radios"><legend>Condition</legend>
+            <label data-gw-part="choice"><input type="radio" name="cond" value="nm" id="rd-nm" data-gw-part="radio" /><span data-gw-part="choice-text"><span data-gw-part="choice-label">Near mint</span></span></label>
+            <label data-gw-part="choice"><input type="radio" name="cond" value="lp" id="rd-lp" data-gw-part="radio" defaultChecked /><span data-gw-part="choice-text"><span data-gw-part="choice-label">Lightly played</span></span></label>
+            <label data-gw-part="choice"><input type="radio" name="cond" value="mp" id="rd-mp" data-gw-part="radio" /><span data-gw-part="choice-text"><span data-gw-part="choice-label">Moderately played</span></span></label></fieldset>
+          <div role="radiogroup" aria-label="View" id="seg-view" data-gw-part="segmented"><label data-gw-part="segment"><input type="radio" name="view" value="cards" data-gw-part="segment-input" defaultChecked /><span>Cards</span></label><label data-gw-part="segment"><input type="radio" name="view" value="list" data-gw-part="segment-input" /><span>List</span></label><label data-gw-part="segment"><input type="radio" name="view" value="grid" data-gw-part="segment-input" disabled /><span>Grid</span></label><label data-gw-part="segment"><input type="radio" name="view" value="table" data-gw-part="segment-input" /><span>Table</span></label></div>
+          <div role="radiogroup" aria-label="Side" id="seg-side" data-gw-part="segmented" data-gw-size="xs" data-gw-full=""><label data-gw-part="segment"><input type="radio" name="side" value="front" data-gw-part="segment-input" /><span>Front</span></label><label data-gw-part="segment"><input type="radio" name="side" value="back" data-gw-part="segment-input" defaultChecked /><span>Back</span></label></div>
+        </section>
+            <section className="combos">
         <form id="cb-form" onSubmit={e => { e.preventDefault(); window.__gwCbSubmits = (window.__gwCbSubmits || 0) + 1; }}>
           <Combo id="cb-set" label="Set" listLabel="Sets" kind="one" items={SETS} empty="No matching sets" />
           <Combo id="cb-arch" label="Archetypes" listLabel="Archetypes" kind="several" items={ARCH} max={3} multiple="" />
