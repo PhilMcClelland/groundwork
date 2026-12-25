@@ -70,7 +70,6 @@
     position: sticky;
     top: 0;
     z-index: var(--gw-ledger-head-layer, 3);
-    border-block-start: var(--gw-ledger-top-rule, none);
   }
   :is([data-gw-part=ledger-row], [data-gw-part=ledger-expansion]) {
     display: grid;
@@ -85,6 +84,7 @@
   [data-gw-part=ledger-body] [data-gw-part=ledger-row] { height: var(--gw-ledger-row-h); }
   [data-gw-part=ledger-head] > [data-gw-part=ledger-row] {
     height: var(--gw-ledger-head-height, 2.5rem);
+    border-block-start: var(--gw-ledger-top-rule, none);
     border-block-end: var(--gw-ledger-head-divider, 1px solid CanvasText);
     background-color: var(--gw-ledger-head-bg, Canvas);
     color: var(--gw-ledger-head-fg, inherit);
@@ -141,13 +141,13 @@
   }
 
   /* ---- row states: one attribute, data-gw-state="selected open unavailable highlighted" -------------------------- */
-  [data-gw-part=ledger-body] [data-gw-part=ledger-row]:hover { background-color: var(--gw-ledger-row-hover-bg, var(--gw-ledger-row-bg, Canvas)); }
+  [data-gw-part=ledger-body] [data-gw-part=ledger-row]:hover { background-color: var(--gw-ledger-row-hover-bg, color-mix(in srgb, CanvasText 5%, var(--gw-ledger-row-bg, Canvas))); }
   /* an open row and its expansion share one ground, at rest and hovered (LG-3) */
-  [data-gw-part=ledger-row][data-gw-state~=open], [data-gw-part=ledger-expansion] { background-color: var(--gw-ledger-row-open-bg, var(--gw-ledger-row-bg, Canvas)); }
-  [data-gw-part=ledger-row][data-gw-state~=open]:hover, [data-gw-part=ledger-row][data-gw-state~=open]:hover + [data-gw-part=ledger-expansion] { background-color: var(--gw-ledger-row-open-hover-bg, var(--gw-ledger-row-open-bg, var(--gw-ledger-row-bg, Canvas))); }
+  [data-gw-part=ledger-row][data-gw-state~=open], [data-gw-part=ledger-expansion] { background-color: var(--gw-ledger-row-open-bg, color-mix(in srgb, CanvasText 7%, var(--gw-ledger-row-bg, Canvas))); }
+  [data-gw-part=ledger-row][data-gw-state~=open]:hover, [data-gw-part=ledger-row][data-gw-state~=open]:hover + [data-gw-part=ledger-expansion] { background-color: var(--gw-ledger-row-open-hover-bg, var(--gw-ledger-row-open-bg, color-mix(in srgb, CanvasText 10%, var(--gw-ledger-row-bg, Canvas)))); }
   /* selection wins over open, and the expansion of a selected open row takes the same ground */
-  :is([data-gw-part=ledger-row]:is([data-gw-state~=selected], [data-gw-state~=highlighted]), [data-gw-part=ledger-row]:is([data-gw-state~=selected], [data-gw-state~=highlighted]) + [data-gw-part=ledger-expansion]) { background-color: var(--gw-ledger-row-selected-bg, var(--gw-ledger-row-bg, Canvas)); }
-  :is([data-gw-part=ledger-row]:is([data-gw-state~=selected], [data-gw-state~=highlighted]):hover, [data-gw-part=ledger-row]:is([data-gw-state~=selected], [data-gw-state~=highlighted]):hover + [data-gw-part=ledger-expansion]) { background-color: var(--gw-ledger-row-selected-hover-bg, var(--gw-ledger-row-selected-bg, var(--gw-ledger-row-bg, Canvas))); }
+  :is([data-gw-part=ledger-row]:is([data-gw-state~=selected], [data-gw-state~=highlighted]), [data-gw-part=ledger-row]:is([data-gw-state~=selected], [data-gw-state~=highlighted]) + [data-gw-part=ledger-expansion]) { background-color: var(--gw-ledger-row-selected-bg, color-mix(in srgb, Highlight 22%, var(--gw-ledger-row-bg, Canvas))); }
+  :is([data-gw-part=ledger-row]:is([data-gw-state~=selected], [data-gw-state~=highlighted]):hover, [data-gw-part=ledger-row]:is([data-gw-state~=selected], [data-gw-state~=highlighted]):hover + [data-gw-part=ledger-expansion]) { background-color: var(--gw-ledger-row-selected-hover-bg, var(--gw-ledger-row-selected-bg, color-mix(in srgb, Highlight 30%, var(--gw-ledger-row-bg, Canvas)))); }
   /* unavailable: the content dims, never the cell, so frozen cells stay opaque (LG-9). Put cell text in an element:
      CSS can't reach a bare text node */
   [data-gw-part=ledger-row][data-gw-state~=unavailable] > [data-gw-part=ledger-cell] > * { opacity: var(--gw-ledger-unavailable-opacity, 0.5); }
@@ -230,11 +230,13 @@
     [data-gw-collapse=md] [data-gw-part=ledger-expansion] > [data-gw-part=ledger-cell] { flex: 1 0 100%; }
   }
 
-  /* ---- forced colours: fills are replaced, so selection gets a mark that isn't a fill: rules across the row's top and
-     bottom edges (they run the row's full width, so they survive a sideways scroll and sit above frozen cells), unlike
-     the focus ring's frame on all four sides (LG-9) ------------------------------------------------------------- */
+  /* ---- forced colours: fills are replaced, so selection gets a mark that isn't a fill: double rules across the row's
+     top and bottom edges (they run the row's full width, so they survive a sideways scroll and sit above frozen cells),
+     unlike the focus ring's frame on all four sides; an open row gets a single rule along its top (LG-9) ------------ */
   @media (forced-colors: active) {
     [data-gw-part=ledger-row]:focus-visible::after { border: 2px solid Highlight; }
+    /* an open row takes a rule along its top, so with its expansion's bottom divider the pair is framed as one object */
+    [data-gw-part=ledger-row][data-gw-state~=open] { border-block-start: var(--gw-ledger-open-mark, 1px solid CanvasText); }
     [data-gw-part=ledger-row]:is([data-gw-state~=selected], [data-gw-state~=highlighted])::before {
       content: "";
       position: absolute;

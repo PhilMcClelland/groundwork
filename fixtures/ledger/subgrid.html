@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>gw fixture: ledger, subgrid content mode</title>
+<link rel="stylesheet" href="../../src/ledger.css"><link rel="stylesheet" href="fixture.css">
+<script type="module" src="subgrid.js"></script></head>
+<body><h1>Ledger: &lt;table&gt; markup in content mode (subgrid)</h1>
+<p>Orders, with each order's items under the parent's Items, Qty, and Total columns.</p>
+<div class="fx-orders" id="orders-host"></div>
+<h2>Not graded: an absolutely positioned row with subgrid columns</h2>
+<div class="fx-abspos" data-gw-part="ledger" data-gw-mode="content" id="abspos">
+  <div data-gw-part="ledger-scroller">
+    <div role="table" aria-label="Abspos subgrid probe" data-gw-part="ledger-grid">
+      <div role="rowgroup" data-gw-part="ledger-head"><div role="row" data-gw-part="ledger-row"><div role="columnheader" data-gw-part="ledger-cell">Short</div><div role="columnheader" data-gw-part="ledger-cell">A much longer heading</div><div role="columnheader" data-gw-part="ledger-cell">Mid heading</div></div></div>
+      <div role="rowgroup" data-gw-part="ledger-body" class="abs-body">
+        <div role="row" data-gw-part="ledger-row" class="flow-row"><div role="cell" data-gw-part="ledger-cell">a</div><div role="cell" data-gw-part="ledger-cell">b</div><div role="cell" data-gw-part="ledger-cell">c</div></div>
+        <div role="row" data-gw-part="ledger-row" class="abs-row"><div role="cell" data-gw-part="ledger-cell">absolutely</div><div role="cell" data-gw-part="ledger-cell">b</div><div role="cell" data-gw-part="ledger-cell">c</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>
