@@ -25,6 +25,15 @@ const DT = { headRow: 'thead > tr', head: ':scope > th', row: 'tbody > tr[data-t
 export const PAGES = [
   { key: 'wishlist', name: 'Wishlist', path: '/', system: 'DataTable (TanStack + react-virtual, flex `<tr>`)', where: 'shopping/ShoppingTable.tsx:570, shopping/data-table.tsx',
     map: { ...DT, root: 'table[aria-label="Price comparison table"]', frozenHead: 'thead th.sticky', frozenCell: 'td[data-frozen]', rowHeight: { declared: [48, 66], from: 'use-table-virtualization.ts:5-7' }, virtualised: true, interactive: true, select: true, unavailable: 'tr[data-unavailable="true"]', truncate: '.truncate', list: { text: 'Arcane Signet' } } },
+  // The same page on the Ledger, from Snowlands' draft branch gw/ledger-wishlist. A draft entry runs only when named
+  // (--only wishlist-ledger) against a dev server of that branch; when the branch merges it replaces 'wishlist'.
+  { key: 'wishlist-ledger', draft: true, name: 'Wishlist (Ledger draft)', path: '/', system: 'Groundwork Ledger (LedgerTable, TanStack + react-virtual)', where: 'shopping/ShoppingTable.tsx, ui/Ledger.tsx',
+    map: { root: '[data-gw-part=ledger-grid][aria-label="Price comparison table"]', template: '[data-gw-part=ledger]', scroller: '[data-gw-part=ledger-scroller]',
+      headRow: '[data-gw-part=ledger-head] > [data-gw-part=ledger-row]', head: ':scope > [data-gw-part=ledger-cell]',
+      row: '[data-gw-part=ledger-body] [data-gw-part=ledger-row]', cell: ':scope > [data-gw-part=ledger-cell]', key: 'data-gw-key', truncate: '[data-gw-truncate], .truncate',
+      frozenHead: '[data-gw-part=ledger-head] [data-gw-freeze]', frozenCell: '[data-gw-part=ledger-body] [data-gw-freeze]',
+      rowHeight: { declared: [48, 66], from: 'use-table-virtualization.ts:5-7, set per row by getRowSize' }, virtualised: true, interactive: true, select: true,
+      unavailable: '[data-gw-part=ledger-row][data-gw-state~=unavailable]', list: { text: 'Arcane Signet' } } },
   { key: 'orders', name: 'Orders', path: '/orders', system: 'IndexTable (Mantine Table + `.index-table`)', where: 'orders/OrdersPage.tsx:187,321,558',
     map: { root: 'table.index-table', headRow: ':scope > thead > tr', head: ':scope > th', row: 'table.index-table > tbody > tr[data-table-row]', cell: ':scope > td', expansion: 'tr[data-row-expansion]', open: '', interactive: true, unavailable: 'tr[data-table-row][style*="opacity: 0.5"]', repeats: [{ value: 'table tr:first-child td:last-child', header: 'Items' }], list: { text: '401games' } },
     // a received order (dimmed row) opened too: its ground against the expansion's
@@ -70,6 +79,7 @@ const guard = async (pg, instance, ids, fn) => { try { rec(pg, instance, await f
 
 for (const pg of PAGES) {
   if (only && pg.key !== only) continue;
+  if (pg.draft && only !== pg.key) continue;
   const t0 = Date.now(); const m = pg.map; const inst = pg.name;
   // LG-1 in each engine
   for (const engine of Object.keys(engines)) {
