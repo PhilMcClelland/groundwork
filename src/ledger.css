@@ -1,0 +1,252 @@
+/* The Ledger: tables and grids of rows (contract/ledger.md, LG-1..12; docs/components/ledger.md). CSS parts plus an
+   optional framework-free controller (src/ledger.js), no custom element: a product's virtualiser owns the rows, so a
+   gw- host couldn't create, move, or reorder them (the light-DOM rule). CSS draws everything that needs no script.
+
+   Anatomy (div or table markup; roles are explicit either way, because changing display on table elements can drop
+   their roles in some engines):
+     <div data-gw-part="ledger" data-gw-density="compact|comfortable" data-gw-mode="content">     tokens, the template
+       <div data-gw-part="ledger-scroller">                                         the scroll box; head and freeze stick here
+         <div|table data-gw-part="ledger-grid" role="grid|table" aria-label="…">
+           <div|thead role="rowgroup" data-gw-part="ledger-head">
+             <div|tr role="row" data-gw-part="ledger-row">
+               <div|th role="columnheader" data-gw-part="ledger-cell" data-gw-freeze="1">Card</div> …
+           <div|tbody role="rowgroup" data-gw-part="ledger-body" [data-gw-virtual]>
+             <div|tr role="row" data-gw-part="ledger-row" data-gw-key="k1" data-gw-state="selected open" aria-selected="true">
+               <div|td role="gridcell" data-gw-part="ledger-cell" data-gw-freeze="1">…</div>
+               <div|td role="gridcell" data-gw-part="ledger-cell" data-gw-align="end">$4.50</div> …
+             <div|tr role="row" data-gw-part="ledger-expansion">                       directly after its row
+               <div|td role="gridcell" data-gw-part="ledger-cell" [colspan]>…product content…</div>
+
+   Columns, two modes, one template (--gw-ledger-columns, a full grid-template-columns value with named lines):
+   - Template mode (the default; required when virtualised): every row and expansion is its own grid on the template.
+     Head and rows pair because each resolves the same definite tracks, so every track must have a definite size:
+     fixed lengths, or minmax(<length>, <flex>). No auto, min-/max-content, fit-content(), or bare 1fr (a bare 1fr is
+     minmax(auto, 1fr), which grows to one row's content and breaks the pairing: LG-2).
+   - Content mode (data-gw-mode="content"; never virtualised): ledger-grid is the grid and head, body, rows, and
+     expansions are subgrids, so auto and fit-content tracks fit the widest content across every row.
+   Head and body share one width, at least the sum of the track minimums (min-content of the head row, or
+   --gw-ledger-min-width), so a sticky cell's row is never narrower than its tracks and frozen cells don't unstick.
+
+   Frozen columns are a contiguous prefix: data-gw-freeze="1", "2", … (up to 8) on the header cell and each body cell.
+   Offsets are --gw-ledger-freeze-1 … on the root, written by the controller from the header's frozen cells, so a
+   virtual cell mounted later is placed with no script. Reads only --gw-ledger-* tokens; defaults are system colours, so
+   an unthemed ledger is readable and looks like no product. In @layer gw: a product's own rules win. */
+@layer gw {
+  [data-gw-part=ledger] {
+    --gw-ledger-row-h: var(--gw-ledger-row-height-default, 2.5rem);
+    --gw-ledger-px: var(--gw-ledger-cell-padding-x, 0.5rem);
+    --gw-ledger-py: var(--gw-ledger-cell-padding-y, 0.25rem);
+    position: relative;
+    min-width: 0;
+    color: var(--gw-ledger-fg, CanvasText);
+    background-color: var(--gw-ledger-bg, Canvas);
+    font-size: var(--gw-ledger-font-size, inherit);
+  }
+  [data-gw-part=ledger][data-gw-density=compact] { --gw-ledger-row-h: var(--gw-ledger-row-height-compact, 2rem); }
+  [data-gw-part=ledger][data-gw-density=comfortable] { --gw-ledger-row-h: var(--gw-ledger-row-height-comfortable, 3rem); }
+
+  /* the scroll box: a keyboard-scrolled row stops under the head (its measured height, border included: LG-7), and a
+     control scrolled in from the start stops clear of the frozen columns and leaves room for its ring (LG-6) */
+  [data-gw-part=ledger-scroller] {
+    position: relative;
+    overflow: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-block-start: var(--gw-ledger-freeze-top, var(--gw-ledger-head-height, 2.5rem));
+    scroll-padding-inline-start: calc(var(--gw-ledger-freeze-end, 0px) + var(--gw-ledger-ring-reach, 4px));
+    scroll-padding-inline-end: var(--gw-ledger-ring-reach, 4px);
+  }
+
+  /* ---- template mode ------------------------------------------------------------------------------------------- */
+  [data-gw-part=ledger-grid] {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: var(--gw-ledger-min-width, min-content);
+    margin: 0;
+    border-spacing: 0;
+  }
+  :is([data-gw-part=ledger-head], [data-gw-part=ledger-body]) { display: block; }
+  [data-gw-part=ledger-head] {
+    position: sticky;
+    top: 0;
+    z-index: var(--gw-ledger-head-layer, 3);
+    border-block-start: var(--gw-ledger-top-rule, none);
+  }
+  :is([data-gw-part=ledger-row], [data-gw-part=ledger-expansion]) {
+    display: grid;
+    grid-template-columns: var(--gw-ledger-columns);
+    box-sizing: border-box;
+    position: relative;
+    width: 100%;
+    border-block-end: var(--gw-ledger-divider, 1px solid GrayText);
+    background-color: var(--gw-ledger-row-bg, Canvas);
+    transition: background-color var(--gw-ledger-row-duration, 0s);
+  }
+  [data-gw-part=ledger-body] [data-gw-part=ledger-row] { height: var(--gw-ledger-row-h); }
+  [data-gw-part=ledger-head] > [data-gw-part=ledger-row] {
+    height: var(--gw-ledger-head-height, 2.5rem);
+    border-block-end: var(--gw-ledger-head-divider, 1px solid CanvasText);
+    background-color: var(--gw-ledger-head-bg, Canvas);
+    color: var(--gw-ledger-head-fg, inherit);
+    font-size: var(--gw-ledger-head-font-size, inherit);
+    font-weight: var(--gw-ledger-head-font-weight, bold);
+    transition: none;
+  }
+  /* a virtualised body: the product sets its height and each row's transform (translateY of its start) */
+  [data-gw-part=ledger-body][data-gw-virtual] { position: relative; }
+  [data-gw-part=ledger-body][data-gw-virtual] > :is([data-gw-part=ledger-row], [data-gw-part=ledger-expansion]) { position: absolute; top: 0; inset-inline: 0; }
+
+  /* ---- cells --------------------------------------------------------------------------------------------------- */
+  [data-gw-part=ledger-cell] {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: var(--gw-ledger-py) var(--gw-ledger-px);
+    border: 0;
+    text-align: start;
+    font-weight: inherit;
+  }
+  [data-gw-part=ledger-cell][data-gw-align=end] { justify-content: flex-end; text-align: end; font-variant-numeric: tabular-nums; }
+  /* truncate: an ellipsis; the cell must give its full text another way (a title or a gw-tooltip: LG-4) */
+  [data-gw-truncate] { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  [data-gw-part=ledger-cell][data-gw-truncate] { display: block; align-content: center; }
+
+  /* ---- frozen columns: sticky at the offset the controller measured; opaque on the row's own ground (LG-6) ------- */
+  [data-gw-freeze] {
+    position: sticky;
+    inset-inline-start: var(--gw-ledger-freeze-at, 0px);
+    z-index: var(--gw-ledger-freeze-layer, 1);
+    background-color: inherit;
+  }
+  [data-gw-freeze="1"] { --gw-ledger-freeze-at: var(--gw-ledger-freeze-1, 0px); }
+  [data-gw-freeze="2"] { --gw-ledger-freeze-at: var(--gw-ledger-freeze-2, 0px); }
+  [data-gw-freeze="3"] { --gw-ledger-freeze-at: var(--gw-ledger-freeze-3, 0px); }
+  [data-gw-freeze="4"] { --gw-ledger-freeze-at: var(--gw-ledger-freeze-4, 0px); }
+  [data-gw-freeze="5"] { --gw-ledger-freeze-at: var(--gw-ledger-freeze-5, 0px); }
+  [data-gw-freeze="6"] { --gw-ledger-freeze-at: var(--gw-ledger-freeze-6, 0px); }
+  [data-gw-freeze="7"] { --gw-ledger-freeze-at: var(--gw-ledger-freeze-7, 0px); }
+  [data-gw-freeze="8"] { --gw-ledger-freeze-at: var(--gw-ledger-freeze-8, 0px); }
+  /* the last frozen column casts a shadow once the box has scrolled sideways: scroll-driven where the browser has it,
+     else the controller's data-gw-scrolled on the root */
+  @keyframes gw-ledger-freeze-edge { from { box-shadow: none; } to { box-shadow: var(--gw-ledger-freeze-shadow, 2px 0 4px -2px GrayText); } }
+  @supports (animation-timeline: scroll()) {
+    [data-gw-freeze]:not(:has(+ [data-gw-freeze])) {
+      animation: gw-ledger-freeze-edge linear both;
+      animation-timeline: scroll(nearest inline);
+      animation-range: 0px 8px;
+    }
+  }
+  @supports not (animation-timeline: scroll()) {
+    [data-gw-part=ledger][data-gw-scrolled] [data-gw-freeze]:not(:has(+ [data-gw-freeze])) { box-shadow: var(--gw-ledger-freeze-shadow, 2px 0 4px -2px GrayText); }
+  }
+
+  /* ---- row states: one attribute, data-gw-state="selected open unavailable highlighted" -------------------------- */
+  [data-gw-part=ledger-body] [data-gw-part=ledger-row]:hover { background-color: var(--gw-ledger-row-hover-bg, var(--gw-ledger-row-bg, Canvas)); }
+  /* an open row and its expansion share one ground, at rest and hovered (LG-3) */
+  [data-gw-part=ledger-row][data-gw-state~=open], [data-gw-part=ledger-expansion] { background-color: var(--gw-ledger-row-open-bg, var(--gw-ledger-row-bg, Canvas)); }
+  [data-gw-part=ledger-row][data-gw-state~=open]:hover, [data-gw-part=ledger-row][data-gw-state~=open]:hover + [data-gw-part=ledger-expansion] { background-color: var(--gw-ledger-row-open-hover-bg, var(--gw-ledger-row-open-bg, var(--gw-ledger-row-bg, Canvas))); }
+  /* selection wins over open, and the expansion of a selected open row takes the same ground */
+  :is([data-gw-part=ledger-row]:is([data-gw-state~=selected], [data-gw-state~=highlighted]), [data-gw-part=ledger-row]:is([data-gw-state~=selected], [data-gw-state~=highlighted]) + [data-gw-part=ledger-expansion]) { background-color: var(--gw-ledger-row-selected-bg, var(--gw-ledger-row-bg, Canvas)); }
+  :is([data-gw-part=ledger-row]:is([data-gw-state~=selected], [data-gw-state~=highlighted]):hover, [data-gw-part=ledger-row]:is([data-gw-state~=selected], [data-gw-state~=highlighted]):hover + [data-gw-part=ledger-expansion]) { background-color: var(--gw-ledger-row-selected-hover-bg, var(--gw-ledger-row-selected-bg, var(--gw-ledger-row-bg, Canvas))); }
+  /* unavailable: the content dims, never the cell, so frozen cells stay opaque (LG-9). Put cell text in an element:
+     CSS can't reach a bare text node */
+  [data-gw-part=ledger-row][data-gw-state~=unavailable] > [data-gw-part=ledger-cell] > * { opacity: var(--gw-ledger-unavailable-opacity, 0.5); }
+
+  /* ---- focus: the rows' one Tab stop draws an inset frame over the row, above frozen cells, below the head; a border,
+     so forced colours keep it. Moving focus changes colour only: nothing animates in (LG-8) ----------------------- */
+  [data-gw-part=ledger-row]:focus-visible { outline: none; }
+  [data-gw-part=ledger-row]:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: var(--gw-ledger-ring-layer, 2);
+    border: var(--gw-ledger-ring, 2px solid Highlight);
+    pointer-events: none;
+  }
+
+  /* ---- expansion: joins the row's grid. Its cell starts at --gw-ledger-from (a line name or number of the template)
+     and runs to the edge; content that repeats the parent's columns goes in a ledger-group, whose rows are subgrids of
+     the expansion and so sit under the parent's columns (LG-3) ---------------------------------------------------- */
+  [data-gw-part=ledger-expansion] > [data-gw-part=ledger-cell] {
+    display: block;
+    grid-column: var(--gw-ledger-from, 1) / -1;
+    padding-block: var(--gw-ledger-expansion-padding-y, 0.5rem);
+    animation: gw-ledger-reveal var(--gw-ledger-reveal-duration, 0s) ease-out;
+  }
+  [data-gw-part=ledger-expansion] > [data-gw-part=ledger-cell]:has(> [data-gw-part=ledger-group]) {
+    display: grid;
+    grid-template-columns: subgrid;
+    align-content: start;
+    padding-inline: 0;
+  }
+  [data-gw-part=ledger-group] { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; }
+  [data-gw-part=ledger-group-row] { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; min-height: var(--gw-ledger-group-row-height, 2rem); }
+  [data-gw-part=ledger-group-row] > * { padding-inline: var(--gw-ledger-px); }
+  /* opacity and transform only, never height (rows are virtualised); a close is instant: the product removes it */
+  @keyframes gw-ledger-reveal { from { opacity: 0; transform: translateY(-0.25rem); } }
+
+  /* ---- content mode: ledger-grid is the grid; head, body, rows, and expansions are subgrids ---------------------- */
+  [data-gw-part=ledger][data-gw-mode=content] [data-gw-part=ledger-grid] {
+    display: grid;
+    grid-template-columns: var(--gw-ledger-columns);
+    width: max-content;
+    min-width: 100%;
+  }
+  [data-gw-part=ledger][data-gw-mode=content] :is([data-gw-part=ledger-head], [data-gw-part=ledger-body], [data-gw-part=ledger-row], [data-gw-part=ledger-expansion]) {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+  }
+  [data-gw-part=ledger][data-gw-mode=content] [data-gw-part=ledger-body] [data-gw-part=ledger-row] { height: auto; min-height: var(--gw-ledger-row-h); }
+
+  /* ---- list layout: data-gw-layout="list" (the product switches, by its breakpoint), or data-gw-collapse="sm|md"
+     (a container query on the ledger's own width: below 30rem or 48rem). The head is kept for assistive tech but not
+     drawn; cells marked data-gw-collapse="hide" are not drawn either (still read); the rest wrap under each other, and
+     an expansion stacks under its row on the open ground (LG-11). A container query can't read a custom property, so
+     the widths are fixed; a product that needs another writes its own @container rule ------------------------------ */
+  [data-gw-part=ledger][data-gw-collapse] { container: gw-ledger / inline-size; }
+  [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-grid] { min-width: 0; }
+  [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-head],
+  [data-gw-part=ledger][data-gw-layout=list] [data-gw-collapse=hide] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  [data-gw-part=ledger][data-gw-layout=list] :is([data-gw-part=ledger-row], [data-gw-part=ledger-expansion]) { display: flex; flex-wrap: wrap; align-items: baseline; height: auto; min-height: var(--gw-ledger-row-h); padding-block: var(--gw-ledger-py); }
+  [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-cell] { display: block; position: static; padding-block: 0; }
+  [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-cell]:first-child { flex: 1 0 100%; font-weight: var(--gw-ledger-list-title-weight, bold); }
+  [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-expansion] > [data-gw-part=ledger-cell] { flex: 1 0 100%; }
+  [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-tile] { display: block; padding: var(--gw-ledger-py) var(--gw-ledger-px); border-block-start: var(--gw-ledger-divider, 1px solid GrayText); }
+  @container gw-ledger (width < 30rem) {
+    [data-gw-collapse=sm] [data-gw-part=ledger-grid] { min-width: 0; }
+    [data-gw-collapse=sm] :is([data-gw-part=ledger-head], [data-gw-collapse=hide]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    [data-gw-collapse=sm] :is([data-gw-part=ledger-row], [data-gw-part=ledger-expansion]) { display: flex; flex-wrap: wrap; align-items: baseline; height: auto; min-height: var(--gw-ledger-row-h); padding-block: var(--gw-ledger-py); }
+    [data-gw-collapse=sm] [data-gw-part=ledger-cell] { display: block; position: static; padding-block: 0; }
+    [data-gw-collapse=sm] [data-gw-part=ledger-cell]:first-child { flex: 1 0 100%; font-weight: var(--gw-ledger-list-title-weight, bold); }
+    [data-gw-collapse=sm] [data-gw-part=ledger-expansion] > [data-gw-part=ledger-cell] { flex: 1 0 100%; }
+  }
+  @container gw-ledger (width < 48rem) {
+    [data-gw-collapse=md] [data-gw-part=ledger-grid] { min-width: 0; }
+    [data-gw-collapse=md] :is([data-gw-part=ledger-head], [data-gw-collapse=hide]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    [data-gw-collapse=md] :is([data-gw-part=ledger-row], [data-gw-part=ledger-expansion]) { display: flex; flex-wrap: wrap; align-items: baseline; height: auto; min-height: var(--gw-ledger-row-h); padding-block: var(--gw-ledger-py); }
+    [data-gw-collapse=md] [data-gw-part=ledger-cell] { display: block; position: static; padding-block: 0; }
+    [data-gw-collapse=md] [data-gw-part=ledger-cell]:first-child { flex: 1 0 100%; font-weight: var(--gw-ledger-list-title-weight, bold); }
+    [data-gw-collapse=md] [data-gw-part=ledger-expansion] > [data-gw-part=ledger-cell] { flex: 1 0 100%; }
+  }
+
+  /* ---- forced colours: fills are replaced, so selection gets a mark that isn't a fill: rules across the row's top and
+     bottom edges (they run the row's full width, so they survive a sideways scroll and sit above frozen cells), unlike
+     the focus ring's frame on all four sides (LG-9) ------------------------------------------------------------- */
+  @media (forced-colors: active) {
+    [data-gw-part=ledger-row]:focus-visible::after { border: 2px solid Highlight; }
+    [data-gw-part=ledger-row]:is([data-gw-state~=selected], [data-gw-state~=highlighted])::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: var(--gw-ledger-ring-layer, 2);
+      border-block: var(--gw-ledger-selected-mark, 3px double Highlight);
+      pointer-events: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is([data-gw-part=ledger-row], [data-gw-part=ledger-expansion]) { transition: none; }
+    [data-gw-part=ledger-expansion] > [data-gw-part=ledger-cell] { animation: none; }
+  }
+}

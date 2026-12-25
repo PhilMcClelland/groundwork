@@ -16,6 +16,6 @@ http.createServer((req, res) => {
   const f = path.join(ROOT, p);
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('not found'); }
   const h = { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream', 'cache-control': 'no-store' };
-  if (/\/fixtures\/components\/(csp|react|svelte)\.html$/.test(p)) h['content-security-policy'] = STRICT_CSP;
+  if (/\/fixtures\/components\/(csp|react|svelte)\.html$/.test(p) || /\/fixtures\/ledger\/virtual-(react|svelte)\.html$/.test(p)) h['content-security-policy'] = STRICT_CSP;
   res.writeHead(200, h); res.end(fs.readFileSync(f));
 }).listen(PORT, '127.0.0.1', () => console.log(`fixtures at http://127.0.0.1:${PORT}/fixtures/components/`));

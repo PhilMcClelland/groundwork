@@ -1,0 +1,38 @@
+/* Ledger fixture pages: page layout, the fixture's template and line for expansions, and a light, neutral binding
+   (motion on, so LG-12's reduced-motion run means something). Not part of Groundwork. */
+body { margin: 0; padding: 16px 24px; font: 14px/1.4 system-ui, sans-serif; color: CanvasText; background: Canvas; }
+h1 { font-size: 16px; margin: 0 0 12px; }
+h2 { font-size: 14px; margin: 24px 0 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fx [data-gw-part=ledger] {
+  --gw-ledger-columns: [open] 40px [name] 220px [tags] 140px [best] 110px [a] 120px [b] minmax(120px, 1fr) [end];
+  --gw-ledger-from: name;
+  --gw-ledger-row-duration: 120ms;
+  --gw-ledger-reveal-duration: 160ms;
+  --gw-ledger-row-hover-bg: #f1f3f5;
+  --gw-ledger-row-selected-bg: #dbe7ff;
+  --gw-ledger-row-selected-hover-bg: #cddcff;
+  --gw-ledger-row-open-bg: #f4f1ea;
+  --gw-ledger-row-open-hover-bg: #ece7dc;
+  --gw-ledger-divider: 1px solid #d5d8dc;
+  --gw-ledger-head-divider: 1px solid #8a9099;
+  --gw-ledger-head-fg: #4a5058;
+  --gw-ledger-ring: 2px solid #2459d6;
+  width: min(600px, 100%);
+}
+.fx [data-gw-part=ledger-scroller] { height: 400px; }
+.fx .open-btn { display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.fx .open-btn[aria-expanded=true] .chev { transform: rotate(180deg); }
+.fx .tag-btn { font: inherit; padding: 2px 8px; border: 1px solid #b9bec5; border-radius: 4px; background: Canvas; color: inherit; }
+.fx .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fx .g-set { grid-column: name / best; }
+.fx .g-price { grid-column: best; text-align: end; font-variant-numeric: tabular-nums; }
+
+/* ---- negative controls (plain.html?fault=…): each breaks one outcome ------------------------------------------- */
+[data-fault=shift3] [data-gw-part=ledger-head] [data-col=best] { position: relative; left: -3px; }
+[data-fault=clip] [data-gw-part=ledger-body] [data-col=best] > span { display: block; max-width: 24px; overflow: hidden; white-space: nowrap; }
+[data-fault=transparent] [data-gw-freeze] { background-color: transparent !important; }
+[data-fault=indent] [data-gw-part=ledger-expansion] > [data-gw-part=ledger-cell] { display: block !important; grid-column: 1 / -1 !important; padding-inline-start: 52px !important; }
+@media (forced-colors: active) { [data-fault=forcedfill] [data-gw-part=ledger-row]::before { content: none !important; } }
+[data-fault=bare1fr] .fx [data-gw-part=ledger] { --gw-ledger-columns: [open] 40px [name] 220px [tags] 140px [best] 110px [a] 1fr [b] minmax(120px, 1fr) [end]; }
+[data-fault=bare1fr] .long { white-space: nowrap; }

@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { PAGE_HELPERS, contractIds } from '../lib/conform.mjs';
+import { PAGE_HELPERS, contractIds, ELEMENT_CONTRACTS } from '../lib/conform.mjs';
 import { CASES, DECLARED } from './conformance-cases.mjs';
 const require = createRequire(import.meta.url);
 
@@ -17,7 +17,7 @@ const GW = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const OUT = opt('--out', path.join(GW, 'out', 'conformance'));
-const IDS = contractIds(path.join(GW, 'contract'));
+const IDS = contractIds(path.join(GW, 'contract'), ELEMENT_CONTRACTS);
 const ORDER = ['portfolio', 'snowlands', 'bookshelf', 'crittable'];
 
 if (args.includes('--matrix')) { (await import('./conformance-matrix.mjs')).writeMatrix({ GW, OUT, IDS, ORDER, DECLARED }); process.exit(0); }
