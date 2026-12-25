@@ -1,0 +1,122 @@
+// Ledger baseline (contract/ledger.md, LG-1..12; Phase 2 step 1): Snowlands' tables measured as they are on main,
+// on its stub backend, before any Ledger part exists. The checks are lib/ledger-check.mjs; this file only says what to
+// open and where the parts are on each page. Read-only on the product: nothing is edited, and the stub saves nothing.
+//   Snowlands:  python3 scripts/ui-stub-backend.py --port 8021
+//               cd frontend-react && SNOWLANDS_API_TARGET=http://localhost:8021 npm run dev -- --port 5197 --strictPort
+//   then:       PLAYWRIGHT_CORE=<path to playwright-core> GW_SNOWLANDS_REV=<sha> \
+//               node scripts/ledger-baseline.mjs [--only <page>]   → out/ledger-baseline.json, docs/ledger/baseline.md
+//               node scripts/ledger-baseline.mjs --doc               (rewrites baseline.md from the json)
+// Wrap browser runs: hardtimeout 900 node scripts/ledger-baseline.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import * as L from '../lib/ledger-check.mjs';
+
+const GW = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const IDS = L.ledgerIds(fs.readFileSync(path.join(GW, 'contract', 'ledger.md'), 'utf8'));
+const OUT = path.join(GW, 'out', 'ledger-baseline.json');
+const DOC = path.join(GW, 'docs', 'ledger', 'baseline.md');
+const SL = process.env.GW_SNOWLANDS_URL || 'http://localhost:5197';
+const args = process.argv.slice(2), only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
+
+// ---- the pages and their maps ---------------------------------------------------------------------------------------
+const DT = { headRow: 'thead > tr', head: ':scope > th', row: 'tbody > tr[data-table-row]', cell: ':scope > td' };
+export const PAGES = [
+  { key: 'wishlist', name: 'Wishlist', path: '/', system: 'DataTable (TanStack + react-virtual, flex `<tr>`)', where: 'shopping/ShoppingTable.tsx:570, shopping/data-table.tsx',
+    map: { ...DT, root: 'table[aria-label="Price comparison table"]', frozenHead: 'thead th.sticky', frozenCell: 'td[data-frozen]', rowHeight: { declared: [48, 66], from: 'use-table-virtualization.ts:5-7' }, virtualised: true, interactive: true, select: true, unavailable: 'tr[data-unavailable="true"]', truncate: '.truncate', list: { text: 'Arcane Signet' } } },
+  { key: 'orders', name: 'Orders', path: '/orders', system: 'IndexTable (Mantine Table + `.index-table`)', where: 'orders/OrdersPage.tsx:187,321,558',
+    map: { root: 'table.index-table', headRow: ':scope > thead > tr', head: ':scope > th', row: ':scope > tbody > tr[data-table-row]', cell: ':scope > td', expansion: 'tr[data-row-expansion]', open: '', interactive: true, unavailable: 'tr[data-table-row][style*="opacity: 0.5"]', repeats: [{ value: 'table tr:first-child td:last-child', header: 'Items' }], list: { text: '401games' } },
+    // a received order (dimmed row) opened too: its ground against the expansion's
+    extra: [['received order opened (row 3)', { which: 2 }]] },
+  { key: 'community', name: 'Community', path: '/community', system: 'plain Mantine `Table` (striped, highlightOnHover)', where: 'CommunityWishlistPage.tsx:365',
+    map: { root: 'main table, table', headRow: 'thead > tr', head: ':scope > th', row: 'tbody > tr', cell: ':scope > td' } },
+  { key: 'collection', name: 'Collection (desktop)', path: '/collection', system: 'DataTable, virtualised, no freeze or selection', where: 'collection/CollectionTable.tsx:49',
+    map: { ...DT, root: 'table[aria-label="Collection table"]', rowHeight: { declared: [48], from: 'use-table-virtualization.ts:5' }, virtualised: true, truncate: '.truncate', list: { text: 'Arcane Signet' } } },
+];
+
+if (args.includes('--doc')) { writeDoc(JSON.parse(fs.readFileSync(OUT, 'utf8'))); process.exit(0); }
+
+if (!process.env.PLAYWRIGHT_CORE) { console.error('set PLAYWRIGHT_CORE to a playwright-core install'); process.exit(2); }
+const pw = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE);
+const engines = {
+  chromium: await pw.chromium.launch({ channel: 'chrome', headless: true, args: ['--disable-gpu'] }),
+  firefox: await pw.firefox.launch({ headless: true }),
+  webkit: await pw.webkit.launch({ headless: true }),
+};
+const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
+const rows = prev && only ? prev.rows.filter(r => r.page !== only) : [];
+const errors = [];
+const rec = (pg, instance, res) => { for (const [id, [result, note]] of Object.entries(res)) { if (!IDS[id]) throw new Error(`unknown outcome ${id}`); rows.push({ page: pg.key, instance, outcome: id, result, note }); } };
+
+async function fresh(engine, pg, opts = {}) {
+  const ctx = await engines[engine].newContext({ viewport: { width: 1280, height: 800 }, ...opts });
+  const page = await ctx.newPage(); page.setDefaultTimeout(10000);
+  page.on('pageerror', e => errors.push(`${pg.key} ${engine}: ${e.message.slice(0, 160)}`));
+  page.on('dialog', d => d.dismiss().catch(() => {}));
+  await page.goto(SL + pg.path, { waitUntil: 'load', timeout: 30000 });
+  await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+  await page.locator(pg.map.root).first().waitFor({ timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(1200);
+  return { ctx, page };
+}
+const guard = async (pg, instance, ids, fn) => { try { rec(pg, instance, await fn()); } catch (e) { errors.push(`${pg.key} ${ids}: ${e.message.split('\n')[0].slice(0, 200)}`); rec(pg, instance, Object.fromEntries(ids.map(id => [id, ['fail', `check errored: ${e.message.split('\n')[0].slice(0, 160)}`]]))); } };
+
+for (const pg of PAGES) {
+  if (only && pg.key !== only) continue;
+  const t0 = Date.now(); const m = pg.map; const inst = pg.name;
+  // LG-1 in each engine
+  for (const engine of Object.keys(engines)) {
+    await guard(pg, `${inst}, ${engine}`, ['LG-1'], async () => {
+      const { ctx, page } = await fresh(engine, pg);
+      try {
+        if (engine === 'chromium') return { 'LG-1': L.summarizeSemantics('chromium', await L.semanticsChrome(page, await ctx.newCDPSession(page), m), inst) };
+        return { 'LG-1': L.summarizeSemantics(engine, await L.semanticsMapped(page, m), inst) };
+      } finally { await ctx.close(); }
+    });
+  }
+  // the rest in Chrome, a fresh page per check (checks scroll, click, and hover)
+  const one = (id, fn, opts) => guard(pg, inst, [id], async () => { const { ctx, page } = await fresh('chromium', pg, opts); try { return await fn(page); } finally { await ctx.close(); } });
+  await one('LG-2', p => L.checkPairing(p, m));
+  await one('LG-3', p => L.checkExpansion(p, m));
+  for (const [label, o] of pg.extra || []) await guard(pg, `${inst}, ${label}`, ['LG-3'], async () => { const { ctx, page } = await fresh('chromium', pg); try { return await L.checkExpansion(page, m, o); } finally { await ctx.close(); } });
+  await one('LG-4', p => L.checkClipping(p, m));
+  await one('LG-5', p => L.checkRowHeight(p, m));
+  await one('LG-6', p => L.checkFreeze(p, m));
+  await one('LG-7', p => L.checkStickyHead(p, m));
+  await one('LG-8', p => L.checkRowKeyboard(p, m));
+  await one('LG-9', p => L.checkStates(p, m));
+  rec(pg, inst, L.lightDom(inst));
+  await one('LG-11', p => L.checkNarrow(p, m), { viewport: { width: 360, height: 780 } });
+  await guard(pg, inst, ['LG-12'], async () => {
+    const a = await fresh('chromium', pg); const n = await L.measureMotion(a.page, m); await a.ctx.close();
+    const b = await fresh('chromium', pg, { reducedMotion: 'reduce' }); const r = await L.measureMotion(b.page, m); await b.ctx.close();
+    return L.summarizeMotion(n, r);
+  });
+  console.log(`${pg.key}: ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+}
+for (const b of Object.values(engines)) await b.close();
+
+const out = { when: new Date().toISOString(), product: 'snowlands', rev: process.env.GW_SNOWLANDS_REV || 'unknown', backend: 'scripts/ui-stub-backend.py (stub data)', engines: { chromium: 'Chrome (channel chrome)', firefox: 'Playwright Firefox', webkit: 'Playwright WebKit' }, pages: PAGES.map(({ key, name, path, system, where }) => ({ key, name, path, system, where })), rows, errors };
+fs.mkdirSync(path.dirname(OUT), { recursive: true });
+fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
+console.log(`wrote out/ledger-baseline.json: ${rows.filter(r => r.result === 'pass').length} pass, ${rows.filter(r => r.result === 'fail').length} fail, ${rows.filter(r => r.result === 'n/a').length} n/a; ${errors.length} errors`);
+writeDoc(out);
+
+function writeDoc(o) {
+  const ids = Object.keys(IDS);
+  const cell = (k, id) => { const rs = o.rows.filter(r => r.page === k && r.outcome === id); if (!rs.length) return 'not run'; const g = rs.filter(r => r.result !== 'n/a'); return g.some(r => r.result === 'fail') ? '**fail**' : g.some(r => r.result === 'pass') ? (g.length < rs.length ? 'pass (Chrome; Firefox, WebKit n/a)' : 'pass') : 'n/a'; };
+  const esc = s => String(s).replace(/\|/g, '\\|');
+  // everything above the marker is written by hand and kept
+  const head = fs.existsSync(DOC) ? fs.readFileSync(DOC, 'utf8').split('<!-- generated -->')[0].trimEnd() : '';
+  const L2 = [head || '# Ledger baseline: Snowlands on main', '', '<!-- generated -->', '',
+    `Generated by \`node scripts/ledger-baseline.mjs\` (checks in \`lib/ledger-check.mjs\`) on ${o.when.slice(0, 16).replace('T', ' ')} UTC, Snowlands ${o.rev}, ${o.backend}. Chrome at 1280×800 unless a note says otherwise.`, '',
+    `| Outcome | ${o.pages.map(p => p.name).join(' | ')} |`, `|---|${o.pages.map(() => '---').join('|')}|`,
+    ...ids.map(id => `| ${id} ${IDS[id].title} | ${o.pages.map(p => cell(p.key, id)).join(' | ')} |`), '',
+    ...o.pages.flatMap(p => [`### ${p.name} (\`${p.path}\`): ${p.system}`, '', `Source: \`${p.where}\`.`, '', '| Outcome | Instance | Result | Measured |', '|---|---|---|---|',
+      ...o.rows.filter(r => r.page === p.key).sort((a, b) => ids.indexOf(a.outcome) - ids.indexOf(b.outcome)).map(r => `| ${r.outcome} | ${esc(r.instance)} | ${r.result === 'fail' ? '**fail**' : r.result} | ${esc(r.note)} |`), '']),
+    ...(o.errors.length ? ['### Errors seen during the run', '', ...o.errors.map(e => `- ${esc(e)}`), ''] : [])];
+  fs.mkdirSync(path.dirname(DOC), { recursive: true });
+  fs.writeFileSync(DOC, L2.join('\n'));
+  console.log('wrote docs/ledger/baseline.md');
+}
