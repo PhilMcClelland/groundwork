@@ -1,5 +1,5 @@
 {
- "when": "2026-12-25T00:46:29.256Z",
+ "when": "2026-12-25T01:06:46.677Z",
  "product": "snowlands",
  "rev": "5e847c4b",
  "backend": "scripts/ui-stub-backend.py (stub data)",
@@ -40,104 +40,6 @@
  ],
  "rows": [
   {
-   "page": "collection",
-   "instance": "Collection (desktop), chromium",
-   "outcome": "LG-1",
-   "result": "pass",
-   "note": "Collection (desktop), Chrome (engine tree): root role table \"Collection table\"; 15/15 DOM rows exposed as rows; head: 8/8 column headers, all named; body rows whose cell count differs from the DOM: 0"
-  },
-  {
-   "page": "collection",
-   "instance": "Collection (desktop), firefox",
-   "outcome": "LG-1",
-   "result": "n/a",
-   "note": "Collection (desktop), firefox: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - table \"Collection table\":, 15 rows, 8 column headers, 112 cells"
-  },
-  {
-   "page": "collection",
-   "instance": "Collection (desktop), webkit",
-   "outcome": "LG-1",
-   "result": "n/a",
-   "note": "Collection (desktop), webkit: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - table \"Collection table\":, 15 rows, 8 column headers, 112 cells"
-  },
-  {
-   "page": "collection",
-   "instance": "Collection (desktop)",
-   "outcome": "LG-2",
-   "result": "pass",
-   "note": "8 columns; at rest: 14 rows, max edge delta 0 px; scrolled down (half): 14 rows, max edge delta 0 px; scrolled down (max): 14 rows, max edge delta 0 px; no sideways scroll available (scrollWidth = clientWidth), so the after-scroll clause is untested; how: body rows display:flex, 8/8 cells with an inline width"
-  },
-  {
-   "page": "collection",
-   "instance": "Collection (desktop)",
-   "outcome": "LG-3",
-   "result": "n/a",
-   "note": "no row opens in place on this page"
-  },
-  {
-   "page": "collection",
-   "instance": "Collection (desktop)",
-   "outcome": "LG-4",
-   "result": "pass",
-   "note": "444 cell boxes scanned (every row, scrolled through); clipped and not marked to truncate: 0; marked to truncate and clipped: 0, of which with no title or tooltip: 0"
-  },
-  {
-   "page": "collection",
-   "instance": "Collection (desktop)",
-   "outcome": "LG-5",
-   "result": "pass",
-   "note": "14 closed rows measured; declared 48 (use-table-virtualization.ts:5); rendered heights 48: 14 (heights are also set inline by the virtualiser, so the rect check alone is circular); content past the row's box: 0; slot gaps that differ from the row above's height: 0"
-  },
-  {
-   "page": "collection",
-   "instance": "Collection (desktop)",
-   "outcome": "LG-6",
-   "result": "n/a",
-   "note": "no frozen columns on this ledger"
-  },
-  {
-   "page": "collection",
-   "instance": "Collection (desktop)",
-   "outcome": "LG-7",
-   "result": "pass",
-   "note": "scroll box: div \"CountNameEditio; scrolled 103 px: head top 0 px from the box's top; keyboard: not tried"
-  },
-  {
-   "page": "collection",
-   "instance": "Collection (desktop)",
-   "outcome": "LG-8",
-   "result": "n/a",
-   "note": "rows are read-only here (no click on a row does anything); exempt"
-  },
-  {
-   "page": "collection",
-   "instance": "Collection (desktop)",
-   "outcome": "LG-9",
-   "result": "n/a",
-   "note": "selected: rows do not select here; open: no expansion here; unavailable: no unavailable rows here"
-  },
-  {
-   "page": "collection",
-   "instance": "Collection (desktop)",
-   "outcome": "LG-10",
-   "result": "n/a",
-   "note": "Collection (desktop): no Ledger controller on main yet; LG-10 measures that controller under a re-render (the Phase 1 harness) once it exists"
-  },
-  {
-   "page": "collection",
-   "instance": "Collection (desktop)",
-   "outcome": "LG-11",
-   "result": "pass",
-   "note": "at 360 px the ledger is not rendered; the page shows a list layout instead (row \"Arcane Signet\" found, right edge 261 px); page scrollWidth 360 against 360; an open row's stacking in that list is not measured here (the phone lists are out of Ledger's first scope)"
-  },
-  {
-   "page": "collection",
-   "instance": "Collection (desktop)",
-   "outcome": "LG-12",
-   "result": "pass",
-   "note": "(transitions of 10 ms or less count as instant) normal motion: row hover → Transition:--row-bg:120ms (row transition: --row-bg 0.12s); reduced: row hover → none (row transition: --row-bg 0.001s)"
-  },
-  {
    "page": "orders",
    "instance": "Orders, chromium",
    "outcome": "LG-1",
@@ -149,14 +51,14 @@
    "instance": "Orders, firefox",
    "outcome": "LG-1",
    "result": "n/a",
-   "note": "Orders, firefox: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - table:, 1 rows, 6 column headers, 20 cells"
+   "note": "Orders, firefox: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - table:, 4 rows, 7 column headers, 21 cells"
   },
   {
    "page": "orders",
    "instance": "Orders, webkit",
    "outcome": "LG-1",
    "result": "n/a",
-   "note": "Orders, webkit: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - table:, 1 rows, 6 column headers, 20 cells"
+   "note": "Orders, webkit: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - table:, 4 rows, 7 column headers, 21 cells"
   },
   {
    "page": "orders",
@@ -184,7 +86,7 @@
    "instance": "Orders",
    "outcome": "LG-4",
    "result": "pass",
-   "note": "75 cell boxes scanned (all rows); clipped and not marked to truncate: 0; marked to truncate and clipped: 0, of which with no title or tooltip: 0"
+   "note": "75 cell boxes scanned (all rows); clipped and not marked to truncate: 0; marked to truncate and clipped: 0 (0 with a title, 0 described); the rest hovered one by one (0 reached): 0 showed a tooltip with the text, 0 gave the full text no other way; text spilling past its box with overflow visible: 0, of which hidden under an opaque neighbour: 0"
   },
   {
    "page": "orders",
@@ -204,22 +106,22 @@
    "page": "orders",
    "instance": "Orders",
    "outcome": "LG-7",
-   "result": "fail",
-   "note": "scroll box: the page (viewport shortened to 360 px tall so the page scrolls); head started 208.2 px down the scroll box's content; scrolled 85 px: head top 123.2 px from the box's top (it moved with the content: not sticky); keyboard: no row under the head to reach"
+   "result": "n/a",
+   "note": "the scroll box can't scroll past the head (head 208.2 px down, max scroll 225 at a 220 px tall viewport), so sticking can't be seen; computed position: thead static, tr static, th static"
   },
   {
    "page": "orders",
    "instance": "Orders",
    "outcome": "LG-8",
    "result": "fail",
-   "note": "3 rendered rows, 0 in the Tab order (tabindex ≥ 0); 10 inner controls are Tab stops too, so the literal \"the body is one Tab stop\" is not met; Tab walk: 0 stops inside the rows; row focus not taken (rows are not focusable); Enter then Shift+Enter on the row → 0 clicks on the row; ArrowDown on an inner control (button#tip-_r_6b_) stayed on it; scroll-out: not virtualised; focused-row removal: not exercised (needs a product action)"
+   "note": "3 rendered rows, 0 in the Tab order (tabindex ≥ 0); 10 inner controls are Tab stops too, so the literal \"the body is one Tab stop\" is not met; Tab walk: 10 stops inside the rows (first: button#tip-_r_6b_); row focus not taken (rows are not focusable); Enter, Shift+Enter, Control+Enter, Space on the row → clicks: none, none, none, none; Enter on the first row's 1 non-destructive inner controls (button#tip-_r_6e_) → none opened the row; ArrowDown on an inner control (button#tip-_r_6b_) stayed on it; scroll-out: not virtualised; focused-row removal: not exercised (needs a product action)"
   },
   {
    "page": "orders",
    "instance": "Orders",
    "outcome": "LG-9",
    "result": "fail",
-   "note": "selected: rows do not select here; open: no element in the open row has aria-expanded; in forced colours the open row differs from a closed row beyond fill (first difference: 0pxsolidrgba(255, 255, 255, 0.08) 0pxsolid none against 0pxsolidrgba(255, 255, 255, 0.08) 0pxsolid matrix(0, -1, 1, 0, 0, 0)); unavailable: content opacity 0.5 (row's own 0.5), dimmed in content"
+   "note": "selected: rows do not select here; open: no element in the open row has aria-expanded; in forced colours, the same row closed and open: changes beyond fill (first change: \"0px solid, 0px solid, transform matrix(0, -1, 1, 0, 0, 0)\" before, \"0px solid, 0px solid\" after); unavailable: content opacity 0.5 (row's own 0.5), dimmed in content"
   },
   {
    "page": "orders",
@@ -240,7 +142,7 @@
    "instance": "Orders",
    "outcome": "LG-12",
    "result": "pass",
-   "note": "(transitions of 10 ms or less count as instant) normal motion: row hover → none; open → Transition:transform:200ms, Animation:expand-reveal:200ms; 40 ms after close: 0 expansion rows left, 0 animating (row transition: opacity 0.2s); reduced: row hover → none; open → Transition:opacity:1ms, Transition:opacity:1ms; 40 ms after close: 0 expansion rows left, 0 animating (row transition: opacity 0.001s)"
+   "note": "(transitions of 10 ms or less count as instant) normal motion: row hover → none; open → Transition:transform:200ms, Animation:expand-reveal:200ms; 40 ms after close: 0 expansion rows left, 0 animating (row transition: opacity 0.2s); reduced: row hover → none; open → Transition:transform:1ms, Transition:opacity:1ms, Transition:opacity:1ms, Animation:expand-reveal:1ms; 40 ms after close: 0 expansion rows left, 0 animating (row transition: opacity 0.001s)"
   },
   {
    "page": "community",
@@ -282,7 +184,7 @@
    "instance": "Community",
    "outcome": "LG-4",
    "result": "pass",
-   "note": "168 cell boxes scanned (all rows); clipped and not marked to truncate: 0; marked to truncate and clipped: 0, of which with no title or tooltip: 0"
+   "note": "168 cell boxes scanned (all rows); clipped and not marked to truncate: 0; marked to truncate and clipped: 0 (0 with a title, 0 described); the rest hovered one by one (0 reached): 0 showed a tooltip with the text, 0 gave the full text no other way; text spilling past its box with overflow visible: 0, of which hidden under an opaque neighbour: 0"
   },
   {
    "page": "community",
@@ -303,7 +205,7 @@
    "instance": "Community",
    "outcome": "LG-7",
    "result": "fail",
-   "note": "scroll box: the page; head started 262.6 px down the scroll box's content; scrolled 248 px: head top 14.6 px from the box's top (it moved with the content: not sticky); keyboard: not tried"
+   "note": "scroll box: the page (viewport shortened to 600 px tall so the page scrolls past the head); computed position: thead static, tr static, th static; head started 262.6 px down the scroll box's content; scrolled 448 px: head top -185.4 px from the box's top (it moved with the content: not sticky), covered by td \"a.very.long.address.for.\"; keyboard: not tried"
   },
   {
    "page": "community",
@@ -341,6 +243,104 @@
    "note": "(transitions of 10 ms or less count as instant) normal motion: row hover → none (row transition: background-color 0.12s); reduced: row hover → none (row transition: background-color 0.001s)"
   },
   {
+   "page": "collection",
+   "instance": "Collection (desktop), chromium",
+   "outcome": "LG-1",
+   "result": "pass",
+   "note": "Collection (desktop), Chrome (engine tree): root role table \"Collection table\"; 15/15 DOM rows exposed as rows; head: 8/8 column headers, all named; body rows whose cell count differs from the DOM: 0"
+  },
+  {
+   "page": "collection",
+   "instance": "Collection (desktop), firefox",
+   "outcome": "LG-1",
+   "result": "n/a",
+   "note": "Collection (desktop), firefox: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - table \"Collection table\":, 15 rows, 8 column headers, 112 cells"
+  },
+  {
+   "page": "collection",
+   "instance": "Collection (desktop), webkit",
+   "outcome": "LG-1",
+   "result": "n/a",
+   "note": "Collection (desktop), webkit: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - table \"Collection table\":, 15 rows, 8 column headers, 112 cells"
+  },
+  {
+   "page": "collection",
+   "instance": "Collection (desktop)",
+   "outcome": "LG-2",
+   "result": "pass",
+   "note": "8 columns; at rest: 14 rows, max edge delta 0 px; scrolled down (half): 14 rows, max edge delta 0 px; scrolled down (max): 14 rows, max edge delta 0 px; no sideways scroll available (scrollWidth = clientWidth), so the after-scroll clause is untested; how: body rows display:flex, 8/8 cells with an inline width"
+  },
+  {
+   "page": "collection",
+   "instance": "Collection (desktop)",
+   "outcome": "LG-3",
+   "result": "n/a",
+   "note": "no row opens in place on this page"
+  },
+  {
+   "page": "collection",
+   "instance": "Collection (desktop)",
+   "outcome": "LG-4",
+   "result": "pass",
+   "note": "444 cell boxes scanned (every row, scrolled through); clipped and not marked to truncate: 0; marked to truncate and clipped: 0 (0 with a title, 0 described); the rest hovered one by one (0 reached): 0 showed a tooltip with the text, 0 gave the full text no other way; text spilling past its box with overflow visible: 0, of which hidden under an opaque neighbour: 0"
+  },
+  {
+   "page": "collection",
+   "instance": "Collection (desktop)",
+   "outcome": "LG-5",
+   "result": "pass",
+   "note": "14 closed rows measured; declared 48 (use-table-virtualization.ts:5); rendered heights 48: 14 (heights are also set inline by the virtualiser, so the rect check alone is circular); content past the row's box: 0; slot gaps that differ from the row above's height: 0"
+  },
+  {
+   "page": "collection",
+   "instance": "Collection (desktop)",
+   "outcome": "LG-6",
+   "result": "n/a",
+   "note": "no frozen columns on this ledger"
+  },
+  {
+   "page": "collection",
+   "instance": "Collection (desktop)",
+   "outcome": "LG-7",
+   "result": "pass",
+   "note": "scroll box: div \"CountNameEditio; computed position: thead sticky, tr static, th static; head started 0 px down the scroll box's content; scrolled 103 px: head top 0 px from the box's top; keyboard: not tried"
+  },
+  {
+   "page": "collection",
+   "instance": "Collection (desktop)",
+   "outcome": "LG-8",
+   "result": "n/a",
+   "note": "rows are read-only here (no click on a row does anything); exempt"
+  },
+  {
+   "page": "collection",
+   "instance": "Collection (desktop)",
+   "outcome": "LG-9",
+   "result": "n/a",
+   "note": "selected: rows do not select here; open: no expansion here; unavailable: no unavailable rows here"
+  },
+  {
+   "page": "collection",
+   "instance": "Collection (desktop)",
+   "outcome": "LG-10",
+   "result": "n/a",
+   "note": "Collection (desktop): no Ledger controller on main yet; LG-10 measures that controller under a re-render (the Phase 1 harness) once it exists"
+  },
+  {
+   "page": "collection",
+   "instance": "Collection (desktop)",
+   "outcome": "LG-11",
+   "result": "pass",
+   "note": "at 360 px the ledger is not rendered; the page shows a list layout instead (row \"Arcane Signet\" found, right edge 261 px); page scrollWidth 360 against 360; an open row's stacking in that list is not measured here (the phone lists are out of Ledger's first scope)"
+  },
+  {
+   "page": "collection",
+   "instance": "Collection (desktop)",
+   "outcome": "LG-12",
+   "result": "pass",
+   "note": "(transitions of 10 ms or less count as instant) normal motion: row hover → Transition:--row-bg:120ms (row transition: --row-bg 0.12s); reduced: row hover → none (row transition: --row-bg 0.001s)"
+  },
+  {
    "page": "wishlist",
    "instance": "Wishlist, chromium",
    "outcome": "LG-1",
@@ -352,14 +352,14 @@
    "instance": "Wishlist, firefox",
    "outcome": "LG-1",
    "result": "n/a",
-   "note": "Wishlist, firefox: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - grid \"Price comparison table\":, 6 rows, 18 column headers, 325 cells"
+   "note": "Wishlist, firefox: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - grid \"Price comparison table\":, 20 rows, 18 column headers, 342 cells"
   },
   {
    "page": "wishlist",
    "instance": "Wishlist, webkit",
    "outcome": "LG-1",
    "result": "n/a",
-   "note": "Wishlist, webkit: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - grid \"Price comparison table\":, 6 rows, 18 column headers, 325 cells"
+   "note": "Wishlist, webkit: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - grid \"Price comparison table\":, 20 rows, 18 column headers, 342 cells"
   },
   {
    "page": "wishlist",
@@ -380,7 +380,7 @@
    "instance": "Wishlist",
    "outcome": "LG-4",
    "result": "fail",
-   "note": "10339 cell boxes scanned (every row, scrolled through, and scrolled sideways); clipped and not marked to truncate: 0; marked to truncate and clipped: 21, of which with no title or tooltip: 8 (\"LTR #246 Showcase, Borderless, Bundle\" in span \"LTR #246 Showcase, Borde (43 px over), \"Beam Me Up Schematic\" in span \"Beam Me Up Schematic\" (25 px over), \"2X2 #190 Full Art, Borderless, Facet Foi\" in span \"2X2 #190 Full Art, Borde (43 px over))"
+   "note": "10339 cell boxes scanned (every row, scrolled through, and scrolled sideways); clipped and not marked to truncate: 0; marked to truncate and clipped: 21 (1 with a title, 0 described); the rest hovered one by one (15 reached, 5 not found again and left out): 0 showed a tooltip with the text, 15 gave the full text no other way (\"[CMM] · HoC\" in span \"[CMM] · HoC\" (10 px over), \"LTR #246 Showcase, Borderless, Bundle\" in span \"LTR #246 Showcase, Borde (43 px over), \"Beam Me Up Schematic\" in span \"Beam Me Up Schematic\" (25 px over)); text spilling past its box with overflow visible (at scrollLeft 0, so frozen columns don't count): 28, of which hidden under an opaque neighbour: 0"
   },
   {
    "page": "wishlist",
@@ -394,28 +394,28 @@
    "instance": "Wishlist",
    "outcome": "LG-6",
    "result": "fail",
-   "note": "scrollLeft 0→291: 60 frozen cells drifted at most 36 px (left edges 0/72/108 at rest, 0/36/72 after; worst 72→36); 57 frozen body cells, 0 with a see-through fill, 0/72 sample points showing a cell from behind; focusing button#popover-_r_1nk_ \"Staples\" (-247 px from the frozen edge, under it) left it 8 px from the frozen edge, inside the box, topmost"
+   "note": "scrollLeft 0→291: 60 frozen cells drifted at most 36 px (left edges 0/72/108 at rest, 0/36/72 after; worst 72→36); 57 frozen body cells, 0 with a see-through fill, 0/72 sample points showing a cell from behind; focusing button#popover-_r_1l9_ \"Staples\" (-247 px from the frozen edge, under it) left it 8 px from the frozen edge, inside the box, topmost"
   },
   {
    "page": "wishlist",
    "instance": "Wishlist",
    "outcome": "LG-7",
    "result": "fail",
-   "note": "scroll box: div \"Card nameTagsPr; head started 0 px down the scroll box's content; scrolled 240 px: head top 0 px from the box's top; keyboard: ArrowUp onto a row that started -78 px under the head's bottom: now -1 px below it"
+   "note": "scroll box: div \"Card nameTagsPr; computed position: thead sticky, tr static, th sticky; head started 0 px down the scroll box's content; scrolled 240 px: head top 0 px from the box's top; keyboard: ArrowUp onto a row that started -78 px under the head's bottom: now -1 px below it"
   },
   {
    "page": "wishlist",
    "instance": "Wishlist",
    "outcome": "LG-8",
    "result": "pass",
-   "note": "19 rendered rows, 1 in the Tab order (tabindex ≥ 0); 342 inner controls are Tab stops too, so the literal \"the body is one Tab stop\" is not met; Tab walk: 39 stops inside the rows (first: row tr \"Sol RingStaples$2.38−17%\"); row focus taken; ArrowDown → row 4, ArrowUp → row 3 (from row 3); Enter then Shift+Enter on the row → 2 clicks on the row (plain on the row, shift on the row); ArrowDown on an inner control (button) stayed on it; scrolled 803 px: focus left with the unmounted row (on body), not moved, scrollTop 803 (no snap back); focused-row removal: not exercised (needs a product action)"
+   "note": "19 rendered rows, 1 in the Tab order (tabindex ≥ 0); 342 inner controls are Tab stops too, so the literal \"the body is one Tab stop\" is not met; Tab walk: 39 stops inside the rows (first: row tr \"Sol RingStaples$2.38−17%\"); row focus taken; ArrowDown → row 4, ArrowUp → row 3 (from row 3); Enter, Shift+Enter, Control+Enter, Space on the row → clicks: plain, shift, ctrl, plain; ArrowDown on an inner control (button) stayed on it; scrolled 803 px: focus left with the unmounted row (on body), not moved, scrollTop 803 (no snap back); focused-row removal: not exercised (needs a product action)"
   },
   {
    "page": "wishlist",
    "instance": "Wishlist",
    "outcome": "LG-9",
-   "result": "pass",
-   "note": "selected: a click on row 2 → aria-selected=\"true\"; in forced colours the selected row differs from a plain row beyond fill (first difference: 1pxsolidrgb(0, 0, 0) 1pxsolid against 0pxsolidrgb(0, 0, 0) 0pxsolid) (fill same); open: no expansion here; unavailable: none on this data"
+   "result": "fail",
+   "note": "selected: a click on row 2 → aria-selected=\"true\"; in forced colours, the same row before and after selecting (focus and hover removed): nothing but the fill changes (forced colours replace fills, so selected is not distinguishable); open: no expansion here; unavailable: content opacity 0.5 (row's own 1), dimmed in content"
   },
   {
    "page": "wishlist",
