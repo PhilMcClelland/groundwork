@@ -1,5 +1,5 @@
 {
- "when": "2026-12-25T02:21:39.921Z",
+ "when": "2026-12-25T02:28:05.510Z",
  "product": "snowlands",
  "rev": "c5cdc51a",
  "backend": "scripts/ui-stub-backend.py (stub data)",
@@ -79,7 +79,7 @@
    "instance": "Wishlist",
    "outcome": "LG-4",
    "result": "fail",
-   "note": "10339 cell boxes scanned (every row, scrolled through, and scrolled sideways); clipped and not marked to truncate: 0; marked to truncate and clipped: 21 (1 with a title, 0 described); the rest hovered one by one (15 reached, 5 not found again and left out): 0 showed a tooltip with the text, 15 gave the full text no other way (\"[CMM] · HoC\" in span \"[CMM] · HoC\" (10 px over), \"LTR #246 Showcase, Borderless, Bundle\" in span \"LTR #246 Showcase, Borde (43 px over), \"Beam Me Up Schematic\" in span \"Beam Me Up Schematic\" (25 px over)); text spilling past its box with overflow visible (at scrollLeft 0, so frozen columns don't count): 28, of which hidden under an opaque neighbour: 0"
+   "note": "10339 cell boxes scanned (every row, scrolled through, and scrolled sideways); clipped and not marked to truncate: 0; marked to truncate and clipped: 15 (0 with a title, 0 described); the rest hovered one by one (10 reached, 5 not found again and left out): 0 showed a tooltip with the text, 10 gave the full text no other way (\"LTR #246 Showcase, Borderless, Bundle\" in span \"LTR #246 Showcase, Borde (31 px over), \"Beam Me Up Schematic\" in span \"Beam Me Up Schematic\" (17 px over), \"2X2 #190 Full Art, Borderless, Facet Foi\" in span \"2X2 #190 Full Art, Borde (27 px over)); text spilling past its box with overflow visible (at scrollLeft 0, so frozen columns don't count): 28, of which hidden under an opaque neighbour: 0"
   },
   {
    "page": "wishlist",
@@ -128,7 +128,7 @@
    "instance": "Wishlist",
    "outcome": "LG-11",
    "result": "pass",
-   "note": "at 360 px the ledger is not rendered; the page shows a list layout instead (row \"Arcane Signet\" found, right edge 186 px); page scrollWidth 360 against 360; an open row's stacking in that list is not measured here (the phone lists are out of Ledger's first scope)"
+   "note": "at 360 px the ledger is not rendered; the page shows a list layout instead (row \"Arcane Signet\" found, right edge 194 px); page scrollWidth 360 against 360; an open row's stacking in that list is not measured here (the phone lists are out of Ledger's first scope)"
   },
   {
    "page": "wishlist",
@@ -170,14 +170,14 @@
    "instance": "Orders",
    "outcome": "LG-3",
    "result": "fail",
-   "note": "content edge 48 px from the table's left (cell padding-left 48); nearest parent column edge: col 2 content edge, delta 4 px; first content at 56 px (nearest col 2 content edge, delta 12); widening col 1 by 24 px moved col 2 by 24 px and the expansion's content edge by 0 px (does not follow: a set indent); right edge 0 px from the table's right; content is a nested table with its own columns at 48/84/1192 px against the row's 0/34/307/482/772/935/1072; \"×1\" at 1192–1232 px, not under \"Items\" (772–935); ground rest: row 39,39,42,1 op 1 / expansion 39,39,42,1 op 1 (same); row hovered: row 47,47,53,1 op 1 / expansion 47,47,53,1 op 1 (same); expansion hovered: row 39,39,42,1 op 1 / expansion 39,39,42,1 op 1 (same)"
+   "note": "content edge 48 px from the table's left (cell padding-left 48); nearest parent column edge: col 2 content edge, delta 4 px; first content at 56 px (nearest col 2 content edge, delta 12); widening col 1 by 24 px moved col 2 by 24 px and the expansion's content edge by 0 px (does not follow: a set indent); right edge 0 px from the table's right; content is a nested table with its own columns at 48/84/1192 px against the row's 0/34/311/483/763/934/1072; \"×1\" at 1192–1232 px, not under \"Items\" (763–934); ground rest: row 39,39,42,1 op 1 / expansion 39,39,42,1 op 1 (same); row hovered: row 47,47,53,1 op 1 / expansion 47,47,53,1 op 1 (same); expansion hovered: row 39,39,42,1 op 1 / expansion 39,39,42,1 op 1 (same)"
   },
   {
    "page": "orders",
    "instance": "Orders, received order opened (row 3)",
    "outcome": "LG-3",
    "result": "fail",
-   "note": "content edge 48 px from the table's left (cell padding-left 48); nearest parent column edge: col 2 content edge, delta 4 px; first content at 56 px (nearest col 2 content edge, delta 12); widening col 1 by 24 px moved col 2 by 24 px and the expansion's content edge by 0 px (does not follow: a set indent); right edge 0 px from the table's right; content is a nested table with its own columns at 48/84/1192 px against the row's 0/34/307/482/772/935/1072; \"×1\" at 1192–1232 px, not under \"Items\" (772–935); ground rest: row 39,39,42,1 op 0.5 / expansion 39,39,42,1 op 1 (DIFFER); row hovered: row 47,47,53,1 op 0.5 / expansion 47,47,53,1 op 1 (DIFFER); expansion hovered: row 39,39,42,1 op 0.5 / expansion 39,39,42,1 op 1 (DIFFER)"
+   "note": "content edge 48 px from the table's left (cell padding-left 48); nearest parent column edge: col 2 content edge, delta 4 px; first content at 56 px (nearest col 2 content edge, delta 12); widening col 1 by 24 px moved col 2 by 24 px and the expansion's content edge by 0 px (does not follow: a set indent); right edge 0 px from the table's right; content is a nested table with its own columns at 48/84/1192 px against the row's 0/34/311/483/763/934/1072; \"×1\" at 1192–1232 px, not under \"Items\" (763–934); ground rest: row 39,39,42,1 op 0.5 / expansion 39,39,42,1 op 1 (DIFFER); row hovered: row 47,47,53,1 op 0.5 / expansion 47,47,53,1 op 1 (DIFFER); expansion hovered: row 39,39,42,1 op 0.5 / expansion 39,39,42,1 op 1 (DIFFER)"
   },
   {
    "page": "orders",
@@ -205,7 +205,7 @@
    "instance": "Orders",
    "outcome": "LG-7",
    "result": "n/a",
-   "note": "the scroll box can't scroll past the head (head 208.2 px down, max scroll 225 at a 220 px tall viewport), so sticking can't be seen; computed position: thead static, tr static, th static"
+   "note": "the scroll box can't scroll past the head (head 209.2 px down, max scroll 226 at a 220 px tall viewport), so sticking can't be seen; computed position: thead static, tr static, th static"
   },
   {
    "page": "orders",
@@ -331,7 +331,7 @@
    "instance": "Community",
    "outcome": "LG-11",
    "result": "fail",
-   "note": "at 360 px: page scrollWidth 360 against 360 (no page sideways scroll); ledger 4 columns, 598 px wide, right edge 626; clipped by div \"UserCard nameOwnMar (scrolls inside its own box, 598 in 304); first column not frozen; narrowest cell 69 px; no list layout or optional-column collapse"
+   "note": "at 360 px: page scrollWidth 360 against 360 (no page sideways scroll); ledger 4 columns, 578 px wide, right edge 606; clipped by div \"UserCard nameOwnMar (scrolls inside its own box, 578 in 304); first column not frozen; narrowest cell 68 px; no list layout or optional-column collapse"
   },
   {
    "page": "community",
@@ -429,7 +429,7 @@
    "instance": "Collection (desktop)",
    "outcome": "LG-11",
    "result": "pass",
-   "note": "at 360 px the ledger is not rendered; the page shows a list layout instead (row \"Arcane Signet\" found, right edge 261 px); page scrollWidth 360 against 360; an open row's stacking in that list is not measured here (the phone lists are out of Ledger's first scope)"
+   "note": "at 360 px the ledger is not rendered; the page shows a list layout instead (row \"Arcane Signet\" found, right edge 265 px); page scrollWidth 360 against 360; an open row's stacking in that list is not measured here (the phone lists are out of Ledger's first scope)"
   },
   {
    "page": "collection",
