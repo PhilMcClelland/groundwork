@@ -32,7 +32,11 @@ export const PAGES = [
   { key: 'community', name: 'Community', path: '/community', system: 'plain Mantine `Table` (striped, highlightOnHover)', where: 'CommunityWishlistPage.tsx:365',
     map: { root: 'main table, table', headRow: 'thead > tr', head: ':scope > th', row: 'tbody > tr', cell: ':scope > td' } },
   { key: 'collection', name: 'Collection (desktop)', path: '/collection', system: 'DataTable, virtualised, no freeze or selection', where: 'collection/CollectionTable.tsx:49',
-    map: { ...DT, root: 'table[aria-label="Collection table"]', rowHeight: { declared: [48], from: 'use-table-virtualization.ts:5' }, virtualised: true, truncate: '.truncate', list: { text: 'Arcane Signet' } } },
+    // On the Ledger since snowlands #1228 (round 18): Groundwork's parts, not the DataTable markup
+    map: { root: '[data-gw-part=ledger-grid][aria-label="Collection table"]', template: '[data-gw-part=ledger]', scroller: '[data-gw-part=ledger-scroller]',
+      headRow: '[data-gw-part=ledger-head] > [data-gw-part=ledger-row]', head: ':scope > [data-gw-part=ledger-cell]',
+      row: '[data-gw-part=ledger-body] [data-gw-part=ledger-row]', cell: ':scope > [data-gw-part=ledger-cell]', key: 'data-gw-key', truncate: '[data-gw-truncate], .truncate',
+      rowHeight: { token: '--gw-ledger-row-h', from: '--gw-ledger-row-height-default, set from ROW_HEIGHT (use-table-virtualization.ts:5, 48)' }, virtualised: true, list: { text: 'Arcane Signet' } } },
 ];
 
 if (args.includes('--doc')) { writeDoc(JSON.parse(fs.readFileSync(OUT, 'utf8'))); process.exit(0); }
