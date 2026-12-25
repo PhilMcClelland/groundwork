@@ -293,7 +293,7 @@ The virtualiser needs the row height as a number. The product keeps its constant
 3. **One framework for both** (Bookshelf to React, per DECISIONS 2026-12-19).
    - Saves the about 60 to 90 Svelte wrapper lines per shared composition. Ledger, IndexRow, Image and MediaPlayer come to perhaps 300 to 400 lines in all.
    - Costs a rewrite of Bookshelf's app: about 760 lines in `src/ui` alone, plus every page, the reader, cover flight, and Bits-UI-era fixes already migrated to gw.
-   - Bookshelf deploys on merge to main on the NAS.
+   - Bookshelf deploys on merge to main.
    - And Bookshelf doesn't consume Ledger proper: it consumes IndexRow, which is CSS-only. That makes its wrapper nearly zero, like `Input.svelte`.
 
 **Evidence-based reading.** Sharing compositions across React and Svelte costs roughly 1× to 3× a thin wrapper per component per framework. React's side is bigger mostly for reasons that disappear with Mantine. Nothing measured here is "painful", and the decision record says Bookshelf moves to React only if it is.
