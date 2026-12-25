@@ -36,7 +36,9 @@ export const PAGES = [
     map: { root: '[data-gw-part=ledger-grid][aria-label="Collection table"]', template: '[data-gw-part=ledger]', scroller: '[data-gw-part=ledger-scroller]',
       headRow: '[data-gw-part=ledger-head] > [data-gw-part=ledger-row]', head: ':scope > [data-gw-part=ledger-cell]',
       row: '[data-gw-part=ledger-body] [data-gw-part=ledger-row]', cell: ':scope > [data-gw-part=ledger-cell]', key: 'data-gw-key', truncate: '[data-gw-truncate], .truncate',
-      rowHeight: { token: '--gw-ledger-row-h', from: '--gw-ledger-row-height-default, set from ROW_HEIGHT (use-table-virtualization.ts:5, 48)' }, virtualised: true, list: { text: 'Arcane Signet' } } },
+      rowHeight: { token: '--gw-ledger-row-h', from: '--gw-ledger-row-height-default, set from ROW_HEIGHT (use-table-virtualization.ts:5, 48)' }, virtualised: true, list: { text: 'Arcane Signet' },
+      // rows open in place to their printing's store prices (snowlands gw/collection-expand, round 19)
+      expansion: '[data-gw-part=ledger-expansion]', open: '', interactive: true } },
 ];
 
 if (args.includes('--doc')) { writeDoc(JSON.parse(fs.readFileSync(OUT, 'utf8'))); process.exit(0); }

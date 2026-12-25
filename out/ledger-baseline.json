@@ -1,7 +1,7 @@
 {
- "when": "2026-12-25T02:28:05.510Z",
+ "when": "2026-12-25T17:28:40.820Z",
  "product": "snowlands",
- "rev": "c5cdc51a",
+ "rev": "unknown",
  "backend": "scripts/ui-stub-backend.py (stub data)",
  "engines": {
   "chromium": "Chrome (channel chrome)",
@@ -345,49 +345,49 @@
    "instance": "Collection (desktop), chromium",
    "outcome": "LG-1",
    "result": "pass",
-   "note": "Collection (desktop), Chrome (engine tree): root role table \"Collection table\"; 15/15 DOM rows exposed as rows; head: 8/8 column headers, all named; body rows whose cell count differs from the DOM: 0"
+   "note": "Collection (desktop), Chrome (engine tree): root role grid \"Collection table\"; 15/15 DOM rows exposed as rows; head: 9/9 column headers, all named; body rows whose cell count differs from the DOM: 0"
   },
   {
    "page": "collection",
    "instance": "Collection (desktop), firefox",
    "outcome": "LG-1",
    "result": "n/a",
-   "note": "Collection (desktop), firefox: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - table \"Collection table\":, 15 rows, 8 column headers, 112 cells"
+   "note": "Collection (desktop), firefox: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - grid \"Collection table\":, 15 rows, 9 column headers, 126 cells"
   },
   {
    "page": "collection",
    "instance": "Collection (desktop), webkit",
    "outcome": "LG-1",
    "result": "n/a",
-   "note": "Collection (desktop), webkit: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - table \"Collection table\":, 15 rows, 8 column headers, 112 cells"
+   "note": "Collection (desktop), webkit: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - grid \"Collection table\":, 15 rows, 9 column headers, 126 cells"
   },
   {
    "page": "collection",
    "instance": "Collection (desktop)",
    "outcome": "LG-2",
    "result": "pass",
-   "note": "8 columns; at rest: 14 rows, max edge delta 0 px; scrolled down (half): 14 rows, max edge delta 0 px; scrolled down (max): 14 rows, max edge delta 0 px; no sideways scroll available (scrollWidth = clientWidth), so the after-scroll clause is untested; how: body rows display:flex, 8/8 cells with an inline width"
+   "note": "9 columns; at rest: 14 rows, max edge delta 0 px; scrolled down (half): 14 rows, max edge delta 0 px; scrolled down (max): 14 rows, max edge delta 0 px; no sideways scroll available (scrollWidth = clientWidth), so the after-scroll clause is untested; how: body rows display:grid (columns [open] 32px [count] 80px [name] 458px [e), 0/9 cells with an inline width"
   },
   {
    "page": "collection",
    "instance": "Collection (desktop)",
    "outcome": "LG-3",
-   "result": "n/a",
-   "note": "no row opens in place on this page"
+   "result": "pass",
+   "note": "content edge 120 px from the table's left (cell padding-left 8); nearest parent column edge: col 3 content edge, delta 0 px; first content at 120 px (nearest col 3 content edge, delta 0); widening col 2 by 24 px (its template track) moved col 3 by 24 px and the expansion's content edge by 24 px (follows the grid); right edge 0 px from the table's right; no nested table; ground rest: row 39,39,42,1 op 1 / expansion 39,39,42,1 op 1 (same); row hovered: row 47,47,53,1 op 1 / expansion 47,47,53,1 op 1 (same); expansion hovered: row 39,39,42,1 op 1 / expansion 39,39,42,1 op 1 (same)"
   },
   {
    "page": "collection",
    "instance": "Collection (desktop)",
    "outcome": "LG-4",
    "result": "pass",
-   "note": "444 cell boxes scanned (every row, scrolled through); clipped and not marked to truncate: 0; marked to truncate and clipped: 0 (0 with a title, 0 described); the rest hovered one by one (0 reached): 0 showed a tooltip with the text, 0 gave the full text no other way; text spilling past its box with overflow visible (at scrollLeft 0, so frozen columns don't count): 0, of which hidden under an opaque neighbour: 0"
+   "note": "500 cell boxes scanned (every row, scrolled through); clipped and not marked to truncate: 0; marked to truncate and clipped: 0 (0 with a title, 0 described); the rest hovered one by one (0 reached): 0 showed a tooltip with the text, 0 gave the full text no other way; text spilling past its box with overflow visible (at scrollLeft 0, so frozen columns don't count): 0, of which hidden under an opaque neighbour: 0"
   },
   {
    "page": "collection",
    "instance": "Collection (desktop)",
    "outcome": "LG-5",
    "result": "pass",
-   "note": "14 closed rows measured; declared 48 (use-table-virtualization.ts:5); rendered heights 48: 14 (heights are also set inline by the virtualiser, so the rect check alone is circular); content past the row's box: 0; slot gaps that differ from the row above's height: 0 of 13 neighbouring pairs"
+   "note": "14 closed rows measured; declared 48 (--gw-ledger-row-height-default, set from ROW_HEIGHT (use-table-virtualization.ts:5, 48)); rendered heights 48: 14; content past the row's box: 0; slot gaps that differ from the row above's height: 0 of 13 neighbouring pairs (by aria-rowindex)"
   },
   {
    "page": "collection",
@@ -401,21 +401,21 @@
    "instance": "Collection (desktop)",
    "outcome": "LG-7",
    "result": "pass",
-   "note": "scroll box: div \"CountNameEditio; computed position: thead sticky, tr static, th static; head started 0 px down the scroll box's content; scrolled 103 px: head top 0 px from the box's top; keyboard: not tried"
+   "note": "scroll box: div \"Store pricesCou; computed position: div sticky, div relative, div static; head started 0 px down the scroll box's content; scrolled 103 px: head top 0 px from the box's top; keyboard: ArrowUp onto a row that started -55 px under the head's bottom: now 4 px below it"
   },
   {
    "page": "collection",
    "instance": "Collection (desktop)",
    "outcome": "LG-8",
-   "result": "n/a",
-   "note": "rows are read-only here (no click on a row does anything); exempt"
+   "result": "pass",
+   "note": "14 rendered rows, 1 in the Tab order (tabindex ≥ 0); 14 inner controls keep their own Tab stops (allowed: the rows together are one stop); Tab walk: 15 stops inside the rows (first: row div \"1Sol RingCMM setNear Min\"); row focus taken; ArrowDown → Arcane Signet|CMM set|367|Near Mint||English (the next row), ArrowUp → Sol Ring|CMM set|410|Near Mint|foil|English (back) (from Sol Ring|CMM set|410|Near Mint|foil|English); Enter, Shift+Enter, Control+Enter, Space on the row → clicks: plain, shift, ctrl, plain; ArrowDown on an inner control (button \"Sol Ring\") stayed on it; scrolled 103 px: focus still on its row (still mounted), scrollTop 103 (no snap back); focused-row removal: not exercised (needs a product action)"
   },
   {
    "page": "collection",
    "instance": "Collection (desktop)",
    "outcome": "LG-9",
-   "result": "n/a",
-   "note": "selected: rows do not select here; open: no expansion here; unavailable: no unavailable rows here"
+   "result": "pass",
+   "note": "selected: rows do not select here; open: button aria-expanded=\"true\"; in forced colours, the same row closed and open: changes beyond fill (first change: \"0px solid, 0px solid\" before, \"1px solid, 0px solid\" after); unavailable: no unavailable rows here"
   },
   {
    "page": "collection",
@@ -436,7 +436,7 @@
    "instance": "Collection (desktop)",
    "outcome": "LG-12",
    "result": "pass",
-   "note": "(transitions of 10 ms or less count as instant) normal motion: row hover → Transition:--row-bg:120ms (row transition: --row-bg 0.12s); reduced: row hover → none (row transition: --row-bg 0.001s)"
+   "note": "(transitions of 10 ms or less count as instant) normal motion: row hover → Transition:background-color:120ms, Transition:background-color:120ms, Transition:box-shadow:120ms, Transition:text-decoration-color:150ms; open → Transition:background-color:120ms, Transition:transform:200ms, Animation:gw-ledger-reveal:200ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms; 40 ms after close: 0 expansion rows left, 0 animating (row transition: background-color 0.12s); reduced: row hover → none; open → Transition:height:1ms, Transition:transform:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms; 40 ms after close: 0 expansion rows left, 0 animating (row transition: none 0.001s)"
   }
  ],
  "errors": []
