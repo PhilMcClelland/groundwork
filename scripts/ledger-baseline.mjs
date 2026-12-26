@@ -82,6 +82,46 @@ export const PAGES = [
       list: { text: 'Fierce Guardianship' } } },
 ];
 
+// ---- the last Mantine tables, on the Ledger since snowlands #1235 (round 25) --------------------------------------------
+// Admin panels, dialogs, and the demo. Most are behind a click, so `prepare` opens them before every check. Every row is
+// at least the Ledger's 48 px (Phil, round 25: "r25-height: 48px"); content mode makes that a minimum.
+const FROZEN = { frozenHead: '[data-gw-part=ledger-head] [data-gw-freeze]', frozenCell: '[data-gw-part=ledger-body] [data-gw-freeze]' };
+const ledgerMap = (label, extra = {}) => ({ root: `[data-gw-part=ledger-grid][aria-label="${label}"]`, template: `[data-gw-part=ledger]:has(> [data-gw-part=ledger-scroller] > [aria-label="${label}"])`,
+  headRow: '[data-gw-part=ledger-head] > [data-gw-part=ledger-row]', head: ':scope > [data-gw-part=ledger-cell]',
+  row: '[data-gw-part=ledger-body] > [data-gw-part=ledger-row]', cell: ':scope > [data-gw-part=ledger-cell]', key: 'data-gw-key', truncate: '[data-gw-truncate], .truncate',
+  rowHeight: { token: '--gw-ledger-row-h', from: 'LedgerTable rowHeight, ROW_HEIGHT 48 (round 25), a minimum in content mode' }, ...extra });
+const step = fn => async page => { await fn(page); await page.waitForTimeout(400); };
+const openDashPanel = text => step(async page => { await page.getByText(text).first().click(); });
+async function openSim(page) { await page.locator('button[aria-haspopup=dialog]', { hasText: 'sim:' }).last().click(); await page.getByRole('dialog').waitFor(); }
+async function openCompare(page, tab) {
+  const direct = page.getByRole('button', { name: /^Compare$/ }).first();
+  if (await direct.isVisible()) await direct.click();
+  else { await page.getByRole('button', { name: 'More actions' }).click(); await page.getByRole('menuitem', { name: /^Compare$/ }).click(); }
+  const boxes = page.locator('label[data-gw-part=choice]', { hasText: 'Select' });
+  for (const i of [0, 1, 2]) await boxes.nth(i).click();
+  await page.getByRole('button', { name: /^Compare/ }).last().click();
+  await page.getByRole('dialog').waitFor();
+  await page.getByRole('tab', { name: tab }).click();
+}
+const R25 = [
+  // [key, name, path, open steps, the Ledger's aria-label, source, Ledger map extras, a row's text for the list layout]
+  ['proxies-list', "Proxies' projects", '/proxies', null, 'Proxy projects', 'proxies/ProxiesListPage.tsx', {}, 'Tokens'],
+  ['dash-users', 'Dashboard: users', '/dashboard', openDashPanel(/^\d+ users?$/), 'Users', 'dashboard/panels/UsersPanel.tsx', FROZEN],
+  ['dash-tracked', 'Dashboard: tracked cards', '/dashboard', openDashPanel('Tracked Cards'), 'Tracked cards', 'dashboard/panels/TrackedCardsPanel.tsx', FROZEN],
+  ['dash-perf', 'Dashboard: 7-day trend', '/dashboard', openDashPanel('Frontend Performance'), '7-day trend (page load)', 'dashboard/panels/PerfMetricsPanel.tsx', FROZEN],
+  ['email-log', 'Orders: admin email log', '/orders', step(page => page.getByText('Email Ingest Log (Admin)').click()), 'Email ingest log', 'orders/AdminEmailLog.tsx', FROZEN],
+  ['sim-suggestions', 'Decks: sim suggestions', '/decks', step(openSim), 'Sim suggestions', 'decks/SimAnalysis.tsx', FROZEN],
+  ['sim-swaps', 'Decks: sim swaps', '/decks', step(async page => { await openSim(page); await page.getByRole('button', { name: 'Review swaps' }).click(); }), 'Open sim suggestions', 'decks/SimSwapsModal.tsx',
+    { ...FROZEN, unavailable: '[data-gw-part=ledger-row][data-gw-state~=unavailable]' }],
+  ['compare-collection', 'Decks: collection check', '/decks', step(page => openCompare(page, /Collection Check/)), 'Cards missing from collection', 'decks/ComparisonModal.tsx', FROZEN],
+  ['compare-common', 'Decks: cards in common', '/decks', step(page => openCompare(page, /Cards in Common/)), 'Cards shared between decks', 'decks/ComparisonModal.tsx', FROZEN],
+  ['compare-unique', 'Decks: unique cards', '/decks', step(page => openCompare(page, /Unique Cards/)), 'Cards unique to each deck', 'decks/ComparisonModal.tsx', FROZEN],
+  ['ui-elements', 'UI Elements: table demo', '/ui-elements', null, 'Table demo', 'UIElementsPage.tsx', { interactive: true, select: true }],
+];
+for (const [key, name, path, prepare, label, src, extra, list] of R25)
+  PAGES.push({ key, name, path, system: 'Groundwork Ledger (LedgerTable, not virtualised)', where: `${src}, ui/Ledger.tsx`, ...(prepare ? { prepare } : {}),
+    map: ledgerMap(label, list ? { ...extra, list: { text: list } } : extra) });
+
 if (args.includes('--doc')) { writeDoc(JSON.parse(fs.readFileSync(OUT, 'utf8'))); process.exit(0); }
 
 if (!process.env.PLAYWRIGHT_CORE) { console.error('set PLAYWRIGHT_CORE to a playwright-core install'); process.exit(2); }
@@ -93,7 +133,7 @@ const engines = {
 };
 const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
 const rows = prev && only ? prev.rows.filter(r => r.page !== only) : [];
-const errors = [];
+const errors = prev && only ? (prev.errors || []).filter(e => !e.startsWith(`${only} `)) : [];
 const rec = (pg, instance, res) => { for (const [id, [result, note]] of Object.entries(res)) { if (!IDS[id]) throw new Error(`unknown outcome ${id}`); rows.push({ page: pg.key, instance, outcome: id, result, note }); } };
 
 async function fresh(engine, pg, opts = {}) {
@@ -103,6 +143,8 @@ async function fresh(engine, pg, opts = {}) {
   page.on('dialog', d => d.dismiss().catch(() => {}));
   await page.goto(SL + pg.path, { waitUntil: 'load', timeout: 30000 });
   await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+  // a table behind a click (a collapsed panel, a dialog): the page's own steps to show it, run before every check
+  if (pg.prepare) await pg.prepare(page).catch(e => errors.push(`${pg.key} prepare: ${e.message.split('\n')[0].slice(0, 160)}`));
   await page.locator(pg.map.root).first().waitFor({ timeout: 15000 }).catch(() => {});
   await page.waitForTimeout(1200);
   return { ctx, page };
