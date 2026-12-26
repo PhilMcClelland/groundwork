@@ -45,6 +45,29 @@ export const PAGES = [
       rowHeight: { token: '--gw-ledger-row-h', from: '--gw-ledger-row-height-default, set from ROW_HEIGHT (use-table-virtualization.ts:5, 48)' }, virtualised: true, list: { text: 'Arcane Signet' },
       // rows open in place to their printing's store prices (snowlands gw/collection-expand, round 19)
       expansion: '[data-gw-part=ledger-expansion]', open: '', interactive: true } },
+  // Bargains and JJ's Singles on DataTable (main, until snowlands gw/ledger-bargains merges); not virtualised, so they
+  // declare no row height
+  { key: 'bargains', name: 'Bargains', path: '/bargains', system: 'DataTable (TanStack, flex `<tr>`, not virtualised)', where: 'BargainHunterPage.tsx, shopping/data-table.tsx',
+    map: { ...DT, root: 'table[aria-label="Price comparison table"]', frozenHead: 'thead th.sticky', frozenCell: 'td[data-frozen]', interactive: true, select: true, truncate: '.truncate', list: { text: 'Fierce Guardianship' } } },
+  { key: 'jj', name: "JJ's Singles", path: '/jj-inventory', system: 'DataTable (TanStack, flex `<tr>`, not virtualised, sorted by the server)', where: 'JJInventoryPage.tsx, shopping/data-table.tsx',
+    map: { ...DT, root: 'table[aria-label="JJ inventory table"]', truncate: '.truncate', list: { text: 'Fierce Guardianship' } } },
+  // The same two pages on the Ledger, from Snowlands' draft branch gw/ledger-bargains. A draft entry runs only when named
+  // (--only bargains-ledger, --only jj-ledger) against a dev server of that branch; when it merges they replace 'bargains'
+  // and 'jj'. Every row is drawn in flow (LedgerTable virtualized={false}), each at its declared 47 px. No scroller in
+  // the map: the checks find the box that scrolls (Bargains' own box once the viewport is short enough; JJ's, the page).
+  { key: 'bargains-ledger', draft: true, name: 'Bargains (Ledger draft)', path: '/bargains', system: 'Groundwork Ledger (LedgerTable, TanStack, not virtualised)', where: 'BargainHunterPage.tsx, ui/Ledger.tsx',
+    map: { root: '[data-gw-part=ledger-grid][aria-label="Price comparison table"]', template: '[data-gw-part=ledger]',
+      headRow: '[data-gw-part=ledger-head] > [data-gw-part=ledger-row]', head: ':scope > [data-gw-part=ledger-cell]',
+      row: '[data-gw-part=ledger-body] [data-gw-part=ledger-row]', cell: ':scope > [data-gw-part=ledger-cell]', key: 'data-gw-key', truncate: '[data-gw-truncate], .truncate',
+      frozenHead: '[data-gw-part=ledger-head] [data-gw-freeze]', frozenCell: '[data-gw-part=ledger-body] [data-gw-freeze]',
+      rowHeight: { token: '--gw-ledger-row-h', from: '--gw-ledger-row-height-default, set from rowHeight (BargainHunterPage.tsx BARGAIN_ROW_HEIGHT, 47)' },
+      interactive: true, select: true, list: { text: 'Fierce Guardianship' } } },
+  { key: 'jj-ledger', draft: true, name: "JJ's Singles (Ledger draft)", path: '/jj-inventory', system: 'Groundwork Ledger (LedgerTable, TanStack, not virtualised, sorted by the server)', where: 'JJInventoryPage.tsx, ui/Ledger.tsx',
+    map: { root: '[data-gw-part=ledger-grid][aria-label="JJ inventory table"]', template: '[data-gw-part=ledger]',
+      headRow: '[data-gw-part=ledger-head] > [data-gw-part=ledger-row]', head: ':scope > [data-gw-part=ledger-cell]',
+      row: '[data-gw-part=ledger-body] [data-gw-part=ledger-row]', cell: ':scope > [data-gw-part=ledger-cell]', key: 'data-gw-key', truncate: '[data-gw-truncate], .truncate',
+      rowHeight: { token: '--gw-ledger-row-h', from: '--gw-ledger-row-height-default, set from rowHeight (JJInventoryPage.tsx JJ_ROW_HEIGHT, 47)' },
+      list: { text: 'Fierce Guardianship' } } },
 ];
 
 if (args.includes('--doc')) { writeDoc(JSON.parse(fs.readFileSync(OUT, 'utf8'))); process.exit(0); }
