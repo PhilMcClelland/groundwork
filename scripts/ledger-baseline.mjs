@@ -41,8 +41,21 @@ export const PAGES = [
       unavailable: '[data-gw-part=ledger-row][data-gw-state~=unavailable]',
       repeats: [{ value: '[data-gw-part=ledger-group-row]:first-child .order-item-qty', header: 'Items' }], list: { text: '401games' } },
     extra: [['received order opened (row 3)', { which: 2 }]] },
-  { key: 'community', name: 'Community', path: '/community', system: 'plain Mantine `Table` (striped, highlightOnHover)', where: 'CommunityWishlistPage.tsx:365',
-    map: { root: 'main table, table', headRow: 'thead > tr', head: ':scope > th', row: 'tbody > tr', cell: ':scope > td' } },
+  // Community and Suggestions on the Ledger since snowlands #1233 (round 23). Community: template mode, every row in
+  // flow in its own scroll box, collapse="sm" (Groundwork's list layout under 30rem), read-only rows. Suggestions:
+  // content mode, rows at least 48 px and taller when a suggestion needs a second line, and a head that scrolls away
+  // with the page (Phil: "Wrap in full, head scrolls"). No scroller in either map: the checks find the box that scrolls
+  // (Community's own box; for Suggestions, the page).
+  { key: 'community', name: 'Community', path: '/community', system: 'Groundwork Ledger (LedgerTable, not virtualised, own scroll box, collapse="sm")', where: 'CommunityWishlistPage.tsx, ui/Ledger.tsx',
+    map: { root: '[data-gw-part=ledger-grid][aria-label="Community wishlists"]', template: '[data-gw-part=ledger]',
+      headRow: '[data-gw-part=ledger-head] > [data-gw-part=ledger-row]', head: ':scope > [data-gw-part=ledger-cell]',
+      row: '[data-gw-part=ledger-body] > [data-gw-part=ledger-row]', cell: ':scope > [data-gw-part=ledger-cell]', key: 'data-gw-key', truncate: '[data-gw-truncate], .truncate',
+      rowHeight: { token: '--gw-ledger-row-h', from: '--gw-ledger-row-height-default, ROW_HEIGHT 48' }, list: { text: 'Rhystic Study' } } },
+  { key: 'suggestions', name: 'Suggestions', path: '/community/suggestions', system: 'Groundwork Ledger, content mode (LedgerTable mode="content", not virtualised)', where: 'SuggestionBox.tsx, ui/Ledger.tsx',
+    map: { root: '[data-gw-part=ledger-grid][aria-label="Suggestions"]', template: '[data-gw-part=ledger]',
+      headRow: '[data-gw-part=ledger-head] > [data-gw-part=ledger-row]', head: ':scope > [data-gw-part=ledger-cell]',
+      row: '[data-gw-part=ledger-body] > [data-gw-part=ledger-row]', cell: ':scope > [data-gw-part=ledger-cell]', key: 'data-gw-key', truncate: '[data-gw-truncate], .truncate',
+      rowHeight: { token: '--gw-ledger-row-h', from: '--gw-ledger-row-height-default, ROW_HEIGHT 48, a minimum in content mode' }, list: { text: 'Import from Archidekt' } } },
   { key: 'collection', name: 'Collection (desktop)', path: '/collection', system: 'DataTable, virtualised, no freeze or selection', where: 'collection/CollectionTable.tsx:49',
     // On the Ledger since snowlands #1228 (round 18): Groundwork's parts, not the DataTable markup
     map: { root: '[data-gw-part=ledger-grid][aria-label="Collection table"]', template: '[data-gw-part=ledger]', scroller: '[data-gw-part=ledger-scroller]',
