@@ -74,6 +74,17 @@ h2 { font-size: 14px; margin: 24px 0 8px; }
 .fx-admin .more { width: 24px; height: 24px; margin-inline-end: 6px; padding: 0; border: 1px solid #b9bec5; border-radius: 4px; background: Canvas; color: inherit; }
 .fx-admin p { margin: 0; }
 
+/* ---- short.html: a short content-mode list, no scroll box of its own (the page scrolls) ---------------------- */
+.fx-short [data-gw-part=ledger] {
+  --gw-ledger-columns: [idea] minmax(16rem, auto) [by] auto [votes] auto [end];
+  --gw-ledger-row-height-default: 48px;
+  --gw-ledger-divider: 1px solid #d5d8dc;
+  width: min(720px, 100%);
+}
+.fx-short .idea, .fx-short .note { display: block; }
+.fx-short .note { color: #5b625d; font-size: 12px; }
+.fx-after { min-height: 40vh; }
+
 /* ---- themes.html: the same template; one unthemed, two neutral bindings --------------------------------------- */
 .fx-theme [data-gw-part=ledger] { --gw-ledger-columns: [open] 40px [name] 220px [tags] 140px [best] 110px [a] 120px [b] minmax(120px, 1fr) [end]; --gw-ledger-from: name; width: min(600px, 100%); }
 .fx-theme [data-gw-part=ledger-scroller] { height: 260px; }
