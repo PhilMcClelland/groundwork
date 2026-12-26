@@ -1,0 +1,32 @@
+/* IndexRow fixture page: page layout and a light, neutral binding (motion on, so IR-8's reduced-motion run means
+   something). Not part of Groundwork. */
+body { margin: 0; padding: 16px 24px; font: 14px/1.4 system-ui, sans-serif; color: CanvasText; background: Canvas; }
+h1 { font-size: 16px; margin: 0 0 12px; }
+h2 { font-size: 14px; margin: 24px 0 8px; }
+ul[data-gw-part=index-list] { width: min(640px, 100%); }
+.fx {
+  --gw-index-top-rule: 1.5px solid #1d2420;
+  --gw-index-divider: 1px solid #d9ddd3;
+  --gw-index-row-hover-bg: #eceee8;
+  --gw-index-ring: 3px solid #047857;
+  --gw-index-row-duration: 120ms;
+  --gw-index-fixed-width: 6.5rem;
+}
+.box { max-height: 220px; overflow-y: auto; width: min(640px, 100%); }
+#log { --gw-index-align: baseline; --gw-index-grow-basis: 12rem; }
+#log .kind { width: 3.5rem; font-size: 12px; font-weight: 600; }
+#log .date { font-size: 12px; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; padding: 1px 6px; font-size: 11px; background: #e6ece8; }
+.dim { color: #5b625d; font-size: 12px; }
+.title { font: inherit; font-weight: 700; padding: 0; border: 0; background: none; color: inherit; text-decoration: none; cursor: pointer; }
+.retry { font: inherit; font-size: 12px; padding: 2px 8px; border: 1px solid #b9bec5; background: Canvas; color: inherit; }
+
+/* ---- negative controls (plain.html?fault=…): each breaks one outcome ------------------------------------------- */
+[data-fault=colrule] .fx [data-gw-part=index-cell]:not(:last-child) { border-inline-end: 1px solid #d9ddd3; }
+[data-fault=nofixed] .fx [data-gw-part=index-cell][data-gw-fixed] { width: auto; }
+[data-fault=nopress] [data-gw-part=index-target]::after { pointer-events: none; }
+[data-fault=outline] [data-gw-part=index-target]:focus-visible { outline: 3px solid #047857 !important; }
+[data-fault=outline] [data-gw-part=index-target]:focus-visible::after { border: 0 !important; }
+@media (forced-colors: active) { [data-fault=forcedshadow] [data-gw-part=index-target]:focus-visible::after { border: 0 !important; box-shadow: inset 0 0 0 3px Highlight; } }
+@media (prefers-reduced-motion: reduce) { [data-fault=motion] [data-gw-part=index-row] { transition: background-color 200ms !important; } }
+[data-fault=wide] #feed [data-gw-part=index-cell][data-gw-fixed] { width: 420px; }

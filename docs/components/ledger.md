@@ -7,7 +7,7 @@ Tables and grids of rows: a wishlist of cards with a price per store, orders wit
 | What it is | Use |
 |---|---|
 | Rows of the same kind of thing, read across in named columns | the Ledger |
-| A ruled list with no column heads (an activity feed, a list of tags) | IndexRow (its own part, sharing the Ledger's tokens; not built yet) |
+| A ruled list with no column heads (an activity feed, a list of tags) | IndexRow (its own part, sharing the Ledger's tokens: `docs/components/indexrow.md`, proposed) |
 | Key and value pairs | a `<dl>` |
 
 ## Anatomy
@@ -141,7 +141,7 @@ All optional. The defaults are system colours and plain values (state grounds ar
 - **No measuring of widths at runtime** in template mode. Widths are measured once, against real data, and the clip check (LG-4) keeps them honest.
 - **No edge fade** for "more to the right" yet (Snowlands' 32 px right fade); a product draws its own.
 - **No Home/End, PageUp/PageDown, or cell-by-cell (2D) grid navigation.** They're candidates; no product asks for them.
-- **No IndexRow.** The ruled list with no column heads is its own part, still to be built.
+- **No IndexRow.** The ruled list with no column heads is its own part, `src/indexrow.css` (`docs/components/indexrow.md`).
 
 ## Floor
 

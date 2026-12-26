@@ -12,8 +12,8 @@ A design system for four products (the portfolio, Snowlands, Bookshelf, Crittabl
 - `contract/`: shared role names (`roles.json`) and each product's mapping onto them (`map.<product>.json`).
 - `bin/gw.mjs`: the CLI (`gw tokens`, `gw map`, `gw contrast`, `gw roundtrip`, `gw check`).
 - `bench/`: the sandbox (local only, 127.0.0.1).
-- `src/`: the components, plain ES modules and CSS in `@layer gw`, no build (D3): `core.js`, `dialog.*`, `tooltip.*`, `menu.*`, `popover.*`, `toast.*`. Docs in `docs/components/`; typings in `types/` (`node scripts/typings.mjs`, checked by `node --test`).
-- `fixtures/components/`: the component fixtures (`node scripts/fixture-server.mjs 8882`, React/Svelte harness `node scripts/build-fixtures.mjs`), measured by `node scripts/conformance-components.mjs`.
+- `src/`: the components, plain ES modules and CSS in `@layer gw`, no build (D3): `core.js`, `dialog.*`, `tooltip.*`, `menu.*`, `popover.*`, `toast.*`, `combobox.*`, the CSS-only parts (`select.css`, `choice.css`, `textfield.css`, `indexrow.css`), and the Ledger (`ledger.css`, `ledger.js`). Docs in `docs/components/`; typings in `types/` (`node scripts/typings.mjs`, checked by `node --test`).
+- `fixtures/components/`: the component fixtures (`node scripts/fixture-server.mjs 8882`, React/Svelte harness `node scripts/build-fixtures.mjs`), measured by `node scripts/conformance-components.mjs`. The Ledger's and IndexRow's own pages are `fixtures/ledger/` and `fixtures/indexrow/` (`--only ledger`, `--only indexrow`).
 - `fixtures/paint/` and `fixtures/rings/`: self-tests for the runner's own measurements (what paints over a modal, DLG-13; whether a focus ring is clipped, IE-10): `node scripts/paint-fixtures.mjs`, `node scripts/ring-fixtures.mjs`.
 - `gw vendor <product> --root <worktree> [--audit]`: copies what `contract/adoption.json` says a product adopted into it, with a sha256 manifest and `check.mjs`.
 

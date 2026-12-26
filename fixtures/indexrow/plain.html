@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>gw fixture: indexrow</title>
+<link rel="stylesheet" href="../../src/indexrow.css"><link rel="stylesheet" href="fixture.css">
+<script type="module" src="plain.js"></script></head>
+<body>
+<h1>IndexRow: ruled lists with no column heads</h1>
+<button type="button" id="before">Before the lists</button>
+
+<h2 id="feed-h">Recent activity (rows with a target, one with a second control)</h2>
+<ul data-gw-part="index-list" role="list" id="feed" class="fx" aria-labelledby="feed-h">
+  <li data-gw-part="index-row"><span data-gw-part="index-cell" data-gw-fixed><span class="badge">Matched EPUB</span></span><span data-gw-part="index-cell" data-gw-grow data-gw-truncate title="Moby-Dick; or, The Whale · from Standard Ebooks"><button type="button" data-gw-part="index-target" class="title">Moby-Dick; or, The Whale</button><span class="dim"> · from Standard Ebooks</span></span><span data-gw-part="index-cell" data-gw-align="end" class="dim">3m ago</span></li>
+  <li data-gw-part="index-row"><span data-gw-part="index-cell" data-gw-fixed><span class="badge">Job</span></span><span data-gw-part="index-cell" data-gw-grow data-gw-truncate title="epub-fetch · 3 matched, 12 skipped">epub-fetch<span class="dim"> · 3 matched, 12 skipped</span></span><span data-gw-part="index-cell" data-gw-align="end" class="dim">10m ago</span></li>
+  <li data-gw-part="index-row"><span data-gw-part="index-cell" data-gw-fixed><span class="badge">Uploaded</span></span><span data-gw-part="index-cell" data-gw-grow data-gw-truncate title="The Fellowship of the Kitchen Garden, Being a Very Long Subtitle That Wraps Twice · from Project Gutenberg after three attempts"><button type="button" data-gw-part="index-target" class="title">The Fellowship of the Kitchen Garden, Being a Very Long Subtitle That Wraps Twice</button><span class="dim"> · from Project Gutenberg after three attempts</span></span><span data-gw-part="index-cell" data-gw-align="end" class="dim">2h ago</span></li>
+  <li data-gw-part="index-row"><span data-gw-part="index-cell" data-gw-fixed><span class="badge">Failed</span></span><span data-gw-part="index-cell" data-gw-grow data-gw-truncate title="calibre-import · the library folder was not mounted when the job started"><a href="#job-4" data-gw-part="index-target" class="title">calibre-import</a><span class="dim"> · the library folder was not mounted when the job started</span></span><button type="button" class="retry">Retry</button><span data-gw-part="index-cell" data-gw-align="end" class="dim">12h ago</span></li>
+  <li data-gw-part="index-row"><span data-gw-part="index-cell" data-gw-fixed><span class="badge">Quarantined</span></span><span data-gw-part="index-cell" data-gw-grow data-gw-truncate title="The Moonstone · the fetched file looked like a different book"><button type="button" data-gw-part="index-target" class="title">The Moonstone</button><span class="dim"> · the fetched file looked like a different book</span></span><span data-gw-part="index-cell" data-gw-align="end" class="dim">2d ago</span></li>
+</ul>
+
+<h2 id="log-h">Reading log (in its own scroll box; cells wrap on a narrow screen)</h2>
+<div class="box" id="log-box"><ul data-gw-part="index-list" role="list" id="log" class="fx" data-gw-wrap aria-labelledby="log-h"></ul></div>
+
+<h2 id="tags-h">Tags (unthemed defaults, read-only rows)</h2>
+<ul data-gw-part="index-list" role="list" id="tags" aria-labelledby="tags-h">
+  <li data-gw-part="index-row"><span data-gw-part="index-cell" data-gw-fixed>book club</span><span data-gw-part="index-cell" data-gw-grow>Shared with the Thursday group</span><span data-gw-part="index-cell" data-gw-align="end">12</span></li>
+  <li data-gw-part="index-row"><span data-gw-part="index-cell" data-gw-fixed>favourites</span><span data-gw-part="index-cell" data-gw-grow>The ones to lend</span><span data-gw-part="index-cell" data-gw-align="end">48</span></li>
+  <li data-gw-part="index-row"><span data-gw-part="index-cell" data-gw-fixed>reread</span><span data-gw-part="index-cell" data-gw-grow>Worth a second pass</span><span data-gw-part="index-cell" data-gw-align="end">7</span></li>
+</ul>
+<button type="button" id="after">After the lists</button>
+</body></html>

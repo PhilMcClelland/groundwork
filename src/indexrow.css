@@ -1,0 +1,84 @@
+/* IndexRow: a ruled list of records with no column heads (contract/indexrow.md, IR-1..9; docs/components/indexrow.md).
+   CSS only, no element and no controller: a list needs nothing the browser doesn't already do. Its own part, not the
+   Ledger's list layout (docs/ledger/research.md, section 5, decision 2): there are no columns to pair, so it carries no
+   head, template, or freeze machinery. It shares the Ledger's tokens: each --gw-index-* token falls back to the
+   matching --gw-ledger-* one, so a product that themes its ledgers gets matching lists with no extra binding.
+
+   Anatomy:
+     <ul data-gw-part="index-list" role="list" [data-gw-wrap]>     role="list": WebKit drops a list's role under
+                                                                    list-style: none (IR-1)
+       <li data-gw-part="index-row">
+         <span data-gw-part="index-cell" data-gw-fixed>2026-12-24</span>          the identifying column, fixed width
+         <span data-gw-part="index-cell" data-gw-grow data-gw-truncate title="…">
+           <button data-gw-part="index-target">Pride and Prejudice</button> · manual upload
+         </span>
+         <span data-gw-part="index-cell" data-gw-align="end">3m ago</span>
+         <button>Retry</button>                                    another control keeps its own target and Tab stop
+
+   The whole row is one target (IR-4): the row's one primary control (a <button> or <a href>) is the index-target, and
+   its ::after stretches over the row, so a press anywhere on the row that isn't on another control is a press on it.
+   The row is the containing block, so nothing between the target and the row may be positioned, transformed, or
+   contained (that would trap the ::after), and a truncating cell's overflow doesn't clip it (an abspos box escapes an
+   unpositioned ancestor's overflow). Focus is drawn as an inset border on that ::after: inside the row, so neither a
+   truncating cell nor the list's scroll box clips it (IR-6), and a border, so forced colours keep it (IR-7).
+   Reads only --gw-index-* (then --gw-ledger-*) tokens; defaults are system colours. In @layer gw: a product's own
+   rules win. */
+@layer gw {
+  [data-gw-part=index-list] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--gw-index-fg, var(--gw-ledger-fg, inherit));
+    border-block-start: var(--gw-index-top-rule, var(--gw-ledger-top-rule, 2px solid CanvasText));
+  }
+  [data-gw-part=index-row] {
+    position: relative;
+    display: flex;
+    align-items: var(--gw-index-align, center);
+    gap: var(--gw-index-wrap-gap, 0.125rem) var(--gw-index-gap, 0.75rem);
+    box-sizing: border-box;
+    min-height: var(--gw-index-row-min-height, auto);
+    padding: var(--gw-index-row-padding-y, var(--gw-ledger-cell-padding-y, 0.5rem)) var(--gw-index-row-padding-x, var(--gw-ledger-cell-padding-x, 0.25rem));
+    border-block-end: var(--gw-index-divider, var(--gw-ledger-divider, 1px solid GrayText));
+    background-color: var(--gw-index-row-bg, transparent);
+    transition: background-color var(--gw-index-row-duration, var(--gw-ledger-row-duration, 0s));
+  }
+  /* on a narrow box the cells may wrap under each other instead of truncating (IR-9) */
+  [data-gw-part=index-list][data-gw-wrap] > [data-gw-part=index-row] { flex-wrap: wrap; }
+
+  /* ---- cells: content-sized by default; one fixed identifying column; one that grows -------------------------- */
+  [data-gw-part=index-cell] { flex: none; min-width: 0; }
+  /* the identifying column: the same width in every row, whatever is in it (IR-3). A list with two fixed columns sets
+     each one's width (a utility class, or the token on that column's cells) */
+  [data-gw-part=index-cell][data-gw-fixed] { width: var(--gw-index-fixed-width, 8rem); }
+  [data-gw-part=index-cell][data-gw-grow] { flex: 1 1 var(--gw-index-grow-basis, 0%); }
+  [data-gw-part=index-cell][data-gw-align=end] { margin-inline-start: auto; text-align: end; font-variant-numeric: tabular-nums; }
+  /* truncate: an ellipsis; the cell must give its full text another way (a title, a tooltip, an <abbr>: IR-5) */
+  [data-gw-part=index-cell][data-gw-truncate] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* a button is an atomic inline box, so a long one would be cut with no ellipsis: it truncates itself (its stretched
+     ::after escapes this overflow, as it does the cell's: its containing block is the row) */
+  [data-gw-part=index-cell][data-gw-truncate] > [data-gw-part=index-target] { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: top; }
+
+  /* ---- the whole row as one target (IR-4) ------------------------------------------------------------------------ */
+  [data-gw-part=index-target]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  /* every other control in the row sits above the stretched target, so it keeps its own press */
+  [data-gw-part=index-row] :is(a[href], button, input, select, textarea, summary, label, [tabindex]):not([data-gw-part=index-target]) { position: relative; z-index: 1; }
+  [data-gw-part=index-row]:has([data-gw-part=index-target]) { cursor: pointer; }
+  [data-gw-part=index-row]:has([data-gw-part=index-target]):hover { background-color: var(--gw-index-row-hover-bg, var(--gw-ledger-row-hover-bg, color-mix(in srgb, CanvasText 5%, transparent))); }
+
+  /* ---- focus: an inset frame over the row, never the target's own outline (IR-6). Nothing animates in ------------ */
+  [data-gw-part=index-target]:focus-visible { outline: none; }
+  [data-gw-part=index-target]:focus-visible::after { border: var(--gw-index-ring, var(--gw-ledger-ring, 2px solid Highlight)); }
+
+  @media (forced-colors: active) {
+    [data-gw-part=index-target]:focus-visible::after { border: 2px solid Highlight; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-gw-part=index-row] { transition: none; }
+  }
+}
