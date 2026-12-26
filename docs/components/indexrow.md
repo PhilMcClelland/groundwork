@@ -2,7 +2,7 @@
 
 A ruled list of records with no column heads: an activity feed, a reading log, a list of tags, the books missing a file. One rule opens the list and a hairline closes each row, the identifying field sits in a fixed column at the start, and when a row leads somewhere the whole row is the target. CSS only: no element and no controller, because a list needs nothing the browser doesn't already do. Code: `src/indexrow.css`. Contract: `contract/indexrow.md` (IR-1..9). Conformance: `docs/components/conformance.md` (the IndexRow section).
 
-**Status: proposed.** Phil hasn't approved the contract by name (plan L2, "Entry"), nor decision 2 in `docs/ledger/research.md` section 5, which this follows: option (a), IndexRow as its own part sharing the Ledger's tokens, rather than (b), the Ledger's list layout with no head. The reason for (a): these lists have no columns to pair, so a Ledger would carry a head, a template, freeze offsets, and a controller they never use. First consumer: Bookshelf's Activity page, on a draft branch.
+**Status: approved** (2026-12-26, review round 22: the contract IR-1 to IR-9 by name, and decision 2 in `docs/ledger/research.md` section 5, option (a): IndexRow as its own part sharing the Ledger's tokens, rather than the Ledger's list layout with no head). These lists have no columns to pair, so a Ledger would carry a head, a template, freeze offsets, and a controller they never use. First consumer: Bookshelf's Activity page (books #111).
 
 ## Which one?
 
@@ -34,6 +34,7 @@ A ruled list of records with no column heads: an activity feed, a reading log, a
   - `data-gw-grow`: takes the rest of the row, from a basis of `--gw-index-grow-basis` (0 by default; set it when the list wraps, below).
   - `data-gw-align="end"`: pushed to the row's end, end-aligned, tabular figures.
   - `data-gw-truncate`: one line with an ellipsis, and the cell must give its full text another way, a `title` or a tooltip (IR-5). A `title` does nothing on touch screens; where the cut-off text matters on a phone, wrap instead.
+- **`data-gw-release`** on the list says the product lets the identifying column take its natural width on narrow screens, at a breakpoint it picks (Bookshelf: below `sm`, so a job's outcome stays readable on a phone). Groundwork doesn't set the breakpoint; the attribute tells IR-9 the narrower column is intended.
 - **`data-gw-wrap`** on the list lets a row's cells wrap under each other on a narrow box instead of truncating (IR-9). Give the growing cell a basis (`--gw-index-grow-basis: 12rem`) so it drops below the fixed columns when it would be narrower than that.
 
 ## The whole row as one target

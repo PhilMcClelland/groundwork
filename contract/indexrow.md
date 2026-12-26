@@ -1,6 +1,6 @@
 # Contract: IndexRow (a ruled list of records)
 
-Phase 2, after the Ledger. **Proposed: Phil has not yet approved this contract by name** (plan L2, "Entry"), nor `docs/ledger/research.md` section 5 decision 2, which it follows: option (a), IndexRow as its own part sharing the Ledger's tokens. These are outcomes with ids, and the conformance runner reports against them. They say what must be true, not how. Groundwork's `index-list` parts, a hand-made `<ul>` of flex rows, or a framework's list can each pass.
+Phase 2, after the Ledger. **Approved by Phil by name on 2026-12-26** (review round 22: "Its own part; approve IR-1 to IR-9"), with `docs/ledger/research.md` section 5 decision 2, which it follows: option (a), IndexRow as its own part sharing the Ledger's tokens. These are outcomes with ids, and the conformance runner reports against them. They say what must be true, not how. Groundwork's `index-list` parts, a hand-made `<ul>` of flex rows, or a framework's list can each pass.
 
 An index list is records you recognise by a date or a name, one per row, with no column heads: an activity feed, a reading log, a list of tags, the books missing a file. One rule opens the list and a hairline closes each row, so the structure comes from line, not boxes. The identifying field sits in a fixed column at the start. When a row leads somewhere, the whole row is the target. Rows of the same kind read across in named columns are a Ledger (`contract/ledger.md`), not this.
 
@@ -16,7 +16,7 @@ Outcomes are measured on a page's own data. "A row's target" is the one control 
 - **IR-6 Focus ring never clipped.** A row's target, focused from the keyboard, shows a ring around the row, inside the row's box, and nothing clips any side of it: not a truncating cell around the target, not the list's own scroll box, not a container (IE-10).
 - **IR-7 Forced colours.** In forced colours (Windows contrast themes) the top rule, the hairlines, and the focus ring are still drawn: borders or outlines, not fills or shadows.
 - **IR-8 Reduced motion.** Under `prefers-reduced-motion: reduce`, a row's ground doesn't animate on hover.
-- **IR-9 Narrow screens.** At 360 CSS pixels wide the list needs no sideways scroll of the page. Each row's cells either truncate (IR-5) or wrap under each other, and the identifying column keeps its width.
+- **IR-9 Narrow screens.** At 360 CSS pixels wide the list needs no sideways scroll of the page. Each row's cells either truncate (IR-5) or wrap under each other, and the identifying column keeps its width, unless the list says it lets that column go (`data-gw-release`): then below a breakpoint the product picks, the column takes its natural width, so what follows it stays readable (decided in review round 22, for Bookshelf's activity feed).
 
 ## How it is measured
 
