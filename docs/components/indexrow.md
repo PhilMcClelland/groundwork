@@ -34,6 +34,7 @@ A ruled list of records with no column heads: an activity feed, a reading log, a
   - `data-gw-grow`: takes the rest of the row, from a basis of `--gw-index-grow-basis` (0 by default; set it when the list wraps, below).
   - `data-gw-align="end"`: pushed to the row's end, end-aligned, tabular figures.
   - `data-gw-truncate`: one line with an ellipsis, and the cell must give its full text another way, a `title` or a tooltip (IR-5). A `title` does nothing on touch screens; where the cut-off text matters on a phone, wrap instead. The title needs the same words in the same order as the cell, and may add symbols between them ("Author: Old → New" for a cell that shows the old and new values side by side).
+  - A line clamp (`-webkit-line-clamp`) on an element in a cell is a truncation too: IR-5 compares its `scrollHeight` with its `clientHeight` (cut when more than half a line is hidden, since `scrollWidth` never shows a clamp) and asks the same title of the clamped element or its cell.
 - **`data-gw-release`** on the list says the product lets the identifying column take its natural width on narrow screens, at a breakpoint it picks (Bookshelf: below `sm`, so a job's outcome stays readable on a phone). Groundwork doesn't set the breakpoint; the attribute tells IR-9 the narrower column is intended.
 - **`data-gw-wrap`** on the list lets a row's cells wrap under each other on a narrow box instead of truncating (IR-9). Give the growing cell a basis (`--gw-index-grow-basis: 12rem`) so it drops below the fixed columns when it would be narrower than that.
 

@@ -16,5 +16,5 @@ BOOKS.forEach(([t, author, kind], i) => {
   log.append(li);
 });
 if (fault === 'noroles') for (const ul of document.querySelectorAll('[data-gw-part=index-list]')) ul.removeAttribute('role');
-if (fault === 'cliptitle') for (const c of document.querySelectorAll('[data-gw-truncate]')) c.removeAttribute('title');
+if (fault === 'cliptitle') for (const c of document.querySelectorAll('[data-gw-truncate], .clamp')) c.removeAttribute('title');
 window.__irReady = true;

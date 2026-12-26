@@ -198,6 +198,15 @@
     grid-column: 1 / -1;
   }
   [data-gw-part=ledger][data-gw-mode=content] [data-gw-part=ledger-body] [data-gw-part=ledger-row] { height: auto; min-height: var(--gw-ledger-row-h); }
+  /* a frozen body cell starts 1px below its row's top edge (its padding gives the pixel back, so content stays put).
+     Rows here grow with their content, so a row edge can fall on a fraction of a pixel, and a positioned cell's ground
+     rounds to its pixel apart from the row's hairline above it: on some rows it rounded up over that hairline, which
+     then stopped short at the frozen column (found by Snowlands, round 25). A margin, not a transparent border, so
+     forced colours draw no extra line; the list layout below resets it (LG-6) */
+  [data-gw-part=ledger][data-gw-mode=content] [data-gw-part=ledger-body] [data-gw-freeze] {
+    margin-block-start: 1px;
+    padding-block-start: max(0px, calc(var(--gw-ledger-py) - 1px));
+  }
 
   /* ---- list layout: data-gw-layout="list" (the product switches, by its breakpoint), or data-gw-collapse="sm|md"
      (a container query on the ledger's own width: below 30rem or 48rem). The head is kept for assistive tech but not
@@ -209,7 +218,7 @@
   [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-head],
   [data-gw-part=ledger][data-gw-layout=list] [data-gw-collapse=hide] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   [data-gw-part=ledger][data-gw-layout=list] :is([data-gw-part=ledger-row], [data-gw-part=ledger-expansion]) { display: flex; flex-wrap: wrap; align-items: baseline; height: auto; min-height: var(--gw-ledger-row-h); padding-block: var(--gw-ledger-py); }
-  [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-cell] { display: block; position: static; padding-block: 0; }
+  [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-cell] { display: block; position: static; margin-block-start: 0; padding-block: 0; }
   [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-cell]:first-child { flex: 1 0 100%; font-weight: var(--gw-ledger-list-title-weight, bold); }
   [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-expansion] > [data-gw-part=ledger-cell] { flex: 1 0 100%; }
   [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-tile] { display: block; padding: var(--gw-ledger-py) var(--gw-ledger-px); border-block-start: var(--gw-ledger-divider, 1px solid GrayText); }
@@ -217,7 +226,7 @@
     [data-gw-part=ledger][data-gw-collapse=sm] [data-gw-part=ledger-grid] { display: block; min-width: 0; width: auto; }
     [data-gw-part=ledger][data-gw-collapse=sm] :is([data-gw-part=ledger-head], [data-gw-collapse=hide]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     [data-gw-part=ledger][data-gw-collapse=sm] :is([data-gw-part=ledger-row], [data-gw-part=ledger-expansion]) { display: flex; flex-wrap: wrap; align-items: baseline; height: auto; min-height: var(--gw-ledger-row-h); padding-block: var(--gw-ledger-py); }
-    [data-gw-part=ledger][data-gw-collapse=sm] [data-gw-part=ledger-cell] { display: block; position: static; padding-block: 0; }
+    [data-gw-part=ledger][data-gw-collapse=sm] [data-gw-part=ledger-cell] { display: block; position: static; margin-block-start: 0; padding-block: 0; }
     [data-gw-part=ledger][data-gw-collapse=sm] [data-gw-part=ledger-cell]:first-child { flex: 1 0 100%; font-weight: var(--gw-ledger-list-title-weight, bold); }
     [data-gw-part=ledger][data-gw-collapse=sm] [data-gw-part=ledger-expansion] > [data-gw-part=ledger-cell] { flex: 1 0 100%; }
   }
@@ -225,7 +234,7 @@
     [data-gw-part=ledger][data-gw-collapse=md] [data-gw-part=ledger-grid] { display: block; min-width: 0; width: auto; }
     [data-gw-part=ledger][data-gw-collapse=md] :is([data-gw-part=ledger-head], [data-gw-collapse=hide]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     [data-gw-part=ledger][data-gw-collapse=md] :is([data-gw-part=ledger-row], [data-gw-part=ledger-expansion]) { display: flex; flex-wrap: wrap; align-items: baseline; height: auto; min-height: var(--gw-ledger-row-h); padding-block: var(--gw-ledger-py); }
-    [data-gw-part=ledger][data-gw-collapse=md] [data-gw-part=ledger-cell] { display: block; position: static; padding-block: 0; }
+    [data-gw-part=ledger][data-gw-collapse=md] [data-gw-part=ledger-cell] { display: block; position: static; margin-block-start: 0; padding-block: 0; }
     [data-gw-part=ledger][data-gw-collapse=md] [data-gw-part=ledger-cell]:first-child { flex: 1 0 100%; font-weight: var(--gw-ledger-list-title-weight, bold); }
     [data-gw-part=ledger][data-gw-collapse=md] [data-gw-part=ledger-expansion] > [data-gw-part=ledger-cell] { flex: 1 0 100%; }
   }

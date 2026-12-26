@@ -29,6 +29,8 @@ export const LEDGER_PAGES = [
   { key: 'collapse-content', file: 'collapse.html?mode=content', about: 'the same admin table in content mode (subgrid), data-gw-collapse="md": a grid at 1280, a list at 360 with one open row', map: { ...PARTS('#admin'), expansion: '[data-gw-part=ledger-expansion]', open: 'button.more' } },
   // no scroller in the map: the list has no scroll box of its own, so the checks find the page
   { key: 'short', file: 'short.html', about: 'a short read-only list in content mode, data-gw-head="static" (its head scrolls with the page by design), one row taller than the declared 48 px (a minimum in content mode), data-gw-collapse="sm"', map: { ...PARTS('#short'), scroller: undefined, rowHeight: { token: '--gw-ledger-row-h', from: '--gw-ledger-row-height-default, a minimum in content mode' } } },
+  // a frozen column in content mode with rows at fractional heights (modelled on Snowlands' deck comparison)
+  { key: 'divider', file: 'divider.html', about: 'content mode, a frozen first column, rows whose wrapped text gives them fractional heights, a box half a pixel down, a sideways scroll: each frozen body cell\'s ground starts 1 px below its row\'s top edge, so no hairline stops at the frozen column', map: { ...PARTS('#divider'), frozenHead: '[data-gw-part=ledger-head] [data-gw-freeze]', frozenCell: '[data-gw-part=ledger-body] [data-gw-freeze]', rowHeight: { token: '--gw-ledger-row-h', from: '--gw-ledger-row-height-default, a minimum in content mode' }, list: null } },
   ...['plain', 'dark', 'paper'].map(t => ({ key: `themes-${t}`, file: 'themes.html', about: `themes page: the ${t === 'plain' ? 'unthemed defaults (system colours)' : `${t} binding`}`, map: { ...PRICES(`#theme-${t}`), app: false, wideTemplate: null } })),
 ];
 // negative controls: the plain fixture with one fault each (fixtures/ledger/fixture.css, plain.js); each must fail
@@ -43,6 +45,7 @@ export const NEGATIVES = [
   ['forcedfill', 'LG-9', 'selection shown by its fill alone in forced colours (the mark removed)'],
   ['bare1fr', 'LG-2', 'a bare 1fr track in template mode and one long cell', 'definite size'],
   ['noncontig', 'LG-6', 'frozen columns 1 and 3 with an unfrozen column between', 'contiguous prefix'],
+  ['noinset', 'LG-6', 'content mode: frozen body cells start at their row\'s top edge (no 1 px inset), on the divider page', null, 'divider'],
 ];
 
 export async function runLedgerFixtures({ pw, chromium, BASE, OUT, IDS, only }) {
@@ -114,9 +117,9 @@ export async function runLedgerFixtures({ pw, chromium, BASE, OUT, IDS, only }) 
   if (!only || only === 'ledger' || only === 'ledger-negatives') {
     negatives = [];
     const plain = LEDGER_PAGES[0];
-    for (const [fault, expect, about, warnWord] of NEGATIVES) {
-      const key = `negative-${fault}`, t0 = Date.now();
-      await battery(key, `${LG}plain.html?fault=${fault}`, plain.map, `plain + ${fault}`, { skip: ['LG-12'] });
+    for (const [fault, expect, about, warnWord, on = 'plain'] of NEGATIVES) {
+      const key = `negative-${fault}`, t0 = Date.now(); const base = LEDGER_PAGES.find(p => p.key === on);
+      await battery(key, `${LG}${base.file}?fault=${fault}`, base.map, `${on} + ${fault}`, { skip: ['LG-12'] });
       const mine = rows.filter(r => r.page === key);
       const failed = [...new Set(mine.filter(r => r.result === 'fail').map(r => r.outcome))];
       const warned = warnings.filter(w => w.page === key).map(w => w.text);

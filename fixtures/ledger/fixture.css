@@ -107,3 +107,17 @@ h2 { font-size: 14px; margin: 24px 0 8px; }
   --gw-ledger-top-rule: 1.5px solid #2b2620; --gw-ledger-ring: 2px solid #8a5a1f; --gw-ledger-cell-padding-x: 0.625rem;
 }
 .theme-paper a { color: #7a4a12; }
+
+/* ---- divider.html: a frozen column in content mode, rows at fractional heights, a box half a pixel down ------- */
+[data-fault=noinset] .fx-divider [data-gw-part=ledger-body] [data-gw-freeze] { margin-block-start: 0 !important; }
+.fx-divider { padding-top: 0.5px; }
+.fx-divider [data-gw-part=ledger] {
+  --gw-ledger-columns: [card] minmax(9rem, auto) [decks] 7rem [need] auto [own] auto [short] auto [end];
+  --gw-ledger-row-height-default: 48px;
+  --gw-ledger-bg: #18181b; --gw-ledger-fg: #f4f4f5; --gw-ledger-row-bg: #18181b; --gw-ledger-head-bg: #18181b;
+  --gw-ledger-divider: 1px solid rgba(255, 255, 255, 0.08); --gw-ledger-head-divider: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 13px; line-height: 1.4286;
+  width: min(360px, 100%);
+}
+.fx-divider [data-gw-part=ledger-scroller] { height: 400px; }
+.fx-divider [data-gw-part=ledger-cell] { white-space: normal; }
