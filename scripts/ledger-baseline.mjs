@@ -30,9 +30,16 @@ export const PAGES = [
       frozenHead: '[data-gw-part=ledger-head] [data-gw-freeze]', frozenCell: '[data-gw-part=ledger-body] [data-gw-freeze]',
       rowHeight: { declared: [48, 66], from: 'use-table-virtualization.ts:5-7, set per row by getRowSize' }, virtualised: true, interactive: true, select: true,
       unavailable: '[data-gw-part=ledger-row][data-gw-state~=unavailable]', list: { text: 'Arcane Signet' } } },
-  { key: 'orders', name: 'Orders', path: '/orders', system: 'IndexTable (Mantine Table + `.index-table`)', where: 'orders/OrdersPage.tsx:187,321,558',
-    map: { root: 'table.index-table', headRow: ':scope > thead > tr', head: ':scope > th', row: 'table.index-table > tbody > tr[data-table-row]', cell: ':scope > td', expansion: 'tr[data-row-expansion]', open: '', interactive: true, unavailable: 'tr[data-table-row][style*="opacity: 0.5"]', repeats: [{ value: 'table tr:first-child td:last-child', header: 'Items' }], list: { text: '401games' } },
-    // a received order (dimmed row) opened too: its ground against the expansion's
+  // Orders on the Ledger in content mode since snowlands #1232 (round 22). The items are a ledger-group under the order's
+  // columns; the quantity is the value that repeats Items. A received order (dimmed row) opened too.
+  { key: 'orders', name: 'Orders', path: '/orders', system: 'Groundwork Ledger, content mode (LedgerTable mode="content", not virtualised)', where: 'orders/OrdersPage.tsx, ui/Ledger.tsx',
+    map: { root: '[data-gw-part=ledger-grid][aria-label="Orders"]', template: '[data-gw-part=ledger]',
+      headRow: '[data-gw-part=ledger-head] > [data-gw-part=ledger-row]', head: ':scope > [data-gw-part=ledger-cell]',
+      row: '[data-gw-part=ledger-body] > [data-gw-part=ledger-row]', cell: ':scope > [data-gw-part=ledger-cell]', key: 'data-gw-key', truncate: '[data-gw-truncate], .truncate',
+      rowHeight: { token: '--gw-ledger-row-h', from: '--gw-ledger-row-height-default, ROW_HEIGHT 48 (round 22), a minimum in content mode' },
+      expansion: '[data-gw-part=ledger-expansion]', open: '', interactive: true,
+      unavailable: '[data-gw-part=ledger-row][data-gw-state~=unavailable]',
+      repeats: [{ value: '[data-gw-part=ledger-group-row]:first-child .order-item-qty', header: 'Items' }], list: { text: '401games' } },
     extra: [['received order opened (row 3)', { which: 2 }]] },
   { key: 'community', name: 'Community', path: '/community', system: 'plain Mantine `Table` (striped, highlightOnHover)', where: 'CommunityWishlistPage.tsx:365',
     map: { root: 'main table, table', headRow: 'thead > tr', head: ':scope > th', row: 'tbody > tr', cell: ':scope > td' } },

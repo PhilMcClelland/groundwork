@@ -1,7 +1,7 @@
 {
- "when": "2026-12-26T04:44:32.809Z",
+ "when": "2026-12-26T19:05:16.003Z",
  "product": "snowlands",
- "rev": "53ef53c8 (main, after #1231)",
+ "rev": "f623f409 (main, after #1232)",
  "backend": "scripts/ui-stub-backend.py (stub data)",
  "engines": {
   "chromium": "Chrome (channel chrome)",
@@ -20,8 +20,8 @@
    "key": "orders",
    "name": "Orders",
    "path": "/orders",
-   "system": "IndexTable (Mantine Table + `.index-table`)",
-   "where": "orders/OrdersPage.tsx:187,321,558"
+   "system": "Groundwork Ledger, content mode (LedgerTable mode=\"content\", not virtualised)",
+   "where": "orders/OrdersPage.tsx, ui/Ledger.tsx"
   },
   {
    "key": "community",
@@ -107,7 +107,7 @@
    "instance": "Wishlist",
    "outcome": "LG-6",
    "result": "pass",
-   "note": "scrollLeft 0\u2192291: 80 frozen cells drifted at most 0 px; 60 frozen body cells, 0 with a see-through fill, 0/96 sample points showing a cell from behind; focusing button#popover-_r_2ml_ \"Staples\" (-283 px from the frozen edge, under it) left it 8 px from the frozen edge, inside the box, topmost"
+   "note": "scrollLeft 0\u2192291: 80 frozen cells drifted at most 0 px; 60 frozen body cells, 0 with a see-through fill, 0/96 sample points showing a cell from behind; focusing button#popover-_r_2ka_ \"Staples\" (-283 px from the frozen edge, under it) left it 8 px from the frozen edge, inside the box, topmost"
   },
   {
    "page": "wishlist",
@@ -155,57 +155,57 @@
    "page": "orders",
    "instance": "Orders, chromium",
    "outcome": "LG-1",
-   "result": "fail",
-   "note": "Orders, Chrome (engine tree): root role table; 4/4 DOM rows exposed as rows; head: 7/7 column headers, 2 with no name (columns 1, 7); body rows whose cell count differs from the DOM: 0"
+   "result": "pass",
+   "note": "Orders, Chrome (engine tree): root role grid \"Orders\"; 4/4 DOM rows exposed as rows; head: 7/7 column headers, all named; body rows whose cell count differs from the DOM: 0"
   },
   {
    "page": "orders",
    "instance": "Orders, firefox",
    "outcome": "LG-1",
    "result": "n/a",
-   "note": "Orders, firefox: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - table:, 4 rows, 7 column headers, 21 cells"
+   "note": "Orders, firefox: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - grid \"Orders\":, 4 rows, 7 column headers, 21 cells"
   },
   {
    "page": "orders",
    "instance": "Orders, webkit",
    "outcome": "LG-1",
    "result": "n/a",
-   "note": "Orders, webkit: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - table:, 4 rows, 7 column headers, 21 cells"
+   "note": "Orders, webkit: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - grid \"Orders\":, 4 rows, 7 column headers, 21 cells"
   },
   {
    "page": "orders",
    "instance": "Orders",
    "outcome": "LG-2",
    "result": "pass",
-   "note": "7 columns; at rest: 3 rows, max edge delta 0 px; no sideways scroll available (scrollWidth = clientWidth), so the after-scroll clause is untested; how: body rows display:table-row, 1/7 cells with an inline width"
+   "note": "7 columns; at rest: 3 rows, max edge delta 0 px; no sideways scroll available (scrollWidth = clientWidth), so the after-scroll clause is untested; how: body rows display:grid (columns subgrid [] [] [] [] [] [] [] []), 0/7 cells with an inline width"
   },
   {
    "page": "orders",
    "instance": "Orders",
    "outcome": "LG-3",
-   "result": "fail",
-   "note": "content edge 48 px from the table's left (cell padding-left 48); nearest parent column edge: col 2 content edge, delta 4 px; first content at 56 px (nearest col 2 content edge, delta 12); widening col 1 by 24 px moved col 2 by 24 px and the expansion's content edge by 0 px (does not follow: a set indent); right edge 0 px from the table's right; content is a nested table with its own columns at 48/84/1192 px against the row's 0/34/308/477/767/936/1072; \"\u00d71\" at 1192\u20131232 px, not under \"Items\" (767\u2013936); ground rest: row 39,39,42,1 op 1 / expansion 39,39,42,1 op 1 (same); row hovered: row 47,47,53,1 op 1 / expansion 47,47,53,1 op 1 (same); expansion hovered: row 39,39,42,1 op 1 / expansion 39,39,42,1 op 1 (same)"
+   "result": "pass",
+   "note": "content edge 32 px from the table's left (cell padding-left 0); nearest parent column edge: col 2 cell edge, delta 0 px; first content at 79 px (nearest col 2 content edge, delta 39); widening col 1 by 24 px (its template track) moved col 2 by 24 px and the expansion's content edge by 24 px (follows the grid); right edge 0 px from the table's right; no nested table; \"\u00d71\" at 735\u2013898 px, under \"Items\" (735\u2013898); ground rest: row 39,39,42,1 op 1 / expansion 39,39,42,1 op 1 (same); row hovered: row 47,47,53,1 op 1 / expansion 47,47,53,1 op 1 (same); expansion hovered: row 39,39,42,1 op 1 / expansion 39,39,42,1 op 1 (same)"
   },
   {
    "page": "orders",
    "instance": "Orders, received order opened (row 3)",
    "outcome": "LG-3",
-   "result": "fail",
-   "note": "content edge 48 px from the table's left (cell padding-left 48); nearest parent column edge: col 2 content edge, delta 4 px; first content at 56 px (nearest col 2 content edge, delta 12); widening col 1 by 24 px moved col 2 by 24 px and the expansion's content edge by 0 px (does not follow: a set indent); right edge 0 px from the table's right; content is a nested table with its own columns at 48/84/1192 px against the row's 0/34/308/477/767/936/1072; \"\u00d71\" at 1192\u20131232 px, not under \"Items\" (767\u2013936); ground rest: row 39,39,42,1 op 0.5 / expansion 39,39,42,1 op 1 (DIFFER); row hovered: row 47,47,53,1 op 0.5 / expansion 47,47,53,1 op 1 (DIFFER); expansion hovered: row 39,39,42,1 op 0.5 / expansion 39,39,42,1 op 1 (DIFFER)"
+   "result": "pass",
+   "note": "content edge 32 px from the table's left (cell padding-left 0); nearest parent column edge: col 2 cell edge, delta 0 px; first content at 79 px (nearest col 2 content edge, delta 39); widening col 1 by 24 px (its template track) moved col 2 by 24 px and the expansion's content edge by 24 px (follows the grid); right edge 0 px from the table's right; no nested table; \"\u00d71\" at 735\u2013898 px, under \"Items\" (735\u2013898); ground rest: row 39,39,42,1 op 1 / expansion 39,39,42,1 op 1 (same); row hovered: row 47,47,53,1 op 1 / expansion 47,47,53,1 op 1 (same); expansion hovered: row 39,39,42,1 op 1 / expansion 39,39,42,1 op 1 (same)"
   },
   {
    "page": "orders",
    "instance": "Orders",
    "outcome": "LG-4",
    "result": "pass",
-   "note": "75 cell boxes scanned (all rows); clipped and not marked to truncate: 0; marked to truncate and clipped: 0 (0 with a title, 0 an <abbr> spelling it out, 0 described); the rest hovered one by one (0 reached): 0 showed a tooltip with the text, 0 gave the full text no other way; text spilling past its box with overflow visible (at scrollLeft 0, so frozen columns don't count): 0, of which hidden under an opaque neighbour: 0"
+   "note": "65 cell boxes scanned (all rows); clipped and not marked to truncate: 0; marked to truncate and clipped: 0 (0 with a title, 0 an <abbr> spelling it out, 0 described); the rest hovered one by one (0 reached): 0 showed a tooltip with the text, 0 gave the full text no other way; text spilling past its box with overflow visible (at scrollLeft 0, so frozen columns don't count): 0, of which hidden under an opaque neighbour: 0"
   },
   {
    "page": "orders",
    "instance": "Orders",
    "outcome": "LG-5",
-   "result": "n/a",
-   "note": "the product declares no row height for this ledger (rows size to content); not virtualised"
+   "result": "pass",
+   "note": "3 closed rows measured; declared 48 (--gw-ledger-row-height-default, ROW_HEIGHT 48 (round 22), a minimum in content mode); rendered heights 48: 3; content past the row's box: 0"
   },
   {
    "page": "orders",
@@ -219,21 +219,21 @@
    "instance": "Orders",
    "outcome": "LG-7",
    "result": "n/a",
-   "note": "the scroll box can't scroll past the head (head 209.2 px down, max scroll 226 at a 220 px tall viewport), so sticking can't be seen; computed position: thead static, tr static, th static"
+   "note": "the scroll box can't scroll past the head (head 209.2 px down, max scroll 174 at a 220 px tall viewport), so sticking can't be seen; computed position: div sticky, div relative, div static"
   },
   {
    "page": "orders",
    "instance": "Orders",
    "outcome": "LG-8",
-   "result": "fail",
-   "note": "3 rendered rows, 0 in the Tab order (tabindex \u2265 0); 10 inner controls keep their own Tab stops (allowed: the rows together are one stop); Tab walk: 10 stops inside the rows (first: button#tip-_r_65_); row focus not taken (rows are not focusable); Enter, Shift+Enter, Control+Enter, Space on the row \u2192 clicks: none, none, none, none; Enter on the first row's 1 non-destructive inner controls (button#tip-_r_68_) \u2192 none opened the row; ArrowDown on an inner control (button#tip-_r_65_) stayed on it; scroll-out: not virtualised; focused-row removal: not exercised (needs a product action)"
+   "result": "pass",
+   "note": "3 rendered rows, 1 in the Tab order (tabindex \u2265 0); 10 inner controls keep their own Tab stops (allowed: the rows together are one stop); Tab walk: 11 stops inside the rows (first: row div \"401gamesOrder #48213 con\"); row focus taken; ArrowDown \u2192 2 (the next row), ArrowUp \u2192 3 (back) (from 3); Enter, Shift+Enter, Control+Enter, Space on the row \u2192 clicks: plain, shift, ctrl, plain; ArrowDown on an inner control (button#tip-_r_5f_) stayed on it; scroll-out: not virtualised; focused-row removal: not exercised (needs a product action)"
   },
   {
    "page": "orders",
    "instance": "Orders",
    "outcome": "LG-9",
-   "result": "fail",
-   "note": "selected: rows do not select here; open: no element in the open row has aria-expanded; in forced colours, the same row closed and open: changes beyond fill (first change: \"0px solid, 0px solid, transform matrix(0, -1, 1, 0, 0, 0)\" before, \"0px solid, 0px solid\" after); unavailable: content opacity 0.5 (row's own 0.5), dimmed in content"
+   "result": "pass",
+   "note": "selected: rows do not select here; open: button aria-expanded=\"true\"; in forced colours, the same row closed and open: changes beyond fill (first change: \"0px solid, 0px solid\" before, \"1px solid, 0px solid\" after); unavailable: content opacity 0.5 (row's own 1), dimmed in content"
   },
   {
    "page": "orders",
@@ -254,7 +254,7 @@
    "instance": "Orders",
    "outcome": "LG-12",
    "result": "pass",
-   "note": "(transitions of 10 ms or less count as instant) normal motion: row hover \u2192 none; open \u2192 Transition:transform:200ms, Animation:expand-reveal:200ms; 40 ms after close: 0 expansion rows left, 0 animating (row transition: opacity 0.2s); reduced: row hover \u2192 none; open \u2192 none; 40 ms after close: 0 expansion rows left, 0 animating (row transition: opacity 0.001s)"
+   "note": "(transitions of 10 ms or less count as instant) normal motion: row hover \u2192 Transition:background-color:120ms; open \u2192 Transition:background-color:120ms, Transition:transform:200ms, Animation:gw-ledger-reveal:200ms; 40 ms after close: 0 expansion rows left, 0 animating (row transition: background-color 0.12s); reduced: row hover \u2192 none; open \u2192 none; 40 ms after close: 0 expansion rows left, 0 animating (row transition: none 0.001s)"
   },
   {
    "page": "community",
@@ -450,7 +450,7 @@
    "instance": "Collection (desktop)",
    "outcome": "LG-12",
    "result": "pass",
-   "note": "(transitions of 10 ms or less count as instant) normal motion: row hover \u2192 Transition:background-color:120ms, Transition:background-color:120ms, Transition:box-shadow:120ms, Transition:text-decoration-color:150ms; open \u2192 Transition:background-color:120ms, Transition:transform:200ms, Animation:gw-ledger-reveal:200ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms; 40 ms after close: 0 expansion rows left, 0 animating (row transition: background-color 0.12s); reduced: row hover \u2192 none; open \u2192 Transition:height:1ms, Transition:transform:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms; 40 ms after close: 0 expansion rows left, 0 animating (row transition: none 0.001s)"
+   "note": "(transitions of 10 ms or less count as instant) normal motion: row hover \u2192 Transition:background-color:120ms, Transition:background-color:120ms, Transition:box-shadow:120ms, Transition:text-decoration-color:150ms; open \u2192 Transition:background-color:120ms, Transition:transform:200ms, Animation:gw-ledger-reveal:200ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms; 40 ms after close: 0 expansion rows left, 0 animating (row transition: background-color 0.12s); reduced: row hover \u2192 none; open \u2192 Transition:height:1ms; 40 ms after close: 0 expansion rows left, 0 animating (row transition: none 0.001s)"
   },
   {
    "page": "bargains",
