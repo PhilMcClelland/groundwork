@@ -205,7 +205,7 @@
      an expansion stacks under its row on the open ground (LG-11). A container query can't read a custom property, so
      the widths are fixed; a product that needs another writes its own @container rule ------------------------------ */
   [data-gw-part=ledger][data-gw-collapse] { container: gw-ledger / inline-size; }
-  [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-grid] { min-width: 0; }
+  [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-grid] { display: block; min-width: 0; width: auto; }
   [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-head],
   [data-gw-part=ledger][data-gw-layout=list] [data-gw-collapse=hide] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   [data-gw-part=ledger][data-gw-layout=list] :is([data-gw-part=ledger-row], [data-gw-part=ledger-expansion]) { display: flex; flex-wrap: wrap; align-items: baseline; height: auto; min-height: var(--gw-ledger-row-h); padding-block: var(--gw-ledger-py); }
@@ -214,20 +214,20 @@
   [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-expansion] > [data-gw-part=ledger-cell] { flex: 1 0 100%; }
   [data-gw-part=ledger][data-gw-layout=list] [data-gw-part=ledger-tile] { display: block; padding: var(--gw-ledger-py) var(--gw-ledger-px); border-block-start: var(--gw-ledger-divider, 1px solid GrayText); }
   @container gw-ledger (width < 30rem) {
-    [data-gw-collapse=sm] [data-gw-part=ledger-grid] { min-width: 0; }
-    [data-gw-collapse=sm] :is([data-gw-part=ledger-head], [data-gw-collapse=hide]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    [data-gw-collapse=sm] :is([data-gw-part=ledger-row], [data-gw-part=ledger-expansion]) { display: flex; flex-wrap: wrap; align-items: baseline; height: auto; min-height: var(--gw-ledger-row-h); padding-block: var(--gw-ledger-py); }
-    [data-gw-collapse=sm] [data-gw-part=ledger-cell] { display: block; position: static; padding-block: 0; }
-    [data-gw-collapse=sm] [data-gw-part=ledger-cell]:first-child { flex: 1 0 100%; font-weight: var(--gw-ledger-list-title-weight, bold); }
-    [data-gw-collapse=sm] [data-gw-part=ledger-expansion] > [data-gw-part=ledger-cell] { flex: 1 0 100%; }
+    [data-gw-part=ledger][data-gw-collapse=sm] [data-gw-part=ledger-grid] { display: block; min-width: 0; width: auto; }
+    [data-gw-part=ledger][data-gw-collapse=sm] :is([data-gw-part=ledger-head], [data-gw-collapse=hide]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    [data-gw-part=ledger][data-gw-collapse=sm] :is([data-gw-part=ledger-row], [data-gw-part=ledger-expansion]) { display: flex; flex-wrap: wrap; align-items: baseline; height: auto; min-height: var(--gw-ledger-row-h); padding-block: var(--gw-ledger-py); }
+    [data-gw-part=ledger][data-gw-collapse=sm] [data-gw-part=ledger-cell] { display: block; position: static; padding-block: 0; }
+    [data-gw-part=ledger][data-gw-collapse=sm] [data-gw-part=ledger-cell]:first-child { flex: 1 0 100%; font-weight: var(--gw-ledger-list-title-weight, bold); }
+    [data-gw-part=ledger][data-gw-collapse=sm] [data-gw-part=ledger-expansion] > [data-gw-part=ledger-cell] { flex: 1 0 100%; }
   }
   @container gw-ledger (width < 48rem) {
-    [data-gw-collapse=md] [data-gw-part=ledger-grid] { min-width: 0; }
-    [data-gw-collapse=md] :is([data-gw-part=ledger-head], [data-gw-collapse=hide]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    [data-gw-collapse=md] :is([data-gw-part=ledger-row], [data-gw-part=ledger-expansion]) { display: flex; flex-wrap: wrap; align-items: baseline; height: auto; min-height: var(--gw-ledger-row-h); padding-block: var(--gw-ledger-py); }
-    [data-gw-collapse=md] [data-gw-part=ledger-cell] { display: block; position: static; padding-block: 0; }
-    [data-gw-collapse=md] [data-gw-part=ledger-cell]:first-child { flex: 1 0 100%; font-weight: var(--gw-ledger-list-title-weight, bold); }
-    [data-gw-collapse=md] [data-gw-part=ledger-expansion] > [data-gw-part=ledger-cell] { flex: 1 0 100%; }
+    [data-gw-part=ledger][data-gw-collapse=md] [data-gw-part=ledger-grid] { display: block; min-width: 0; width: auto; }
+    [data-gw-part=ledger][data-gw-collapse=md] :is([data-gw-part=ledger-head], [data-gw-collapse=hide]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    [data-gw-part=ledger][data-gw-collapse=md] :is([data-gw-part=ledger-row], [data-gw-part=ledger-expansion]) { display: flex; flex-wrap: wrap; align-items: baseline; height: auto; min-height: var(--gw-ledger-row-h); padding-block: var(--gw-ledger-py); }
+    [data-gw-part=ledger][data-gw-collapse=md] [data-gw-part=ledger-cell] { display: block; position: static; padding-block: 0; }
+    [data-gw-part=ledger][data-gw-collapse=md] [data-gw-part=ledger-cell]:first-child { flex: 1 0 100%; font-weight: var(--gw-ledger-list-title-weight, bold); }
+    [data-gw-part=ledger][data-gw-collapse=md] [data-gw-part=ledger-expansion] > [data-gw-part=ledger-cell] { flex: 1 0 100%; }
   }
 
   /* ---- forced colours: fills are replaced, so selection gets a mark that isn't a fill: double rules across the row's

@@ -105,7 +105,7 @@ ctl.destroy();
 ## Narrow screens
 
 - **`data-gw-layout="list"`:** the product switches by its own breakpoint, as Snowlands does at 992 px. The head isn't drawn (it's still read), each row wraps into a card row, and an expansion stacks under its row on the open ground, holding `ledger-tile`s.
-- **`data-gw-collapse="sm"` or `"md"`,** for small unvirtualised tables with no phone layout: a container query on the ledger's own width (below 30rem or 48rem) gives the list layout, and cells marked `data-gw-collapse="hide"` (and their head) aren't drawn but are still read. A container query can't read a custom property, so the two widths are fixed; a product that needs another writes its own `@container gw-ledger` rule.
+- **`data-gw-collapse="sm"` or `"md"`,** for small unvirtualised tables with no phone layout: a container query on the ledger's own width (below 30rem or 48rem) gives the list layout, and cells marked `data-gw-collapse="hide"` (and their head) aren't drawn but are still read. A container query can't read a custom property, so the two widths are fixed; a product that needs another writes its own `@container gw-ledger` rule. It works in content mode too (since 0.13.1): the list layout outranks content mode's subgrid, and the grid drops its column tracks.
 - Otherwise the ledger scrolls inside its own box with its first column frozen (LG-11).
 
 ## Forced colours

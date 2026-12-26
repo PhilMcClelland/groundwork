@@ -8,7 +8,9 @@ const COLS = [['user', 'User'], ['email', 'Email', 'hide'], ['role', 'Role'], ['
 const open = new Set([2]);
 const head = el('div', { role: 'rowgroup', 'data-gw-part': 'ledger-head' }, el('div', { role: 'row', 'data-gw-part': 'ledger-row' }, ...COLS.map(([, t, h]) => el('div', { role: 'columnheader', 'data-gw-part': 'ledger-cell', 'data-gw-collapse': h || null }, t))));
 const body = el('div', { role: 'rowgroup', 'data-gw-part': 'ledger-body' });
-const root = el('div', { 'data-gw-part': 'ledger', 'data-gw-collapse': 'md', id: 'admin' }, el('div', { 'data-gw-part': 'ledger-scroller' }, el('div', { role: 'table', 'aria-label': 'Users', 'data-gw-part': 'ledger-grid' }, head, body)));
+// ?mode=content draws the same table in content mode (subgrid), which must collapse the same way
+const mode = new URLSearchParams(location.search).get('mode');
+const root = el('div', { 'data-gw-part': 'ledger', 'data-gw-collapse': 'md', 'data-gw-mode': mode === 'content' ? 'content' : null, id: 'admin' }, el('div', { 'data-gw-part': 'ledger-scroller' }, el('div', { role: 'table', 'aria-label': 'Users', 'data-gw-part': 'ledger-grid' }, head, body)));
 document.getElementById('admin-host').append(root);
 function render() {
   body.replaceChildren(...USERS.flatMap((u, i) => {
