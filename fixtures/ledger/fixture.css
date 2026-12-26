@@ -25,6 +25,7 @@ h2 { font-size: 14px; margin: 24px 0 8px; }
 .fx .open-btn[aria-expanded=true] .chev { transform: rotate(180deg); }
 .fx .tag-btn { font: inherit; padding: 2px 8px; border: 1px solid #b9bec5; border-radius: 4px; background: Canvas; color: inherit; }
 .fx .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fx abbr.name { display: block; text-decoration: none; }
 .fx .g-set { grid-column: name / best; }
 .fx .g-price { grid-column: best; text-align: end; font-variant-numeric: tabular-nums; }
 

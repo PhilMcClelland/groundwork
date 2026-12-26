@@ -1,5 +1,5 @@
 {
- "when": "2026-12-25T17:28:40.820Z",
+ "when": "2026-12-26T00:12:23.739Z",
  "product": "snowlands",
  "rev": "unknown",
  "backend": "scripts/ui-stub-backend.py (stub data)",
@@ -13,8 +13,8 @@
    "key": "wishlist",
    "name": "Wishlist",
    "path": "/",
-   "system": "DataTable (TanStack + react-virtual, flex `<tr>`)",
-   "where": "shopping/ShoppingTable.tsx:570, shopping/data-table.tsx"
+   "system": "Groundwork Ledger (LedgerTable, TanStack + react-virtual)",
+   "where": "shopping/ShoppingTable.tsx, ui/Ledger.tsx"
   },
   {
    "key": "orders",
@@ -39,104 +39,6 @@
   }
  ],
  "rows": [
-  {
-   "page": "wishlist",
-   "instance": "Wishlist, chromium",
-   "outcome": "LG-1",
-   "result": "pass",
-   "note": "Wishlist, Chrome (engine tree): root role grid \"Price comparison table\"; 20/20 DOM rows exposed as rows; head: 18/18 column headers, all named; body rows whose cell count differs from the DOM: 0"
-  },
-  {
-   "page": "wishlist",
-   "instance": "Wishlist, firefox",
-   "outcome": "LG-1",
-   "result": "n/a",
-   "note": "Wishlist, firefox: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - grid \"Price comparison table\":, 20 rows, 18 column headers, 342 cells"
-  },
-  {
-   "page": "wishlist",
-   "instance": "Wishlist, webkit",
-   "outcome": "LG-1",
-   "result": "n/a",
-   "note": "Wishlist, webkit: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - grid \"Price comparison table\":, 20 rows, 18 column headers, 342 cells"
-  },
-  {
-   "page": "wishlist",
-   "instance": "Wishlist",
-   "outcome": "LG-2",
-   "result": "pass",
-   "note": "18 columns; at rest: 19 rows, max edge delta 0 px; scrolled down (half): 25 rows, max edge delta 0 px; scrolled down (max): 18 rows, max edge delta 0 px; after scrollLeft 0→291: 19 rows, max edge delta 0 px; how: body rows display:flex, 18/18 cells with an inline width"
-  },
-  {
-   "page": "wishlist",
-   "instance": "Wishlist",
-   "outcome": "LG-3",
-   "result": "n/a",
-   "note": "no row opens in place on this page"
-  },
-  {
-   "page": "wishlist",
-   "instance": "Wishlist",
-   "outcome": "LG-4",
-   "result": "fail",
-   "note": "10339 cell boxes scanned (every row, scrolled through, and scrolled sideways); clipped and not marked to truncate: 0; marked to truncate and clipped: 15 (0 with a title, 0 described); the rest hovered one by one (10 reached, 5 not found again and left out): 0 showed a tooltip with the text, 10 gave the full text no other way (\"LTR #246 Showcase, Borderless, Bundle\" in span \"LTR #246 Showcase, Borde (31 px over), \"Beam Me Up Schematic\" in span \"Beam Me Up Schematic\" (17 px over), \"2X2 #190 Full Art, Borderless, Facet Foi\" in span \"2X2 #190 Full Art, Borde (27 px over)); text spilling past its box with overflow visible (at scrollLeft 0, so frozen columns don't count): 28, of which hidden under an opaque neighbour: 0"
-  },
-  {
-   "page": "wishlist",
-   "instance": "Wishlist",
-   "outcome": "LG-5",
-   "result": "pass",
-   "note": "28 closed rows measured; declared 48/66 (use-table-virtualization.ts:5-7); rendered heights 48: 22, 66: 6 (heights are also set inline by the virtualiser, so the rect check alone is circular); content past the row's box: 0; slot gaps that differ from the row above's height: 0 of 27 neighbouring pairs"
-  },
-  {
-   "page": "wishlist",
-   "instance": "Wishlist",
-   "outcome": "LG-6",
-   "result": "fail",
-   "note": "scrollLeft 0→291: 60 frozen cells drifted at most 36 px (left edges 0/72/108 at rest, 0/36/72 after; worst 72→36); 57 frozen body cells, 0 with a see-through fill, 0/72 sample points showing a cell from behind; focusing button#popover-_r_1ne_ \"Staples\" (-247 px from the frozen edge, under it) left it 8 px from the frozen edge, inside the box, topmost"
-  },
-  {
-   "page": "wishlist",
-   "instance": "Wishlist",
-   "outcome": "LG-7",
-   "result": "fail",
-   "note": "scroll box: div \"Card nameTagsPr; computed position: thead sticky, tr static, th sticky; head started 0 px down the scroll box's content; scrolled 240 px: head top 0 px from the box's top; keyboard: ArrowUp onto a row that started -78 px under the head's bottom: now -1 px below it"
-  },
-  {
-   "page": "wishlist",
-   "instance": "Wishlist",
-   "outcome": "LG-8",
-   "result": "pass",
-   "note": "19 rendered rows, 1 in the Tab order (tabindex ≥ 0); 342 inner controls keep their own Tab stops (allowed: the rows together are one stop); Tab walk: 39 stops inside the rows (first: row tr \"Sol RingStaples$2.38−17%\"); row focus taken; ArrowDown → row 4, ArrowUp → row 3 (from row 3); Enter, Shift+Enter, Control+Enter, Space on the row → clicks: plain, shift, ctrl, plain; ArrowDown on an inner control (button) stayed on it; scrolled 803 px: focus left with the unmounted row (on body), not moved, scrollTop 803 (no snap back); focused-row removal: not exercised (needs a product action)"
-  },
-  {
-   "page": "wishlist",
-   "instance": "Wishlist",
-   "outcome": "LG-9",
-   "result": "fail",
-   "note": "selected: a click on row 2 → aria-selected=\"true\"; in forced colours, the same row before and after selecting (focus and hover removed): nothing but the fill changes (forced colours replace fills, so selected is not distinguishable); open: no expansion here; unavailable: content opacity 0.5 (row's own 1), dimmed in content"
-  },
-  {
-   "page": "wishlist",
-   "instance": "Wishlist",
-   "outcome": "LG-10",
-   "result": "n/a",
-   "note": "Wishlist: no Ledger controller on main yet; LG-10 measures that controller under a re-render (the Phase 1 harness) once it exists"
-  },
-  {
-   "page": "wishlist",
-   "instance": "Wishlist",
-   "outcome": "LG-11",
-   "result": "pass",
-   "note": "at 360 px the ledger is not rendered; the page shows a list layout instead (row \"Arcane Signet\" found, right edge 194 px); page scrollWidth 360 against 360; an open row's stacking in that list is not measured here (the phone lists are out of Ledger's first scope)"
-  },
-  {
-   "page": "wishlist",
-   "instance": "Wishlist",
-   "outcome": "LG-12",
-   "result": "pass",
-   "note": "(transitions of 10 ms or less count as instant) normal motion: row hover → Transition:--row-bg:120ms, Transition:background-color:120ms, Transition:box-shadow:120ms, Transition:text-decoration-color:150ms, Transition:opacity:150ms (row transition: --row-bg 0.12s); reduced: row hover → Transition:background-color:1ms, Transition:background-color:1ms, Transition:background-color:1ms (row transition: --row-bg 0.001s)"
-  },
   {
    "page": "orders",
    "instance": "Orders, chromium",
@@ -437,6 +339,104 @@
    "outcome": "LG-12",
    "result": "pass",
    "note": "(transitions of 10 ms or less count as instant) normal motion: row hover → Transition:background-color:120ms, Transition:background-color:120ms, Transition:box-shadow:120ms, Transition:text-decoration-color:150ms; open → Transition:background-color:120ms, Transition:transform:200ms, Animation:gw-ledger-reveal:200ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms, Animation:m_299c329c:1500ms; 40 ms after close: 0 expansion rows left, 0 animating (row transition: background-color 0.12s); reduced: row hover → none; open → Transition:height:1ms, Transition:transform:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms, Animation:m_299c329c:1ms; 40 ms after close: 0 expansion rows left, 0 animating (row transition: none 0.001s)"
+  },
+  {
+   "page": "wishlist",
+   "instance": "Wishlist, chromium",
+   "outcome": "LG-1",
+   "result": "pass",
+   "note": "Wishlist, Chrome (engine tree): root role grid \"Price comparison table\"; 20/20 DOM rows exposed as rows; head: 18/18 column headers, all named; body rows whose cell count differs from the DOM: 0"
+  },
+  {
+   "page": "wishlist",
+   "instance": "Wishlist, firefox",
+   "outcome": "LG-1",
+   "result": "n/a",
+   "note": "Wishlist, firefox: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - grid \"Price comparison table\":, 20 rows, 18 column headers, 342 cells"
+  },
+  {
+   "page": "wishlist",
+   "instance": "Wishlist, webkit",
+   "outcome": "LG-1",
+   "result": "n/a",
+   "note": "Wishlist, webkit: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - grid \"Price comparison table\":, 20 rows, 18 column headers, 342 cells"
+  },
+  {
+   "page": "wishlist",
+   "instance": "Wishlist",
+   "outcome": "LG-2",
+   "result": "pass",
+   "note": "18 columns; at rest: 19 rows, max edge delta 0 px; scrolled down (half): 25 rows, max edge delta 0 px; scrolled down (max): 18 rows, max edge delta 0 px; after scrollLeft 0→291: 19 rows, max edge delta 0 px; how: body rows display:grid (columns [isStarred] 36px [hasAlert] 36px [isPurc), 0/18 cells with an inline width"
+  },
+  {
+   "page": "wishlist",
+   "instance": "Wishlist",
+   "outcome": "LG-3",
+   "result": "n/a",
+   "note": "no row opens in place on this page"
+  },
+  {
+   "page": "wishlist",
+   "instance": "Wishlist",
+   "outcome": "LG-4",
+   "result": "pass",
+   "note": "10339 cell boxes scanned (every row, scrolled through, and scrolled sideways); clipped and not marked to truncate: 0; marked to truncate and clipped: 15 (0 with a title, 7 an <abbr> spelling it out, 0 described); the rest hovered one by one (8 reached): 8 showed a tooltip with the text, 0 gave the full text no other way; text spilling past its box with overflow visible (at scrollLeft 0, so frozen columns don't count): 28, of which hidden under an opaque neighbour: 0"
+  },
+  {
+   "page": "wishlist",
+   "instance": "Wishlist",
+   "outcome": "LG-5",
+   "result": "pass",
+   "note": "28 closed rows measured; declared 48/66 (use-table-virtualization.ts:5-7, set per row by getRowSize); rendered heights 48: 22, 66: 6 (heights are also set inline by the virtualiser, so the rect check alone is circular); content past the row's box: 0; slot gaps that differ from the row above's height: 0 of 27 neighbouring pairs (by aria-rowindex)"
+  },
+  {
+   "page": "wishlist",
+   "instance": "Wishlist",
+   "outcome": "LG-6",
+   "result": "pass",
+   "note": "scrollLeft 0→291: 80 frozen cells drifted at most 0 px; 60 frozen body cells, 0 with a see-through fill, 0/96 sample points showing a cell from behind; focusing button#popover-_r_2ml_ \"Staples\" (-283 px from the frozen edge, under it) left it 8 px from the frozen edge, inside the box, topmost"
+  },
+  {
+   "page": "wishlist",
+   "instance": "Wishlist",
+   "outcome": "LG-7",
+   "result": "pass",
+   "note": "scroll box: div \"Card nameTagsPr; computed position: div sticky, div relative, div sticky; head started 0 px down the scroll box's content; scrolled 240 px: head top 0 px from the box's top; keyboard: ArrowUp onto a row that started -78 px under the head's bottom: now 4 px below it"
+  },
+  {
+   "page": "wishlist",
+   "instance": "Wishlist",
+   "outcome": "LG-8",
+   "result": "pass",
+   "note": "19 rendered rows, 1 in the Tab order (tabindex ≥ 0); 342 inner controls keep their own Tab stops (allowed: the rows together are one stop); Tab walk: 39 stops inside the rows (first: row div \"Sol RingStaples$2.38−17%\"); row focus taken; ArrowDown → Smothering Tithe (the next row), ArrowUp → Rhystic Study\u001fwot:34:nf (back) (from Rhystic Study\u001fwot:34:nf); Enter, Shift+Enter, Control+Enter, Space on the row → clicks: plain, shift, ctrl, plain; ArrowDown on an inner control (button) stayed on it; scrolled 803 px: focus left with the unmounted row (on body), not moved, scrollTop 803 (no snap back); focused-row removal: not exercised (needs a product action)"
+  },
+  {
+   "page": "wishlist",
+   "instance": "Wishlist",
+   "outcome": "LG-9",
+   "result": "pass",
+   "note": "selected: a click on row 2 → aria-selected=\"true\"; in forced colours, the same row before and after selecting (focus and hover removed): changes beyond fill (first change: \"nothing\" before, \"::before \"\" border 3px\" after); open: no expansion here; unavailable: content opacity 0.5 (row's own 1), dimmed in content"
+  },
+  {
+   "page": "wishlist",
+   "instance": "Wishlist",
+   "outcome": "LG-10",
+   "result": "n/a",
+   "note": "Wishlist: no Ledger controller on main yet; LG-10 measures that controller under a re-render (the Phase 1 harness) once it exists"
+  },
+  {
+   "page": "wishlist",
+   "instance": "Wishlist",
+   "outcome": "LG-11",
+   "result": "pass",
+   "note": "at 360 px the ledger is not rendered; the page shows a list layout instead (row \"Arcane Signet\" found, right edge 194 px); page scrollWidth 360 against 360; an open row's stacking in that list is not measured here (the phone lists are out of Ledger's first scope)"
+  },
+  {
+   "page": "wishlist",
+   "instance": "Wishlist",
+   "outcome": "LG-12",
+   "result": "pass",
+   "note": "(transitions of 10 ms or less count as instant) normal motion: row hover → Transition:background-color:120ms, Transition:background-color:120ms, Transition:box-shadow:120ms, Transition:text-decoration-color:150ms, Transition:opacity:150ms (row transition: background-color 0.12s); reduced: row hover → none (row transition: none 0.001s)"
   }
  ],
  "errors": []

@@ -33,6 +33,7 @@ export const LEDGER_PAGES = [
 export const NEGATIVES = [
   ['shift3', 'LG-2', 'a header cell shifted 3 px'],
   ['clip', 'LG-4', 'a price clipped in a 24 px box, not marked to truncate'],
+  ['abbrspan', 'LG-4', 'an abbreviated name whose spelled-out title is on a <span>, not an <abbr>'],
   ['transparent', 'LG-6', 'frozen cells with a transparent fill'],
   ['noroles', 'LG-1', 'div markup with no roles'],
   ['indent', 'LG-3', 'the expansion on a hand-set 52 px indent instead of a grid line'],

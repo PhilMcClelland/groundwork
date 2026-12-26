@@ -23,11 +23,8 @@ const args = process.argv.slice(2), only = args.includes('--only') ? args[args.i
 // ---- the pages and their maps ---------------------------------------------------------------------------------------
 const DT = { headRow: 'thead > tr', head: ':scope > th', row: 'tbody > tr[data-table-row]', cell: ':scope > td' };
 export const PAGES = [
-  { key: 'wishlist', name: 'Wishlist', path: '/', system: 'DataTable (TanStack + react-virtual, flex `<tr>`)', where: 'shopping/ShoppingTable.tsx:570, shopping/data-table.tsx',
-    map: { ...DT, root: 'table[aria-label="Price comparison table"]', frozenHead: 'thead th.sticky', frozenCell: 'td[data-frozen]', rowHeight: { declared: [48, 66], from: 'use-table-virtualization.ts:5-7' }, virtualised: true, interactive: true, select: true, unavailable: 'tr[data-unavailable="true"]', truncate: '.truncate', list: { text: 'Arcane Signet' } } },
-  // The same page on the Ledger, from Snowlands' draft branch gw/ledger-wishlist. A draft entry runs only when named
-  // (--only wishlist-ledger) against a dev server of that branch; when the branch merges it replaces 'wishlist'.
-  { key: 'wishlist-ledger', draft: true, name: 'Wishlist (Ledger draft)', path: '/', system: 'Groundwork Ledger (LedgerTable, TanStack + react-virtual)', where: 'shopping/ShoppingTable.tsx, ui/Ledger.tsx',
+  // on the Ledger since snowlands #1230 (round 20)
+  { key: 'wishlist', name: 'Wishlist', path: '/', system: 'Groundwork Ledger (LedgerTable, TanStack + react-virtual)', where: 'shopping/ShoppingTable.tsx, ui/Ledger.tsx',
     map: { root: '[data-gw-part=ledger-grid][aria-label="Price comparison table"]', template: '[data-gw-part=ledger]', scroller: '[data-gw-part=ledger-scroller]',
       headRow: '[data-gw-part=ledger-head] > [data-gw-part=ledger-row]', head: ':scope > [data-gw-part=ledger-cell]',
       row: '[data-gw-part=ledger-body] [data-gw-part=ledger-row]', cell: ':scope > [data-gw-part=ledger-cell]', key: 'data-gw-key', truncate: '[data-gw-truncate], .truncate',
