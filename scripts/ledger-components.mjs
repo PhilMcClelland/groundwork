@@ -27,6 +27,8 @@ export const LEDGER_PAGES = [
   { key: 'subgrid', file: 'subgrid.html', about: '`<table>` markup in content mode (subgrid): orders with items under the parent\'s columns', map: { ...PARTS('#orders'), frozenHead: '[data-gw-part=ledger-head] [data-gw-freeze]', frozenCell: '[data-gw-part=ledger-body] [data-gw-freeze]', expansion: '[data-gw-part=ledger-expansion]', open: 'button.open-btn', interactive: true, app: true, wideTemplate: '[open] 64px [store] auto [date] auto [status] auto [items] minmax(7rem, auto) [qty] auto [total] auto [end]', unavailable: '[data-gw-state~=unavailable]', repeats: [{ value: '[data-gw-part=ledger-group-row]:first-child .i-qty', header: 'Qty' }, { value: '[data-gw-part=ledger-group-row]:first-child .i-price', header: 'Total' }], list: null }, engines: true, abspos: true },
   { key: 'collapse', file: 'collapse.html', about: 'a small read-only admin table, data-gw-collapse="md": a grid at 1280, a list at 360 with one open row', map: { ...PARTS('#admin'), expansion: '[data-gw-part=ledger-expansion]', open: 'button.more' } },
   { key: 'collapse-content', file: 'collapse.html?mode=content', about: 'the same admin table in content mode (subgrid), data-gw-collapse="md": a grid at 1280, a list at 360 with one open row', map: { ...PARTS('#admin'), expansion: '[data-gw-part=ledger-expansion]', open: 'button.more' } },
+  { key: 'collapse-sm', file: 'collapse.html?collapse=sm', about: 'the same admin table, data-gw-collapse="sm" (the 30rem query): a grid at 1280, a list at 360', map: { ...PARTS('#admin'), expansion: '[data-gw-part=ledger-expansion]', open: 'button.more' } },
+  { key: 'collapse-layout', file: 'collapse.html?layout=list', about: 'the same admin table, data-gw-layout="list" set by the page below a 30rem viewport: a grid at 1280, a list at 360', map: { ...PARTS('#admin'), expansion: '[data-gw-part=ledger-expansion]', open: 'button.more' } },
   // no scroller in the map: the list has no scroll box of its own, so the checks find the page
   { key: 'short', file: 'short.html', about: 'a short read-only list in content mode, data-gw-head="static" (its head scrolls with the page by design), one row taller than the declared 48 px (a minimum in content mode), data-gw-collapse="sm"', map: { ...PARTS('#short'), scroller: undefined, rowHeight: { token: '--gw-ledger-row-h', from: '--gw-ledger-row-height-default, a minimum in content mode' } } },
   // a frozen column in content mode with rows at fractional heights (modelled on Snowlands' deck comparison)
@@ -45,6 +47,7 @@ export const NEGATIVES = [
   ['forcedfill', 'LG-9', 'selection shown by its fill alone in forced colours (the mark removed)'],
   ['bare1fr', 'LG-2', 'a bare 1fr track in template mode and one long cell', 'definite size'],
   ['noncontig', 'LG-6', 'frozen columns 1 and 3 with an unfrozen column between', 'contiguous prefix'],
+  ['hidegap', 'LG-11', 'the list layout: cells marked data-gw-collapse="hide" put back in flow with their padding, on the collapse page', null, 'collapse'],
   ['noinset', 'LG-6', 'content mode: frozen body cells start at their row\'s top edge (no 1 px inset), on the divider page', null, 'divider'],
 ];
 

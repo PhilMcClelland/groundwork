@@ -73,6 +73,8 @@ h2 { font-size: 14px; margin: 24px 0 8px; }
 .fx-admin [data-gw-part=ledger-scroller] { max-height: 300px; }
 .fx-admin .more { width: 24px; height: 24px; margin-inline-end: 6px; padding: 0; border: 1px solid #b9bec5; border-radius: 4px; background: Canvas; color: inherit; }
 .fx-admin p { margin: 0; }
+/* negative control (collapse.html?fault=hidegap): the hidden cells put back in flow with their padding, the 0.13.2 bug */
+[data-fault=hidegap] .fx-admin [data-gw-part=ledger-body] [data-gw-collapse=hide] { position: static !important; padding-inline: var(--gw-ledger-px) !important; }
 
 /* ---- short.html: a short content-mode list, no scroll box of its own (the page scrolls) ---------------------- */
 .fx-short [data-gw-part=ledger] {

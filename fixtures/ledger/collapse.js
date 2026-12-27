@@ -8,10 +8,15 @@ const COLS = [['user', 'User'], ['email', 'Email', 'hide'], ['role', 'Role'], ['
 const open = new Set([2]);
 const head = el('div', { role: 'rowgroup', 'data-gw-part': 'ledger-head' }, el('div', { role: 'row', 'data-gw-part': 'ledger-row' }, ...COLS.map(([, t, h]) => el('div', { role: 'columnheader', 'data-gw-part': 'ledger-cell', 'data-gw-collapse': h || null }, t))));
 const body = el('div', { role: 'rowgroup', 'data-gw-part': 'ledger-body' });
-// ?mode=content draws the same table in content mode (subgrid), which must collapse the same way
-const mode = new URLSearchParams(location.search).get('mode');
-const root = el('div', { 'data-gw-part': 'ledger', 'data-gw-collapse': 'md', 'data-gw-mode': mode === 'content' ? 'content' : null, id: 'admin' }, el('div', { 'data-gw-part': 'ledger-scroller' }, el('div', { role: 'table', 'aria-label': 'Users', 'data-gw-part': 'ledger-grid' }, head, body)));
+// ?mode=content draws the same table in content mode (subgrid), which must collapse the same way. ?collapse=sm uses the
+// 30rem container query instead; ?layout=list leaves the query off and sets data-gw-layout="list" from a viewport
+// breakpoint, as a product would. ?fault=hidegap is the negative control (fixture.css): hidden cells put back in flow.
+const q = new URLSearchParams(location.search);
+const mode = q.get('mode'), byLayout = q.get('layout') === 'list';
+if (q.get('fault')) document.documentElement.dataset.fault = q.get('fault');
+const root = el('div', { 'data-gw-part': 'ledger', 'data-gw-collapse': byLayout ? null : q.get('collapse') === 'sm' ? 'sm' : 'md', 'data-gw-mode': mode === 'content' ? 'content' : null, id: 'admin' }, el('div', { 'data-gw-part': 'ledger-scroller' }, el('div', { role: 'table', 'aria-label': 'Users', 'data-gw-part': 'ledger-grid' }, head, body)));
 document.getElementById('admin-host').append(root);
+if (byLayout) { const mq = matchMedia('(width < 30rem)'); const set = () => { if (mq.matches) root.dataset.gwLayout = 'list'; else delete root.dataset.gwLayout; }; set(); mq.addEventListener('change', set); }
 function render() {
   body.replaceChildren(...USERS.flatMap((u, i) => {
     const btn = el('button', { type: 'button', class: 'more', 'aria-expanded': String(open.has(i)), 'aria-label': `Details for ${u[0]}` }, open.has(i) ? '\u2212' : '+');
