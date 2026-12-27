@@ -1,7 +1,7 @@
 {
- "when": "2026-12-27T12:31:22.486Z",
+ "when": "2026-12-27T13:54:45.211Z",
  "product": "snowlands",
- "rev": "68ad82aa (main, after #1237)",
+ "rev": "87c94bfb (main, after #1239)",
  "backend": "scripts/ui-stub-backend.py (stub data)",
  "engines": {
   "chromium": "Chrome (channel chrome)",
@@ -134,6 +134,13 @@
    "path": "/ui-elements",
    "system": "Groundwork Ledger (LedgerTable, not virtualised)",
    "where": "UIElementsPage.tsx, ui/Ledger.tsx"
+  },
+  {
+   "key": "dash-stores",
+   "name": "Dashboard: store grid",
+   "path": "/dashboard",
+   "system": "Groundwork Ledger (LedgerTable, not virtualised)",
+   "where": "dashboard/panels/StoreGrid.tsx, ui/Ledger.tsx"
   }
  ],
  "rows": [
@@ -1907,6 +1914,104 @@
    "outcome": "LG-12",
    "result": "pass",
    "note": "(transitions of 10 ms or less count as instant) normal motion: row hover → Transition:background-color:120ms (row transition: background-color 0.12s); reduced: row hover → none (row transition: none 0.001s)"
+  },
+  {
+   "page": "dash-stores",
+   "instance": "Dashboard: store grid, chromium",
+   "outcome": "LG-1",
+   "result": "pass",
+   "note": "Dashboard: store grid, Chrome (engine tree): root role table \"Stores\"; 9/9 DOM rows exposed as rows; head: 8/8 column headers, all named; body rows whose cell count differs from the DOM: 0"
+  },
+  {
+   "page": "dash-stores",
+   "instance": "Dashboard: store grid, firefox",
+   "outcome": "LG-1",
+   "result": "n/a",
+   "note": "Dashboard: store grid, firefox: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - table \"Stores\":, 9 rows, 8 column headers, 64 cells"
+  },
+  {
+   "page": "dash-stores",
+   "instance": "Dashboard: store grid, webkit",
+   "outcome": "LG-1",
+   "result": "n/a",
+   "note": "Dashboard: store grid, webkit: native accessibility tree not readable through Playwright; DOM-mapped roles only (blind to CSS display): - table \"Stores\":, 9 rows, 8 column headers, 64 cells"
+  },
+  {
+   "page": "dash-stores",
+   "instance": "Dashboard: store grid",
+   "outcome": "LG-2",
+   "result": "pass",
+   "note": "8 columns; at rest: 8 rows, max edge delta 0 px; no sideways scroll available (scrollWidth = clientWidth), so the after-scroll clause is untested; how: body rows display:grid (columns [store] 606px [platform] 90px [rate] 70p), 0/8 cells with an inline width"
+  },
+  {
+   "page": "dash-stores",
+   "instance": "Dashboard: store grid",
+   "outcome": "LG-3",
+   "result": "pass",
+   "note": "content edge 0 px from the table's left (cell padding-left 0); nearest parent column edge: col 1 cell edge, delta 0 px; first content at 8 px (nearest col 1 content edge, delta 0); starts at the first column; right edge 0 px from the table's right; no nested table; ground rest: row 39,39,42,1 op 1 / expansion 39,39,42,1 op 1 (same); row hovered: row 47,47,53,1 op 1 / expansion 47,47,53,1 op 1 (same); expansion hovered: row 39,39,42,1 op 1 / expansion 39,39,42,1 op 1 (same)"
+  },
+  {
+   "page": "dash-stores",
+   "instance": "Dashboard: store grid",
+   "outcome": "LG-4",
+   "result": "pass",
+   "note": "205 cell boxes scanned (all rows); clipped and not marked to truncate: 0; marked to truncate and clipped: 0 (0 with a title, 0 an <abbr> spelling it out, 0 described); the rest hovered one by one (0 reached): 0 showed a tooltip with the text, 0 gave the full text no other way; text spilling past its box with overflow visible (at scrollLeft 0, so frozen columns don't count): 0, of which hidden under an opaque neighbour: 0"
+  },
+  {
+   "page": "dash-stores",
+   "instance": "Dashboard: store grid",
+   "outcome": "LG-5",
+   "result": "pass",
+   "note": "8 closed rows measured; declared 48 (LedgerTable rowHeight, ROW_HEIGHT 48 (round 25), a minimum in content mode); rendered heights 48: 8; content past the row's box: 0"
+  },
+  {
+   "page": "dash-stores",
+   "instance": "Dashboard: store grid",
+   "outcome": "LG-6",
+   "result": "n/a",
+   "note": "no frozen columns on this ledger"
+  },
+  {
+   "page": "dash-stores",
+   "instance": "Dashboard: store grid",
+   "outcome": "LG-7",
+   "result": "pass",
+   "note": "scroll box: div \"StorePlatformRa; computed position: div sticky, div relative, div static; head started 0 px down the scroll box's content; scrolled 65 px: head top 0 px from the box's top; keyboard: not tried"
+  },
+  {
+   "page": "dash-stores",
+   "instance": "Dashboard: store grid",
+   "outcome": "LG-8",
+   "result": "n/a",
+   "note": "rows are read-only here (no click on a row does anything); exempt"
+  },
+  {
+   "page": "dash-stores",
+   "instance": "Dashboard: store grid",
+   "outcome": "LG-9",
+   "result": "pass",
+   "note": "selected: rows do not select here; open: button \"Shopify (shared  aria-expanded=\"true\"; in forced colours, the same row closed and open: changes beyond fill (first change: \"0px solid, 0px solid\" before, \"1px solid, 0px solid\" after); unavailable: no unavailable rows here"
+  },
+  {
+   "page": "dash-stores",
+   "instance": "Dashboard: store grid",
+   "outcome": "LG-10",
+   "result": "n/a",
+   "note": "Dashboard: store grid: no Ledger controller on main yet; LG-10 measures that controller under a re-render (the Phase 1 harness) once it exists"
+  },
+  {
+   "page": "dash-stores",
+   "instance": "Dashboard: store grid",
+   "outcome": "LG-11",
+   "result": "pass",
+   "note": "at 360 px: page scrollWidth 360 against 360 (no page sideways scroll); ledger 8 columns, 306 px wide, right edge 333; clipped by div \"StorePlatformRateQu (scrolls inside its own box, 306 in 306); narrowest cell 0 px; list layout (rows display:flex)"
+  },
+  {
+   "page": "dash-stores",
+   "instance": "Dashboard: store grid",
+   "outcome": "LG-12",
+   "result": "pass",
+   "note": "(transitions of 10 ms or less count as instant) normal motion: row hover → none; open → Transition:background-color:120ms, Transition:transform:150ms, Animation:gw-ledger-reveal:200ms; 40 ms after close: 0 expansion rows left, 0 animating (row transition: background-color 0.12s); reduced: row hover → none; open → none; 40 ms after close: 0 expansion rows left, 0 animating (row transition: none 0.001s)"
   }
  ],
  "errors": []
