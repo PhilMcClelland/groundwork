@@ -122,6 +122,11 @@ for (const [key, name, path, prepare, label, src, extra, list] of R25)
   PAGES.push({ key, name, path, system: 'Groundwork Ledger (LedgerTable, not virtualised)', where: `${src}, ui/Ledger.tsx`, ...(prepare ? { prepare } : {}),
     map: ledgerMap(label, list ? { ...extra, list: { text: list } } : extra) });
 
+// Draft (snowlands gw/store-grid, round 28): the dashboard's store grid on the Ledger, template mode, collapse="md".
+// Runs only with --only dash-stores until it merges.
+PAGES.push({ key: 'dash-stores', name: 'Dashboard: store grid', path: '/dashboard', system: 'Groundwork Ledger (LedgerTable, not virtualised)', where: 'dashboard/panels/StoreGrid.tsx, ui/Ledger.tsx',
+  draft: true, map: ledgerMap('Stores', { list: { text: 'Face to Face Games' } }) });
+
 if (args.includes('--doc')) { writeDoc(JSON.parse(fs.readFileSync(OUT, 'utf8'))); process.exit(0); }
 
 if (!process.env.PLAYWRIGHT_CORE) { console.error('set PLAYWRIGHT_CORE to a playwright-core install'); process.exit(2); }
