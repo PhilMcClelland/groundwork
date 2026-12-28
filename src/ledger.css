@@ -106,7 +106,9 @@
     text-align: start;
     font-weight: inherit;
   }
-  [data-gw-part=ledger-cell][data-gw-align=end] { justify-content: flex-end; text-align: end; font-variant-numeric: tabular-nums; }
+  /* end: figures end at the column's edge with tabular figures; a group row's value under an end column says it too, so
+     an expansion's figures line up with the column's (review round 32) */
+  :is([data-gw-part=ledger-cell], [data-gw-part=ledger-group-row] > *)[data-gw-align=end] { justify-content: flex-end; text-align: end; font-variant-numeric: tabular-nums; }
   /* truncate: an ellipsis; the cell must give its full text another way (a title or a gw-tooltip: LG-4) */
   [data-gw-truncate] { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   [data-gw-part=ledger-cell][data-gw-truncate] { display: block; align-content: center; }
