@@ -27,7 +27,7 @@ h2 { font-size: 14px; margin: 24px 0 8px; }
 .fx .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fx abbr.name { display: block; text-decoration: none; }
 .fx .g-set { grid-column: name / best; }
-.fx .g-price { grid-column: best; text-align: end; font-variant-numeric: tabular-nums; }
+.fx .g-price { grid-column: best; }
 
 /* ---- negative controls (plain.html?fault=…): each breaks one outcome ------------------------------------------- */
 [data-fault=shift3] [data-gw-part=ledger-head] [data-col=best] { position: relative; left: -3px; }
@@ -94,7 +94,7 @@ h2 { font-size: 14px; margin: 24px 0 8px; }
 .fx-theme .open-btn[aria-expanded=true] .chev { transform: rotate(180deg); }
 .fx-theme .tag-btn { font: inherit; padding: 2px 8px; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit; }
 .fx-theme .g-set { grid-column: name / best; }
-.fx-theme .g-price { grid-column: best; text-align: end; }
+.fx-theme .g-price { grid-column: best; }
 .theme-dark [data-gw-part=ledger] {
   --gw-ledger-bg: #1d2127; --gw-ledger-fg: #e6e8eb; --gw-ledger-row-bg: #1d2127; --gw-ledger-row-hover-bg: #262b33;
   --gw-ledger-row-selected-bg: #23344f; --gw-ledger-row-selected-hover-bg: #2a3d5c; --gw-ledger-row-open-bg: #2a2f37; --gw-ledger-row-open-hover-bg: #30363f;

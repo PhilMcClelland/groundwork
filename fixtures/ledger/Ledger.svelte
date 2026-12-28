@@ -79,7 +79,7 @@
             <div role="row" data-gw-part="ledger-expansion" data-gw-key={r.key} style:transform="translateY({it.start + ROW_H}px)" use:measured={r.key}>
               <div role="gridcell" data-gw-part="ledger-cell" aria-colspan={COLS.length - 1}>
                 <ul data-gw-part="ledger-group" aria-label="Printings of {r.name}">
-                  {#each r.printings as p}<li data-gw-part="ledger-group-row"><span class="g-set">{p.set}</span><span data-col="best" class="g-price">{p.price}</span></li>{/each}
+                  {#each r.printings as p}<li data-gw-part="ledger-group-row"><span class="g-set">{p.set}</span><span data-col="best" data-gw-align="end" class="g-price">{p.price}</span></li>{/each}
                 </ul>
               </div>
             </div>

@@ -20,7 +20,7 @@ function Expansion({ r, style, onHeight }) {
   return (
     <div ref={ref} role="row" data-gw-part="ledger-expansion" data-gw-key={r.key} style={style}>
       <div role="gridcell" data-gw-part="ledger-cell" aria-colspan={COLS.length - 1}>
-        <ul data-gw-part="ledger-group" aria-label={`Printings of ${r.name}`}>{r.printings.map((p, j) => <li key={j} data-gw-part="ledger-group-row"><span className="g-set">{p.set}</span><span data-col="best" className="g-price">{p.price}</span></li>)}</ul>
+        <ul data-gw-part="ledger-group" aria-label={`Printings of ${r.name}`}>{r.printings.map((p, j) => <li key={j} data-gw-part="ledger-group-row"><span className="g-set">{p.set}</span><span data-col="best" data-gw-align="end" className="g-price">{p.price}</span></li>)}</ul>
       </div>
     </div>
   );

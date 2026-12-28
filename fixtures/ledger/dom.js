@@ -37,7 +37,7 @@ export function mountLedger(host, { rows, label, roles = true, cellRole = 'gridc
   };
   const expEl = r => el('div', { role: R('row'), 'data-gw-part': 'ledger-expansion', 'data-gw-key': r.key },
     el('div', { role: R(cellRole), 'data-gw-part': 'ledger-cell', 'aria-colspan': String(COLS.length - 1) },
-      el('ul', { 'data-gw-part': 'ledger-group', 'aria-label': `Printings of ${r.name}` }, ...r.printings.map(p => el('li', { 'data-gw-part': 'ledger-group-row' }, el('span', { class: 'g-set' }, p.set), el('span', { 'data-col': 'best', class: 'g-price' }, p.price))))));
+      el('ul', { 'data-gw-part': 'ledger-group', 'aria-label': `Printings of ${r.name}` }, ...r.printings.map(p => el('li', { 'data-gw-part': 'ledger-group-row' }, el('span', { class: 'g-set' }, p.set), el('span', { 'data-col': 'best', 'data-gw-align': 'end', class: 'g-price' }, p.price))))));
   function render() {
     const want = new Set(state.rows.map(r => r.key));
     for (const [k, v] of byKey) if (!want.has(k)) { v.row.remove(); v.exp?.remove(); byKey.delete(k); }
