@@ -23,6 +23,8 @@ ul[data-gw-part=index-list] { width: min(640px, 100%); }
 .cover { vertical-align: middle; margin-inline-end: 8px; border: 1px solid #8a8f88; }
 #feed s { margin-inline: 0.4em; }
 #feed s ~ span { margin-inline-start: 0.4em; }
+/* the tags list marks data-gw-release="narrow": its fixed column is 6rem on a phone instead of the default 8rem */
+@media (max-width: 480px) { #tags [data-gw-part=index-cell][data-gw-fixed] { width: 6rem; } }
 .retry { font: inherit; font-size: 12px; padding: 2px 8px; border: 1px solid #b9bec5; background: Canvas; color: inherit; }
 
 /* ---- negative controls (plain.html?fault=…): each breaks one outcome ------------------------------------------- */
@@ -34,3 +36,4 @@ ul[data-gw-part=index-list] { width: min(640px, 100%); }
 @media (forced-colors: active) { [data-fault=forcedshadow] [data-gw-part=index-target]:focus-visible::after { border: 0 !important; box-shadow: inset 0 0 0 3px Highlight; } }
 @media (prefers-reduced-motion: reduce) { [data-fault=motion] [data-gw-part=index-row] { transition: background-color 200ms !important; } }
 [data-fault=wide] #feed [data-gw-part=index-cell][data-gw-fixed] { width: 420px; }
+@media (max-width: 480px) { [data-fault=drift] #tags [data-gw-part=index-row]:nth-child(2) [data-gw-part=index-cell][data-gw-fixed] { width: 5rem; } }

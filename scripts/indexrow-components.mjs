@@ -8,7 +8,7 @@ import * as I from '../lib/indexrow-check.mjs';
 
 export const INDEXROW_OUT = 'indexrow.json';
 export const INDEXROW_PAGES = [
-  { key: 'plain', file: 'plain.html', about: 'three lists: a feed whose rows open (button and link targets, one row with a second control), a reading log in its own scroll box that wraps on a narrow screen (two fixed columns), and unthemed read-only tags' },
+  { key: 'plain', file: 'plain.html', about: 'three lists: a feed whose rows open (button and link targets, one row with a second control), a reading log in its own scroll box that wraps on a narrow screen (two fixed columns), and unthemed read-only tags whose fixed column narrows on a phone (data-gw-release="narrow")' },
 ];
 // negative controls: the plain page with one fault each (fixtures/indexrow/fixture.css, plain.js); each must fail
 // exactly its own outcome
@@ -22,6 +22,7 @@ export const NEGATIVES = [
   ['forcedshadow', 'IR-7', 'the focus frame drawn as an inset shadow in forced colours'],
   ['motion', 'IR-8', 'the row ground still transitions under reduced motion'],
   ['wide', 'IR-9', 'an identifying column wider than a phone'],
+  ['drift', 'IR-9', 'in a list marked data-gw-release="narrow", one row\'s identifying cell narrower than the rest on a phone'],
 ];
 
 export async function runIndexRowFixtures({ pw, chromium, BASE, OUT, IDS }) {
