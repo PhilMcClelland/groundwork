@@ -86,7 +86,7 @@ All optional. Each falls back to the Ledger's matching token, then to a plain de
 - **No selection, no checkbox rows, no swipe.** Bookshelf's Admin and Missing EPUBs lists will need checkbox rows (a `<label>` row holding `ui/Checkbox`), and its phone strip has a swipe row; those are candidates for a later version, measured on those pages first.
 - **No arrow-key movement between rows.** Each row's target is a normal Tab stop, as in any list of links.
 - **No virtualisation.** These lists are short or capped by their product.
-- **No row content.** Badges, stamps, covers, and dates are the product's.
+- **No row content.** Badges, stamps, covers, and dates are the product's. A framed cover may be a cell itself (an `<img>` cell with a border: IR-2 skips images and controls) or sit inside a plain cell; a border on any other cell is a cell border, and IR-2 fails it.
 - **No product selectors in the checks.** `lib/indexrow-check.mjs` reads Groundwork's parts by default (`IR_MAP`). A product measured on its own markup passes its own map: a cell that truncates with a utility class (Bookshelf's `.truncate`) goes in the map's `truncate`, for example `'[data-gw-truncate], .truncate'`, and Groundwork's default stays product-agnostic.
 
 ## Floor
