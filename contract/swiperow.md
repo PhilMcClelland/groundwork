@@ -1,6 +1,6 @@
 # Contract: SwipeRow (a row you swipe to act)
 
-**Proposed, not yet approved.** Review round 33 chose a contract and a checker over a shared part ("Contract and checker"); the outcomes below wait for approval by name. There is no Groundwork part: each product keeps its own swipe code, colours, labels, distances, and what each swipe means. These outcomes say what must be true of any of them, and the checker measures them on the products' own pages.
+**Approved by Phil by name on 2026-12-29** (review round 33b: "Approve SW-1 to SW-4"), after round 33 chose a contract and a checker over a shared part ("Contract and checker"). There is no Groundwork part: each product keeps its own swipe code, colours, labels, distances, and what each swipe means. These outcomes say what must be true of any of them, and the checker measures them on the products' own pages.
 
 A swipe row is a row in a phone list that slides sideways under the finger to act on its item. Products use two models, and both are covered:
 

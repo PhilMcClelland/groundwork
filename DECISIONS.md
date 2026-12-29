@@ -221,6 +221,11 @@ Phil, verbatim, to the six recommendations from `docs/ledger/research.md` §5: "
 Phil, verbatim, holding a Snowlands PR whose popover footer showed only the top edge of the "Manage all tags…" button's ring: "The clipped focus rings are bad. They need to accommodate the controls presentation - inset or similar".
 - **So:** IE-10 in `contract/interactive.md`, measured by the conformance runner on every Tab stop it reaches and every control inside each open dialog, menu, and popover it opens, products and fixtures alike. The fix for a control flush with a clipping edge is an inset ring (negative `outline-offset`) or room around it, in whichever CSS draws the ring.
 
+## 2026-12-29: swipe rows are a contract, not a part (rounds 33 and 33b)
+- **Asked:** round 33 (a contract and checker, a shared part in code, or per product), then round 33b with the contract text, the checker's results, and the gap it found.
+- **Decided:** Phil, verbatim: "r33-part: Contract and checker" (2026-12-28); "r33b-contract: Approve SW-1 to SW-4 / r33b-guards: Approve" (2026-12-29).
+- **So:** `contract/swiperow.md` SW-1..4 is approved: direction first, a cancelled swipe never acts, a swipe is not a tap, and another way to every action (a long press is a gesture). Groundwork ships no swipe part; products keep their own code, look, distances, and meanings, and `scripts/swiperow-check.mjs` measures them on their stubs. A shared part can follow if a third product needs swipe rows.
+
 ## Open (Phil's)
 - None.
 
