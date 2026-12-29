@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>gw fixture: swiperow</title>
+<link rel="stylesheet" href="fixture.css">
+<script type="module" src="plain.js"></script></head>
+<body>
+<h1>SwipeRow: rows you swipe to act</h1>
+<p id="status" aria-live="polite"></p>
+<h2 id="reveal-h">Opens to actions (a short swipe opens to Done and Hide; a long swipe hides)</h2>
+<ul role="list" class="list" id="reveal" aria-labelledby="reveal-h"></ul>
+<h2 id="commit-h">Acts on release (right stars, left removes; More opens the same actions as buttons)</h2>
+<ul role="list" class="list" id="commit" aria-labelledby="commit-h"></ul>
+<pre id="log"></pre>
+</body></html>
