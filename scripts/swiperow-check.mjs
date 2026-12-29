@@ -56,6 +56,9 @@ const SL_SURFACE = page => SL_ROW(page).locator(':scope > div[style*="translateX
 // back at the top first: the lists render only the rows near the screen, so a scroll alone changes what is there
 const slRows = async page => { await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(300); return page.locator(SLR).evaluateAll(es => es.map(e => e.innerText.split('\n')[0]).join('|')); };
 const slExpanded = async page => (await page.getByText('Scryfall', { exact: true }).count()) + '';
+// the gesture-free way to a card's actions (round 33b, "In the expanded row"): open the row from the keyboard through
+// its chevron button, then the action's button in the open row
+const slViaExpand = name => async page => { const chev = SL_ROW(page).locator('button[aria-expanded]'); if (!(await chev.count())) return null; await chev.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(600); return SL_ROW(page).getByRole('button', { name }); };
 export const PRODUCTS = {
   bookshelf: open => [{ key: 'bookshelf-continue', label: 'Bookshelf: Continue reading (phones)', where: 'ui/SwipeRow.svelte; components/CurrentlyReading.svelte', open, row: BS_ROW, surface: page => BS_ROW(page).locator('[data-swipe-surface]'),
     tapped: page => page.evaluate(() => location.pathname + location.hash + (document.querySelector('dialog[open]') ? ' dialog' : '')), tapX: 0.5,
@@ -67,10 +70,10 @@ export const PRODUCTS = {
     return [
       { key: 'snowlands-wishlist', label: 'Snowlands: wishlist by card (phones)', where: 'shopping/mobile/SwipeableCard.tsx; MobileCardList.tsx', open: () => open('/shopping'), row: SL_ROW, surface: SL_SURFACE, tapped: slExpanded,
         actions: [
-          { name: 'right stars', dx: 160, snap: slRows, routes: [] },
-          { name: 'left removes', dx: -160, snap: slRows, routes: [] }] },
+          { name: 'right stars', dx: 160, snap: slRows, routes: [slViaExpand(/^(Star|Unstar)$/)] },
+          { name: 'left removes', dx: -160, snap: slRows, routes: [slViaExpand(/^Remove$/)] }] },
       { key: 'snowlands-bargains', label: 'Snowlands: Bargains (phones)', where: 'shopping/mobile/SwipeableCard.tsx; bargain/BargainMobileCardList.tsx', open: () => open('/bargains'), row: SL_ROW, surface: SL_SURFACE, tapped: slExpanded,
-        actions: [{ name: 'right adds to the wishlist', dx: 160, snap: slRows, routes: [] }] },
+        actions: [{ name: 'right adds to the wishlist', dx: 160, snap: slRows, routes: [slViaExpand(/^Add to wishlist$/)] }] },
       { key: 'snowlands-stores', label: 'Snowlands: wishlist by store (phones)', where: 'shopping/mobile/SwipeableStoreItem.tsx; MobileStoreList.tsx', open: () => open('/shopping', byStore), row: SL_ROW, surface: SL_SURFACE,
         tapped: async p => ((await SL_ROW(p).innerText()).split('\n').length > 6) + '',
         actions: [{ name: 'left excludes the store', dx: -160, snap: slRows, routes: [async p => { const name = (await SL_ROW(p).innerText()).split('\n')[0].trim(); await p.getByRole('button', { name: 'Filters', exact: true }).click(); await p.waitForTimeout(600); return p.getByRole('checkbox', { name: new RegExp('^' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }); }] }] },
