@@ -42,26 +42,26 @@ Negative controls (each must fail only its own outcome):
   - SW-3 pass: open to Mark read and Dismiss: plain tap taps; short swipe no tap, full no tap, mouse no tap; long swipe dismisses: plain tap taps; short swipe no tap, full no tap, mouse no tap
   - SW-4 pass: open to Mark read and Dismiss: "Mark Anna Karenina as read", uncovered when focused; open to Mark read and Dismiss: "Dismiss Anna Karenina", uncovered when focused; long swipe dismisses: "Dismiss Anna Karenina", uncovered when focused
 
-## Snowlands at 20d2679e (main) (stub)
+## Snowlands at a3278fac (main) (stub)
 
 | Page | SW-1 | SW-2 | SW-3 | SW-4 |
 |---|---|---|---|---|
-| Snowlands: wishlist by card (phones) | pass | fail | pass | fail |
-| Snowlands: Bargains (phones) | pass | fail | pass | fail |
-| Snowlands: wishlist by store (phones) | pass | fail | pass | pass |
+| Snowlands: wishlist by card (phones) | pass | pass | pass | pass |
+| Snowlands: Bargains (phones) | pass | pass | pass | pass |
+| Snowlands: wishlist by store (phones) | pass | pass | pass | pass |
 
 - **Snowlands: wishlist by card (phones)** (`shopping/mobile/SwipeableCard.tsx; MobileCardList.tsx`):
   - SW-1 pass: right stars: vertical then sideways → no action; row moved 0px while vertical; page scrolled; left removes: vertical then sideways → no action; row moved 0px while vertical; page scrolled
-  - SW-2 fail: right stars: released acts; cancelled ACTS, home; left removes: released acts; cancelled ACTS, home
+  - SW-2 pass: right stars: released acts; cancelled no action, home; left removes: released acts; cancelled no action, home
   - SW-3 pass: right stars: plain tap taps; short swipe no tap, full no tap, mouse no tap; left removes: plain tap taps; short swipe no tap, full no tap, mouse no tap
-  - SW-4 fail: right stars: no route without a gesture; left removes: no route without a gesture
+  - SW-4 pass: right stars: "Star"; left removes: "Remove"
 - **Snowlands: Bargains (phones)** (`shopping/mobile/SwipeableCard.tsx; bargain/BargainMobileCardList.tsx`):
   - SW-1 pass: right adds to the wishlist: vertical then sideways → no action; row moved 0px while vertical; page scrolled
-  - SW-2 fail: right adds to the wishlist: released acts; cancelled ACTS, home
+  - SW-2 pass: right adds to the wishlist: released acts; cancelled no action, home
   - SW-3 pass: right adds to the wishlist: plain tap taps; short swipe no tap, full no tap, mouse no tap
-  - SW-4 fail: right adds to the wishlist: no route without a gesture
+  - SW-4 pass: right adds to the wishlist: "Add to wishlist"
 - **Snowlands: wishlist by store (phones)** (`shopping/mobile/SwipeableStoreItem.tsx; MobileStoreList.tsx`):
   - SW-1 pass: left excludes the store: vertical then sideways → no action; row moved 0px while vertical; page had no room to scroll (0px left)
-  - SW-2 fail: left excludes the store: released acts; cancelled ACTS, home
+  - SW-2 pass: left excludes the store: released acts; cancelled no action, home
   - SW-3 pass: left excludes the store: plain tap taps; short swipe no tap, full no tap, mouse no tap
   - SW-4 pass: left excludes the store: "401games(401g)"
